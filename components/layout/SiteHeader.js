@@ -139,6 +139,7 @@ export default function SiteHeader() {
   const [isNavigating, setIsNavigating] = useState(false);
   const [session, setSession] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navigationTimer = useRef(null);
 
   useEffect(() => {
@@ -231,12 +232,23 @@ export default function SiteHeader() {
     window.location.href = "/";
   };
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const accountInitial = session?.user?.name?.trim()?.charAt(0)?.toUpperCase();
   const accountName = session?.user?.name?.trim() || "SaveDost User";
 
   return (
     <header
-      className={`sticky top-0 border-b border-gray-100 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] ${profileOpen || downloadOpen ? "z-2000" : "z-50"}`}
+      className={`sticky top-0 border-b transition-all duration-200 ${
+        scrolled
+          ? "border-gray-100 bg-white/95 shadow-[0_2px_12px_rgba(0,0,0,0.08)] backdrop-blur-md"
+          : "border-transparent bg-white/90 backdrop-blur-sm"
+      } ${profileOpen || downloadOpen ? "z-[2000]" : "z-50"}`}
       aria-busy={isNavigating}
     >
       <div

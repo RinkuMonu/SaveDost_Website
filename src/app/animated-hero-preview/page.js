@@ -55,32 +55,7 @@ export default function AnimatedHeroPreview() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const header = document.querySelector("body > header");
-    if (!header) return undefined;
-    const previous = {
-      position: header.style.position,
-      inset: header.style.inset,
-      width: header.style.width,
-      transform: header.style.transform,
-      transition: header.style.transition,
-      willChange: header.style.willChange,
-    };
-    header.style.position = "fixed";
-    header.style.inset = "0 0 auto 0";
-    header.style.width = "100%";
-    header.style.transition = "transform 420ms cubic-bezier(.22,1,.36,1)";
-    header.style.willChange = "transform";
-    const update = () => {
-      header.style.transform = window.scrollY > 90 ? "translateY(0)" : "translateY(-110%)";
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", update);
-      Object.assign(header.style, previous);
-    };
-  }, []);
+
 
   return (
     <main
@@ -95,15 +70,6 @@ export default function AnimatedHeroPreview() {
       <div className="preview-grid" aria-hidden="true" />
       <div className="preview-glow preview-glow-one" aria-hidden="true" />
       <div className="preview-glow preview-glow-two" aria-hidden="true" />
-      <Link href="/" className="hero-corner-brand" aria-label="SaveDost home">
-        <Image
-          src="/image/SaveDost logo.png"
-          alt="SaveDost"
-          width={1686}
-          height={933}
-          priority
-        />
-      </Link>
 
       <div className="preview-layout">
         <section className="preview-copy">
@@ -320,44 +286,6 @@ export default function AnimatedHeroPreview() {
         .preview-hero *::before,
         .preview-hero *::after {
           box-sizing: border-box;
-        }
-        .hero-corner-brand {
-          position: absolute;
-          z-index: 10;
-          left: 5vw;
-          top: 24px;
-          display: flex;
-          align-items: center;
-          gap: 11px;
-          color: #0c3d4c;
-          opacity: 0;
-          transform: translateY(18px);
-          animation: previewRise 0.65s ease 0.05s forwards;
-        }
-        .hero-corner-brand img {
-          width: 180px;
-          height: auto;
-          object-fit: contain;
-          filter: drop-shadow(0 8px 15px rgba(12, 61, 76, 0.12));
-        }
-        .hero-corner-brand span,
-        .hero-corner-brand strong,
-        .hero-corner-brand small {
-          display: block;
-        }
-        .hero-corner-brand strong {
-          font-size: 18px;
-          line-height: 1;
-          font-weight: 900;
-          letter-spacing: -0.025em;
-        }
-        .hero-corner-brand small {
-          margin-top: 4px;
-          color: #56808a;
-          font-size: 8px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
         }
         .preview-grid {
           position: absolute;
@@ -1113,18 +1041,6 @@ export default function AnimatedHeroPreview() {
             min-height: auto;
             display: block;
             padding: 106px 16px 28px;
-          }
-          .hero-corner-brand {
-            left: 18px;
-            top: 18px;
-            gap: 9px;
-          }
-          .hero-corner-brand img {
-            width: 155px;
-            height: auto;
-          }
-          .hero-corner-brand strong {
-            font-size: 17px;
           }
           .preview-layout {
             left: auto;
