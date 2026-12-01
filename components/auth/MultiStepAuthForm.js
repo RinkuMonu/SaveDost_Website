@@ -535,16 +535,24 @@ export default function MultiStepAuthForm({ mode }) {
   };
 
   return (
-    <main className="flex min-h-screen items-center bg-[radial-gradient(circle_at_top_left,#eaf5f3,transparent_34%),radial-gradient(circle_at_bottom_right,#eef2fa,transparent_36%),#f8fafb] p-3 sm:p-4">
+    <main className="flex min-h-screen items-start justify-center bg-[radial-gradient(circle_at_top_left,#eaf5f3,transparent_34%),radial-gradient(circle_at_bottom_right,#eef2fa,transparent_36%),#f8fafb] px-3 py-8 sm:px-4 sm:py-10">
       <div
-        className={`mx-auto grid w-full max-w-[920px] overflow-hidden rounded-[24px] border border-white bg-white shadow-[0_20px_55px_rgba(15,42,68,0.14)] ${isSignup ? "lg:h-[calc(100vh-48px)] lg:max-h-[720px] lg:min-h-[600px] lg:grid-cols-[1.38fr_.62fr]" : "lg:h-[560px] lg:grid-cols-[1.1fr_.9fr]"}`}
+        className={`mx-auto grid w-full max-w-[920px] overflow-hidden rounded-[24px] border border-white bg-white shadow-[0_20px_55px_rgba(15,42,68,0.14)] ${isSignup ? "lg:min-h-[600px] lg:grid-cols-[1.38fr_.62fr]" : "lg:min-h-[560px] lg:grid-cols-[1.1fr_.9fr]"}`}
       >
         <section
-          className={`relative flex max-h-full flex-col overflow-y-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-9 lg:px-10 ${isSignup ? "justify-start py-4" : "justify-center py-6"}`}
+          className={`relative flex flex-col px-6 py-8 sm:px-9 sm:py-10 lg:px-10 ${isSignup ? "justify-start" : "justify-center"}`}
         >
+          <Link
+            href="/"
+            className="group mb-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#026381] transition-colors duration-200 hover:text-[#0C3D4C]"
+          >
+            <ArrowLeft size={16} className="transition-transform duration-200 group-hover:-translate-x-0.5" />
+            Back to Home
+          </Link>
+
           <Brand />
 
-          <div className={`mx-auto w-full ${isSignup ? "mt-2 max-w-xl" : "mt-6 max-w-sm"}`}>
+          <div className={`mx-auto w-full ${isSignup ? "mt-4 max-w-xl" : "mt-6 max-w-sm"}`}>
             <h1
               className={`${isSignup ? "text-2xl" : "text-3xl"} font-extrabold tracking-tight text-[#0b1931]`}
             >
@@ -683,6 +691,17 @@ export default function MultiStepAuthForm({ mode }) {
                   )}
                 </button>
               </div>
+
+              {/* DEV ONLY - remove before production */}
+              {!isSignup && process.env.NODE_ENV === "development" && (
+                <button
+                  type="button"
+                  onClick={() => router.push("/dashboard")}
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#026381] bg-white px-5 py-3 text-sm font-semibold text-[#026381] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#eef9fb] hover:shadow-md"
+                >
+                  Continue to Dashboard <ArrowRight size={17} />
+                </button>
+              )}
             </form>
 
             {message && (
@@ -1231,13 +1250,17 @@ function StepNote({ children }) {
 
 function Brand() {
   return (
-    <Link href="/" className="inline-flex w-fit items-center gap-3">
+    <Link
+      href="/"
+      className="inline-flex w-fit items-center gap-3 transition-opacity duration-200 hover:opacity-80"
+      aria-label="Go to SaveDost home page"
+    >
       <Image
         src="/image/SaveDost-initial.png"
         alt="SaveDost"
         width={40}
         height={40}
-        className="h-9 w-9 object-contain"
+        className="h-9 w-9 shrink-0 object-contain"
         priority
       />
       <span>
