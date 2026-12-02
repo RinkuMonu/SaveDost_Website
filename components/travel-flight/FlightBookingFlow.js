@@ -1,11 +1,13 @@
 ﻿"use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import FlightSearchForm from "./FlightSearchForm";
 import FlightResults from "./FlightResults";
 import FlightSeatSelection from "./FlightSeatSelection";
 import FlightPassengerDetails from "./FlightPassengerDetails";
 import FlightBookingSummary from "./FlightBookingSummary";
+import FlightBookingResult from "./FlightBookingResult";
 
 const STEPS = ["Search", "Flights", "Seats", "Passengers", "Summary", "Result"];
 
@@ -24,6 +26,7 @@ const INITIAL_BOOKING = {
 };
 
 export default function FlightBookingFlow() {
+  const router = useRouter();
   const [step, setStep] = useState(0);
   const [maxStep, setMaxStep] = useState(0);
   const [booking, setBooking] = useState(INITIAL_BOOKING);
@@ -68,6 +71,24 @@ export default function FlightBookingFlow() {
     } finally {
       setPaying(false);
     }
+  };
+
+  const resetFlow = () => {
+    setStep(0);
+    setMaxStep(0);
+    setBooking(INITIAL_BOOKING);
+    setPaying(false);
+    setResult(null);
+  };
+
+  const handleBackToHome = () => {
+    resetFlow();
+    router.push("/");
+  };
+
+  const handleTryAgain = () => {
+    setResult(null);
+    setStep(4);
   };
 
   const canGoTo = (i) => i <= maxStep && i !== step && !paying;
@@ -131,11 +152,12 @@ export default function FlightBookingFlow() {
       )}
 
       {step === 5 && (
-        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 text-center sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">Result</p>
-          <h3 className="mt-2 text-xl font-extrabold text-[#0C3D4C]">{result?.status ? result.status.charAt(0).toUpperCase() + result.status.slice(1) : "Pending"}</h3>
-          <p className="mt-2 text-sm text-slate-600">Booking ID: {result?.bookingId || "—"}</p>
-        </div>
+        <FlightBookingResult
+          result={result}
+          booking={booking}
+          onBackToHome={handleBackToHome}
+          onTryAgain={handleTryAgain}
+        />
       )}
     </div>
   );
