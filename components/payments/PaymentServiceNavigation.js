@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import {
-  BadgeIndianRupee,
+  useEffect,
+  useRef,
+  useState } from "react"; import { createPortal } from "react-dom"; import {   BadgeIndianRupee,
   Building2,
   BusFront,
   CarFront,
@@ -30,6 +30,10 @@ import {
   TrainFront,
   Tv,
   Users,
+  ScanLine,
+  BadgeCheck,
+  Coins,
+  Wallet,
 } from "lucide-react";
 
 const mainServices = [
@@ -78,6 +82,16 @@ const moreServices = [
   ["train-booking", "Train Booking", TrainFront],
   ["flight-booking", "Flight Booking", PlaneTakeoff],
   ["hotel-booking", "Hotel Booking", Hotel],
+  ["upi-cashpoint", "UPI Cashpoint", BadgeIndianRupee],
+  ["ott", "OTT Subscription", Tv],
+  ["upi-autopay", "UPI AutoPay", Repeat2],
+  ["enach", "eNACH Mandate", Landmark],
+  ["bank-transfer", "Bank Transfer", Landmark],
+  ["upi-qr", "UPI QR Payments", ScanLine],
+  ["identity-verification", "Identity & KYC", BadgeCheck],
+  ["digital-gold", "Digital Gold", Coins],
+  ["digital-silver", "Digital Silver", Coins],
+  ["add-money", "Add Money / Wallet", Wallet],
 ];
 
 const mobileMainServices = mainServices.slice(0, 3);

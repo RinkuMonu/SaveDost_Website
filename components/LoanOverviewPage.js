@@ -11,6 +11,7 @@ import {
   Clock3,
   FileCheck2,
   HardHat,
+  Coins,
   House,
   IndianRupee,
   ShieldCheck,
@@ -68,6 +69,14 @@ const loanCategories = [
     image: "/loan/generated/construction-equipment-loan-hero.png",
     icon: HardHat,
     tag: "Asset-focused funding",
+  },
+  {
+    title: "Gold Loan",
+    description: "Value-backed finance against eligible gold with guided valuation and repayment.",
+    href: "/loan/gold-loan",
+    image: "/financial-payments-hero-v2.png",
+    icon: Coins,
+    tag: "Secured by gold",
   },
 ];
 

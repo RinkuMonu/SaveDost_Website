@@ -288,6 +288,16 @@ const serviceOfferImages = {
     "/booking/hotel.png",
     "/booking/hotel1.png",
   ],
+  "upi-cashpoint": ["/aeps/aeps1.png", "/home/easy-payment3d.png", "/dmt/dmtbanner.png"],
+  ott: ["/service-providers/subscription/netflix.svg", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
+  "upi-autopay": ["/financial-payments-hero-v2.png", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
+  enach: ["/financial-payments/loan-emi.png", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
+  "bank-transfer": ["/dmt/dmtbanner.png", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
+  "upi-qr": ["/home/easy-payment3d.png", "/bbps/billpayment.png", "/financial-payments-hero-v2.png"],
+  "identity-verification": ["/image/panimg-23d.png", "/pan/pan2.png", "/home/easy-payment3d.png"],
+  "digital-gold": ["/about/Money3d.png", "/financial-payments-hero-v2.png", "/home/easy-payment3d.png"],
+  "digital-silver": ["/about/Money3d.png", "/financial-payments-hero-v2.png", "/home/easy-payment3d.png"],
+  "add-money": ["/home/easy-payment3d.png", "/financial-payments-hero-v2.png", "/bbps/billpayment.png"],
   more: ["/financial-payments-hero-v2.png", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
 };
 
@@ -295,7 +305,7 @@ function ShieldOfferIcon(props) {
   return <Sparkles {...props} />;
 }
 
-const rechargeServices = new Set(["mobile", "fastag", "dth", "cylinder", "prepaid-meter", "ncmc"]);
+const rechargeServices = new Set(["mobile", "fastag", "dth", "cylinder", "prepaid-meter", "ncmc", "ott"]);
 const utilityServices = new Set([
   "electricity",
   "piped-gas",
@@ -312,6 +322,12 @@ const financeServices = new Set([
   "credit-card-bill",
   "recurring-deposit",
   "rental-payment",
+  "upi-autopay",
+  "enach",
+  "bank-transfer",
+  "upi-qr",
+  "upi-cashpoint",
+  "add-money",
 ]);
 const insuranceServices = new Set([
   "insurance",
@@ -321,6 +337,7 @@ const insuranceServices = new Set([
   "commercial-vehicle-insurance",
 ]);
 const travelServices = new Set(["bus-booking", "train-booking", "flight-booking", "hotel-booking"]);
+const lifestyleServices = new Set(["gift-card", "donation", "subscription", "education-fees", "club-fees", "identity-verification", "digital-gold", "digital-silver"]);
 
 function getOfferCategory(slug) {
   if (rechargeServices.has(slug)) return "recharge";
@@ -328,6 +345,7 @@ function getOfferCategory(slug) {
   if (financeServices.has(slug)) return "finance";
   if (insuranceServices.has(slug)) return "insurance";
   if (travelServices.has(slug)) return "travel";
+  if (lifestyleServices.has(slug)) return "lifestyle";
   return "lifestyle";
 }
 

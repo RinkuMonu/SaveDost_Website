@@ -61,6 +61,27 @@ const descriptions = {
     "A donation payment lets a user contribute an entered amount to a supported charitable organisation.",
   "gift-card":
     "A digital gift card lets you send stored value for an eligible brand or category to a recipient using their mobile number or email address.",
+  "upi-cashpoint":
+    "UPI Cashpoint helps you withdraw cash against a supported UPI payment through an eligible assisted flow, subject to partner and limit availability.",
+  ott:
+    "OTT subscription payments help you buy or renew supported streaming plans using the registered mobile number or account details requested by the provider.",
+  "upi-autopay":
+    "UPI AutoPay lets you set up eligible recurring mandates for supported bills, subscriptions, or EMIs with your UPI app and bank approval.",
+  enach:
+    "eNACH helps you register eligible bank mandates for recurring payments such as EMIs, insurance premiums, or utility collections through supported partners.",
+  "bank-transfer":
+    "Bank transfer services help you send money using supported IMPS, UPI, NEFT, or RTGS rails, subject to limits, partner availability, and verification.",
+  "upi-qr":
+    "UPI QR payments support static and dynamic QR acceptance or payment journeys for eligible merchants and users through supported UPI apps.",
+  "identity-verification":
+    "Identity and KYC verification services help validate supported personal or business details through consented digital checks, subject to provider availability.",
+  "digital-gold":
+    "Digital gold services help you buy, save, or track eligible gold purchases digitally through supported partners, with charges and availability as applicable.",
+  "digital-silver":
+    "Digital silver services help you buy, save, or track eligible silver purchases digitally through supported partners, with charges and availability as applicable.",
+  "add-money":
+    "Add Money or wallet-related services help you load funds to an eligible account or wallet through supported payment methods and partner arrangements.",
+
   "car-insurance":
     "A car insurance premium payment helps renew an eligible motor policy associated with a private car and its registration details.",
   "bike-insurance":
@@ -106,6 +127,17 @@ const serviceImages = {
   municipal: "/service-providers/municipal/jaipur-municipal.png",
   donation: "/service-providers/donation/akshaya-patra-hd.png",
   "gift-card": "/about/gift.jpg",
+  "upi-cashpoint": "/aeps/aeps1.png",
+  ott: "/service-providers/subscription/netflix.svg",
+  "upi-autopay": "/financial-payments-hero-v2.png",
+  enach: "/financial-payments/loan-emi.png",
+  "bank-transfer": "/dmt/dmtbanner.png",
+  "upi-qr": "/home/easy-payment3d.png",
+  "identity-verification": "/image/panimg-23d.png",
+  "digital-gold": "/financial-payments-hero-v2.png",
+  "digital-silver": "/financial-payments-hero-v2.png",
+  "add-money": "/home/easy-payment3d.png",
+
   "car-insurance": "/image/car-insurance.jpg",
   "bike-insurance": "/image/bike-ins-banner.JPG",
   "taxi-insurance": "/image/taxi.png",
@@ -282,6 +314,67 @@ const capabilities = {
       "Review the details and continue with the eligible gift-card purchase.",
     ],
   ],
+  "upi-cashpoint": [
+    ["Enter withdrawal details", "Provide mobile number, amount, and UPI details as requested."],
+    ["Verify limits", "Check eligible slab and daily/monthly limits before continuing."],
+    ["Confirm securely", "Review the request and complete it through the supported flow."],
+    ["Keep reference", "Save the transaction reference for support or reconciliation."],
+  ],
+  ott: [
+    ["Choose platform", "Select the supported OTT service you want to pay or renew."],
+    ["Enter account details", "Provide registered mobile, email, or customer ID as required."],
+    ["Review plan amount", "Check the selected plan and payable amount before continuing."],
+    ["Complete payment", "Proceed through the supported payment flow and keep the receipt."],
+  ],
+  "upi-autopay": [
+    ["Set mandate details", "Enter UPI ID, merchant/biller, and mandate amount."],
+    ["Review frequency", "Check debit rules, limits, and schedule before authorizing."],
+    ["Authorize securely", "Approve the mandate through your UPI app or supported flow."],
+    ["Manage mandate", "Keep mandate details for future pause, modify, or cancel requests."],
+  ],
+  enach: [
+    ["Enter account details", "Provide bank account, IFSC, and mandate information."],
+    ["Review mandate terms", "Check amount, frequency, and debit conditions carefully."],
+    ["Submit registration", "Complete the supported mandate registration flow."],
+    ["Track status", "Save the reference and monitor mandate activation status."],
+  ],
+  "bank-transfer": [
+    ["Choose transfer mode", "Use supported IMPS, UPI, NEFT, or RTGS based on need."],
+    ["Add beneficiary", "Enter account number, IFSC, and beneficiary details carefully."],
+    ["Review amount & limits", "Confirm transfer amount and applicable partner limits."],
+    ["Complete transfer", "Proceed securely and retain the transaction reference."],
+  ],
+  "upi-qr": [
+    ["Create or scan QR", "Use static or dynamic QR for eligible UPI payments."],
+    ["Enter payment details", "Provide VPA/amount details where required."],
+    ["Confirm payer/payee", "Verify name and amount before authorizing payment."],
+    ["Save confirmation", "Keep payment confirmation or QR transaction reference."],
+  ],
+  "identity-verification": [
+    ["Select verification type", "Choose supported KYC or identity verification service."],
+    ["Provide consented details", "Enter only required details with user consent."],
+    ["Review result", "Check verification status returned by supported provider."],
+    ["Use securely", "Use verified details only for permitted service flows."],
+  ],
+  "digital-gold": [
+    ["Choose amount", "Enter the amount or quantity you want to buy digitally."],
+    ["Review live pricing", "Check applicable price, taxes, and partner charges."],
+    ["Complete purchase", "Proceed through supported payment flow."],
+    ["Track holdings", "Save confirmation and track digital holding details."],
+  ],
+  "digital-silver": [
+    ["Choose amount", "Enter the amount or quantity you want to buy digitally."],
+    ["Review live pricing", "Check applicable price, taxes, and partner charges."],
+    ["Complete purchase", "Proceed through supported payment flow."],
+    ["Track holdings", "Save confirmation and track digital holding details."],
+  ],
+  "add-money": [
+    ["Enter amount", "Choose the amount you want to add to your account/wallet."],
+    ["Select payment method", "Use supported UPI, card, or net banking options."],
+    ["Confirm securely", "Review details before completing the add-money request."],
+    ["Check balance update", "Save reference and verify updated balance/status."],
+  ],
+
   "car-insurance": [
     ["Choose an insurer", "Select the supported motor-insurance provider linked with the policy."],
     ["Identify the car", "Enter the private-car registration number requested by the insurer."],

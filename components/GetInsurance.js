@@ -1,33 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Bike, Car, CarFront, Truck } from "lucide-react";
+import { ArrowRight, Bike, Car, CarFront, Truck, HeartPulse, ShieldCheck, Wallet, Landmark } from "lucide-react";
 
 const options = [
-  {
-    icon: Bike,
-    title: "Bike Insurance",
-    text: "Explore protection for your two-wheeler against eligible accidents, damage, theft, and third-party liabilities.",
-    href: "/insurance/bike-insurance",
-  },
-  {
-    icon: Car,
-    title: "Car Insurance",
-    text: "Review insurance options designed for private cars, everyday travel, and applicable third-party protection.",
-    href: "/insurance/car-insurance",
-  },
-  {
-    icon: CarFront,
-    title: "Taxi Insurance",
-    text: "Discover coverage suited to commercial taxis and passenger vehicles used for business operations.",
-    href: "/insurance/taxi-insurance",
-  },
-  {
-    icon: Truck,
-    title: "Commercial Vehicle",
-    text: "Explore insurance options for eligible goods carriers and other commercial vehicles.",
-    href: "/insurance/commercial-vehicle",
-  },
+  { icon: Bike, title: "Bike Insurance", text: "Protection for two-wheelers against eligible accidents, damage, theft, and third-party liabilities.", href: "/insurance/bike-insurance" },
+  { icon: Car, title: "Car Insurance", text: "Insurance options for private cars, everyday travel, and applicable third-party protection.", href: "/insurance/car-insurance" },
+  { icon: CarFront, title: "Taxi Insurance", text: "Coverage suited to commercial taxis and passenger vehicles used for business operations.", href: "/insurance/taxi-insurance" },
+  { icon: Truck, title: "Commercial Vehicle", text: "Insurance options for eligible goods carriers and other commercial vehicles.", href: "/insurance/commercial-vehicle" },
+  { icon: HeartPulse, title: "Health Insurance", text: "Dummy health plans for hospitalization, medical expenses, and family protection.", href: "/insurance/health-insurance" },
+  { icon: ShieldCheck, title: "Life Insurance", text: "Dummy life cover options for long-term family financial protection and planning.", href: "/insurance/life-insurance" },
+  { icon: Wallet, title: "Hospicash", text: "Dummy daily cash benefit plans for eligible hospital stays.", href: "/insurance/hospicash" },
+  { icon: Landmark, title: "Credit Life", text: "Dummy loan-protection coverage for outstanding liabilities in eligible events.", href: "/insurance/credit-life" },
 ];
 
 export default function GetInsurance() {
