@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import TrainSearchForm from "./TrainSearchForm";
+import TrainResults from "./TrainResults";
 
 const STEPS = ["Search", "Trains", "Seats", "Passengers"];
 
@@ -33,6 +34,11 @@ export default function TrainBookingFlow() {
     goTo(1);
   };
 
+  const handleSelectTrain = (train) => {
+    setBooking((prev) => ({ ...prev, selectedTrain: train }));
+    goTo(2);
+  };
+
   const canGoTo = (i) => i <= maxStep && i !== step;
 
   return (
@@ -60,14 +66,16 @@ export default function TrainBookingFlow() {
       {step === 0 && <TrainSearchForm initialSearch={booking.search} onSearch={handleSearch} />}
 
       {step === 1 && (
-        <div className="mt-5 rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-10 text-center">
-          <h3 className="text-base font-bold text-[#0C3D4C]">Trains</h3>
-          <p className="mt-1 text-sm text-slate-600">Train results will appear here.</p>
-        </div>
+        <TrainResults
+          search={booking.search}
+          onBack={() => setStep(0)}
+          onSelect={handleSelectTrain}
+        />
       )}
 
       {step === 2 && (
         <div className="mt-5 rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-10 text-center">
+          <button type="button" onClick={() => setStep(1)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
           <h3 className="text-base font-bold text-[#0C3D4C]">Seats</h3>
           <p className="mt-1 text-sm text-slate-600">Seat selection will appear here.</p>
         </div>
@@ -75,6 +83,7 @@ export default function TrainBookingFlow() {
 
       {step === 3 && (
         <div className="mt-5 rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-10 text-center">
+          <button type="button" onClick={() => setStep(2)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
           <h3 className="text-base font-bold text-[#0C3D4C]">Passengers</h3>
           <p className="mt-1 text-sm text-slate-600">Passenger details will appear here.</p>
         </div>
