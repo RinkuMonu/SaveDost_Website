@@ -1,9 +1,9 @@
 ﻿"use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { getFlightPriceBreakup } from "./flightUtils";
 
-export default function FlightBookingSummary({ booking, onBack, onPay }) {
+export default function FlightBookingSummary({ booking, onBack, onPay, paying = false }) {
   const flight = booking?.selectedFlight || {};
   const search = booking?.search || {};
   const seats = booking?.seats || [];
@@ -12,7 +12,12 @@ export default function FlightBookingSummary({ booking, onBack, onPay }) {
 
   return (
     <div className="mt-6 space-y-5">
-      <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#026381] hover:underline">
+      <button
+        type="button"
+        onClick={onBack}
+        disabled={paying}
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#026381] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+      >
         <ArrowLeft size={15} /> Back
       </button>
 
@@ -74,9 +79,10 @@ export default function FlightBookingSummary({ booking, onBack, onPay }) {
           <button
             type="button"
             onClick={onPay}
-            className="mt-5 w-full rounded-xl bg-[#00a8e8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#026381]"
+            disabled={paying}
+            className="mt-5 w-full rounded-xl bg-[#00a8e8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#026381] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Pay {breakup.formatted.total}
+            {paying ? <span className="inline-flex items-center gap-2"><Loader2 size={16} className="animate-spin" /> Sending...</span> : `Pay ${breakup.formatted.total}`}
           </button>
         </div>
       </div>

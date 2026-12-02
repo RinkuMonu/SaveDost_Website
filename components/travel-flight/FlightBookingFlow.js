@@ -27,6 +27,8 @@ export default function FlightBookingFlow() {
   const [step, setStep] = useState(0);
   const [maxStep, setMaxStep] = useState(0);
   const [booking, setBooking] = useState(INITIAL_BOOKING);
+  const [paying, setPaying] = useState(false);
+  const [result, setResult] = useState(null);
 
   const goTo = (next) => {
     setStep(next);
@@ -53,7 +55,22 @@ export default function FlightBookingFlow() {
     goTo(4);
   };
 
-  const canGoTo = (i) => i <= maxStep && i !== step;
+  const handlePay = async () => {
+    if (paying) return;
+    setPaying(true);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const statuses = ["success", "failed", "pending"];
+      const status = statuses[Math.floor(Math.random() * statuses.length)];
+      const bookingId = `SD-FLT-${Math.floor(100000 + Math.random() * 900000)}`;
+      setResult({ status, bookingId });
+      goTo(5);
+    } finally {
+      setPaying(false);
+    }
+  };
+
+  const canGoTo = (i) => i <= maxStep && i !== step && !paying;
 
   return (
     <div className="w-full">
@@ -107,16 +124,17 @@ export default function FlightBookingFlow() {
       {step === 4 && (
         <FlightBookingSummary
           booking={booking}
-          onBack={() => setStep(3)}
-          onPay={() => {}}
+          onBack={() => !paying && setStep(3)}
+          onPay={handlePay}
+          paying={paying}
         />
       )}
 
       {step === 5 && (
-        <div className="mt-5 rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-10 text-center">
-          <button type="button" onClick={() => setStep(4)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
-          <h3 className="text-base font-bold text-[#0C3D4C]">Result</h3>
-          <p className="mt-1 text-sm text-slate-600">Result step will appear here.</p>
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 text-center sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">Result</p>
+          <h3 className="mt-2 text-xl font-extrabold text-[#0C3D4C]">{result?.status ? result.status.charAt(0).toUpperCase() + result.status.slice(1) : "Pending"}</h3>
+          <p className="mt-2 text-sm text-slate-600">Booking ID: {result?.bookingId || "—"}</p>
         </div>
       )}
     </div>
