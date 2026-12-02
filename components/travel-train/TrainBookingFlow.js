@@ -4,6 +4,7 @@ import { useState } from "react";
 import TrainSearchForm from "./TrainSearchForm";
 import TrainResults from "./TrainResults";
 import TrainSeatSelection from "./TrainSeatSelection";
+import TrainPassengerDetails from "./TrainPassengerDetails";
 
 const STEPS = ["Search", "Trains", "Seats", "Passengers"];
 
@@ -18,6 +19,7 @@ const INITIAL_BOOKING = {
   selectedTrain: null,
   seats: [],
   passengers: [],
+  contact: { mobile: "", email: "" },
 };
 
 export default function TrainBookingFlow() {
@@ -43,6 +45,11 @@ export default function TrainBookingFlow() {
   const handleSeatsContinue = (seats) => {
     setBooking((prev) => ({ ...prev, seats }));
     goTo(3);
+  };
+
+  const handlePassengersContinue = ({ contact, passengers }) => {
+    setBooking((prev) => ({ ...prev, contact, passengers }));
+    goTo(4);
   };
 
   const canGoTo = (i) => i <= maxStep && i !== step;
@@ -88,11 +95,18 @@ export default function TrainBookingFlow() {
       )}
 
       {step === 3 && (
+        <TrainPassengerDetails
+          booking={booking}
+          onBack={() => setStep(2)}
+          onContinue={handlePassengersContinue}
+        />
+      )}
+
+      {step === 4 && (
         <div className="mt-5 rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-10 text-center">
-          <button type="button" onClick={() => setStep(2)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
-          <h3 className="text-base font-bold text-[#0C3D4C]">Passengers</h3>
-          <p className="mt-1 text-sm text-slate-600">Passenger details will appear here.</p>
-          {booking.seats.length > 0 && <p className="mt-2 text-xs text-slate-500">Selected seats: {booking.seats.map((s) => s.name).join(", ")}</p>}
+          <button type="button" onClick={() => setStep(3)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
+          <h3 className="text-base font-bold text-[#0C3D4C]">Summary</h3>
+          <p className="mt-1 text-sm text-slate-600">Summary will appear here.</p>
         </div>
       )}
     </div>
