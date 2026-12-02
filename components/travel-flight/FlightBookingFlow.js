@@ -5,6 +5,7 @@ import FlightSearchForm from "./FlightSearchForm";
 import FlightResults from "./FlightResults";
 import FlightSeatSelection from "./FlightSeatSelection";
 import FlightPassengerDetails from "./FlightPassengerDetails";
+import FlightBookingSummary from "./FlightBookingSummary";
 
 const STEPS = ["Search", "Flights", "Seats", "Passengers", "Summary", "Result"];
 
@@ -103,11 +104,19 @@ export default function FlightBookingFlow() {
         />
       )}
 
-      {[4, 5].includes(step) && (
+      {step === 4 && (
+        <FlightBookingSummary
+          booking={booking}
+          onBack={() => setStep(3)}
+          onPay={() => {}}
+        />
+      )}
+
+      {step === 5 && (
         <div className="mt-5 rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-10 text-center">
-          <button type="button" onClick={() => setStep(step - 1)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
-          <h3 className="text-base font-bold text-[#0C3D4C]">{STEPS[step]}</h3>
-          <p className="mt-1 text-sm text-slate-600">{STEPS[step]} step will appear here.</p>
+          <button type="button" onClick={() => setStep(4)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
+          <h3 className="text-base font-bold text-[#0C3D4C]">Result</h3>
+          <p className="mt-1 text-sm text-slate-600">Result step will appear here.</p>
         </div>
       )}
     </div>

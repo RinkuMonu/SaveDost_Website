@@ -1,0 +1,85 @@
+﻿"use client";
+
+import { ArrowLeft } from "lucide-react";
+import { getFlightPriceBreakup } from "./flightUtils";
+
+export default function FlightBookingSummary({ booking, onBack, onPay }) {
+  const flight = booking?.selectedFlight || {};
+  const search = booking?.search || {};
+  const seats = booking?.seats || [];
+  const passengers = booking?.passengers || [];
+  const breakup = getFlightPriceBreakup(flight.fare, search.passengers || passengers.length || seats.length);
+
+  return (
+    <div className="mt-6 space-y-5">
+      <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#026381] hover:underline">
+        <ArrowLeft size={15} /> Back
+      </button>
+
+      <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+        <div className="space-y-5">
+          <div className="rounded-2xl border border-gray-200 bg-white p-5">
+            <h3 className="text-base font-bold text-[#0C3D4C]">Flight Details</h3>
+            <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              <div><dt className="text-xs text-slate-500">Airline</dt><dd className="font-semibold text-[#111827]">{flight.airline || "—"}</dd></div>
+              <div><dt className="text-xs text-slate-500">Flight Number</dt><dd className="font-semibold text-[#111827]">{flight.flightNumber || "—"}</dd></div>
+              <div><dt className="text-xs text-slate-500">Class</dt><dd className="font-semibold text-[#111827]">{search.flightClass || flight.class || "—"}</dd></div>
+              <div><dt className="text-xs text-slate-500">Departure / Arrival</dt><dd className="font-semibold text-[#111827]">{flight.departureTime || "—"} / {flight.arrivalTime || "—"}</dd></div>
+            </dl>
+          </div>
+
+          <div className="rounded-2xl border border-gray-200 bg-white p-5">
+            <h3 className="text-base font-bold text-[#0C3D4C]">Journey</h3>
+            <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              <div><dt className="text-xs text-slate-500">From</dt><dd className="font-semibold text-[#111827]">{search.from?.name || "—"}</dd></div>
+              <div><dt className="text-xs text-slate-500">To</dt><dd className="font-semibold text-[#111827]">{search.to?.name || "—"}</dd></div>
+              <div><dt className="text-xs text-slate-500">Date</dt><dd className="font-semibold text-[#111827]">{search.date || "—"}</dd></div>
+              <div><dt className="text-xs text-slate-500">Passengers</dt><dd className="font-semibold text-[#111827]">{search.passengers || passengers.length || 0}</dd></div>
+            </dl>
+          </div>
+
+          <div className="rounded-2xl border border-gray-200 bg-white p-5">
+            <h3 className="text-base font-bold text-[#0C3D4C]">Selected Seats</h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {seats.length ? seats.map((s) => (
+                <span key={s.name} className="rounded-full bg-[#e8f6fa] px-3 py-1 text-xs font-semibold text-[#026381]">
+                  {s.name}
+                </span>
+              )) : <p className="text-sm text-slate-500">No seats selected</p>}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-gray-200 bg-white p-5">
+            <h3 className="text-base font-bold text-[#0C3D4C]">Passengers</h3>
+            <div className="mt-3 space-y-2">
+              {passengers.map((p, i) => (
+                <div key={`${p.seatName}-${i}`} className="flex items-center justify-between rounded-lg bg-[#f7fafb] px-3 py-2 text-sm">
+                  <span className="font-medium text-[#111827]">{p.name} <span className="text-slate-500">({p.gender}, {p.age})</span></span>
+                  <span className="text-xs font-semibold text-[#026381]">Seat {p.seatName}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-slate-500">Contact: {booking?.contact?.mobile || "—"} · {booking?.contact?.email || "—"}</p>
+          </div>
+        </div>
+
+        <div className="h-fit rounded-2xl border border-[#d8e7ec] bg-white p-5">
+          <h3 className="text-base font-bold text-[#0C3D4C]">Price Breakup</h3>
+          <div className="mt-4 space-y-3 text-sm">
+            <div className="flex justify-between"><span className="text-slate-500">Base fare</span><span className="font-medium text-[#111827]">{breakup.formatted.baseFare}</span></div>
+            <div className="flex justify-between"><span className="text-slate-500">Taxes & fees</span><span className="font-medium text-[#111827]">{breakup.formatted.taxesAndFees}</span></div>
+            <div className="flex justify-between border-t border-slate-100 pt-3 text-base font-bold"><span className="text-[#111827]">Total</span><span className="text-[#026381]">{breakup.formatted.total}</span></div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onPay}
+            className="mt-5 w-full rounded-xl bg-[#00a8e8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#026381]"
+          >
+            Pay {breakup.formatted.total}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
