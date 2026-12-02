@@ -11,6 +11,7 @@
     "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,css}\" \"components/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
+    "@react-oauth/google": "^0.13.5",
     "axios": "^1.13.5",
     "framer-motion": "^12.23.19",
     "groq-sdk": "^1.3.0",

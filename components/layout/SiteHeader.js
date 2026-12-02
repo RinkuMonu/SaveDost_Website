@@ -224,12 +224,14 @@ export default function SiteHeader() {
   };
 
   const logout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+    } catch {}
     clearClientSession();
     setSession({ authenticated: false });
     setProfileOpen(false);
     closeMobileMenu();
-    window.location.href = "/";
+    window.location.href = "/login";
   };
 
   useEffect(() => {
@@ -304,23 +306,42 @@ export default function SiteHeader() {
     </button>
 
     {session?.authenticated ? (
-      <button
-        type="button"
-        onClick={() => setProfileOpen(true)}
-        aria-label="Open my account"
-        title="My account"
-        className="group relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#00a8e8] to-[#0C3D4C] p-0.75 shadow-[0_6px_18px_rgba(2,99,129,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-[0_9px_22px_rgba(2,99,129,0.3)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#00a8e8]"
-      >
-        <span className="grid h-full w-full place-items-center rounded-full bg-white text-sm font-extrabold text-[#026381] transition-colors group-hover:bg-[#eff9fb]">
-          {accountInitial || (
-            <CircleUserRound size={21} strokeWidth={2} />
-          )}
-        </span>
-        <span
-          className="absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500"
-          aria-hidden="true"
-        />
-      </button>
+      <div className="relative group/profile">
+        <button
+          type="button"
+          aria-label="Open my account"
+          title={accountName}
+          className="group relative flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-3 shadow-[0_4px_14px_rgba(2,99,129,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(2,99,129,0.18)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#00a8e8]"
+        >
+          <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-linear-to-br from-[#00a8e8] to-[#0C3D4C] text-xs font-extrabold text-white">
+            {session?.user?.avatar ? (
+              <Image src={session.user.avatar} alt={accountName} width={32} height={32} className="h-full w-full object-cover" />
+            ) : (
+              accountInitial || <CircleUserRound size={18} strokeWidth={2} />
+            )}
+          </span>
+          <span className="max-w-[96px] truncate text-xs font-semibold text-[#0C3D4C] xl:text-sm">{accountName}</span>
+          <ChevronDown size={14} className="text-slate-500 transition-transform group-hover/profile:rotate-180 group-focus-within/profile:rotate-180" />
+        </button>
+        <div className="invisible absolute right-0 top-full z-50 min-w-44 translate-y-1 pt-2 opacity-0 transition-all duration-150 group-hover/profile:visible group-hover/profile:translate-y-0 group-hover/profile:opacity-100 group-focus-within/profile:visible group-focus-within/profile:translate-y-0 group-focus-within/profile:opacity-100">
+          <div className="overflow-hidden rounded-xl border border-gray-100 bg-white py-1.5 shadow-[0_12px_35px_rgba(0,38,91,0.16)]">
+            <Link
+              href="/dashboard"
+              onClick={startNavigation}
+              className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
+            >
+              Dashboard
+            </Link>
+            <button
+              type="button"
+              onClick={logout}
+              className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+            >
+              <LogOut size={15} /> Logout
+            </button>
+          </div>
+        </div>
+      </div>
     ) : (
       <Link
         href="/login"

@@ -8,7 +8,7 @@ export function getClientSession({ force = false } = {}) {
 
   if (!force && sessionRequest) return sessionRequest;
 
-  sessionRequest = fetch("/api/auth/session", { cache: "no-store" })
+  sessionRequest = fetch("/api/auth/session", { cache: "no-store", credentials: "include" })
     .then((response) => (response.ok ? response.json() : { authenticated: false }))
     .catch(() => ({ authenticated: false }))
     .then((session) => {

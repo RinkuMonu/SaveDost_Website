@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import DynamicSeo from "../../components/SEO/DynamicSeo";
 import SiteLayout from "../../components/layout/SiteLayout";
+import GoogleAuthProvider from "../../components/auth/GoogleAuthProvider";
 
 export const metadata = {
   metadataBase: new URL("https://savedost.com"),
@@ -122,7 +123,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           ></iframe>
         </noscript>
 
-        <SiteLayout>{children}</SiteLayout>
+        <GoogleAuthProvider>
+          <SiteLayout>{children}</SiteLayout>
+        </GoogleAuthProvider>
       </body>
     </html>
   );

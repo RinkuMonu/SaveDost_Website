@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FaApple } from "react-icons/fa";
+import { useGoogleLogin } from "@react-oauth/google";
+import { hasGoogleClientId } from "./GoogleAuthProvider";
 import {
+
   ArrowLeft,
   ArrowRight,
   Briefcase,
@@ -28,7 +31,7 @@ import {
   WalletCards,
   Zap,
 } from "lucide-react";
-import { clearClientSession } from "./sessionClient";
+import { clearClientSession, getClientSession } from "./sessionClient";
 
 const paymentServices = [
   { icon: Smartphone, label: "Recharge & Bills" },
@@ -62,6 +65,8 @@ export default function MultiStepAuthForm({ mode }) {
   const [sendingLoginOtp, setSendingLoginOtp] = useState(false);
   const [verifyingLoginOtp, setVerifyingLoginOtp] = useState(false);
   const [loginNeedsSignup, setLoginNeedsSignup] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const googleMissingLogged = useRef(false);
   const [verifyingEmail, setVerifyingEmail] = useState(false);
   const [emailVerified, setEmailVerified] = useState(false);
   const [progressLoaded, setProgressLoaded] = useState(false);
@@ -352,13 +357,49 @@ export default function MultiStepAuthForm({ mode }) {
       clearClientSession();
       setMessage("Login successful. Redirecting...");
       const returnTo = new URLSearchParams(window.location.search).get("returnTo");
-      router.push(returnTo?.startsWith("/") ? returnTo : "/");
+      router.push(returnTo?.startsWith("/") ? returnTo : "/dashboard");
       router.refresh();
     } catch (error) {
       setMessage(error.message || "Unable to verify OTP. Please try again.");
     } finally {
       setVerifyingLoginOtp(false);
     }
+  };
+
+  const handleGoogleSuccess = async (codeResponse) => {
+    setGoogleLoading(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ code: codeResponse.code }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data?.success === false) {
+        throw new Error(data?.message || "Google login failed. Please try again.");
+      }
+      clearClientSession();
+      await getClientSession({ force: true }).catch(() => null);
+      setMessage("Login successful. Redirecting...");
+      const returnTo = new URLSearchParams(window.location.search).get("returnTo");
+      router.push(returnTo?.startsWith("/") ? returnTo : "/dashboard");
+      router.refresh();
+    } catch (error) {
+      setMessage(error?.message || "Google login failed. Please try again.");
+    } finally {
+      setGoogleLoading(false);
+    }
+  };
+
+  const handleGoogleError = () => {
+    setGoogleLoading(false);
+    setMessage("Google login failed. Please try again.");
+  };
+
+  const handleGoogleNonOAuthError = () => {
+    setGoogleLoading(false);
   };
 
   const verifyEmailAddress = async () => {
@@ -729,7 +770,18 @@ export default function MultiStepAuthForm({ mode }) {
               </div>
             )}
 
-            {!isSignup && <SocialOptions />}
+            {!isSignup && (
+              hasGoogleClientId ? (
+                <GoogleSocialOptions
+                  googleLoading={googleLoading}
+                  onSuccess={handleGoogleSuccess}
+                  onError={handleGoogleError}
+                  onNonOAuthError={handleGoogleNonOAuthError}
+                />
+              ) : (
+                <MissingGoogleSocialOptions loggedRef={googleMissingLogged} />
+              )
+            )}
 
             <p className="mt-3 text-center text-sm text-slate-600">
               {isSignup ? "Already have an account?" : "Don’t have an account?"}{" "}
@@ -1305,7 +1357,8 @@ function PasswordToggle({ show, setShow }) {
   );
 }
 
-function SocialOptions() {
+function SocialOptions({ onGoogle, googleLoading, googleUnavailable = false }) {
+  const disabled = googleLoading || googleUnavailable || !onGoogle;
   return (
     <>
       <div className="mt-4 flex items-center gap-4 text-[11px] text-slate-500">
@@ -1317,9 +1370,16 @@ function SocialOptions() {
         <button
           type="button"
           aria-label="Continue with Google"
-          className="grid h-11 w-12 place-items-center rounded-xl border border-slate-200 bg-white text-lg font-extrabold text-[#4285f4] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:border-[#00a8e8] hover:bg-[#eefaff] hover:shadow-[0_8px_18px_rgba(0,168,232,.18)]"
+          onClick={() => onGoogle?.()}
+          disabled={disabled}
+          title={googleUnavailable ? "Google sign-in is not configured" : undefined}
+          className="grid h-11 w-12 place-items-center rounded-xl border border-slate-200 bg-white text-lg font-extrabold text-[#4285f4] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:border-[#00a8e8] hover:bg-[#eefaff] hover:shadow-[0_8px_18px_rgba(0,168,232,.18)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:scale-100"
         >
-          G
+          {googleLoading ? (
+            <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#4285f4]/30 border-t-[#4285f4]" aria-hidden="true" />
+          ) : (
+            "G"
+          )}
         </button>
         <button
           type="button"
@@ -1338,6 +1398,27 @@ function SocialOptions() {
       </div>
     </>
   );
+}
+
+function GoogleSocialOptions({ googleLoading, onSuccess, onError, onNonOAuthError }) {
+  const googleLogin = useGoogleLogin({
+    flow: "auth-code",
+    onSuccess,
+    onError,
+    onNonOAuthError,
+  });
+
+  return <SocialOptions onGoogle={googleLogin} googleLoading={googleLoading} />;
+}
+
+function MissingGoogleSocialOptions({ loggedRef }) {
+  useEffect(() => {
+    if (!loggedRef.current) {
+      console.error("NEXT_PUBLIC_GOOGLE_CLIENT_ID is missing");
+      loggedRef.current = true;
+    }
+  }, [loggedRef]);
+  return <SocialOptions googleUnavailable />;
 }
 
 function TrustItem({ icon: Icon, text }) {

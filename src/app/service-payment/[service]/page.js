@@ -5,6 +5,7 @@ import ServiceInformation from "../../../../components/payments/ServiceInformati
 import ServicePaymentIntro from "../../../../components/payments/ServicePaymentIntro";
 import ServiceOffers from "../../../../components/payments/ServiceOffers";
 import ScrollReveal from "../../../../components/ScrollReveal";
+import BusBookingFlow from "../../../../components/travel-bus/BusBookingFlow";
 import {
   BadgeIndianRupee,
   CarFront,
@@ -317,24 +318,35 @@ export default async function ServicePaymentPage({ params }) {
       </section>
 
       <section className="mx-auto -mt-14 max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-[radial-gradient(circle_at_top_right,rgba(130,201,80,0.16),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(0,168,232,0.14),transparent_34%),linear-gradient(135deg,#e9f6f8,#f7fbfc)] p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:grid lg:grid-cols-[450px_1fr] lg:gap-6 lg:p-7">
-          <span className="pointer-events-none absolute left-[42%] top-8 h-3 w-3 rounded-full bg-[#82c950]" />
-          <span className="pointer-events-none absolute bottom-10 right-[4%] h-5 w-5 rounded-full border-4 border-[#00a8e8]/30" />
-          <ScrollReveal direction="left" className="relative z-10">
-            <ServicePaymentForm
-              slug={activeService.slug}
-              title={activeService.title}
-              fields={activeService.fields}
-              action={activeService.action}
-              modes={activeService.modes}
-              remainingServices={remainingServices}
+        {service === "bus-booking" ? (
+          <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
+            <div className="mb-4">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">SaveDost Travel</p>
+              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Bus Tickets</h1>
+              <p className="mt-1 text-sm text-slate-600">Search buses, select seats, add passengers, and pay securely from your wallet.</p>
+            </div>
+            <BusBookingFlow />
+          </div>
+        ) : (
+          <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-[radial-gradient(circle_at_top_right,rgba(130,201,80,0.16),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(0,168,232,0.14),transparent_34%),linear-gradient(135deg,#e9f6f8,#f7fbfc)] p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:grid lg:grid-cols-[450px_1fr] lg:gap-6 lg:p-7">
+            <span className="pointer-events-none absolute left-[42%] top-8 h-3 w-3 rounded-full bg-[#82c950]" />
+            <span className="pointer-events-none absolute bottom-10 right-[4%] h-5 w-5 rounded-full border-4 border-[#00a8e8]/30" />
+            <ScrollReveal direction="left" className="relative z-10">
+              <ServicePaymentForm
+                slug={activeService.slug}
+                title={activeService.title}
+                fields={activeService.fields}
+                action={activeService.action}
+                modes={activeService.modes}
+                remainingServices={remainingServices}
+              />
+            </ScrollReveal>
+            <ServicePaymentIntro
+              serviceSlug={activeService.slug}
+              serviceTitle={activeService.label || activeService.title}
             />
-          </ScrollReveal>
-          <ServicePaymentIntro
-            serviceSlug={activeService.slug}
-            serviceTitle={activeService.label || activeService.title}
-          />
-        </div>
+          </div>
+        )}
         <ServiceProviderSelector service={service} />
         <ServiceOffers
           serviceSlug={activeService.slug}

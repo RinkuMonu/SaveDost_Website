@@ -1,5 +1,7 @@
-import { cookies } from "next/headers";
+﻿import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
 
 function decodeJwtPayload(token) {
   try {
@@ -12,24 +14,75 @@ function decodeJwtPayload(token) {
   }
 }
 
+async function fetchBackendMe(cookieHeader) {
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/me`, {
+      headers: {
+        Accept: "application/json",
+        ...(cookieHeader ? { cookie: cookieHeader } : {}),
+      },
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const user = data?.user || data?.data || null;
+    if (!user) return null;
+    return {
+      authenticated: true,
+      user: {
+        id: user.id || user._id || "",
+        name: user.name || user.fullName || user.username || "SaveDost User",
+        email: user.email || "",
+        mobile: user.mobileNumber || user.mobile || user.phone_number || "",
+        avatar: user.avatar || user.ownerPhoto || null,
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function GET() {
   const cookieStore = await cookies();
-  const token = cookieStore.get("finunique_session")?.value;
+  const token = cookieStore.get("token")?.value;
+  const legacy = cookieStore.get("finunique_session")?.value;
+  const cookieHeader = cookieStore
+    .getAll()
+    .map((c) => `${c.name}=${c.value}`)
+    .join("; ");
 
-  if (!token) {
-    return NextResponse.json({ authenticated: false }, { status: 401 });
+  if (token) {
+    const backendSession = await fetchBackendMe(cookieHeader);
+    if (backendSession) return NextResponse.json(backendSession);
+
+    const claims = decodeJwtPayload(token);
+    return NextResponse.json({
+      authenticated: true,
+      user: {
+        id: claims.id || claims._id || "",
+        name: claims.name || claims.fullName || claims.username || "SaveDost User",
+        email: claims.email || "",
+        mobile: claims.mobileNumber || claims.mobile || claims.phone_number || "",
+        avatar: claims.avatar || null,
+      },
+    });
   }
 
-  const claims = decodeJwtPayload(token);
-  const verifiedMobile = token.startsWith("verified-mobile:")
-    ? token.slice("verified-mobile:".length)
-    : "";
-  return NextResponse.json({
-    authenticated: true,
-    user: {
-      name: claims.name || claims.fullName || claims.username || "SaveDost User",
-      email: claims.email || "",
-      mobile: claims.mobileNumber || claims.mobile || claims.phone_number || verifiedMobile,
-    },
-  });
+  if (legacy) {
+    const claims = decodeJwtPayload(legacy);
+    const verifiedMobile = legacy.startsWith("verified-mobile:")
+      ? legacy.slice("verified-mobile:".length)
+      : "";
+    return NextResponse.json({
+      authenticated: true,
+      user: {
+        name: claims.name || claims.fullName || claims.username || "SaveDost User",
+        email: claims.email || "",
+        mobile: claims.mobileNumber || claims.mobile || claims.phone_number || verifiedMobile,
+        avatar: claims.avatar || null,
+      },
+    });
+  }
+
+  return NextResponse.json({ authenticated: false }, { status: 401 });
 }
