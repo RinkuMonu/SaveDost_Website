@@ -10,10 +10,11 @@ import {
   TrainFront,
 } from "lucide-react";
 import BusBookingFlow from "../../../components/travel-bus/BusBookingFlow";
+import TrainBookingFlow from "../../../components/travel-train/TrainBookingFlow";
 
 const travelOptions = [
   { id: "bus", label: "Bus", icon: BusFront, available: true },
-  { id: "trains", label: "Trains", icon: TrainFront, available: false },
+  { id: "trains", label: "Trains", icon: TrainFront, available: true },
   { id: "flights", label: "Flights", icon: PlaneTakeoff, available: false },
   { id: "international", label: "Intl. Flights", icon: Globe2, available: false },
 ];
@@ -78,6 +79,7 @@ export default function TravelPreviewPage() {
         {selectedOption?.available ? (
           <div className="mt-5">
             {activeOption === "bus" && <BusBookingFlow />}
+            {activeOption === "trains" && <TrainBookingFlow />}
           </div>
         ) : (
           <div className="mt-5 flex min-h-[160px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-8 text-center sm:min-h-[180px] sm:px-8 sm:py-10">
