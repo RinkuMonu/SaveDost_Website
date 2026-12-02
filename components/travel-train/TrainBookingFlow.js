@@ -5,8 +5,9 @@ import TrainSearchForm from "./TrainSearchForm";
 import TrainResults from "./TrainResults";
 import TrainSeatSelection from "./TrainSeatSelection";
 import TrainPassengerDetails from "./TrainPassengerDetails";
+import TrainBookingSummary from "./TrainBookingSummary";
 
-const STEPS = ["Search", "Trains", "Seats", "Passengers"];
+const STEPS = ["Search", "Trains", "Seats", "Passengers", "Summary", "Result"];
 
 const INITIAL_BOOKING = {
   search: {
@@ -26,6 +27,8 @@ export default function TrainBookingFlow() {
   const [step, setStep] = useState(0);
   const [maxStep, setMaxStep] = useState(0);
   const [booking, setBooking] = useState(INITIAL_BOOKING);
+  const [paying, setPaying] = useState(false);
+  const [result, setResult] = useState(null);
 
   const goTo = (next) => {
     setStep(next);
@@ -52,7 +55,22 @@ export default function TrainBookingFlow() {
     goTo(4);
   };
 
-  const canGoTo = (i) => i <= maxStep && i !== step;
+  const handlePay = async () => {
+    if (paying) return;
+    setPaying(true);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const statuses = ["success", "failed", "pending"];
+      const status = statuses[Math.floor(Math.random() * statuses.length)];
+      const bookingId = `SDTRN${Date.now().toString().slice(-8)}${Math.floor(100 + Math.random() * 900)}`;
+      setResult({ status, bookingId });
+      goTo(5);
+    } finally {
+      setPaying(false);
+    }
+  };
+
+  const canGoTo = (i) => i <= maxStep && i !== step && !paying;
 
   return (
     <div className="w-full">
@@ -103,10 +121,19 @@ export default function TrainBookingFlow() {
       )}
 
       {step === 4 && (
-        <div className="mt-5 rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-10 text-center">
-          <button type="button" onClick={() => setStep(3)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
-          <h3 className="text-base font-bold text-[#0C3D4C]">Summary</h3>
-          <p className="mt-1 text-sm text-slate-600">Summary will appear here.</p>
+        <TrainBookingSummary
+          booking={booking}
+          onBack={() => !paying && setStep(3)}
+          onPay={handlePay}
+          paying={paying}
+        />
+      )}
+
+      {step === 5 && (
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 text-center sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">Result</p>
+          <h3 className="mt-2 text-xl font-extrabold text-[#0C3D4C]">{result?.status ? result.status.charAt(0).toUpperCase() + result.status.slice(1) : "Pending"}</h3>
+          <p className="mt-2 text-sm text-slate-600">Booking ID: {result?.bookingId || "—"}</p>
         </div>
       )}
     </div>
