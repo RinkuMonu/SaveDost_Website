@@ -5,7 +5,7 @@ import { CalendarDays, Search, AlertCircle, ArrowLeftRight, Users } from "lucide
 import CitySelect from "../travel-bus/CitySelect";
 import { todayISO } from "../travel-bus/busUtils";
 
-const DUMMY_STATIONS = [
+const SAMPLE_STATIONS = [
   { id: "ndls", name: "New Delhi (NDLS)" },
   { id: "jp", name: "Jaipur (JP)" },
   { id: "adi", name: "Ahmedabad (ADI)" },
@@ -82,7 +82,7 @@ export default function TrainSearchForm({ onSearch, initialSearch = null }) {
         </div>
       )}
       <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_.8fr_.7fr_auto]">
-        <CitySelect label="From Station" value={from} onChange={updateFrom} cities={DUMMY_STATIONS} loading={false} placeholder="Departure station" error={errors.from} />
+        <CitySelect label="From Station" value={from} onChange={updateFrom} cities={SAMPLE_STATIONS} loading={false} placeholder="Departure station" error={errors.from} />
         <div className="flex items-end justify-center md:col-span-2 xl:col-span-1 xl:pb-0.5">
           <button
             type="button"
@@ -93,7 +93,7 @@ export default function TrainSearchForm({ onSearch, initialSearch = null }) {
             <ArrowLeftRight size={18} />
           </button>
         </div>
-        <CitySelect label="To Station" value={to} onChange={updateTo} cities={DUMMY_STATIONS} loading={false} placeholder="Destination station" error={errors.to || (sameStation ? "From and To must be different" : "")} />
+        <CitySelect label="To Station" value={to} onChange={updateTo} cities={SAMPLE_STATIONS} loading={false} placeholder="Destination station" error={errors.to || (sameStation ? "From and To must be different" : "")} />
 
         <label className="block">
           <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500"><CalendarDays size={14} /> Date</span>

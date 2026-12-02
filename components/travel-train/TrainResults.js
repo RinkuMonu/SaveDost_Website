@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { formatINR } from "../travel-bus/busUtils";
 
-const DUMMY_TRAINS = [
+const SAMPLE_TRAINS = [
   { id: "t1", name: "Vande Bharat Express", number: "20977", departureTime: "06:00", arrivalTime: "10:30", duration: "4h 30m", fare: 1450, seatsAvailable: 42 },
   { id: "t2", name: "Rajdhani Express", number: "12952", departureTime: "16:35", arrivalTime: "21:50", duration: "5h 15m", fare: 1890, seatsAvailable: 18 },
   { id: "t3", name: "Shatabdi Express", number: "12015", departureTime: "07:10", arrivalTime: "12:25", duration: "5h 15m", fare: 1240, seatsAvailable: 55 },
@@ -24,10 +24,10 @@ export default function TrainResults({ search, onBack, onSelect }) {
             {search?.date ? ` · ${search.date}` : ""}
           </p>
         </div>
-        <p className="text-xs font-medium text-slate-500">{DUMMY_TRAINS.length} trains available</p>
+        <p className="text-xs font-medium text-slate-500">{SAMPLE_TRAINS.length} trains available</p>
       </div>
 
-      {DUMMY_TRAINS.map((train) => (
+      {SAMPLE_TRAINS.map((train) => (
         <article key={train.id} className="rounded-2xl border border-gray-200 bg-white p-5 transition hover:shadow-[0_8px_24px_rgba(12,61,76,0.06)]">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0 flex-1">

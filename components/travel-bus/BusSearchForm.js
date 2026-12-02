@@ -5,7 +5,7 @@ import { MapPin, CalendarDays, Search, AlertCircle, Loader2, ArrowLeftRight } fr
 import CitySelect from "./CitySelect";
 import { BUS_API, normalizeCities, todayISO } from "./busUtils";
 
-const DUMMY_CITIES = [
+const SAMPLE_CITIES = [
   { id: "delhi", name: "Delhi" },
   { id: "jaipur", name: "Jaipur" },
   { id: "ahmedabad", name: "Ahmedabad" },
@@ -19,7 +19,7 @@ const DUMMY_CITIES = [
 ];
 
 export default function BusSearchForm({ onSearch, loading, initialSearch = null }) {
-  const [cities, setCities] = useState(DUMMY_CITIES);
+  const [cities, setCities] = useState(SAMPLE_CITIES);
   const [citiesLoading, setCitiesLoading] = useState(false);
   const [citiesError, setCitiesError] = useState("");
   const [from, setFrom] = useState(initialSearch?.from || null);
@@ -45,7 +45,7 @@ export default function BusSearchForm({ onSearch, loading, initialSearch = null 
         const list = normalizeCities(data);
         if (mounted && list.length > 0) setCities(list);
       } catch {
-        if (mounted) setCities(DUMMY_CITIES);
+        if (mounted) setCities(SAMPLE_CITIES);
       } finally { if (mounted) setCitiesLoading(false); }
     })();
     return () => { mounted = false; };

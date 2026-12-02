@@ -18,7 +18,7 @@ const checks = [
 const faqs = [
   { question: "What is Identity & KYC verification?", answer: "It includes consent-based digital checks to verify individual or business identity details through supported providers." },
   { question: "Is user consent required?", answer: "Yes. Consent-based checks should only be performed with appropriate user authorization and applicable legal requirements." },
-  { question: "Are all checks available instantly?", answer: "Availability depends on provider integration, documentation, due diligence, and approval requirements. This page shows frontend dummy/service information." },
+  { question: "Are all checks available instantly?", answer: "Availability depends on provider integration, documentation, due diligence, and approval requirements. This page shows frontend sample/service information." },
 ];
 
 export default function Page() {

@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { formatINR } from "../travel-bus/busUtils";
 
-const DUMMY_FLIGHTS = [
+const SAMPLE_FLIGHTS = [
   { id: "f1", airline: "IndiGo", flightNumber: "6E-2145", departureTime: "06:15", arrivalTime: "08:30", duration: "2h 15m", stops: "Non-stop", fare: 4850 },
   { id: "f2", airline: "Air India", flightNumber: "AI-505", departureTime: "09:40", arrivalTime: "12:10", duration: "2h 30m", stops: "Non-stop", fare: 5320 },
   { id: "f3", airline: "Vistara", flightNumber: "UK-893", departureTime: "13:20", arrivalTime: "16:35", duration: "3h 15m", stops: "1 Stop", fare: 4690 },
@@ -24,10 +24,10 @@ export default function FlightResults({ search, onBack, onSelect }) {
             {search?.date ? ` · ${search.date}` : ""}
           </p>
         </div>
-        <p className="text-xs font-medium text-slate-500">{DUMMY_FLIGHTS.length} flights available</p>
+        <p className="text-xs font-medium text-slate-500">{SAMPLE_FLIGHTS.length} flights available</p>
       </div>
 
-      {DUMMY_FLIGHTS.map((flight) => (
+      {SAMPLE_FLIGHTS.map((flight) => (
         <article key={flight.id} className="rounded-2xl border border-gray-200 bg-white p-5 transition hover:shadow-[0_8px_24px_rgba(12,61,76,0.06)]">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0 flex-1">

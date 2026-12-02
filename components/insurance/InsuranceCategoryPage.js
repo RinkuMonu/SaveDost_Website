@@ -6,10 +6,10 @@ import { ShieldCheck, HeartPulse, Wallet, Clock3, FileCheck2, PhoneCall } from "
 const DATA = {
   "health-insurance": {
     features: [
-      { icon: HeartPulse, title: "Hospitalization Cover", text: "Dummy coverage for eligible hospitalization and treatment expenses." },
+      { icon: HeartPulse, title: "Hospitalization Cover", text: "Sample coverage for eligible hospitalization and treatment expenses." },
       { icon: ShieldCheck, title: "Cashless Network", text: "Sample cashless hospital support information for display." },
       { icon: Wallet, title: "Affordable Premiums", text: "Illustrative premium options for individuals and families." },
-      { icon: FileCheck2, title: "Easy Claims", text: "Simple claim guidance with dummy documentation checklist." },
+      { icon: FileCheck2, title: "Easy Claims", text: "Simple claim guidance with sample documentation checklist." },
     ],
     plans: [
       { name: "Individual Health", price: "₹499/mo*", cover: "₹5 Lakh", points: ["Cashless hospitalization", "Pre/post hospitalization", "24x7 support"] },
@@ -17,14 +17,14 @@ const DATA = {
       { name: "Senior Care", price: "₹1,499/mo*", cover: "₹5 Lakh", points: ["Senior-focused benefits", "Day-care procedures", "Claim assistance"] },
     ],
     faqs: [
-      { question: "What does health insurance cover?", answer: "Coverage depends on the policy. This page shows dummy plan information for eligible hospitalization and medical expenses." },
+      { question: "What does health insurance cover?", answer: "Coverage depends on the policy. This page shows sample plan information for eligible hospitalization and medical expenses." },
       { question: "Can I cover my family?", answer: "Yes, family floater options are commonly available. Final eligibility and terms depend on insurer policy." },
       { question: "Is cashless treatment available?", answer: "Many insurers offer cashless treatment at network hospitals, subject to policy terms and approval." },
     ],
   },
   "life-insurance": {
     features: [
-      { icon: ShieldCheck, title: "Family Protection", text: "Dummy term-life benefit information for financial security." },
+      { icon: ShieldCheck, title: "Family Protection", text: "Sample term-life benefit information for financial security." },
       { icon: Wallet, title: "Flexible Cover", text: "Illustrative cover amounts based on user needs." },
       { icon: Clock3, title: "Long-Term Planning", text: "Sample options for long-term protection goals." },
       { icon: PhoneCall, title: "Advisor Support", text: "Guidance for understanding policy terms and documents." },
@@ -35,17 +35,17 @@ const DATA = {
       { name: "Savings Plus", price: "₹1,199/mo*", cover: "₹25 Lakh", points: ["Protection + savings info", "Long-term planning", "Policy support"] },
     ],
     faqs: [
-      { question: "What is life insurance?", answer: "Life insurance provides financial protection to nominees in eligible events, as per policy terms. Displayed plans are dummy examples." },
+      { question: "What is life insurance?", answer: "Life insurance provides financial protection to nominees in eligible events, as per policy terms. Displayed plans are sample examples." },
       { question: "How much cover do I need?", answer: "Cover depends on income, liabilities, and family goals. Consult insurer/policy terms before purchase." },
       { question: "Are premiums fixed?", answer: "Premiums depend on plan, age, cover, and insurer underwriting." },
     ],
   },
   hospicash: {
     features: [
-      { icon: Wallet, title: "Daily Cash Benefit", text: "Dummy fixed daily cash benefit during eligible hospitalization." },
+      { icon: Wallet, title: "Daily Cash Benefit", text: "Sample fixed daily cash benefit during eligible hospitalization." },
       { icon: ShieldCheck, title: "Simple Protection", text: "Supplementary cover alongside health insurance." },
       { icon: Clock3, title: "Quick Support", text: "Illustrative claim support for covered hospital stays." },
-      { icon: FileCheck2, title: "Easy Documents", text: "Basic document checklist shown as dummy guidance." },
+      { icon: FileCheck2, title: "Easy Documents", text: "Basic document checklist shown as sample guidance." },
     ],
     plans: [
       { name: "Basic Hospicash", price: "₹199/mo*", cover: "₹1,000/day", points: ["Daily cash benefit", "Min. 24-hr stay info", "Easy enrollment"] },
@@ -60,7 +60,7 @@ const DATA = {
   },
   "credit-life": {
     features: [
-      { icon: ShieldCheck, title: "Loan Protection", text: "Dummy coverage for outstanding loan in eligible events." },
+      { icon: ShieldCheck, title: "Loan Protection", text: "Sample coverage for outstanding loan in eligible events." },
       { icon: Wallet, title: "Reduce Family Burden", text: "Helps protect family from loan repayment stress." },
       { icon: FileCheck2, title: "Simple Enrollment", text: "Illustrative enrollment with loan-linked details." },
       { icon: PhoneCall, title: "Claim Guidance", text: "Support information for nominee/claim process." },
@@ -99,7 +99,7 @@ export default function InsuranceCategoryPage({ slug, subheading, heading, descr
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">Key Benefits</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">Why consider {subheading.toLowerCase()}</h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">Dummy information shown for frontend demonstration. Final terms depend on insurer/policy.</p>
+            <p className="mt-3 text-base leading-7 text-slate-600">Sample information shown for frontend demonstration. Final terms depend on insurer/policy.</p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {data.features.map(({ icon: Icon, title, text }) => (
@@ -132,7 +132,7 @@ export default function InsuranceCategoryPage({ slug, subheading, heading, descr
               </article>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-slate-500">*Dummy prices/benefits for frontend display only. Actual premiums, coverage, and terms are subject to insurer underwriting and policy wording.</p>
+          <p className="mt-6 text-center text-xs text-slate-500">*Sample prices/benefits for frontend display only. Actual premiums, coverage, and terms are subject to insurer underwriting and policy wording.</p>
         </div>
       </section>
       <div className="bg-white lg:px-16">

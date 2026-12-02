@@ -12,20 +12,20 @@ export const metadata = {
 const services = [
   { icon: Coins, title: "Digital Gold Buy & Sell", text: "Buy or sell eligible digital gold through supported partners with transparent pricing display.", href: "/service-payment/digital-gold" },
   { icon: Coins, title: "Digital Silver Buy & Sell", text: "Buy or sell eligible digital silver digitally with simple amount-based journeys.", href: "/service-payment/digital-silver" },
-  { icon: Repeat2, title: "Gold & Silver SIP", text: "Start periodic savings with dummy SIP plan options for disciplined digital investing.", href: "#plans" },
+  { icon: Repeat2, title: "Gold & Silver SIP", text: "Start periodic savings with sample SIP plan options for disciplined digital investing.", href: "#plans" },
   { icon: Truck, title: "Physical Delivery", text: "Physical gold/silver delivery where available, subject to partner and product availability.", href: "#plans" },
   { icon: Gift, title: "Gift Cards & Vouchers", text: "Explore brand gift cards, e-gift vouchers, and rewards for everyday gifting.", href: "/service-payment/gift-card" },
   { icon: ShieldCheck, title: "Secure Partner Flow", text: "Product availability, charges, and delivery depend on partner terms and applicable regulations.", href: "/contact" },
 ];
 
 const plans = [
-  { name: "Digital Gold Starter", price: "₹100+", detail: "Buy digital gold from small amounts", points: ["Live price display (dummy)", "Buy/Sell flow", "Secure partner handling"] },
-  { name: "Digital Silver Saver", price: "₹100+", detail: "Buy digital silver digitally", points: ["Flexible amount", "Track holdings (dummy)", "Simple redemption info"] },
-  { name: "Gold SIP Plan", price: "₹500/mo*", detail: "Periodic gold savings plan", points: ["Monthly SIP (dummy)", "Auto-pay ready", "Long-term savings habit"] },
+  { name: "Digital Gold Starter", price: "₹100+", detail: "Buy digital gold from small amounts", points: ["Live price display (sample)", "Buy/Sell flow", "Secure partner handling"] },
+  { name: "Digital Silver Saver", price: "₹100+", detail: "Buy digital silver digitally", points: ["Flexible amount", "Track holdings (sample)", "Simple redemption info"] },
+  { name: "Gold SIP Plan", price: "₹500/mo*", detail: "Periodic gold savings plan", points: ["Monthly SIP (sample)", "Auto-pay ready", "Long-term savings habit"] },
 ];
 
 const faqs = [
-  { question: "Can I buy digital gold and silver on SaveDost?", answer: "SaveDost can surface supported digital gold and silver journeys through partner integrations. This frontend shows dummy service information where live APIs are unavailable." },
+  { question: "Can I buy digital gold and silver on SaveDost?", answer: "SaveDost can surface supported digital gold and silver journeys through partner integrations. This frontend shows sample service information where live APIs are unavailable." },
   { question: "Is physical delivery available?", answer: "Physical gold/silver delivery may be available subject to partner, product, location, and applicable charges." },
   { question: "Are returns guaranteed?", answer: "No. Digital gold/silver prices are market-linked and can fluctuate. SaveDost does not guarantee investment returns." },
 ];
@@ -74,7 +74,7 @@ export default function Page() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-slate-500">*Dummy display only. Market-linked prices, partner availability, taxes, charges, and delivery terms apply.</p>
+          <p className="mt-6 text-center text-xs text-slate-500">*Sample display only. Market-linked prices, partner availability, taxes, charges, and delivery terms apply.</p>
         </div>
       </section>
       <FAQ faqs={faqs} subheading="Common questions about digital gold, silver, and rewards." />

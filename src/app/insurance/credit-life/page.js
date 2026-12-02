@@ -2,7 +2,7 @@ import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCat
 
 export const metadata = {
   title: "Credit Life Insurance | SaveDost",
-  description: "Explore credit-life coverage that helps protect outstanding loan repayment in eligible circumstances, with clear dummy information.",
+  description: "Explore credit-life coverage that helps protect outstanding loan repayment in eligible circumstances, with clear sample information.",
 };
 
 export default function Page() {
@@ -11,7 +11,7 @@ export default function Page() {
       slug="credit-life"
       subheading="Credit Life Insurance"
       heading="Loan protection for unexpected life events."
-      description="Explore credit-life coverage that helps protect outstanding loan repayment in eligible circumstances, with clear dummy information."
+      description="Explore credit-life coverage that helps protect outstanding loan repayment in eligible circumstances, with clear sample information."
       heroImage="/insurance/about.jpg"
     />
   );

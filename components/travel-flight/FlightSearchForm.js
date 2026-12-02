@@ -5,7 +5,7 @@ import { CalendarDays, Search, ArrowLeftRight, Users } from "lucide-react";
 import CitySelect from "../travel-bus/CitySelect";
 import { todayISO } from "../travel-bus/busUtils";
 
-const DUMMY_CITIES = [
+const SAMPLE_CITIES = [
   { id: "del", name: "Delhi (DEL)" },
   { id: "bom", name: "Mumbai (BOM)" },
   { id: "blr", name: "Bengaluru (BLR)" },
@@ -77,7 +77,7 @@ export default function FlightSearchForm({ onSearch, initialSearch = null }) {
   return (
     <form onSubmit={submit} className="mt-5 rounded-2xl border border-gray-200 px-5 py-5 sm:px-7">
       <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_.8fr_.7fr_.9fr_auto]">
-        <CitySelect label="From" value={from} onChange={updateFrom} cities={DUMMY_CITIES} loading={false} placeholder="Departure city" error={errors.from} />
+        <CitySelect label="From" value={from} onChange={updateFrom} cities={SAMPLE_CITIES} loading={false} placeholder="Departure city" error={errors.from} />
         <div className="flex items-end justify-center md:col-span-2 xl:col-span-1 xl:pb-0.5">
           <button
             type="button"
@@ -88,7 +88,7 @@ export default function FlightSearchForm({ onSearch, initialSearch = null }) {
             <ArrowLeftRight size={18} />
           </button>
         </div>
-        <CitySelect label="To" value={to} onChange={updateTo} cities={DUMMY_CITIES} loading={false} placeholder="Destination city" error={errors.to || (sameCity ? "From and To must be different" : "")} />
+        <CitySelect label="To" value={to} onChange={updateTo} cities={SAMPLE_CITIES} loading={false} placeholder="Destination city" error={errors.to || (sameCity ? "From and To must be different" : "")} />
 
         <label className="block">
           <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500"><CalendarDays size={14} /> Date</span>

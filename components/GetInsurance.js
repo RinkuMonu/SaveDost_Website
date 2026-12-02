@@ -8,10 +8,10 @@ const options = [
   { icon: Car, title: "Car Insurance", text: "Insurance options for private cars, everyday travel, and applicable third-party protection.", href: "/insurance/car-insurance" },
   { icon: CarFront, title: "Taxi Insurance", text: "Coverage suited to commercial taxis and passenger vehicles used for business operations.", href: "/insurance/taxi-insurance" },
   { icon: Truck, title: "Commercial Vehicle", text: "Insurance options for eligible goods carriers and other commercial vehicles.", href: "/insurance/commercial-vehicle" },
-  { icon: HeartPulse, title: "Health Insurance", text: "Dummy health plans for hospitalization, medical expenses, and family protection.", href: "/insurance/health-insurance" },
-  { icon: ShieldCheck, title: "Life Insurance", text: "Dummy life cover options for long-term family financial protection and planning.", href: "/insurance/life-insurance" },
-  { icon: Wallet, title: "Hospicash", text: "Dummy daily cash benefit plans for eligible hospital stays.", href: "/insurance/hospicash" },
-  { icon: Landmark, title: "Credit Life", text: "Dummy loan-protection coverage for outstanding liabilities in eligible events.", href: "/insurance/credit-life" },
+  { icon: HeartPulse, title: "Health Insurance", text: "Sample health plans for hospitalization, medical expenses, and family protection.", href: "/insurance/health-insurance" },
+  { icon: ShieldCheck, title: "Life Insurance", text: "Sample life cover options for long-term family financial protection and planning.", href: "/insurance/life-insurance" },
+  { icon: Wallet, title: "Hospicash", text: "Sample daily cash benefit plans for eligible hospital stays.", href: "/insurance/hospicash" },
+  { icon: Landmark, title: "Credit Life", text: "Sample loan-protection coverage for outstanding liabilities in eligible events.", href: "/insurance/credit-life" },
 ];
 
 export default function GetInsurance() {
