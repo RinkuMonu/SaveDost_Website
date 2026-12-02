@@ -4,6 +4,7 @@ import { useState } from "react";
 import FlightSearchForm from "./FlightSearchForm";
 import FlightResults from "./FlightResults";
 import FlightSeatSelection from "./FlightSeatSelection";
+import FlightPassengerDetails from "./FlightPassengerDetails";
 
 const STEPS = ["Search", "Flights", "Seats", "Passengers", "Summary", "Result"];
 
@@ -44,6 +45,11 @@ export default function FlightBookingFlow() {
   const handleSeatsContinue = (seats) => {
     setBooking((prev) => ({ ...prev, seats }));
     goTo(3);
+  };
+
+  const handlePassengersContinue = ({ contact, passengers }) => {
+    setBooking((prev) => ({ ...prev, contact, passengers }));
+    goTo(4);
   };
 
   const canGoTo = (i) => i <= maxStep && i !== step;
@@ -89,7 +95,15 @@ export default function FlightBookingFlow() {
         />
       )}
 
-      {[3, 4, 5].includes(step) && (
+      {step === 3 && (
+        <FlightPassengerDetails
+          booking={booking}
+          onBack={() => setStep(2)}
+          onContinue={handlePassengersContinue}
+        />
+      )}
+
+      {[4, 5].includes(step) && (
         <div className="mt-5 rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-10 text-center">
           <button type="button" onClick={() => setStep(step - 1)} className="mb-3 text-sm font-semibold text-[#026381] hover:underline">Back</button>
           <h3 className="text-base font-bold text-[#0C3D4C]">{STEPS[step]}</h3>
