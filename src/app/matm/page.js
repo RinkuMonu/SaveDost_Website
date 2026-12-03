@@ -7,6 +7,7 @@ import WhyMicroATM from "../../../components/Bike Insurance/Whymatm";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import useReveal from "../../../components/useReveal";
 import RevealCard from "../../../components/RevealCard";
+import MatmFeatureImage from "../../../components/MatmFeatureImage";
 
 const WrenchIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="matm-feature-icon h-6 w-6">
@@ -131,9 +132,7 @@ function Page() {
 
           <div className="grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-[minmax(0,42%)_minmax(0,58%)] lg:gap-12 xl:gap-14">
             <div className="matm-feature-image mx-auto w-full max-w-[460px] lg:max-w-none">
-              <div className="matm-feature-float relative aspect-[4/5] w-full max-h-[320px] overflow-hidden rounded-[24px] shadow-[0_20px_50px_rgba(12,61,76,0.14)] md:max-h-none">
-                <Image src="/image/matmimg2.jpg" alt="High-performance sports car" fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 460px, 42vw" className="object-cover" />
-              </div>
+              <MatmFeatureImage />
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6">
@@ -194,9 +193,6 @@ function Page() {
             transform: translate(0, 0) scale(1);
           }
 
-          .matm-features-section.is-visible .matm-feature-float {
-            animation: matm-float 6s ease-in-out 0.8s infinite;
-          }
 
           .matm-feature-icon-wrap {
             transition: background-color 250ms ease, color 250ms ease, transform 250ms ease;
@@ -303,11 +299,6 @@ function Page() {
               background-color: rgba(255, 255, 255, 0.16);
               transform: scale(1.1) rotate(-6deg);
             }
-          }
-
-          @keyframes matm-float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
           }
 
           @keyframes matm-icon-pop {
