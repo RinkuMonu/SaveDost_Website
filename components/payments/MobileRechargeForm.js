@@ -1,0 +1,575 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
+import { CheckCircle2, CircleUserRound, Clock3, Loader2, LockKeyhole, X, XCircle } from "lucide-react";
+import { clearClientSession, getClientSession } from "../auth/sessionClient";
+
+const POLL_INTERVAL_MS = 5000;
+const POLL_MAX_MS = 120000;
+
+function maskMobile(num) {
+  const s = String(num || "");
+  if (s.length <= 4) return s;
+  return s.slice(0, 2) + "******" + s.slice(-2);
+}
+function formatINR(v) {
+  const n = Number(v || 0);
+  if (!Number.isFinite(n)) return "₹0";
+  return "₹" + n.toLocaleString("en-IN");
+}
+function formatDate(d) {
+  if (!d) return "";
+  const dt = new Date(d);
+  if (Number.isNaN(dt.getTime())) return "";
+  return dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+function genIdempotencyKey() {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+  return "idem-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+}
+async function apiFetch(path, options = {}) {
+  const res = await fetch(path, { credentials: "include", cache: "no-store", ...options, headers: { Accept: "application/json", ...(options.body ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) } });
+  const text = await res.text();
+  let data; try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text || "Request failed" }; }
+  if (!res.ok) { const err = new Error(data?.message || data?.error || "Request failed"); err.status = res.status; err.data = data; throw err; }
+  return data;
+}
+const statusTone = { success: "text-emerald-700 bg-emerald-50 border-emerald-200", Success: "text-emerald-700 bg-emerald-50 border-emerald-200", failed: "text-red-700 bg-red-50 border-red-200", Failed: "text-red-700 bg-red-50 border-red-200", refunded: "text-red-700 bg-red-50 border-red-200", Refunded: "text-red-700 bg-red-50 border-red-200", pending: "text-amber-700 bg-amber-50 border-amber-200", Pending: "text-amber-700 bg-amber-50 border-amber-200", initiated: "text-amber-700 bg-amber-50 border-amber-200" };
+
+export default function MobileRechargeForm({ slug = "mobile" }) {
+  const router = useRouter();
+  const [mode, setMode] = useState("Prepaid");
+  const [mobile, setMobile] = useState("");
+  const [operator, setOperator] = useState("");
+  const [operators, setOperators] = useState([]);
+  const [circles, setCircles] = useState([]);
+  const [opsLoading, setOpsLoading] = useState(false);
+  const [circlesLoading, setCirclesLoading] = useState(false);
+  const [opsError, setOpsError] = useState("");
+  const [circlesError, setCirclesError] = useState("");
+  const [detecting, setDetecting] = useState(false);
+  const [plansOpen, setPlansOpen] = useState(false);
+  const [plans, setPlans] = useState([]);
+  const [plansLoading, setPlansLoading] = useState(false);
+  const [plansError, setPlansError] = useState("");
+  const [activePlanTab, setActivePlanTab] = useState("");
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [submitAttempted, setSubmitAttempted] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [step, setStep] = useState("form");
+  const [submitting, setSubmitting] = useState(false);
+  const [validating, setValidating] = useState(false);
+  const [result, setResult] = useState(null);
+  const [pollTimedOut, setPollTimedOut] = useState(false);
+  const [recent, setRecent] = useState([]);
+  const [recentLoading, setRecentLoading] = useState(false);
+  const [showSignin, setShowSignin] = useState(false);
+  const [session, setSession] = useState(null);
+  const idempotencyRef = useRef("");
+  const pollRef = useRef(null);
+  const pollStartRef = useRef(0);
+  const detectAbortRef = useRef(null);
+  const mountedRef = useRef(true);
+  useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
+  const normalizeList = (payload, keys = []) => { for (const key of keys) { const v = key.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), payload); if (Array.isArray(v)) return v; } if (Array.isArray(payload)) return payload; if (Array.isArray(payload?.data)) return payload.data; return []; };
+  const operatorOptions = useMemo(() => (Array.isArray(operators)?operators:[]).map((o)=>({value:String(o.code||o.operatorCode||o.operator_code||o.id||o.name||"").trim(),label:String(o.name||o.operatorName||o.operator_name||o.code||o.operatorCode||"").trim(),raw:o})).filter((o)=>o.value && o.label), [operators]);
+  const circleOptions = useMemo(() => (Array.isArray(circles)?circles:[]).map((c)=>({value:String(c.code||c.circleCode||c.circle_code||c.id||c.name||"").trim(),label:String(c.name||c.circleName||c.circle_name||c.code||c.circleCode||"").trim(),raw:c})).filter((c)=>c.value && c.label), [circles]);
+  const selectedOperator = useMemo(() => operatorOptions.find((o)=>o.value===operator)||null, [operatorOptions,operator]);
+  const selectedCircle = useMemo(() => circleOptions.find((c)=>c.value===circle)||null, [circleOptions,circle]);
+  const handleAuthError = useCallback(async (err) => { if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push(`/login?returnTo=/service-payment/${slug}`); return true; } return false; }, [router, slug]);
+  const loadOperators = useCallback(async () => { setOpsLoading(true); setOpsError(""); try { const data = await apiFetch("/api/recharge/operators?type=mobile"); const list = normalizeList(data, ["data.operators","operators","data.data","data"]); if (mountedRef.current) setOperators(Array.isArray(list)?list:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setOperators([]); setOpsError(e?.data?.message || e?.message || "Unable to load operators. Retry"); } } finally { if(mountedRef.current) setOpsLoading(false);} }, [handleAuthError]);
+  const loadCircles = useCallback(async () => { setCirclesLoading(true); setCirclesError(""); try { const data = await apiFetch("/api/recharge/circles"); const list = normalizeList(data, ["data.circles","circles","data.data","data"]); if (mountedRef.current) setCircles(Array.isArray(list)?list:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setCircles([]); setCirclesError(e?.data?.message || e?.message || "Unable to load circles. Retry"); } } finally { if(mountedRef.current) setCirclesLoading(false);} }, [handleAuthError]);
+  const loadRecent = useCallback(async () => { setRecentLoading(true); try { const data = await apiFetch("/api/recharge/transactions?limit=5&page=1"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(!(await handleAuthError(e))&&mountedRef.current) setRecent([]);} finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
+  const showError = useCallback((field) => Boolean(errors[field] && (submitAttempted || touched[field])), [errors, submitAttempted, touched]);
+  const touchField = useCallback((field) => setTouched((p) => (p[field] ? p : { ...p, [field]: true })), []);
+  useEffect(()=>{ getClientSession().then(setSession); },[]);
+  useEffect(()=>{ loadOperators(); loadCircles(); loadRecent(); },[loadOperators,loadCircles,loadRecent]);
+  useEffect(()=>{ if(!plansOpen) return undefined; const onEsc=(e)=>e.key==="Escape"&&setPlansOpen(false); document.addEventListener("keydown",onEsc); document.body.style.overflow="hidden"; return ()=>{document.removeEventListener("keydown",onEsc); document.body.style.overflow="";}; },[plansOpen]);
+  useEffect(()=>()=>{ if(pollRef.current) clearInterval(pollRef.current); if(detectAbortRef.current) detectAbortRef.current.abort(); },[]);
+  const validateMobile = (v) => /^[6-9]\d{9}$/.test(v);
+
+  const requireSignin = async () => {
+    let cur = session; if (!cur) { cur = await getClientSession(); setSession(cur); }
+    if (!cur?.authenticated) { setShowSignin(true); return false; }
+    return true;
+  };
+
+  // Auto-detect operator/circle
+  useEffect(() => {
+    if (!validateMobile(mobile)) return;
+    let cancelled = false;
+    const ctrl = new AbortController();
+    detectAbortRef.current = ctrl;
+    setDetecting(true);
+    apiFetch(`/api/recharge/mobile/detect?number=${mobile}`, { signal: ctrl.signal })
+      .then((data) => {
+        if (cancelled) return;
+        const d = data?.data || data || {};
+        const opCode = d.operatorCode || d.operator_code || d.operator?.code || d.operator || "";
+        const opName = d.operatorName || d.operator_name || d.operator?.name || "";
+        const ciCode = d.circleCode || d.circle_code || d.circle?.code || d.circle || "";
+        const ciName = d.circleName || d.circle_name || d.circle?.name || "";
+        if (opCode || opName) {
+          const match = operatorOptions.find((o) => o.value.toLowerCase() === String(opCode).toLowerCase() || o.label.toLowerCase() === String(opName).toLowerCase());
+          if (match) setOperator(match.value);
+        }
+        if (ciCode || ciName) {
+          const match = circleOptions.find((c) => c.value.toLowerCase() === String(ciCode).toLowerCase() || c.label.toLowerCase() === String(ciName).toLowerCase());
+          if (match) setCircle(match.value);
+        }
+      })
+      .catch((e) => { if (e?.name !== "AbortError") {/* detect optional */} })
+      .finally(() => { if (!cancelled) setDetecting(false); });
+    return () => { cancelled = true; ctrl.abort(); };
+  }, [mobile, operatorOptions, circleOptions]);
+
+  const fieldError = (field, value) => {
+    if (field === "mobile") {
+      if (!value) return "Mobile number is required.";
+      if (!/^[6-9]/.test(value)) return "Mobile number must start with 6, 7, 8, or 9.";
+      if (!validateMobile(value)) return "Enter a valid 10-digit mobile number.";
+    }
+    if (field === "operator" && !value) return "Operator is required.";
+    if (field === "circle" && !value) return "Circle is required.";
+    if (field === "amount") {
+      if (!value) return "Amount is required.";
+      if (!/^\d+$/.test(value) || Number(value) <= 0) return "Enter a valid amount.";
+    }
+    return "";
+  };
+  const setFieldError = (field, value) => setErrors((p) => ({ ...p, [field]: fieldError(field, value) }));
+  const onMobileChange = (v) => {
+    const digits = v.replace(/\D/g, "").slice(0, 10);
+    setMobile(digits);
+    if (touched.mobile || submitAttempted) setFieldError("mobile", digits);
+  };
+  const onMobileBlur = () => { touchField("mobile"); setFieldError("mobile", mobile); };
+  const onAmountChange = (v) => {
+    const digits = v.replace(/\D/g, "").slice(0, 6);
+    setAmount(digits);
+    if (touched.amount || submitAttempted) setFieldError("amount", digits);
+  };
+  const onAmountBlur = () => { touchField("amount"); setFieldError("amount", amount); };
+  const onOperatorChange = (v) => { setOperator(v); setErrors((p) => ({ ...p, operator: "" })); if (touched.operator || submitAttempted) setFieldError("operator", v); };
+  const onOperatorBlur = () => { touchField("operator"); setFieldError("operator", operator); };
+  const onCircleChange = (v) => { setCircle(v); setErrors((p) => ({ ...p, circle: "" })); if (touched.circle || submitAttempted) setFieldError("circle", v); };
+  const onCircleBlur = () => { touchField("circle"); setFieldError("circle", circle); };
+
+  const loadPlans = async () => {
+    if (!operator) { setErrors((p) => ({ ...p, operator: "Select an operator to browse plans." })); return; }
+    if (!(await requireSignin())) return;
+    setPlansOpen(true); setPlansLoading(true); setPlansError(""); setPlans([]);
+    try {
+      const op = selectedOperator?.raw || {};
+      const opCode = op.code || op.operatorCode || operator;
+      const ci = selectedCircle?.raw || {};
+      const ciCode = ci.code || ci.circleCode || circle || "";
+      const qs = new URLSearchParams({ operator: opCode });
+      if (ciCode) qs.set("circle", ciCode);
+      const data = await apiFetch(`/api/recharge/plans?${qs.toString()}`);
+      const raw = data?.data?.plans || data?.plans || data?.data || [];
+      let list = [];
+      if (Array.isArray(raw)) list = raw;
+      else if (raw && typeof raw === "object") {
+        list = Object.entries(raw).flatMap(([cat, arr]) => (Array.isArray(arr) ? arr : []).map((p) => ({ ...p, category: p.category || cat })));
+      }
+      const norm = list.map((p, i) => ({ id: p.id || p.planId || i, amount: p.amount || p.price || p.rs || "", validity: p.validity || p.validityPeriod || "", data: p.data || p.dataBenefit || p.benefit || "", description: p.description || p.desc || p.shortDescription || "", category: p.category || p.planCategory || p.type || "Plans" }));
+      setPlans(norm);
+      const cats = [...new Set(norm.map((p) => p.category).filter(Boolean))];
+      setActivePlanTab(cats[0] || "Plans");
+    } catch (e) {
+      if (!(await handleAuthError(e))) setPlansError(e?.message || "Unable to load plans.");
+    } finally { setPlansLoading(false); }
+  };
+
+  const planCategories = useMemo(() => [...new Set(plans.map((p) => p.category).filter(Boolean))], [plans]);
+  const visiblePlans = useMemo(() => plans.filter((p) => !activePlanTab || p.category === activePlanTab), [plans, activePlanTab]);
+
+  const validateForm = () => {
+    const e = {
+      mobile: fieldError("mobile", mobile),
+      operator: fieldError("operator", operator),
+      circle: fieldError("circle", circle),
+      amount: fieldError("amount", amount),
+    };
+    setErrors(e);
+    return !Object.values(e).some(Boolean);
+  };
+
+  const doValidateAndReview = async (e) => {
+    e.preventDefault();
+    setFormError("");
+    setSubmitAttempted(true);
+    setTouched({ mobile: true, operator: true, circle: true, amount: true });
+    if (!validateForm()) return;
+    if (!(await requireSignin())) return;
+    setValidating(true);
+    try {
+      const op = selectedOperator?.raw || {};
+      await apiFetch("/api/recharge/mobile/validate", {
+        method: "POST",
+        body: { mobileNumber: mobile, operator: op.code || op.name || operator, operatorCode: op.code || operator, circle: selectedCircle?.raw?.code || selectedCircle?.raw?.name || circle, amount: Number(amount), type: mode.toLowerCase() },
+      });
+      idempotencyRef.current = genIdempotencyKey();
+      setStep("review");
+    } catch (err) {
+      if (await handleAuthError(err)) return;
+      const msg = err?.data?.message || err?.message || "Validation failed.";
+      if (err?.status === 400 || err?.status === 422) {
+        // try map to field
+        const lower = String(msg).toLowerCase();
+        const fieldErr = {};
+        if (lower.includes("mobile") || lower.includes("number")) fieldErr.mobile = msg;
+        else if (lower.includes("operator")) fieldErr.operator = msg;
+        else if (lower.includes("circle")) fieldErr.circle = msg;
+        else if (lower.includes("amount")) fieldErr.amount = msg;
+        else setFormError(msg);
+        if (Object.keys(fieldErr).length) setErrors((p) => ({ ...p, ...fieldErr }));
+      } else if (err?.status === 503) {
+        setFormError("Recharge service is temporarily unavailable. Please try again.");
+      } else {
+        setFormError(msg);
+      }
+    } finally { setValidating(false); }
+  };
+
+  const stopPolling = () => { if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; } };
+
+  const pollStatus = useCallback(async (referenceId) => {
+    if (!referenceId) return;
+    stopPolling();
+    pollStartRef.current = Date.now();
+    setPollTimedOut(false);
+    const tick = async () => {
+      if (Date.now() - pollStartRef.current > POLL_MAX_MS) { stopPolling(); setPollTimedOut(true); return; }
+      try {
+        const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/status`);
+        const tx = data?.data || data;
+        const st = String(tx?.status || "").toLowerCase();
+        if (["success", "failed", "refunded"].includes(st)) {
+          stopPolling();
+          setResult((prev) => ({ ...(prev || {}), ...tx, status: tx.status }));
+          loadRecent();
+        }
+      } catch (e) { if (await handleAuthError(e)) stopPolling(); }
+    };
+    await tick();
+    pollRef.current = setInterval(tick, POLL_INTERVAL_MS);
+  }, [handleAuthError, loadRecent]);
+
+  const doPay = async () => {
+    if (submitting) return;
+    if (!(await requireSignin())) return;
+    setSubmitting(true);
+    setFormError("");
+    try {
+      const op = selectedOperator?.raw || {};
+      const data = await apiFetch("/api/recharge/mobile/pay", {
+        method: "POST",
+        headers: { "Idempotency-Key": idempotencyRef.current || genIdempotencyKey() },
+        body: { mobileNumber: mobile, operator: op.code || op.name || operator, operatorCode: op.code || operator, circle: selectedCircle?.raw?.code || selectedCircle?.raw?.name || circle, amount: Number(amount), type: mode.toLowerCase(), idempotencyKey: idempotencyRef.current },
+      });
+      const tx = data?.data || data;
+      setResult(tx);
+      setStep("result");
+      const st = String(tx?.status || "").toLowerCase();
+      if (["pending", "initiated"].includes(st)) pollStatus(tx.referenceId);
+      else loadRecent();
+    } catch (err) {
+      if (await handleAuthError(err)) return;
+      const msg = err?.data?.message || err?.message || "Recharge failed.";
+      if (err?.status === 400 && String(msg).toLowerCase().includes("insufficient")) {
+        setFormError("INSUFFICIENT_BALANCE");
+      } else if (err?.status === 409 || String(msg).toLowerCase().includes("duplicate")) {
+        // duplicate - try to show existing if returned
+        const tx = err?.data?.data || err?.data;
+        if (tx?.referenceId) { setResult(tx); setStep("result"); loadRecent(); }
+        else setFormError("This recharge request was already submitted. Please check recent recharges.");
+      } else if (err?.status === 503) {
+        setFormError("Recharge service is temporarily unavailable. Please try again later.");
+      } else {
+        setFormError(msg);
+      }
+    } finally { setSubmitting(false); }
+  };
+
+  useEffect(() => { if (step !== "result") stopPolling(); }, [step]);
+
+  const refillFromRecent = (tx) => {
+    const m = String(tx.mobileNumber || tx.mobile || "").replace(/\D/g, "").slice(-10);
+    if (m) setMobile(m);
+    if (tx.operator) {
+      const match = operatorOptions.find((o) => o.label.toLowerCase() === String(tx.operator).toLowerCase() || o.value.toLowerCase() === String(tx.operator).toLowerCase() || String(tx.operatorCode||"").toLowerCase()===o.value.toLowerCase());
+      if (match) setOperator(match.value); else setOperator(tx.operatorCode || tx.operator);
+    }
+    if (tx.circle) {
+      const match = circleOptions.find((c) => c.label.toLowerCase() === String(tx.circle).toLowerCase() || c.value.toLowerCase() === String(tx.circle).toLowerCase());
+      if (match) setCircle(match.value);
+    }
+    if (tx.amount) setAmount(String(Math.round(Number(tx.amount))));
+    if (tx.type) setMode(String(tx.type).toLowerCase() === "postpaid" ? "Postpaid" : "Prepaid");
+    setStep("form"); setResult(null); setFormError(""); setErrors({});
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const resetAll = () => { stopPolling(); setStep("form"); setResult(null); setFormError(""); setErrors({}); setMobile(""); setAmount(""); setOperator(""); setCircle(""); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); };
+
+  const status = String(result?.status || "").toLowerCase();
+  const isSuccess = status === "success";
+  const isPending = status === "pending" || status === "initiated";
+  const isFailed = status === "failed" || status === "refunded";
+
+  return (
+    <>
+      <div className="w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-6 lg:max-w-none lg:p-7">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#026381]">SaveDost Payments</p>
+          <Image src="/image/bharat-logo.webp" alt="Bharat Connect" width={1280} height={512} className="h-auto w-20 shrink-0 object-contain sm:w-24" />
+        </div>
+        <h1 className="mt-2 text-xl font-extrabold tracking-tight text-[#0C3D4C]">
+          {step === "review" ? "Review Recharge" : step === "result" ? "Recharge Status" : "Recharge or Pay Mobile Bill"}
+        </h1>
+
+        {step === "form" && (
+          <>
+            <div className="mt-4 flex gap-5">
+              {["Prepaid", "Postpaid"].map((item) => (
+                <label key={item} htmlFor={`mobile-mode-${item}`} className="native-choice-label flex items-center gap-2 text-sm text-slate-700">
+                  <input id={`mobile-mode-${item}`} type="radio" name="mobile-mode" value={item} checked={mode === item} onChange={() => setMode(item)} className="native-choice" />
+                  <span>{item}</span>
+                </label>
+              ))}
+            </div>
+
+            <form className="mt-5 space-y-4" onSubmit={doValidateAndReview}>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-medium text-slate-500">Mobile Number</span>
+                <div className="relative">
+                  <input id="mobile-number" name="mobileNumber" type="text" inputMode="numeric" maxLength={10} placeholder="Enter 10-digit mobile number" value={mobile} onChange={(e) => onMobileChange(e.target.value)} onBlur={onMobileBlur} onFocus={requireSignin}
+                    className={`h-12 w-full rounded-xl border px-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-2 ${showError("mobile") ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100" : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"}`} />
+                  {detecting && <Loader2 size={16} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-[#026381]" />}
+                </div>
+                {showError("mobile") ? <p className="mt-1 text-[11px] text-red-600">{errors.mobile}</p> : null}
+              </label>
+
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-medium text-slate-500">Operator</span>
+                <div className="native-select-wrap">
+                  <select id="mobile-operator" value={operator} onChange={(e) => onOperatorChange(e.target.value)} onBlur={onOperatorBlur} disabled={opsLoading}
+                    className={`h-12 w-full rounded-xl border px-[14px] text-sm text-slate-700 outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 ${showError("operator") ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100" : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"}`}>
+                    <option value="">{opsLoading ? "Loading..." : "Select operator"}</option>
+                    {operatorOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  </select>
+                </div>
+                {showError("operator") ? <p className="mt-1 text-[11px] text-red-600">{errors.operator}</p> : null}
+                {!opsLoading && opsError ? (
+                  <div className="mt-1 flex items-center gap-2 text-[11px] text-red-600">
+                    <span>Unable to load operators. Retry</span>
+                    <button type="button" onClick={loadOperators} className="font-semibold text-[#026381] underline">Retry</button>
+                  </div>
+                ) : null}
+                {!opsLoading && !opsError && operatorOptions.length === 0 ? <p className="mt-1 text-[11px] text-slate-500">No operators available.</p> : null}
+              </label>
+
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-medium text-slate-500">Circle</span>
+                <div className="native-select-wrap">
+                  <select id="mobile-circle" value={circle} onChange={(e) => onCircleChange(e.target.value)} onBlur={onCircleBlur} disabled={circlesLoading}
+                    className={`h-12 w-full rounded-xl border px-[14px] text-sm text-slate-700 outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 ${showError("circle") ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100" : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"}`}>
+                    <option value="">{circlesLoading ? "Loading..." : "Select circle"}</option>
+                    {circleOptions.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+                  </select>
+                </div>
+                {showError("circle") ? <p className="mt-1 text-[11px] text-red-600">{errors.circle}</p> : null}
+                {!circlesLoading && circlesError ? (
+                  <div className="mt-1 flex items-center gap-2 text-[11px] text-red-600">
+                    <span>Unable to load circles. Retry</span>
+                    <button type="button" onClick={loadCircles} className="font-semibold text-[#026381] underline">Retry</button>
+                  </div>
+                ) : null}
+                {!circlesLoading && !circlesError && circleOptions.length === 0 ? <p className="mt-1 text-[11px] text-slate-500">No circles available.</p> : null}
+              </label>
+
+              <label className="block">
+                <div className="mb-1.5 flex items-center justify-between">
+                  <span className="text-xs font-medium text-slate-500">Amount</span>
+                  <button type="button" onClick={loadPlans} className="text-xs font-semibold text-[#026381] hover:text-[#00a8e8]">Browse Plans</button>
+                </div>
+                <div className="relative">
+                  <span aria-hidden="true" className="pointer-events-none absolute left-[14px] top-1/2 -translate-y-1/2 text-sm text-slate-500">₹</span>
+                  <input id="mobile-amount" name="amount" type="text" inputMode="numeric" placeholder="Enter amount" value={amount} onChange={(e) => onAmountChange(e.target.value)} onBlur={onAmountBlur}
+                    className={`h-12 w-full rounded-xl border pl-9 pr-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-2 ${showError("amount") ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100" : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"}`} />
+                </div>
+                {showError("amount") ? <p className="mt-1 text-[11px] text-red-600">{errors.amount}</p> : null}
+              </label>
+
+              {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
+              {formError === "INSUFFICIENT_BALANCE" ? (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                  Insufficient balance. <Link href="/service-payment/add-money" className="font-semibold text-[#026381] underline">Add money</Link> to your wallet and try again.
+                </div>
+              ) : null}
+
+              <button type="submit" disabled={validating} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 hover:from-[#18b6ec] hover:to-[#0C3D4C] disabled:cursor-not-allowed disabled:opacity-70">
+                {validating ? <><Loader2 size={16} className="animate-spin" /> Validating...</> : "Proceed to Recharge"}
+              </button>
+            </form>
+          </>
+        )}
+
+        {step === "review" && (
+          <div className="mt-5 space-y-4">
+            <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fafb] p-4">
+              <dl className="space-y-3 text-sm">
+                <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Mobile Number</dt><dd className="font-semibold text-[#0C3D4C]">{mobile}</dd></div>
+                <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Operator</dt><dd className="font-semibold text-[#0C3D4C]">{selectedOperator?.label || operator}</dd></div>
+                <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Circle</dt><dd className="font-semibold text-[#0C3D4C]">{selectedCircle?.label || circle}</dd></div>
+                <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Type</dt><dd className="font-semibold text-[#0C3D4C]">{mode}</dd></div>
+                <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Total Amount</dt><dd className="text-base font-extrabold text-[#026381]">{formatINR(amount)}</dd></div>
+              </dl>
+            </div>
+
+            {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
+            {formError === "INSUFFICIENT_BALANCE" ? (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                Insufficient balance. <Link href="/service-payment/add-money" className="font-semibold text-[#026381] underline">Add money</Link> to your wallet and try again.
+              </div>
+            ) : null}
+
+            <div className="grid grid-cols-2 gap-3">
+              <button type="button" disabled={submitting} onClick={() => { setStep("form"); setFormError(""); }} className="h-12 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb] disabled:cursor-not-allowed disabled:opacity-60">Back</button>
+              <button type="button" disabled={submitting} onClick={doPay} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
+                {submitting ? <><Loader2 size={16} className="animate-spin" /> Processing...</> : "Pay"}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === "result" && result && (
+          <div className="mt-5 space-y-4">
+            <div className={`rounded-2xl border p-5 text-center ${isSuccess ? "border-emerald-200 bg-emerald-50" : isPending ? "border-amber-200 bg-amber-50" : "border-red-200 bg-red-50"}`}>
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm">
+                {isSuccess ? <CheckCircle2 className="text-emerald-600" size={30} /> : isPending ? <Clock3 className="text-amber-600" size={30} /> : <XCircle className="text-red-600" size={30} />}
+              </div>
+              <h2 className={`text-lg font-extrabold ${isSuccess ? "text-emerald-800" : isPending ? "text-amber-800" : "text-red-800"}`}>
+                {isSuccess ? "Recharge successful" : isPending ? "Recharge pending" : "Recharge failed"}
+              </h2>
+              <p className={`mt-1 text-sm ${isSuccess ? "text-emerald-700" : isPending ? "text-amber-700" : "text-red-700"}`}>
+                {isSuccess ? "Your mobile recharge has been completed." : isPending ? (pollTimedOut ? "Status will update soon. Please check recent recharges." : "Your recharge is being processed. We are checking the status automatically.") : (result?.failureReason || result?.message || "The recharge could not be completed.")}
+              </p>
+              {isFailed && String(result?.status).toLowerCase() === "refunded" ? <p className="mt-2 text-sm font-medium text-red-700">The amount was refunded to your wallet.</p> : null}
+              {result?.referenceId ? <p className="mt-3 text-xs text-slate-500">Reference ID: <span className="font-semibold text-slate-700">{result.referenceId}</span></p> : null}
+            </div>
+
+            <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fafb] p-4 text-sm">
+              <div className="flex items-center justify-between"><span className="text-slate-500">Mobile</span><span className="font-semibold text-[#0C3D4C]">{mobile}</span></div>
+              <div className="mt-2 flex items-center justify-between"><span className="text-slate-500">Amount</span><span className="font-semibold text-[#0C3D4C]">{formatINR(result?.amount || amount)}</span></div>
+              <div className="mt-2 flex items-center justify-between"><span className="text-slate-500">Operator</span><span className="font-semibold text-[#0C3D4C]">{selectedOperator?.label || operator}</span></div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <Link href="/" className="flex h-12 items-center justify-center rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Back to home</Link>
+              {isFailed ? (
+                <button type="button" onClick={() => { idempotencyRef.current = genIdempotencyKey(); setStep("review"); setFormError(""); }} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Try again</button>
+              ) : (
+                <button type="button" onClick={resetAll} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">New Recharge</button>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div className="mt-6 border-t border-[#e6f0f3] pt-5">
+          <div className="mb-3 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#0C3D4C]">Recent Recharges</h3>
+            <button type="button" onClick={loadRecent} className="text-xs font-semibold text-[#026381] hover:text-[#00a8e8]">Refresh</button>
+          </div>
+          {recentLoading ? (
+            <div className="flex items-center gap-2 text-sm text-slate-500"><Loader2 size={14} className="animate-spin" /> Loading...</div>
+          ) : recent.length === 0 ? (
+            <p className="text-sm text-slate-500">No recent recharges yet.</p>
+          ) : (
+            <div className="space-y-2">
+              {recent.map((tx) => {
+                const st = String(tx.status || "").toLowerCase();
+                return (
+                  <button key={tx.referenceId || tx.id || tx.createdAt} type="button" onClick={() => refillFromRecent(tx)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#e6f0f3] bg-[#fbfdfe] px-3 py-2.5 text-left transition hover:border-[#bcdde6] hover:bg-white">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#0C3D4C]">{tx.mobileNumber || tx.mobile || "Mobile"} <span className="text-slate-400">•</span> {tx.operator || "Operator"}</p>
+                      <p className="text-[11px] text-slate-500">{formatDate(tx.createdAt || tx.created_at)}</p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="text-sm font-bold text-[#0C3D4C]">{formatINR(tx.amount)}</p>
+                      <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${statusTone[tx.status] || statusTone[st] || "text-slate-600 bg-slate-50 border-slate-200"}`}>{tx.status || "Unknown"}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {plansOpen && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-[#132238]/70 p-4" role="dialog" aria-modal="true" onMouseDown={(e)=>e.target===e.currentTarget&&setPlansOpen(false)}>
+          <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-[0_28px_80px_rgba(0,0,0,.35)]">
+            <div className="flex items-center justify-between border-b border-[#e6f0f3] px-5 py-4">
+              <div>
+                <h2 className="text-lg font-extrabold text-[#0C3D4C]">Browse Plans</h2>
+                <p className="text-xs text-slate-500">{selectedOperator?.label || "Select operator"} {selectedCircle?.label ? `• ${selectedCircle.label}` : ""}</p>
+              </div>
+              <button type="button" onClick={()=>setPlansOpen(false)} aria-label="Close plans" className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-[#e4f5f8] hover:text-[#026381]"><X size={18} /></button>
+            </div>
+            <div className="max-h-[70vh] overflow-y-auto p-5">
+              {plansLoading ? (
+                <div className="flex items-center justify-center gap-2 py-12 text-sm text-slate-500"><Loader2 size={18} className="animate-spin" /> Loading plans...</div>
+              ) : plansError ? (
+                <div className="py-10 text-center"><p className="text-sm text-red-600">{plansError}</p><button type="button" onClick={loadPlans} className="mt-3 text-sm font-semibold text-[#026381] underline">Try again</button></div>
+              ) : plans.length === 0 ? (
+                <div className="py-10 text-center text-sm text-slate-500">No plans available for the selected operator/circle.</div>
+              ) : (
+                <>
+                  <div className="mb-4 flex flex-wrap gap-2">
+                    {planCategories.map((cat) => (
+                      <button key={cat} type="button" onClick={()=>setActivePlanTab(cat)} className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${activePlanTab===cat ? "bg-[#026381] text-white" : "bg-[#eef7fa] text-[#026381] hover:bg-[#dff0f5]"}`}>{cat}</button>
+                    ))}
+                  </div>
+                  <div className="space-y-3">
+                    {visiblePlans.map((p) => (
+                      <button key={p.id} type="button" onClick={() => { setAmount(String(Math.round(Number(p.amount)||0))); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""})); }} className="flex w-full items-start justify-between gap-4 rounded-xl border border-[#dceef2] p-4 text-left transition hover:border-[#8ecfe0] hover:bg-[#f7fcfd]">
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-[#0C3D4C]">{formatINR(p.amount)} {p.validity ? <span className="ml-2 text-xs font-medium text-slate-500">Validity: {p.validity}</span> : null}</p>
+                          {p.data ? <p className="mt-0.5 text-xs text-slate-600">Data: {p.data}</p> : null}
+                          {p.description ? <p className="mt-1 text-xs text-slate-500">{p.description}</p> : null}
+                        </div>
+                        <span className="shrink-0 rounded-lg bg-[#eef7fa] px-3 py-1.5 text-xs font-semibold text-[#026381]">Select</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>, document.body
+      )}
+
+      {showSignin && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-[#132238]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="signin-required-title" onMouseDown={(e)=>e.target===e.currentTarget&&setShowSignin(false)}>
+          <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-7 text-center shadow-[0_28px_80px_rgba(0,0,0,.35)] sm:p-9">
+            <button type="button" onClick={()=>setShowSignin(false)} aria-label="Close sign in popup" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-[#e4f5f8] hover:text-[#026381]"><X size={18} /></button>
+            <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-[linear-gradient(145deg,#e5f7fa,#ccecf3)] text-[#026381]"><CircleUserRound size={42} /></span>
+            <p className="mt-5 text-xs font-bold uppercase tracking-[.17em] text-[#00a8e8]">Account required</p>
+            <h2 id="signin-required-title" className="mt-2 text-2xl font-extrabold text-[#0C3D4C]">Please sign in first</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-600">Sign in with your registered mobile number before continuing with this payment service.</p>
+            <Link href={`/login?returnTo=/service-payment/${slug}`} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(90deg,#00a8e8,#026381)] px-5 py-3.5 text-sm font-bold text-white shadow-[0_9px_22px_rgba(2,99,129,.22)] transition hover:-translate-y-0.5 hover:shadow-xl"><LockKeyhole size={18} /> Sign In to Continue</Link>
+            <button type="button" onClick={()=>setShowSignin(false)} className="mt-3 text-sm font-semibold text-slate-500 hover:text-[#026381]">Cancel</button>
+          </div>
+        </div>, document.body
+      )}
+    </>
+  );
+}

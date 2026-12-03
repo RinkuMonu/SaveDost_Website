@@ -1,6 +1,7 @@
 import PaymentServiceNavigation from "../../../../components/payments/PaymentServiceNavigation";
 import ServiceProviderSelector from "../../../../components/ServiceProviderSelector";
 import ServicePaymentForm from "../../../../components/payments/ServicePaymentForm";
+import MobileRechargeForm from "../../../../components/payments/MobileRechargeForm";
 import ServiceInformation from "../../../../components/payments/ServiceInformation";
 import ServicePaymentIntro from "../../../../components/payments/ServicePaymentIntro";
 import ServiceOffers from "../../../../components/payments/ServiceOffers";
@@ -448,14 +449,18 @@ export default async function ServicePaymentPage({ params }) {
             <span className="pointer-events-none absolute left-[42%] top-8 h-3 w-3 rounded-full bg-[#82c950]" />
             <span className="pointer-events-none absolute bottom-10 right-[4%] h-5 w-5 rounded-full border-4 border-[#00a8e8]/30" />
             <ScrollReveal direction="left" className="relative z-10 flex w-full justify-center lg:justify-start">
-              <ServicePaymentForm
-                slug={activeService.slug}
-                title={activeService.title}
-                fields={activeService.fields}
-                action={activeService.action}
-                modes={activeService.modes}
-                remainingServices={remainingServices}
-              />
+              {activeService.slug === "mobile" ? (
+                <MobileRechargeForm slug={activeService.slug} />
+              ) : (
+                <ServicePaymentForm
+                  slug={activeService.slug}
+                  title={activeService.title}
+                  fields={activeService.fields}
+                  action={activeService.action}
+                  modes={activeService.modes}
+                  remainingServices={remainingServices}
+                />
+              )}
             </ScrollReveal>
             <ServicePaymentIntro
               serviceSlug={activeService.slug}
