@@ -1,6 +1,7 @@
 "use client";
 
 import { Clock3, Grid2X2, Headphones, RefreshCw, ShieldCheck, Smartphone } from "lucide-react";
+import CardMotion from "./CardMotion";
 
 // Benefits are written exclusively for customers using SaveDost services.
 const features = [
@@ -54,16 +55,16 @@ export default function WhyChooseUs() {
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
-            <article
+            <CardMotion
               key={title}
-              className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 transition hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(12,61,76,0.1)]"
+              className="h-full rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6"
             >
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+              <span className="card-motion-icon grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
                 <Icon size={23} />
               </span>
               <h3 className="mt-5 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-            </article>
+            </CardMotion>
           ))}
         </div>
       </div>

@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import Slider from "react-slick";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import CardMotion from "./CardMotion";
 
 // This helper component remains unchanged
 const TextRenderer = ({ text = "", boldWords = [] }) => {
@@ -80,17 +81,16 @@ export default function BookingFeatures({ title = "Default Title\nSecond Line", 
           <Slider ref={sliderRef} {...settings}>
             {features.map((feature, index) => (
               <div key={index} className="px-3 py-4">
-                {/* highlight-start */}
-                <div className="relative h-36 overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 group">
+                <CardMotion className="relative h-36 overflow-hidden rounded-2xl shadow-sm bg-white" burst={false}>
                   <Image
                     src={feature.cardBgImageUrl}
                     alt=""
                     layout="fill"
                     objectFit="cover"
-                    className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
+                    className="absolute inset-0 z-0"
                   />
                   <div className="relative flex z-20  items-center justify-around  px-6  py-5 h-full">
-                    <div className="flex-shrink-0 w-18 h-18">
+                    <div className="card-motion-icon flex-shrink-0 w-18 h-18">
                       <Image
                         src={feature.iconUrl}
                         width={200}
@@ -103,7 +103,7 @@ export default function BookingFeatures({ title = "Default Title\nSecond Line", 
                       <TextRenderer text={feature.text} boldWords={feature.boldWords} />
                     </div>
                   </div>
-                </div>
+                </CardMotion>
               </div>
             ))}
           </Slider>

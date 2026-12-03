@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import CardMotion from "./CardMotion";
 
 const services = [
   {
@@ -37,29 +38,32 @@ export default function Expertise() {
         </div>
         <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
           {services.map((service) => (
-            <Link
+            <CardMotion
               key={service.title}
+              as={Link}
               href={service.href}
-              className="group flex items-center gap-5 rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_25px_rgba(12,61,76,0.06)] transition hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(12,61,76,0.11)]"
+              burst={false}
+              className="block h-full rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_25px_rgba(12,61,76,0.06)]"
             >
-              <span className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl bg-[#eaf6f9]">
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  width={78}
-                  height={78}
-                  className="h-20 w-20 object-contain"
-                />
-              </span>
-              <div>
-                <h3 className="text-lg font-extrabold text-[#0C3D4C]">{service.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{service.text}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#0289ad]">
-                  Learn More{" "}
-                  <ArrowRight size={15} className="transition group-hover:translate-x-1" />
+              <div className="flex items-center gap-5">
+                <span className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl bg-[#eaf6f9]">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    width={78}
+                    height={78}
+                    className="h-20 w-20 object-contain"
+                  />
                 </span>
+                <div>
+                  <h3 className="text-lg font-extrabold text-[#0C3D4C]">{service.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{service.text}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#0289ad]">
+                    Learn More <ArrowRight size={15} className="card-motion-icon" />
+                  </span>
+                </div>
               </div>
-            </Link>
+            </CardMotion>
           ))}
         </div>
       </div>

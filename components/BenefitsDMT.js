@@ -7,6 +7,7 @@ import {
   Network,
   History,
 } from "lucide-react";
+import CardMotion from "./CardMotion";
 
 const benefitItems = [
   {
@@ -42,13 +43,15 @@ const benefitItems = [
 ];
 
 const BenefitCard = ({ icon: Icon, title, desc }) => (
-  <div className="group flex flex-col gap-3 rounded-2xl border border-sky-100 bg-white/80 p-5 shadow-sm shadow-sky-100 backdrop-blur transition hover:-translate-y-1 hover:border-sky-300 hover:bg-white hover:shadow-lg">
-    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-sky-600 ring-1 ring-sky-100 transition group-hover:bg-sky-100 group-hover:text-sky-700">
-      <Icon size={26} strokeWidth={1.6} />
+  <CardMotion className="h-full rounded-2xl border border-sky-100 bg-white/80 p-5 shadow-sm shadow-sky-100 backdrop-blur">
+    <div className="flex flex-col gap-3 h-full">
+      <div className="card-motion-icon flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-sky-600 ring-1 ring-sky-100">
+        <Icon size={26} strokeWidth={1.6} />
+      </div>
+      <h3 className="text-base font-semibold text-slate-900">{title}</h3>
+      <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
     </div>
-    <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-    <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
-  </div>
+  </CardMotion>
 );
 
 const BenefitsDMT = () => {

@@ -1,11 +1,16 @@
 import Image from "next/image";
 import React from "react";
+import CardMotion from "./CardMotion";
 
 const FeatureCard = ({ icon, text }) => (
-  <div className="bg-white rounded-lg border border-gray-200 p-8 flex flex-col items-center justify-center text-center ">
-    <Image src={icon} width={70} height={70} alt="icons" className="pb-2" />
-    <p className="text-[#0C3D4C] font-medium">{text}</p>
-  </div>
+  <CardMotion className="bg-white rounded-lg border border-gray-200 p-8 h-full">
+    <div className="flex flex-col items-center justify-center text-center h-full">
+      <div className="card-motion-icon mb-2">
+        <Image src={icon} width={70} height={70} alt="icons" />
+      </div>
+      <p className="text-[#0C3D4C] font-medium">{text}</p>
+    </div>
+  </CardMotion>
 );
 
 const features = [

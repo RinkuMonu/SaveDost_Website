@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
-import Image from "next/image";
 import { Shield, Users, Award, CheckCircle, Headphones, Rocket } from "lucide-react";
+import CardMotion from "./CardMotion";
 
 const features = [
   {
@@ -55,16 +55,18 @@ const Aepskeyfeatures = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature) => (
-            <div
+            <CardMotion
               key={feature.id}
-              className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-left flex items-start space-x-4 shadow-lg hover:bg-white/20 transition"
+              className="bg-white/10 backdrop-blur-md rounded-2xl p-6 h-full text-left shadow-lg border-white/10"
             >
-              <div>{feature.icon}</div>
-              <div>
-                <h3 className="text-lg font-semibold text-white mb-1">{feature.title}</h3>
-                <p className="text-gray-300 text-sm">{feature.description}</p>
+              <div className="flex items-start space-x-4">
+                <div className="card-motion-icon">{feature.icon}</div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-1">{feature.title}</h3>
+                  <p className="text-gray-300 text-sm">{feature.description}</p>
+                </div>
               </div>
-            </div>
+            </CardMotion>
           ))}
         </div>
       </div>

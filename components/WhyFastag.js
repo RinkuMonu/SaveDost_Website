@@ -1,5 +1,6 @@
 "use client";
 import { ShieldCheck, Zap, Headphones, Users, IndianRupee, LineChart } from "lucide-react";
+import CardMotion from "./CardMotion";
 
 const reasons = [
   {
@@ -50,18 +51,18 @@ export default function WhySaveDostFastag() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {reasons.map((item, index) => (
-            <div
+            <CardMotion
               key={index}
-              className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition"
+              className="h-full bg-white rounded-2xl p-6 shadow-sm border border-transparent"
             >
-              <div className="w-12 h-12 rounded-xl bg-yellow-50 flex items-center justify-center mb-4">
+              <div className="card-motion-icon w-12 h-12 rounded-xl bg-yellow-50 flex items-center justify-center mb-4">
                 <item.icon className="w-6 h-6 text-yellow-700" />
               </div>
 
               <h3 className="text-xl font-semibold text-slate-900 mb-2">{item.title}</h3>
 
               <p className="text-slate-600 text-sm leading-relaxed">{item.desc}</p>
-            </div>
+            </CardMotion>
           ))}
         </div>
       </div>

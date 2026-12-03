@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import CardMotion from "./CardMotion";
 
 const advantages = [
   {
@@ -60,22 +61,24 @@ const AepsAdvantages = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {advantages.map((item) => (
-            <div
+            <CardMotion
               key={item.id}
-              className="group bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center hover:shadow-2xl transition-shadow duration-300"
+              className="bg-white rounded-2xl shadow-lg p-6 h-full"
             >
-              <div className="relative w-16 h-16 mb-4 transform transition-transform duration-500 group-hover:rotate-30">
-                <Image
-                  src={item.icon}
-                  alt={item.title}
-                  width={64}
-                  height={64}
-                  className="object-contain"
-                />
+              <div className="flex flex-col items-center text-center h-full">
+                <div className="card-motion-icon relative w-16 h-16 mb-4">
+                  <Image
+                    src={item.icon}
+                    alt={item.title}
+                    width={64}
+                    height={64}
+                    className="object-contain"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-[#033f7e] mb-2">{item.title}</h3>
+                <p className="text-gray-600 text-sm">{item.description}</p>
               </div>
-              <h3 className="text-xl font-semibold text-[#033f7e] mb-2">{item.title}</h3>
-              <p className="text-gray-600 text-sm">{item.description}</p>
-            </div>
+            </CardMotion>
           ))}
         </div>
       </div>
