@@ -1,11 +1,12 @@
 ﻿"use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import Image from "next/image";
 import WhyMicroATM from "../../../components/Bike Insurance/Whymatm";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import useReveal from "../../../components/useReveal";
+import RevealCard from "../../../components/RevealCard";
 
 const WrenchIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="matm-feature-icon h-6 w-6">
@@ -39,18 +40,9 @@ const PackageCheckIcon = () => (
   </svg>
 );
 
-const FeatureCard = ({ icon, title, children, delay = 0 }) => (
-  <article className="matm-feature-card group h-full rounded-[16px] border border-[#dce9ee] bg-white p-5 shadow-[0_8px_24px_rgba(12,61,76,0.04)] sm:p-6" style={{ transitionDelay: `${delay}ms` }}>
-    <div className="matm-feature-icon-wrap mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#eaf6fb] text-[#026381]">
-      {icon}
-    </div>
-    <h3 className="mb-2 text-xl font-bold text-zinc-800">{title}</h3>
-    <p className="text-zinc-600">{children}</p>
-  </article>
-);
-
 function Page() {
   const { ref: sectionRef, isVisible } = useReveal({ threshold: 0.2, rootMargin: "0px 0px -10% 0px", once: true });
+  const [activeCard, setActiveCard] = React.useState(null);
 
   const data = {
     id: 1,
@@ -75,12 +67,12 @@ function Page() {
   };
 
   const features = [
-    { icon: <WrenchIcon />, title: "Clear & Transparent Process", description: "Enjoy straightforward commission plans with timely and reliable settlements.", align: "right" },
-    { icon: <RefreshCwIcon />, title: "Easy & Fast Onboarding", description: "Get started quickly with a smooth activation process operating directly from your shop.", align: "right" },
-    { icon: <TagIcon />, title: "Cost-Effective Micro ATM Solutions", description: "Access Micro ATM devices at an affordable price of just \u20B91,300 + GST, making digital banking simple and accessible.", align: "right" },
-    { icon: <PackageCheckIcon />, title: "Round-the-Clock Support", description: "Our dedicated team is available 24/7 to help you whenever you need assistance.", align: "left" },
-    { icon: <TagIcon />, title: "Reliable & Secure Technology", description: "Experience smooth and safe digital transactions powered by cutting-edge technology.", align: "left" },
-    { icon: <PackageCheckIcon />, title: "Trusted Nationwide", description: "Join thousands of retailers and distributors across India who trust SaveDost for seamless banking services.", align: "left" },
+    { icon: <WrenchIcon />, title: "Clear & Transparent Process", description: "Enjoy straightforward commission plans with timely and reliable settlements.", image: "/image/matmimg2.jpg", imagePosition: "center left" },
+    { icon: <RefreshCwIcon />, title: "Easy & Fast Onboarding", description: "Get started quickly with a smooth activation process operating directly from your shop.", image: "/image/matmimg2.jpg", imagePosition: "center center" },
+    { icon: <TagIcon />, title: "Cost-Effective Micro ATM Solutions", description: "Access Micro ATM devices at an affordable price of just \u20B91,300 + GST, making digital banking simple and accessible.", image: "/image/matmimg2.jpg", imagePosition: "center right" },
+    { icon: <PackageCheckIcon />, title: "Round-the-Clock Support", description: "Our dedicated team is available 24/7 to help you whenever you need assistance.", image: "/image/matmimg2.jpg", imagePosition: "top center" },
+    { icon: <TagIcon />, title: "Reliable & Secure Technology", description: "Experience smooth and safe digital transactions powered by cutting-edge technology.", image: "/image/matmimg2.jpg", imagePosition: "bottom center" },
+    { icon: <PackageCheckIcon />, title: "Trusted Nationwide", description: "Join thousands of retailers and distributors across India who trust SaveDost for seamless banking services.", image: "/image/matmimg2.jpg", imagePosition: "30% 40%" },
   ];
 
   const faqs = [
@@ -146,9 +138,21 @@ function Page() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6">
               {features.map((feature, index) => (
-                <FeatureCard key={feature.title} icon={feature.icon} title={feature.title} delay={800 + index * 120}>
-                  {feature.description}
-                </FeatureCard>
+                <RevealCard
+                  key={feature.title}
+                  image={feature.image}
+                  imagePosition={feature.imagePosition}
+                  active={activeCard === index}
+                  onToggle={(next) => setActiveCard(next ? index : null)}
+                  className="matm-feature-card group h-full rounded-[16px] border border-[#dce9ee] bg-white p-5 shadow-[0_8px_24px_rgba(12,61,76,0.04)] sm:p-6"
+                  style={{ transitionDelay: `${800 + index * 120}ms` }}
+                >
+                  <div className="matm-feature-icon-wrap mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#eaf6fb] text-[#026381]">
+                    {feature.icon}
+                  </div>
+                  <h3 className="mb-2 text-xl font-bold text-zinc-800 transition-colors duration-300">{feature.title}</h3>
+                  <p className="text-zinc-600 transition-colors duration-300">{feature.description}</p>
+                </RevealCard>
               ))}
             </div>
           </div>
@@ -156,15 +160,15 @@ function Page() {
 
         <style jsx>{`
           .matm-feature-image,
-          .matm-feature-card,
-          .matm-feature-heading {
+          .matm-feature-heading,
+          :global(.matm-feature-card) {
             opacity: 1;
             transform: none;
           }
 
           .matm-features-section[data-reveal-ready="true"] .matm-feature-image,
-          .matm-features-section[data-reveal-ready="true"] .matm-feature-card,
-          .matm-features-section[data-reveal-ready="true"] .matm-feature-heading {
+          .matm-features-section[data-reveal-ready="true"] .matm-feature-heading,
+          .matm-features-section[data-reveal-ready="true"] :global(.matm-feature-card) {
             opacity: 0;
             will-change: transform, opacity;
           }
@@ -179,14 +183,13 @@ function Page() {
             transition: opacity 800ms ease-out, transform 800ms ease-out;
           }
 
-          .matm-features-section[data-reveal-ready="true"] .matm-feature-card {
+          .matm-features-section[data-reveal-ready="true"] :global(.matm-feature-card) {
             transform: translateY(30px);
-            transition: opacity 700ms ease-out, transform 700ms ease-out, border-color 250ms ease, box-shadow 250ms ease;
           }
 
           .matm-features-section.is-visible .matm-feature-image,
-          .matm-features-section.is-visible .matm-feature-card,
-          .matm-features-section.is-visible .matm-feature-heading {
+          .matm-features-section.is-visible .matm-feature-heading,
+          .matm-features-section.is-visible :global(.matm-feature-card) {
             opacity: 1;
             transform: translate(0, 0) scale(1);
           }
@@ -200,10 +203,6 @@ function Page() {
             transform-origin: center;
           }
 
-          .matm-feature-icon {
-            transition: color 250ms ease;
-          }
-
           .matm-features-section[data-reveal-ready="true"] .matm-feature-icon-wrap {
             transform: scale(0.6);
           }
@@ -213,16 +212,95 @@ function Page() {
             animation-delay: inherit;
           }
 
+          :global(.matm-feature-card.reveal-card) {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition: opacity 700ms ease-out, transform 500ms ease-out, border-color 250ms ease, box-shadow 500ms ease-out;
+          }
+
+          :global(.matm-feature-card .reveal-card-media) {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+          }
+
+          :global(.matm-feature-card .reveal-card-img) {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 550ms ease-out, transform 550ms ease-out;
+          }
+
+          :global(.matm-feature-card .reveal-card-overlay) {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12, 61, 76, 0.72) 0%, rgba(12, 61, 76, 0.84) 100%);
+            opacity: 0;
+            transition: opacity 550ms ease-out;
+          }
+
+          :global(.matm-feature-card .reveal-card-content) {
+            position: relative;
+            z-index: 1;
+            display: block;
+          }
+
+          :global(.matm-feature-card.is-active .reveal-card-img),
+          :global(.matm-feature-card.is-active .reveal-card-overlay) {
+            opacity: 1;
+          }
+
+          :global(.matm-feature-card.is-active .reveal-card-img) {
+            transform: scale(1);
+          }
+
+          :global(.matm-feature-card.is-active) {
+            border-color: #00a8e8;
+            box-shadow: 0 16px 38px rgba(12, 61, 76, 0.18), 0 0 0 1px rgba(0, 168, 232, 0.25), 0 0 24px rgba(0, 168, 232, 0.18);
+          }
+
+          :global(.matm-feature-card.is-active h3),
+          :global(.matm-feature-card.is-active p),
+          :global(.matm-feature-card.is-active .matm-feature-icon-wrap) {
+            color: #ffffff;
+          }
+
+          :global(.matm-feature-card.is-active .matm-feature-icon-wrap) {
+            background-color: rgba(255, 255, 255, 0.16);
+          }
+
           @media (hover: hover) and (pointer: fine) {
-            .matm-feature-card:hover {
+            :global(.matm-feature-card:hover),
+            :global(.matm-feature-card:focus-visible) {
               transform: translateY(-6px) !important;
               border-color: #00a8e8;
-              box-shadow: 0 20px 40px rgba(12, 61, 76, 0.12);
+              box-shadow: 0 16px 38px rgba(12, 61, 76, 0.18), 0 0 0 1px rgba(0, 168, 232, 0.25), 0 0 24px rgba(0, 168, 232, 0.18);
             }
-
-            .matm-feature-card:hover .matm-feature-icon-wrap {
-              background-color: #00a8e8;
+            :global(.matm-feature-card:hover .reveal-card-img),
+            :global(.matm-feature-card:focus-visible .reveal-card-img),
+            :global(.matm-feature-card:hover .reveal-card-overlay),
+            :global(.matm-feature-card:focus-visible .reveal-card-overlay) {
+              opacity: 1;
+            }
+            :global(.matm-feature-card:hover .reveal-card-img),
+            :global(.matm-feature-card:focus-visible .reveal-card-img) {
+              transform: scale(1);
+            }
+            :global(.matm-feature-card:hover h3),
+            :global(.matm-feature-card:hover p),
+            :global(.matm-feature-card:hover .matm-feature-icon-wrap),
+            :global(.matm-feature-card:focus-visible h3),
+            :global(.matm-feature-card:focus-visible p),
+            :global(.matm-feature-card:focus-visible .matm-feature-icon-wrap) {
               color: #ffffff;
+            }
+            :global(.matm-feature-card:hover .matm-feature-icon-wrap),
+            :global(.matm-feature-card:focus-visible .matm-feature-icon-wrap) {
+              background-color: rgba(255, 255, 255, 0.16);
               transform: scale(1.1) rotate(-6deg);
             }
           }
@@ -240,15 +318,20 @@ function Page() {
 
           @media (prefers-reduced-motion: reduce) {
             .matm-feature-image,
-            .matm-feature-card,
             .matm-feature-heading,
             .matm-feature-icon-wrap,
-            .matm-feature-icon,
-            .matm-feature-float {
-              transition: none !important;
+            .matm-feature-float,
+            :global(.matm-feature-card),
+            :global(.matm-feature-card .reveal-card-img),
+            :global(.matm-feature-card .reveal-card-overlay) {
+              transition: opacity 250ms ease !important;
               transform: none !important;
-              opacity: 1 !important;
               animation: none !important;
+            }
+            .matm-features-section[data-reveal-ready="true"] .matm-feature-image,
+            .matm-features-section[data-reveal-ready="true"] .matm-feature-heading,
+            .matm-features-section[data-reveal-ready="true"] :global(.matm-feature-card) {
+              opacity: 1;
             }
           }
         `}</style>
