@@ -31,11 +31,32 @@ function genIdempotencyKey() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
   return "idem-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 }
+function toErrorMessage(value, fallback = "Request failed") {
+  if (typeof value === "string" && value.trim()) return value;
+  if (value && typeof value === "object") {
+    if (typeof value.message === "string" && value.message.trim()) return value.message;
+    if (typeof value.error === "string" && value.error.trim()) return value.error;
+    if (Array.isArray(value.errors)) {
+      const msgs = value.errors.map((e) => (typeof e === "string" ? e : e?.message)).filter(Boolean);
+      if (msgs.length) return msgs.join(", ");
+    }
+  }
+  return fallback;
+}
 async function apiFetch(path, options = {}) {
-  const res = await fetch(path, { credentials: "include", cache: "no-store", ...options, headers: { Accept: "application/json", ...(options.body ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) } });
+  const { body, headers: optHeaders, ...rest } = options;
+  const hasBody = body !== undefined;
+  const isPlainObject = hasBody && typeof body === "object" && body !== null && !Array.isArray(body) && !(body instanceof FormData) && !(body instanceof Blob) && !(body instanceof ArrayBuffer) && !(body instanceof URLSearchParams);
+  const res = await fetch(path, {
+    credentials: "include",
+    cache: "no-store",
+    ...rest,
+    headers: { Accept: "application/json", ...(isPlainObject ? { "Content-Type": "application/json" } : {}), ...(optHeaders || {}) },
+    ...(hasBody ? { body: isPlainObject ? JSON.stringify(body) : body } : {}),
+  });
   const text = await res.text();
   let data; try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text || "Request failed" }; }
-  if (!res.ok) { const err = new Error(data?.message || data?.error || "Request failed"); err.status = res.status; err.data = data; throw err; }
+  if (!res.ok) { const err = new Error(toErrorMessage(data?.message || data?.error || data, "Request failed")); err.status = res.status; err.data = data; throw err; }
   return data;
 }
 const statusTone = { success: "text-emerald-700 bg-emerald-50 border-emerald-200", Success: "text-emerald-700 bg-emerald-50 border-emerald-200", failed: "text-red-700 bg-red-50 border-red-200", Failed: "text-red-700 bg-red-50 border-red-200", refunded: "text-red-700 bg-red-50 border-red-200", Refunded: "text-red-700 bg-red-50 border-red-200", pending: "text-amber-700 bg-amber-50 border-amber-200", Pending: "text-amber-700 bg-amber-50 border-amber-200", initiated: "text-amber-700 bg-amber-50 border-amber-200" };
@@ -84,8 +105,8 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const selectedOperator = useMemo(() => operatorOptions.find((o)=>o.value===operator)||null, [operatorOptions,operator]);
   const selectedCircle = useMemo(() => circleOptions.find((c)=>c.value===circle)||null, [circleOptions,circle]);
   const handleAuthError = useCallback(async (err) => { if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push(`/login?returnTo=/service-payment/${slug}`); return true; } return false; }, [router, slug]);
-  const loadOperators = useCallback(async () => { setOpsLoading(true); setOpsError(""); try { const data = await apiFetch("/api/recharge/operators?type=mobile"); const list = normalizeList(data, ["data.operators","operators","data.data","data"]); if (mountedRef.current) setOperators(Array.isArray(list)?list:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setOperators([]); setOpsError(e?.data?.message || e?.message || "Unable to load operators. Retry"); } } finally { if(mountedRef.current) setOpsLoading(false);} }, [handleAuthError]);
-  const loadCircles = useCallback(async () => { setCirclesLoading(true); setCirclesError(""); try { const data = await apiFetch("/api/recharge/circles"); const list = normalizeList(data, ["data.circles","circles","data.data","data"]); if (mountedRef.current) setCircles(Array.isArray(list)?list:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setCircles([]); setCirclesError(e?.data?.message || e?.message || "Unable to load circles. Retry"); } } finally { if(mountedRef.current) setCirclesLoading(false);} }, [handleAuthError]);
+  const loadOperators = useCallback(async () => { setOpsLoading(true); setOpsError(""); try { const data = await apiFetch("/api/recharge/operators?type=mobile"); const list = normalizeList(data, ["data.operators","operators","data.data","data"]); if (mountedRef.current) setOperators(Array.isArray(list)?list:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setOperators([]); setOpsError(toErrorMessage(e?.data?.message || e?.message, "Unable to load operators. Retry")); } } finally { if(mountedRef.current) setOpsLoading(false);} }, [handleAuthError]);
+  const loadCircles = useCallback(async () => { setCirclesLoading(true); setCirclesError(""); try { const data = await apiFetch("/api/recharge/circles"); const list = normalizeList(data, ["data.circles","circles","data.data","data"]); if (mountedRef.current) setCircles(Array.isArray(list)?list:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setCircles([]); setCirclesError(toErrorMessage(e?.data?.message || e?.message, "Unable to load circles. Retry")); } } finally { if(mountedRef.current) setCirclesLoading(false);} }, [handleAuthError]);
   const loadRecent = useCallback(async () => { setRecentLoading(true); try { const data = await apiFetch("/api/recharge/transactions?limit=5&page=1"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(!(await handleAuthError(e))&&mountedRef.current) setRecent([]);} finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
   const showError = useCallback((field) => Boolean(errors[field] && (submitAttempted || touched[field])), [errors, submitAttempted, touched]);
   const touchField = useCallback((field) => setTouched((p) => (p[field] ? p : { ...p, [field]: true })), []);
@@ -101,7 +122,6 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     return true;
   };
 
-  // Auto-detect operator/circle
   useEffect(() => {
     if (!validateMobile(mobile)) return;
     let cancelled = false;
@@ -185,7 +205,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       const cats = [...new Set(norm.map((p) => p.category).filter(Boolean))];
       setActivePlanTab(cats[0] || "Plans");
     } catch (e) {
-      if (!(await handleAuthError(e))) setPlansError(e?.message || "Unable to load plans.");
+      if (!(await handleAuthError(e))) setPlansError(toErrorMessage(e?.message, "Unable to load plans."));
     } finally { setPlansLoading(false); }
   };
 
@@ -221,9 +241,8 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       setStep("review");
     } catch (err) {
       if (await handleAuthError(err)) return;
-      const msg = err?.data?.message || err?.message || "Validation failed.";
+      const msg = toErrorMessage(err?.data?.message || err?.data?.error || err?.message, "Validation failed.");
       if (err?.status === 400 || err?.status === 422) {
-        // try map to field
         const lower = String(msg).toLowerCase();
         const fieldErr = {};
         if (lower.includes("mobile") || lower.includes("number")) fieldErr.mobile = msg;
@@ -284,11 +303,10 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       else loadRecent();
     } catch (err) {
       if (await handleAuthError(err)) return;
-      const msg = err?.data?.message || err?.message || "Recharge failed.";
+      const msg = toErrorMessage(err?.data?.message || err?.data?.error || err?.message, "Recharge failed.");
       if (err?.status === 400 && String(msg).toLowerCase().includes("insufficient")) {
         setFormError("INSUFFICIENT_BALANCE");
       } else if (err?.status === 409 || String(msg).toLowerCase().includes("duplicate")) {
-        // duplicate - try to show existing if returned
         const tx = err?.data?.data || err?.data;
         if (tx?.referenceId) { setResult(tx); setStep("result"); loadRecent(); }
         else setFormError("This recharge request was already submitted. Please check recent recharges.");
@@ -319,7 +337,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const resetAll = () => { stopPolling(); setStep("form"); setResult(null); setFormError(""); setErrors({}); setMobile(""); setAmount(""); setOperator(""); setCircle(""); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); };
+  const resetAll = () => { stopPolling(); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setMobile(""); setAmount(""); setOperator(""); setCircle(""); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); };
 
   const status = String(result?.status || "").toLowerCase();
   const isSuccess = status === "success";
@@ -462,7 +480,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                 {isSuccess ? "Recharge successful" : isPending ? "Recharge pending" : "Recharge failed"}
               </h2>
               <p className={`mt-1 text-sm ${isSuccess ? "text-emerald-700" : isPending ? "text-amber-700" : "text-red-700"}`}>
-                {isSuccess ? "Your mobile recharge has been completed." : isPending ? (pollTimedOut ? "Status will update soon. Please check recent recharges." : "Your recharge is being processed. We are checking the status automatically.") : (result?.failureReason || result?.message || "The recharge could not be completed.")}
+                {isSuccess ? "Your mobile recharge has been completed." : isPending ? (pollTimedOut ? "Status will update soon. Please check recent recharges." : "Your recharge is being processed. We are checking the status automatically.") : (toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed."))}
               </p>
               {isFailed && String(result?.status).toLowerCase() === "refunded" ? <p className="mt-2 text-sm font-medium text-red-700">The amount was refunded to your wallet.</p> : null}
               {result?.referenceId ? <p className="mt-3 text-xs text-slate-500">Reference ID: <span className="font-semibold text-slate-700">{result.referenceId}</span></p> : null}
