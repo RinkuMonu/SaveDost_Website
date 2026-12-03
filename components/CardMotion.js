@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const DOTS = Array.from({ length: 10 }, (_, i) => {
-  const angle = (Math.PI * 2 * i) / 10 - Math.PI / 2 + (i * 0.13);
+  const angle = (Math.PI * 2 * i) / 10 - Math.PI / 2 + i * 0.13;
   const dist = 62 + (i % 5) * 11;
   const curve = (i % 2 === 0 ? 1 : -1) * (20 + (i % 3) * 10);
   const ex = Math.cos(angle) * dist;
@@ -13,32 +13,75 @@ const DOTS = Array.from({ length: 10 }, (_, i) => {
   return { ex, ey, mx, my, color: i % 2 === 0 ? "#00a8e8" : "#7dd3fc", delay: i * 20 };
 });
 
-export default function CardMotion({ children, className = "", as: Tag = "div", ...props }) {
+export default function CardMotion({
+  children,
+  className = "",
+  as: Tag = "div",
+  image,
+  imagePosition = "center",
+  burst = true,
+  ...props
+}) {
   const ref = useRef(null);
   const timers = useRef([]);
   const burstTimer = useRef(null);
   const [active, setActive] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
   const [dots, setDots] = useState([]);
+  const [canHover, setCanHover] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const hoverMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      setCanHover(hoverMq.matches);
+      setReduced(reducedMq.matches);
+    };
+    sync();
+    hoverMq.addEventListener?.("change", sync);
+    reducedMq.addEventListener?.("change", sync);
+    if (!hoverMq.addEventListener) {
+      hoverMq.addListener(sync);
+      reducedMq.addListener(sync);
+    }
+    return () => {
+      if (hoverMq.removeEventListener) {
+        hoverMq.removeEventListener("change", sync);
+        reducedMq.removeEventListener("change", sync);
+      } else {
+        hoverMq.removeListener(sync);
+        reducedMq.removeListener(sync);
+      }
+    };
+  }, []);
 
   useEffect(() => () => {
     timers.current.forEach(clearTimeout);
     if (burstTimer.current) clearTimeout(burstTimer.current);
   }, []);
 
+  useEffect(() => {
+    if (!active || canHover) return undefined;
+    const onDoc = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setActive(false);
+    };
+    document.addEventListener("pointerdown", onDoc);
+    return () => document.removeEventListener("pointerdown", onDoc);
+  }, [active, canHover]);
+
   const clearTapActive = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
-    const t = setTimeout(() => setActive(false), 1000);
-    timers.current.push(t);
+    timers.current.push(setTimeout(() => setActive(false), 1200));
   };
 
   const onPointerDown = (e) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduced) return;
     const card = ref.current;
     if (!card) return;
+
     card.classList.remove("is-pressed");
-    // force reflow
     void card.offsetWidth;
     card.classList.add("is-pressed");
     timers.current.push(setTimeout(() => card.classList.remove("is-pressed"), 140));
@@ -57,13 +100,14 @@ export default function CardMotion({ children, className = "", as: Tag = "div", 
       timers.current.push(setTimeout(() => ripple.remove(), 650));
     }
 
-    // burst
-    if (burstTimer.current) clearTimeout(burstTimer.current);
-    setDots(DOTS.map((d, i) => ({ ...d, id: `${Date.now()}-${i}` })));
-    setBurstKey((k) => k + 1);
-    burstTimer.current = setTimeout(() => setDots([]), 900);
+    if (burst) {
+      if (burstTimer.current) clearTimeout(burstTimer.current);
+      setDots(DOTS.map((d, i) => ({ ...d, id: `${Date.now()}-${i}` })));
+      setBurstKey((k) => k + 1);
+      burstTimer.current = setTimeout(() => setDots([]), 900);
+    }
 
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (!canHover) {
       setActive(true);
       clearTapActive();
     }
@@ -72,13 +116,20 @@ export default function CardMotion({ children, className = "", as: Tag = "div", 
   return (
     <Tag
       ref={ref}
-      className={`card-motion ${active ? "is-tap-active" : ""} ${className}`.trim()}
+      className={`card-motion ${active ? "is-tap-active" : ""} ${image ? "has-image" : ""} ${className}`.trim()}
       onPointerDown={onPointerDown}
       {...props}
     >
       <span className="card-motion-clip" aria-hidden="true">
+        {image ? (
+          <span className="card-motion-media">
+            <img src={image} alt="" loading="lazy" decoding="async" className="card-motion-img" style={{ objectPosition: imagePosition }} />
+            <span className="card-motion-media-overlay" />
+          </span>
+        ) : null}
         <span className="card-motion-ripple-host" />
         <span className="card-motion-sweep" />
+        <span className="card-motion-bottom-line" />
       </span>
       <span className="card-motion-burst" aria-hidden="true" key={burstKey}>
         {dots.map((d) => (
@@ -96,7 +147,7 @@ export default function CardMotion({ children, className = "", as: Tag = "div", 
           />
         ))}
       </span>
-      {children}
+      <span className="card-motion-content">{children}</span>
     </Tag>
   );
 }

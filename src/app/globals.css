@@ -856,3 +856,54 @@ input[type="number"] {
     left: 40px;
   }
 }
+
+/* Shared CardMotion */
+.card-motion { position: relative; overflow: visible; transition: transform 250ms ease-out, box-shadow 250ms ease-out, border-color 250ms ease-out, background-color 300ms ease, color 300ms ease; border: 1px solid transparent; will-change: transform; }
+.card-motion-content { position: relative; z-index: 2; display: block; height: 100%; }
+.card-motion .card-motion-clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 1; }
+.card-motion .card-motion-ripple-host, .card-motion .card-motion-sweep, .card-motion .card-motion-bottom-line, .card-motion .card-motion-media, .card-motion .card-motion-media-overlay { position: absolute; inset: 0; }
+.card-motion .card-motion-sweep { background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.45) 45%, rgba(255,255,255,0.08) 55%, transparent 75%); transform: translateX(-130%); opacity: 0; z-index: 3; }
+.card-motion .card-motion-bottom-line { top: auto; bottom: 0; height: 3px; background: linear-gradient(90deg, #026381 0%, #00a8e8 100%); transform: scaleX(0); transform-origin: left; transition: transform 450ms ease-out; z-index: 4; }
+.card-motion .card-motion-media { z-index: 0; }
+.card-motion .card-motion-img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 500ms ease-out 350ms, transform 500ms ease-out 350ms; }
+.card-motion .card-motion-media-overlay { background: linear-gradient(180deg, rgba(12,61,76,0.72) 0%, rgba(12,61,76,0.84) 100%); opacity: 0; transition: opacity 500ms ease-out 350ms; }
+.card-motion .card-motion-burst { position: absolute; left: 50%; top: 2.25rem; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.card-motion .card-motion-dot { position: absolute; width: 6px; height: 6px; margin-left: -3px; margin-top: -3px; border-radius: 9999px; opacity: 0; animation: card-dot 800ms ease-out var(--dot-delay, 0ms) forwards; }
+.card-motion .card-motion-ripple { position: absolute; border-radius: 9999px; background: rgba(0,168,232,0.18); transform: scale(0); animation: card-ripple 600ms ease-out forwards; }
+.card-motion .card-motion-icon { transition: transform 250ms cubic-bezier(.34,1.56,.64,1), background-color 250ms ease, color 250ms ease; transform-origin: center; position: relative; z-index: 2; }
+.card-motion h1,.card-motion h2,.card-motion h3,.card-motion h4,.card-motion h5,.card-motion h6,.card-motion p,.card-motion li { transition: color 300ms ease; }
+.card-motion.is-tap-active { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(12,61,76,0.12); border-color: rgba(0,168,232,0.45); background-color: #f2fbff; }
+.card-motion.is-tap-active .card-motion-bottom-line { transform: scaleX(1); transform-origin: left; }
+.card-motion.is-tap-active .card-motion-sweep { opacity: 1; animation: card-sweep 700ms ease-out 1; }
+.card-motion.is-tap-active .card-motion-icon { background-color: #0C3D4C !important; color: #fff !important; transform: scale(1.1) rotate(8deg); }
+.card-motion.is-tap-active h1,.card-motion.is-tap-active h2,.card-motion.is-tap-active h3,.card-motion.is-tap-active h4,.card-motion.is-tap-active h5,.card-motion.is-tap-active h6 { color: #026381; }
+.card-motion.has-image.is-tap-active { background-color: transparent; }
+.card-motion.has-image.is-tap-active .card-motion-img,.card-motion.has-image.is-tap-active .card-motion-media-overlay { opacity: 1; }
+.card-motion.has-image.is-tap-active .card-motion-img { transform: scale(1); }
+.card-motion.has-image.is-tap-active h1,.card-motion.has-image.is-tap-active h2,.card-motion.has-image.is-tap-active h3,.card-motion.has-image.is-tap-active h4,.card-motion.has-image.is-tap-active h5,.card-motion.has-image.is-tap-active h6,.card-motion.has-image.is-tap-active p,.card-motion.has-image.is-tap-active li { color: #fff !important; }
+.card-motion.has-image.is-tap-active .card-motion-icon { background-color: rgba(255,255,255,0.16) !important; color: #fff !important; }
+@media (hover: hover) and (pointer: fine) {
+  .card-motion:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(12,61,76,0.12); border-color: rgba(0,168,232,0.45); background-color: #f2fbff; }
+  .card-motion:hover .card-motion-bottom-line { transform: scaleX(1); transform-origin: left; transition: transform 450ms ease-out; }
+  .card-motion:not(:hover) .card-motion-bottom-line { transform-origin: right; transition: transform 300ms ease-out 120ms; }
+  .card-motion:hover .card-motion-sweep { opacity: 1; animation: card-sweep 700ms ease-out 1; }
+  .card-motion:hover .card-motion-icon { background-color: #0C3D4C !important; color: #fff !important; transform: scale(1.1) rotate(8deg); }
+  .card-motion:hover h1,.card-motion:hover h2,.card-motion:hover h3,.card-motion:hover h4,.card-motion:hover h5,.card-motion:hover h6 { color: #026381; }
+  .card-motion.has-image:hover { background-color: transparent; }
+  .card-motion.has-image:hover .card-motion-img,.card-motion.has-image:hover .card-motion-media-overlay { opacity: 1; }
+  .card-motion.has-image:hover .card-motion-img { transform: scale(1); }
+  .card-motion.has-image:not(:hover) .card-motion-img,.card-motion.has-image:not(:hover) .card-motion-media-overlay { transition: opacity 250ms ease-out 0ms, transform 250ms ease-out 0ms; }
+  .card-motion.has-image:hover h1,.card-motion.has-image:hover h2,.card-motion.has-image:hover h3,.card-motion.has-image:hover h4,.card-motion.has-image:hover h5,.card-motion.has-image:hover h6,.card-motion.has-image:hover p,.card-motion.has-image:hover li { color: #fff !important; }
+  .card-motion.has-image:hover .card-motion-icon { background-color: rgba(255,255,255,0.16) !important; color: #fff !important; }
+}
+.card-motion.is-pressed { transform: scale(0.98) !important; transition-duration: 100ms; }
+@keyframes card-sweep { from { transform: translateX(-130%); opacity: 0; } 20% { opacity: 1; } to { transform: translateX(130%); opacity: 0; } }
+@keyframes card-ripple { to { transform: scale(1); opacity: 0; } }
+@keyframes card-dot { 0% { transform: translate3d(0,0,0) scale(0.5); opacity: 0; } 12% { opacity: 1; } 55% { transform: translate3d(var(--mx), var(--my), 0) scale(0.9); opacity: 0.9; } 100% { transform: translate3d(var(--ex), var(--ey), 0) scale(0.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .card-motion, .card-motion .card-motion-icon, .card-motion .card-motion-img, .card-motion .card-motion-media-overlay, .card-motion .card-motion-bottom-line, .card-motion .card-motion-sweep, .card-motion .card-motion-ripple, .card-motion .card-motion-dot { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease !important; animation: none !important; transform: none !important; }
+  .card-motion:hover, .card-motion.is-tap-active { border-color: rgba(0,168,232,0.45); }
+  .card-motion .card-motion-bottom-line { transform: scaleX(0) !important; }
+  .card-motion:hover .card-motion-bottom-line, .card-motion.is-tap-active .card-motion-bottom-line { transform: scaleX(1) !important; opacity: 1; }
+  .card-motion.has-image .card-motion-img, .card-motion.has-image .card-motion-media-overlay { transition: opacity 150ms ease !important; transform: none !important; }
+}

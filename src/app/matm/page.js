@@ -6,8 +6,9 @@ import Image from "next/image";
 import WhyMicroATM from "../../../components/Bike Insurance/Whymatm";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import useReveal from "../../../components/useReveal";
-import RevealCard from "../../../components/RevealCard";
+
 import MatmFeatureImage from "../../../components/MatmFeatureImage";
+import CardMotion from "../../../components/CardMotion";
 
 const WrenchIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="matm-feature-icon h-6 w-6">
@@ -43,7 +44,6 @@ const PackageCheckIcon = () => (
 
 function Page() {
   const { ref: sectionRef, isVisible } = useReveal({ threshold: 0.2, rootMargin: "0px 0px -10% 0px", once: true });
-  const [activeCard, setActiveCard] = React.useState(null);
 
   const data = {
     id: 1,
@@ -137,13 +137,11 @@ function Page() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6">
               {features.map((feature, index) => (
-                <RevealCard
+                <CardMotion
                   key={feature.title}
                   image={feature.image}
                   imagePosition={feature.imagePosition}
-                  active={activeCard === index}
-                  onToggle={(next) => setActiveCard(next ? index : null)}
-                  className="matm-feature-card group h-full rounded-[16px] border border-[#dce9ee] bg-white p-5 shadow-[0_8px_24px_rgba(12,61,76,0.04)] sm:p-6"
+                  className="matm-feature-card card-motion-card group h-full rounded-[16px] border border-[#dce9ee] bg-white p-5 shadow-[0_8px_24px_rgba(12,61,76,0.04)] sm:p-6"
                   style={{ transitionDelay: `${800 + index * 120}ms` }}
                 >
                   <div className="matm-feature-icon-wrap mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#eaf6fb] text-[#026381]">
@@ -151,7 +149,7 @@ function Page() {
                   </div>
                   <h3 className="mb-2 text-xl font-bold text-zinc-800 transition-colors duration-300">{feature.title}</h3>
                   <p className="text-zinc-600 transition-colors duration-300">{feature.description}</p>
-                </RevealCard>
+                </CardMotion>
               ))}
             </div>
           </div>
@@ -208,98 +206,11 @@ function Page() {
             animation-delay: inherit;
           }
 
-          :global(.matm-feature-card.reveal-card) {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            transition: opacity 700ms ease-out, transform 500ms ease-out, border-color 250ms ease, box-shadow 500ms ease-out;
+          :global(.matm-feature-card.card-motion) {
+            transition: opacity 700ms ease-out, transform 500ms ease-out, border-color 250ms ease, box-shadow 500ms ease-out, background-color 300ms ease;
           }
+          :global(.matm-feature-card.card-motion .card-motion-content) { position: relative; z-index: 2; display: block; }
 
-          :global(.matm-feature-card .reveal-card-media) {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-          }
-
-          :global(.matm-feature-card .reveal-card-img) {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transform: scale(1.08);
-            transition: opacity 550ms ease-out, transform 550ms ease-out;
-          }
-
-          :global(.matm-feature-card .reveal-card-overlay) {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(12, 61, 76, 0.72) 0%, rgba(12, 61, 76, 0.84) 100%);
-            opacity: 0;
-            transition: opacity 550ms ease-out;
-          }
-
-          :global(.matm-feature-card .reveal-card-content) {
-            position: relative;
-            z-index: 1;
-            display: block;
-          }
-
-          :global(.matm-feature-card.is-active .reveal-card-img),
-          :global(.matm-feature-card.is-active .reveal-card-overlay) {
-            opacity: 1;
-          }
-
-          :global(.matm-feature-card.is-active .reveal-card-img) {
-            transform: scale(1);
-          }
-
-          :global(.matm-feature-card.is-active) {
-            border-color: #00a8e8;
-            box-shadow: 0 16px 38px rgba(12, 61, 76, 0.18), 0 0 0 1px rgba(0, 168, 232, 0.25), 0 0 24px rgba(0, 168, 232, 0.18);
-          }
-
-          :global(.matm-feature-card.is-active h3),
-          :global(.matm-feature-card.is-active p),
-          :global(.matm-feature-card.is-active .matm-feature-icon-wrap) {
-            color: #ffffff;
-          }
-
-          :global(.matm-feature-card.is-active .matm-feature-icon-wrap) {
-            background-color: rgba(255, 255, 255, 0.16);
-          }
-
-          @media (hover: hover) and (pointer: fine) {
-            :global(.matm-feature-card:hover),
-            :global(.matm-feature-card:focus-visible) {
-              transform: translateY(-6px) !important;
-              border-color: #00a8e8;
-              box-shadow: 0 16px 38px rgba(12, 61, 76, 0.18), 0 0 0 1px rgba(0, 168, 232, 0.25), 0 0 24px rgba(0, 168, 232, 0.18);
-            }
-            :global(.matm-feature-card:hover .reveal-card-img),
-            :global(.matm-feature-card:focus-visible .reveal-card-img),
-            :global(.matm-feature-card:hover .reveal-card-overlay),
-            :global(.matm-feature-card:focus-visible .reveal-card-overlay) {
-              opacity: 1;
-            }
-            :global(.matm-feature-card:hover .reveal-card-img),
-            :global(.matm-feature-card:focus-visible .reveal-card-img) {
-              transform: scale(1);
-            }
-            :global(.matm-feature-card:hover h3),
-            :global(.matm-feature-card:hover p),
-            :global(.matm-feature-card:hover .matm-feature-icon-wrap),
-            :global(.matm-feature-card:focus-visible h3),
-            :global(.matm-feature-card:focus-visible p),
-            :global(.matm-feature-card:focus-visible .matm-feature-icon-wrap) {
-              color: #ffffff;
-            }
-            :global(.matm-feature-card:hover .matm-feature-icon-wrap),
-            :global(.matm-feature-card:focus-visible .matm-feature-icon-wrap) {
-              background-color: rgba(255, 255, 255, 0.16);
-              transform: scale(1.1) rotate(-6deg);
-            }
-          }
 
           @keyframes matm-icon-pop {
             0% { transform: scale(0.6); }
@@ -313,8 +224,8 @@ function Page() {
             .matm-feature-icon-wrap,
             .matm-feature-float,
             :global(.matm-feature-card),
-            :global(.matm-feature-card .reveal-card-img),
-            :global(.matm-feature-card .reveal-card-overlay) {
+            :global(.matm-feature-card .card-motion-img),
+            :global(.matm-feature-card .card-motion-overlay) {
               transition: opacity 250ms ease !important;
               transform: none !important;
               animation: none !important;
