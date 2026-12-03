@@ -102,14 +102,20 @@ const navGroups = [
   },
 ];
 
-function DesktopDropdown({ group, activeMenu, setActiveMenu, startNavigation }) {
+function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMenu, startNavigation }) {
   const isOpen = activeMenu === group.label;
+  const isLocked = lockMenu === group.label;
 
   return (
     <div
       className="relative flex h-full items-center"
-      onMouseEnter={() => setActiveMenu(group.label)}
-      onMouseLeave={() => setActiveMenu(null)}
+      onMouseEnter={() => {
+        if (!isLocked) setActiveMenu(group.label);
+      }}
+      onMouseLeave={() => {
+        setActiveMenu((current) => (current === group.label ? null : current));
+        setLockMenu((current) => (current === group.label ? null : current));
+      }}
     >
       <button
         type="button"
@@ -134,7 +140,7 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, startNavigation }) 
           <Link
             key={link.href + link.label}
             href={link.href}
-            onClick={startNavigation}
+            onClick={(event) => startNavigation(event, group.label)}
             className="block whitespace-nowrap px-5 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
           >
             {link.label}
@@ -148,6 +154,7 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, startNavigation }) 
 export default function SiteHeader() {
   const pathname = usePathname();
   const [activeMenu, setActiveMenu] = useState(null);
+  const [lockedMenu, setLockedMenu] = useState(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [mobileDropdown, setMobileDropdown] = useState(null);
   const [downloadOpen, setDownloadOpen] = useState(false);
@@ -156,14 +163,37 @@ export default function SiteHeader() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigationTimer = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     setIsNavigating(false);
     setActiveMenu(null);
+    setLockedMenu(null);
     setMobileMenu(false);
     setMobileDropdown(null);
     if (navigationTimer.current) clearTimeout(navigationTimer.current);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!activeMenu) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setActiveMenu(null);
+    };
+    const closeOnOutside = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setActiveMenu(null);
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("mousedown", closeOnOutside);
+
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("mousedown", closeOnOutside);
+    };
+  }, [activeMenu]);
 
   useEffect(() => {
     if (!mobileMenu) return undefined;
@@ -197,12 +227,13 @@ export default function SiteHeader() {
     []
   );
 
-  const startNavigation = (event) => {
+  const startNavigation = (event, menuLabel = null) => {
     const targetPath = event?.currentTarget?.getAttribute("href")?.split(/[?#]/)[0];
+    setActiveMenu(null);
+    setLockedMenu(menuLabel);
     if (targetPath === pathname) return;
 
     setIsNavigating(true);
-    setActiveMenu(null);
     if (navigationTimer.current) clearTimeout(navigationTimer.current);
     navigationTimer.current = setTimeout(() => setIsNavigating(false), 8000);
   };
@@ -293,6 +324,7 @@ export default function SiteHeader() {
 
   
 <nav
+  ref={navRef}
   className="ml-auto hidden h-full min-w-0 flex-1 items-center justify-end gap-1 lg:flex xl:gap-3"
   aria-label="Main navigation"
 >
@@ -303,6 +335,8 @@ export default function SiteHeader() {
         group={group}
         activeMenu={activeMenu}
         setActiveMenu={setActiveMenu}
+        lockMenu={lockedMenu}
+        setLockMenu={setLockedMenu}
         startNavigation={startNavigation}
       />
     ))}
