@@ -76,16 +76,18 @@ export default function ServicePaymentForm({
             {modes.map((item) => (
               <label
                 key={item}
-                className="flex cursor-pointer items-center gap-2 text-sm text-slate-700"
+                htmlFor={`${slug}-mode-${item}`}
+                className="native-choice-label flex items-center gap-2 text-sm text-slate-700"
               >
                 <input
+                  id={`${slug}-mode-${item}`}
                   type="radio"
                   name="payment-mode"
                   value={item}
                   defaultChecked={item === modes[0]}
-                  className="h-4 w-4 accent-[#00a8e8]"
+                  className="native-choice"
                 />
-                {item}
+                <span>{item}</span>
               </label>
             ))}
           </div>

@@ -307,15 +307,16 @@ export default function LoanEnquiryForm({
                 />
               </label>
             </div>
-            <label className="mt-5 flex items-start gap-3 text-xs leading-5 text-slate-600">
+            <label htmlFor="loan-enquiry-terms" className="native-choice-label mt-5 flex items-start gap-3 text-xs leading-5 text-slate-600">
               <input
+                id="loan-enquiry-terms"
                 type="checkbox"
                 name="terms"
                 checked={form.terms}
                 onChange={update}
-                className="mt-1 accent-[#026381]"
+                className="native-choice mt-1"
               />
-              I agree to the terms and consent to being contacted regarding this loan request.
+              <span>I agree to the terms and consent to being contacted regarding this loan request.</span>
             </label>
             <button
               disabled={loading}

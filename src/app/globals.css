@@ -590,6 +590,65 @@ input[type="number"] {
   padding-right: 2.5rem !important;
 }
 
+/* Shared native checkbox/radio styling - brand blue, white tick/dot, keyboard focus. */
+.native-choice {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1.5px solid #94a3b8;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 0.72rem 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.native-choice[type="checkbox"] {
+  border-radius: 0.25rem;
+}
+
+.native-choice[type="radio"] {
+  border-radius: 9999px;
+}
+
+.native-choice:checked {
+  border-color: #00a8e8;
+  background-color: #00a8e8;
+}
+
+.native-choice[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.2 6.6 11.3 12.7 5.2'/%3E%3C/svg%3E");
+}
+
+.native-choice[type="radio"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='white'/%3E%3C/svg%3E");
+}
+
+.native-choice:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.22);
+}
+
+.native-choice:disabled {
+  cursor: not-allowed;
+  border-color: #cbd5e1;
+  background-color: #e2e8f0;
+}
+
+.native-choice:checked:disabled {
+  border-color: #7dd3fc;
+  background-color: #7dd3fc;
+}
+
+.native-choice-label {
+  cursor: pointer;
+  user-select: none;
+}
+
 @keyframes booking-hero-flight {
   from {
     offset-distance: 0%;

@@ -274,15 +274,21 @@ function Contact() {
               </div>
 
               {/* Terms */}
-              <div className="mb-4 flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  name="terms"
-                  checked={formData.terms}
-                  onChange={handleChange}
-                  className="h-4 w-4 rounded border-gray-300 accent-[#026381]"
-                />
-                <label className="text-sm text-gray-600">I accept terms & conditions.</label>
+              <div className="mb-4">
+                <label htmlFor="contact-terms" className="native-choice-label inline-flex items-start gap-2 text-sm text-gray-600">
+                  <input
+                    id="contact-terms"
+                    type="checkbox"
+                    name="terms"
+                    checked={formData.terms}
+                    onChange={handleChange}
+                    className="native-choice mt-0.5"
+                  />
+                  <span>
+                    I accept{" "}
+                    <a href="/terms-of-use" className="font-semibold text-[#026381] underline underline-offset-2">terms &amp; conditions</a>.
+                  </span>
+                </label>
               </div>
               {errors.terms && <p className="text-red-500 text-sm mb-4">{errors.terms}</p>}
 

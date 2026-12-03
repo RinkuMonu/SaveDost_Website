@@ -1161,13 +1161,13 @@ function SignupStepFields({
             className="auth-reference-input"
           />
         </Field>
-        <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
+        <label htmlFor="pan-consent" className="native-choice-label flex items-start gap-2 text-xs leading-5 text-slate-600">
           <input
             id="pan-consent"
             name="panConsent"
             required
             type="checkbox"
-            className="mt-0.5 h-4 w-4 accent-[#00a8e8]"
+            className="native-choice mt-0.5"
           />
           <span>I consent to PAN verification through an authorized verification facility.</span>
         </label>
@@ -1211,13 +1211,13 @@ function SignupStepFields({
             />
           </Field>
         )}
-        <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
+        <label htmlFor="aadhaar-consent" className="native-choice-label flex items-start gap-2 text-xs leading-5 text-slate-600">
           <input
             id="aadhaar-consent"
             name="aadhaarConsent"
             required
             type="checkbox"
-            className="mt-0.5 h-4 w-4 accent-[#00a8e8]"
+            className="native-choice mt-0.5"
           />
           <span>I consent to Aadhaar verification for identity and KYC checks.</span>
         </label>
@@ -1251,13 +1251,13 @@ function SignupStepFields({
           </p>
         </div>
       </div>
-      <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
+      <label htmlFor="terms-consent" className="native-choice-label flex items-start gap-2 text-xs leading-5 text-slate-600">
         <input
           id="terms-consent"
           name="termsConsent"
           required
           type="checkbox"
-          className="mt-0.5 h-4 w-4 accent-[#00a8e8]"
+          className="native-choice mt-0.5"
         />
         <span>
           I agree to the{" "}
@@ -1271,13 +1271,13 @@ function SignupStepFields({
           .
         </span>
       </label>
-      <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
+      <label htmlFor="verification-consent" className="native-choice-label flex items-start gap-2 text-xs leading-5 text-slate-600">
         <input
           id="verification-consent"
           name="verificationConsent"
           required
           type="checkbox"
-          className="mt-0.5 h-4 w-4 accent-[#00a8e8]"
+          className="native-choice mt-0.5"
         />
         <span>
           I confirm that my information is accurate and consent to identity and fraud-prevention
