@@ -145,17 +145,17 @@ export default function BusSeatSelection({ trip, from, to, date, onBack, onConti
           <div className="space-y-4 rounded-xl bg-[#f7fafb] p-4">
             <label className="block text-xs font-medium text-slate-500">
               <span className="mb-1.5 flex items-center gap-1.5"><MapPin size={14} /> Boarding Point</span>
-              <select value={boarding} onChange={(e) => { setBoarding(e.target.value); setLocalError(""); }} className="w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
+              <div className="native-select-wrap"><select value={boarding} onChange={(e) => { setBoarding(e.target.value); setLocalError(""); }} className="w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
                 <option value="">Select boarding point</option>
                 {details.boardingPoints.map((p) => <option key={p.id} value={p.id}>{p.location} {p.time ? `- ${p.time}` : ""}</option>)}
-              </select>
+              </select></div>
             </label>
             <label className="block text-xs font-medium text-slate-500">
               <span className="mb-1.5 flex items-center gap-1.5"><MapPin size={14} /> Dropping Point</span>
-              <select value={dropping} onChange={(e) => { setDropping(e.target.value); setLocalError(""); }} className="w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
+              <div className="native-select-wrap"><select value={dropping} onChange={(e) => { setDropping(e.target.value); setLocalError(""); }} className="w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
                 <option value="">Select dropping point</option>
                 {details.droppingPoints.map((p) => <option key={p.id} value={p.id}>{p.location} {p.time ? `- ${p.time}` : ""}</option>)}
-              </select>
+              </select></div>
             </label>
 
             <div className="rounded-xl border border-[#dcecef] bg-white p-3 text-sm">

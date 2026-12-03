@@ -28,34 +28,34 @@ function FilterControls({ sort, setSort, depFilter, setDepFilter, busType, setBu
   return (
     <div className="space-y-4 text-sm">
       <label className="block text-xs font-medium text-slate-500">Sort by
-        <select value={sort} onChange={(e) => setSort(e.target.value)} className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
+        <div className="native-select-wrap"><select value={sort} onChange={(e) => setSort(e.target.value)} className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
           <option value="cheapest">Cheapest</option>
           <option value="fastest">Fastest</option>
           <option value="earliest">Earliest</option>
-        </select>
+        </select></div>
       </label>
       <label className="block text-xs font-medium text-slate-500">Max price (INR)
         <input value={maxFare} onChange={(e) => setMaxFare(e.target.value.replace(/\D/g, ""))} inputMode="numeric" placeholder="e.g. 1500"
           className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]" />
       </label>
       <label className="block text-xs font-medium text-slate-500">Bus type
-        <select value={busType} onChange={(e) => setBusType(e.target.value)} className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
+        <div className="native-select-wrap"><select value={busType} onChange={(e) => setBusType(e.target.value)} className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
           <option value="all">All types</option>{types.map((t) => <option key={t} value={t}>{t}</option>)}
-        </select>
+        </select></div>
       </label>
       <label className="block text-xs font-medium text-slate-500">Departure time
-        <select value={depFilter} onChange={(e) => setDepFilter(e.target.value)} className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
+        <div className="native-select-wrap"><select value={depFilter} onChange={(e) => setDepFilter(e.target.value)} className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
           <option value="any">Any time</option>
           <option value="early">Early (before 6AM)</option>
           <option value="morning">Morning (6AM-12PM)</option>
           <option value="afternoon">Afternoon (12PM-6PM)</option>
           <option value="evening">Evening (after 6PM)</option>
-        </select>
+        </select></div>
       </label>
       <label className="block text-xs font-medium text-slate-500">Operator
-        <select value={operator} onChange={(e) => setOperator(e.target.value)} className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
+        <div className="native-select-wrap"><select value={operator} onChange={(e) => setOperator(e.target.value)} className="mt-1 w-full rounded-lg border border-[#d8e7ec] bg-white px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#00a8e8]">
           <option value="all">All operators</option>{operators.map((o) => <option key={o} value={o}>{o}</option>)}
-        </select>
+        </select></div>
       </label>
       <div className="flex items-center justify-between pt-1">
         <p className="text-[11px] text-slate-500">{filteredCount} of {totalCount} buses</p>

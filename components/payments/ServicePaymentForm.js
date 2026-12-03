@@ -93,7 +93,7 @@ export default function ServicePaymentForm({
             <label key={field} className="block">
               <span className="text-xs font-medium text-slate-500">{field}</span>
               {slug === "more" && field === "Select Service" ? (
-                <select
+                <div className="native-select-wrap"><select
                   id={`${slug}-service`}
                   name="service"
                   aria-label="Select Service"
@@ -109,7 +109,7 @@ export default function ServicePaymentForm({
                       {item}
                     </option>
                   ))}
-                </select>
+                </select></div>
               ) : (
                 <input
                   id={`${slug}-field-${index}`}

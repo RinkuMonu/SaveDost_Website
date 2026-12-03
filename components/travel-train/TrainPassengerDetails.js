@@ -124,16 +124,18 @@ export default function TrainPassengerDetails({ booking, onBack, onContinue }) {
             </label>
             <label className="block">
               <span className="mb-1.5 block text-xs font-medium text-slate-500">Gender</span>
-              <select
-                value={p.gender}
-                onChange={(e) => setP(i, "gender", e.target.value)}
-                className={`w-full rounded-xl border px-4 py-3 text-sm outline-none ${errors[`p${i}.gender`] ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
-              >
-                <option value="">Select gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-              </select>
+              <div className="native-select-wrap">
+                <select
+                  value={p.gender}
+                  onChange={(e) => setP(i, "gender", e.target.value)}
+                  className={`w-full rounded-xl border px-4 py-3 text-sm outline-none ${errors[`p${i}.gender`] ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
+                >
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
               {errors[`p${i}.gender`] && <p className="mt-1 text-[11px] text-red-600">{errors[`p${i}.gender`]}</p>}
             </label>
           </div>

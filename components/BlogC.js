@@ -115,20 +115,22 @@ function FilterBar({
         <label className="relative block">
           <span className="sr-only">Filter by category</span>
           <Filter className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0289ad]" size={18} />
-          <select
-            id="blog-category"
-            name="blogCategory"
-            value={selectedCategory}
-            onChange={(event) => setSelectedCategory(event.target.value)}
-            className="w-full appearance-none rounded-xl border border-[#dcebed] bg-[#f8fbfc] py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition focus:border-[#62bdcf] focus:ring-2 focus:ring-[#d8f0f4]"
-          >
-            <option value="">All categories</option>
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category}
-              </option>
-            ))}
-          </select>
+          <div className="native-select-wrap">
+            <select
+              id="blog-category"
+              name="blogCategory"
+              value={selectedCategory}
+              onChange={(event) => setSelectedCategory(event.target.value)}
+              className="w-full rounded-xl border border-[#dcebed] bg-[#f8fbfc] py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition focus:border-[#62bdcf] focus:ring-2 focus:ring-[#d8f0f4]"
+            >
+              <option value="">All categories</option>
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </div>
         </label>
         <label className="relative block">
           <span className="sr-only">Filter by publication date</span>

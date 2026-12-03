@@ -1026,7 +1026,7 @@ function SignupStepFields({
               />
             </Field>
             <Field icon={UserRound} label="Gender">
-              <select
+              <div className="native-select-wrap"><select
                 id="signup-gender"
                 name="gender"
                 required
@@ -1039,10 +1039,10 @@ function SignupStepFields({
                 <option>Female</option>
                 <option>Other</option>
                 <option>Prefer not to say</option>
-              </select>
+              </select></div>
             </Field>
             <Field icon={Briefcase} label="Occupation">
-              <select
+              <div className="native-select-wrap"><select
                 id="signup-occupation"
                 name="occupation"
                 required
@@ -1057,10 +1057,10 @@ function SignupStepFields({
                 <option>Homemaker</option>
                 <option>Retired</option>
                 <option>Other</option>
-              </select>
+              </select></div>
             </Field>
             <Field icon={MapPin} label="Country">
-              <select
+              <div className="native-select-wrap"><select
                 id="signup-country"
                 name="country"
                 required
@@ -1070,7 +1070,7 @@ function SignupStepFields({
                 className="auth-reference-input"
               >
                 <option>India</option>
-              </select>
+              </select></div>
             </Field>
           </div>
         </div>

@@ -110,24 +110,28 @@ export default function TrainSearchForm({ onSearch, initialSearch = null }) {
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-1">
           <label className="block">
             <span className="mb-1.5 block text-xs font-medium text-slate-500">Class</span>
-            <select
-              value={trainClass}
-              onChange={(e) => { setTrainClass(e.target.value); setErrors((prev) => ({ ...prev, trainClass: "" })); }}
-              className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.trainClass ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
-            >
-              {TRAIN_CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
+            <div className="native-select-wrap">
+              <select
+                value={trainClass}
+                onChange={(e) => { setTrainClass(e.target.value); setErrors((prev) => ({ ...prev, trainClass: "" })); }}
+                className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.trainClass ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
+              >
+                {TRAIN_CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
             {errors.trainClass && <p className="mt-1 text-[11px] text-red-600">{errors.trainClass}</p>}
           </label>
           <label className="block">
             <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500"><Users size={14} /> Passengers</span>
-            <select
-              value={passengers}
-              onChange={(e) => { setPassengers(Number(e.target.value)); setErrors((prev) => ({ ...prev, passengers: "" })); }}
-              className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.passengers ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
-            >
-              {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} Passenger{n > 1 ? "s" : ""}</option>)}
-            </select>
+            <div className="native-select-wrap">
+              <select
+                value={passengers}
+                onChange={(e) => { setPassengers(Number(e.target.value)); setErrors((prev) => ({ ...prev, passengers: "" })); }}
+                className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.passengers ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
+              >
+                {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} Passenger{n > 1 ? "s" : ""}</option>)}
+              </select>
+            </div>
             {errors.passengers && <p className="mt-1 text-[11px] text-red-600">{errors.passengers}</p>}
           </label>
         </div>

@@ -104,25 +104,29 @@ export default function FlightSearchForm({ onSearch, initialSearch = null }) {
 
         <label className="block">
           <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500"><Users size={14} /> Passengers</span>
-          <select
-            value={passengers}
-            onChange={(e) => { setPassengers(Number(e.target.value)); setErrors((prev) => ({ ...prev, passengers: "" })); }}
-            className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.passengers ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
-          >
-            {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} Passenger{n > 1 ? "s" : ""}</option>)}
-          </select>
+          <div className="native-select-wrap">
+            <select
+              value={passengers}
+              onChange={(e) => { setPassengers(Number(e.target.value)); setErrors((prev) => ({ ...prev, passengers: "" })); }}
+              className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.passengers ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
+            >
+              {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} Passenger{n > 1 ? "s" : ""}</option>)}
+            </select>
+          </div>
           {errors.passengers && <p className="mt-1 text-[11px] text-red-600">{errors.passengers}</p>}
         </label>
 
         <label className="block">
           <span className="mb-1.5 block text-xs font-medium text-slate-500">Class</span>
-          <select
-            value={flightClass}
-            onChange={(e) => { setFlightClass(e.target.value); setErrors((prev) => ({ ...prev, flightClass: "" })); }}
-            className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.flightClass ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
-          >
-            {FLIGHT_CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
+          <div className="native-select-wrap">
+            <select
+              value={flightClass}
+              onChange={(e) => { setFlightClass(e.target.value); setErrors((prev) => ({ ...prev, flightClass: "" })); }}
+              className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.flightClass ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
+            >
+              {FLIGHT_CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
           {errors.flightClass && <p className="mt-1 text-[11px] text-red-600">{errors.flightClass}</p>}
         </label>
 

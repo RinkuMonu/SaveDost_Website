@@ -210,7 +210,7 @@ export default function LoanEnquiryForm({
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               <label className="sm:col-span-2">
                 <span className="mb-2 block text-sm font-bold text-slate-700">Loan type</span>
-                <select
+                <div className="native-select-wrap"><select
                   name="product"
                   value={form.product}
                   onChange={update}
@@ -221,7 +221,7 @@ export default function LoanEnquiryForm({
                       {label}
                     </option>
                   ))}
-                </select>
+                </select></div>
               </label>
               {fields.map(({ name, label, type, placeholder, icon: Icon, required }) => (
                 <label key={name}>
@@ -264,20 +264,22 @@ export default function LoanEnquiryForm({
                     size={17}
                     className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0289ad]"
                   />
-                  <select
-                    name="employment"
-                    value={form.employment}
-                    onChange={update}
-                    required
-                    className="w-full appearance-none rounded-xl border border-[#cfe4e9] bg-[#fbfdfe] py-3 pl-11 pr-4 text-sm outline-none focus:border-[#00a8e8]"
-                  >
-                    <option value="">Select employment type</option>
-                    <option>Salaried</option>
-                    <option>Self-employed</option>
-                    <option>Business owner</option>
-                    <option>Professional</option>
-                    <option>Other</option>
-                  </select>
+                  <div className="native-select-wrap">
+                    <select
+                      name="employment"
+                      value={form.employment}
+                      onChange={update}
+                      required
+                      className="w-full rounded-xl border border-[#cfe4e9] bg-[#fbfdfe] py-3 pl-11 pr-4 text-sm outline-none focus:border-[#00a8e8]"
+                    >
+                      <option value="">Select employment type</option>
+                      <option>Salaried</option>
+                      <option>Self-employed</option>
+                      <option>Business owner</option>
+                      <option>Professional</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
                 </span>
               </label>
               <label className="sm:col-span-2">
