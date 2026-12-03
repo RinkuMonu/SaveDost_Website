@@ -15,10 +15,19 @@ export default function ServicePaymentForm({
   action,
   modes,
   remainingServices,
+  errors = {},
 }) {
   const [showDownload, setShowDownload] = useState(false);
   const [showSignin, setShowSignin] = useState(false);
   const [session, setSession] = useState(null);
+
+  const getPlaceholder = (field) => {
+    const normalized = field.toLowerCase();
+    if (normalized.includes("mobile")) return "Enter 10-digit mobile number";
+    if (normalized.includes("amount")) return "Enter amount";
+    if (normalized.includes("upi")) return "example@upi";
+    return `Enter ${field.toLowerCase()}`;
+  };
 
   useEffect(() => {
     getClientSession().then(setSession);
@@ -47,7 +56,7 @@ export default function ServicePaymentForm({
 
   return (
     <>
-      <div className="w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-7 lg:p-8">
+      <div className="w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-6 lg:max-w-none lg:p-7">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#026381]">
             SaveDost Payments
@@ -83,49 +92,82 @@ export default function ServicePaymentForm({
         )}
 
         <form
-          className="mt-6 space-y-5"
+          className="mt-5 space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
             setShowDownload(true);
           }}
         >
-          {fields.map((field, index) => (
-            <label key={field} className="block">
-              <span className="text-xs font-medium text-slate-500">{field}</span>
-              {slug === "more" && field === "Select Service" ? (
-                <div className="native-select-wrap"><select
-                  id={`${slug}-service`}
-                  name="service"
-                  aria-label="Select Service"
-                  defaultValue=""
-                  onChange={(event) => index === 0 && event.target.value && requireSignin()}
-                  className="mt-2 w-full rounded-lg border border-[#cfe5eb] bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/10"
-                >
-                  <option value="" disabled>
-                    Choose a service
-                  </option>
-                  {remainingServices.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select></div>
-              ) : (
-                <input
-                  id={`${slug}-field-${index}`}
-                  name={`serviceField${index + 1}`}
-                  type="text"
-                  aria-label={field}
-                  onChange={(event) => index === 0 && event.target.value && requireSignin()}
-                  className="mt-1.5 w-full border-0 border-b border-[#cfe5eb] bg-transparent px-0 py-1.5 text-sm text-slate-900 outline-none transition focus:border-[#00a8e8]"
-                />
-              )}
-            </label>
-          ))}
+          {fields.map((field, index) => {
+            const isAmountField = field.toLowerCase().includes("amount");
+            const inputId = `${slug}-field-${index}`;
+            const fieldError = errors[field] || errors[inputId] || errors[`serviceField${index + 1}`];
+            const errorClass = fieldError
+              ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100"
+              : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15";
+            const baseInputClass =
+              `h-12 w-full rounded-xl border px-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 ${errorClass}`;
+            return (
+              <label key={field} className="block">
+                <span className="mb-1.5 block text-xs font-medium text-slate-500">{field}</span>
+                {slug === "more" && field === "Select Service" ? (
+                  <div className="native-select-wrap">
+                    <select
+                      id={`${slug}-service`}
+                      name="service"
+                      aria-label="Select Service"
+                      defaultValue=""
+                      onChange={(event) => index === 0 && event.target.value && requireSignin()}
+                      className={`h-12 w-full rounded-xl border px-[14px] text-sm text-slate-700 outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 ${errorClass}`}
+                    >
+                      <option value="" disabled>
+                        Choose a service
+                      </option>
+                      {remainingServices.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ) : isAmountField ? (
+                  <div className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-[14px] top-1/2 -translate-y-1/2 text-sm text-slate-500"
+                    >
+                      {"\u20B9"}
+                    </span>
+                    <input
+                      id={inputId}
+                      name={`serviceField${index + 1}`}
+                      type="text"
+                      inputMode="numeric"
+                      placeholder={getPlaceholder(field)}
+                      aria-label={field}
+                      onChange={(event) => index === 0 && event.target.value && requireSignin()}
+                      className={`${baseInputClass} pl-9`}
+                    />
+                  </div>
+                ) : (
+                  <input
+                    id={inputId}
+                    name={`serviceField${index + 1}`}
+                    type="text"
+                    placeholder={getPlaceholder(field)}
+                    aria-label={field}
+                    onChange={(event) => index === 0 && event.target.value && requireSignin()}
+                    className={baseInputClass}
+                  />
+                )}
+                {fieldError ? <p className="mt-1 text-[11px] text-red-600">{fieldError}</p> : null}
+              </label>
+            );
+          })}
 
           <button
             type="submit"
-            className="mt-2 w-full rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 hover:from-[#18b6ec] hover:to-[#0C3D4C]"
+            className="mt-1 w-full rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 hover:from-[#18b6ec] hover:to-[#0C3D4C]"
           >
             {action}
           </button>
