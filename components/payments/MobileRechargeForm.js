@@ -366,6 +366,19 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   };
 
   const startFreshForm = () => { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setMobile(""); setAmount(""); setOperator(""); setCircle(""); setSelectedOffer(null); setPaymentMethod("wallet"); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); loadWalletBalance(); document.getElementById("recharge-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const tryAgain = () => {
+    stopPolling();
+    setVerifying(false);
+    setPollTimedOut(false);
+    setChecking(false);
+    setVerifyRef(slug, "");
+    setResult(null);
+    setFormError("");
+    setSubmitAttempted(false);
+    idempotencyRef.current = genIdempotencyKey();
+    setStep("review");
+  };
+
   const checkStatusNow = async () => {
     const ref = result?.referenceId; if (!ref) return;
     setChecking(true);
@@ -388,6 +401,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     } catch (e) { await handleAuthError(e); }
     finally { setChecking(false); }
   };
+ 
   const resetAll = startFreshForm;
 
   const rawStatus = String(result?.status || "").toLowerCase();
