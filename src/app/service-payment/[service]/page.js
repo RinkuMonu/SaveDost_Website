@@ -2,6 +2,7 @@ import PaymentServiceNavigation from "../../../../components/payments/PaymentSer
 import ServiceProviderSelector from "../../../../components/ServiceProviderSelector";
 import ServicePaymentForm from "../../../../components/payments/ServicePaymentForm";
 import MobileRechargeForm from "../../../../components/payments/MobileRechargeForm";
+import DthRechargeForm from "../../../../components/payments/DthRechargeForm";
 import ServiceInformation from "../../../../components/payments/ServiceInformation";
 import ServicePaymentIntro from "../../../../components/payments/ServicePaymentIntro";
 import ServiceOffers from "../../../../components/payments/ServiceOffers";
@@ -451,6 +452,8 @@ export default async function ServicePaymentPage({ params }) {
             <ScrollReveal direction="left" className="relative z-10 flex w-full justify-center lg:justify-start">
               {activeService.slug === "mobile" ? (
                 <MobileRechargeForm slug={activeService.slug} />
+              ) : activeService.slug === "dth" ? (
+                <DthRechargeForm slug={activeService.slug} />
               ) : (
                 <ServicePaymentForm
                   slug={activeService.slug}

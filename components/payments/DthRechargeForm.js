@@ -54,7 +54,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
     return true;
   };
 
-  const fieldError = (field, value) => {  const fieldError = (field, value) => {
+  const fieldError = (field, value) => {
     if (field === "subscriberId") {
       if (!value) return "Subscriber / Customer ID is required.";
       if (!/^\d+$/.test(value)) return "Subscriber / Customer ID must contain digits only.";
