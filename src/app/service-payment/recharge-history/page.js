@@ -62,6 +62,112 @@ function useReducedMotion() {
   return reduced;
 }
 
+function HeroIllustration({ reducedMotion }) {
+  const wrapRef = useRef(null);
+  const frameRef = useRef(0);
+  const target = useRef({ rx: 0, ry: 0 });
+  const current = useRef({ rx: 0, ry: 0 });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, glareX: 50, glareY: 35, hovering: false });
+  const [coarse, setCoarse] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: coarse)");
+    const on = () => setCoarse(!!mq.matches);
+    on();
+    mq.addEventListener?.("change", on);
+    return () => mq.removeEventListener?.("change", on);
+  }, []);
+
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
+
+  useEffect(() => {
+    if (reducedMotion) { setTilt({ rx: 0, ry: 0, glareX: 50, glareY: 35, hovering: false }); return; }
+  }, [reducedMotion]);
+
+  const animateTo = useCallback(() => {
+    frameRef.current = 0;
+    const step = () => {
+      current.current.rx += (target.current.rx - current.current.rx) * 0.12;
+      current.current.ry += (target.current.ry - current.current.ry) * 0.12;
+      setTilt((p) => ({ ...p, rx: current.current.rx, ry: current.current.ry }));
+      const dx = Math.abs(target.current.rx - current.current.rx);
+      const dy = Math.abs(target.current.ry - current.current.ry);
+      if (dx > 0.08 || dy > 0.08) frameRef.current = requestAnimationFrame(step);
+      else frameRef.current = 0;
+    };
+    if (!frameRef.current) frameRef.current = requestAnimationFrame(step);
+  }, []);
+
+  const onMove = (e) => {
+    if (reducedMotion || coarse) return;
+    const el = wrapRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    const ry = (px - 0.5) * 20;
+    const rx = (0.5 - py) * 20;
+    target.current = { rx, ry };
+    setTilt((p) => ({ ...p, hovering: true, glareX: px * 100, glareY: py * 100 }));
+    animateTo();
+  };
+  const onLeave = () => {
+    target.current = { rx: 0, ry: 0 };
+    setTilt((p) => ({ ...p, hovering: false, glareX: 50, glareY: 35 }));
+    animateTo();
+  };
+
+  const auto = !reducedMotion && coarse;
+  const idle = !reducedMotion && !tilt.hovering;
+  const phoneFloat = idle ? (auto ? "rhFloatA 8s ease-in-out infinite" : "rhFloatA 7s ease-in-out infinite") : "none";
+  const coinFloat = idle ? "rhFloatB 6.5s ease-in-out infinite" : "none";
+  const badgeFloat = idle ? "rhFloatC 7.5s ease-in-out infinite" : "none";
+  const badgePulse = !reducedMotion ? "rhCheckPulse 3.8s ease-in-out infinite" : "none";
+
+  return (
+    <div ref={wrapRef} onMouseMove={onMove} onMouseLeave={onLeave} className="relative h-[160px] w-[160px] select-none" style={{ perspective: "900px" }}>
+      <div className={auto ? "rh-auto-sway h-full w-full" : "h-full w-full"} style={{ transformStyle: "preserve-3d", transition: reducedMotion ? "none" : "transform 120ms linear", transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`, animation: auto ? "rhSway 8s ease-in-out infinite" : "none" }}>
+        <div className="absolute inset-0 rounded-[28px] bg-white/10 ring-1 ring-white/15 shadow-[0_18px_40px_rgba(0,0,0,0.18)]" style={{ transform: "translateZ(0px)" }} />
+        <div className="absolute inset-0 overflow-hidden rounded-[28px]" style={{ transform: "translateZ(10px)", pointerEvents: "none" }}>
+          <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,255,255,${tilt.hovering ? 0.42 : 0.18}), rgba(255,255,255,0) 55%)`, transition: "background 180ms ease" }} />
+        </div>
+
+        <div className="absolute left-1/2 top-1/2" style={{ width: 86, height: 132, transform: "translate(-50%, -50%) translateZ(38px)", animation: phoneFloat }}>
+          <div className="relative h-full w-full rounded-[20px] bg-[linear-gradient(180deg,#0f7f98_0%,#065f75_100%)] p-[5px] shadow-[0_14px_26px_rgba(0,0,0,0.28)] ring-1 ring-white/20">
+            <div className="relative h-full w-full rounded-[15px] bg-[linear-gradient(180deg,#f7fdff_0%,#dff1f6_100%)] overflow-hidden">
+              <div className="absolute left-1/2 top-2 h-1.5 w-10 -translate-x-1/2 rounded-full bg-[#c7dbe2]" />
+              <div className="mx-3 mt-7 space-y-2">
+                <div className="h-2 w-10 rounded-full bg-[#b9d7e1]" />
+                <div className="h-7 rounded-lg bg-white/90 shadow-sm ring-1 ring-[#d4e8ee] flex items-center px-2">
+                  <div className="h-2 w-14 rounded-full bg-[#93c9d9]" />
+                </div>
+                <div className="grid grid-cols-3 gap-1.5 pt-1">
+                  {[1,2,3,4,5,6].map((n) => <div key={n} className="h-4 rounded-md bg-[#e8f3f7] ring-1 ring-[#d7e9ef]" />)}
+                </div>
+              </div>
+              <div className="absolute bottom-3 left-3 right-3 h-7 rounded-lg bg-[#0a8a5b] text-white text-[9px] font-bold flex items-center justify-center tracking-wide shadow-sm">RECHARGE</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-[linear-gradient(180deg,#34d399_0%,#10a46a_100%)] text-white shadow-[0_10px_20px_rgba(16,164,106,0.45)] ring-2 ring-white/80" style={{ transform: "translateZ(72px)", animation: `${badgeFloat}${badgeFloat !== "none" && badgePulse !== "none" ? "," : ""}${badgePulse !== "none" ? ` ${badgePulse}` : ""}`.trim() || "none" }}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 12.5l4 4L18 8.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={!reducedMotion ? { strokeDasharray: 20, strokeDashoffset: 20, animation: "rhDraw .7s .2s ease forwards" } : undefined} />
+          </svg>
+        </div>
+
+        <div className="absolute bottom-4 left-4 grid h-10 w-10 place-items-center rounded-full bg-[linear-gradient(180deg,#ffd86a_0%,#f2b93b_100%)] text-[#8a5a00] shadow-[0_10px_18px_rgba(242,185,59,0.4)] ring-2 ring-[#fff2bf]" style={{ transform: "translateZ(58px) rotate(-12deg)", animation: coinFloat }}>
+          <span className="text-lg font-extrabold leading-none">?</span>
+        </div>
+
+        <div className="absolute left-3 top-6 h-2 w-2 rounded-full bg-white/70" style={{ transform: "translateZ(55px)", animation: idle ? "rhFloatB 5.5s 0.4s ease-in-out infinite" : "none" }} />
+        <div className="absolute right-7 bottom-10 h-1.5 w-1.5 rounded-full bg-[#9ee7c8]" style={{ transform: "translateZ(48px)", animation: idle ? "rhFloatA 6s 0.8s ease-in-out infinite" : "none" }} />
+      </div>
+      <style>{`@keyframes rhSway{0%,100%{transform:rotateX(0deg) rotateY(-6deg)}50%{transform:rotateX(2deg) rotateY(6deg)}}`}</style>
+    </div>
+  );
+}
+
 function HistoryContent() {
   const router = useRouter();
   const pathname = usePathname();
@@ -157,6 +263,7 @@ function HistoryContent() {
   }, [queryString, dateError, handleAuth, filters.limit]);
 
   const [pagination, setPagination] = useState({ page: 1, limit: 10, total: 0, totalPages: 1, hasNext: false, hasPrev: false });
+  const listAnimKey = `${filterKey}|${filters.page}`;
 
   const loadSummary = useCallback(async () => {
     if (dateError) { setSummary(null); setSummaryError(dateError); return; }
@@ -319,11 +426,15 @@ function HistoryContent() {
     finally { setExporting(""); }
   };
 
-  const rowStyle = (i) => reducedMotion ? undefined : ({ animation: `rhFadeUp .35s ease both`, animationDelay: `${Math.min(i, 8) * 35}ms` });
+  const rowStyle = (i) => {
+    if (reducedMotion) return undefined;
+    const n = Math.min(i, 9);
+    return { animation: "rhFadeUp 450ms cubic-bezier(.2,.8,.2,1) both", animationDelay: `${n * 60}ms` };
+  };
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb]">
-      <style>{`@keyframes rhFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}`}</style>
+    <main className="rh-page min-h-screen overflow-x-hidden bg-[#f4f7fb]">
+      <style>{`@keyframes rhFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes rhFloatA{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}@keyframes rhFloatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}@keyframes rhFloatC{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-6px,0) rotate(-6deg)}}@keyframes rhCheckPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0)}50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(16,185,129,.12)}}.rh-page .pg-btn,.rh-page button[aria-label^="Page"],.rh-page nav[aria-label="Pagination"] button,.rh-page nav[aria-label="Pagination"] a{transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}.rh-page nav[aria-label="Pagination"] button:active,.rh-page nav[aria-label="Pagination"] a:active{transform:scale(.97)}@media (prefers-reduced-motion: reduce){.rh-page,.rh-page *,.rh-page *::before,.rh-page *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}`}</style>
       <section className="bg-[linear-gradient(135deg,#026381_0%,#0a7a97_55%,#1389a3_100%)] px-4 pb-20 pt-5 text-white sm:px-6 sm:pb-24 sm:pt-6">
         <div className="mx-auto max-w-6xl">
           <Link href="/services" className="inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium text-white/85 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-white/40">
@@ -331,8 +442,8 @@ function HistoryContent() {
           </Link>
           <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">
             <div className="flex items-start gap-4">
-              <div className="hidden shrink-0 rounded-2xl bg-white/10 p-3 ring-1 ring-white/15 sm:block">
-                <Image src="/allservices/recharge.png" alt="Recharge illustration" width={88} height={88} className="h-[88px] w-[88px] object-contain" priority />
+              <div className="hidden shrink-0 sm:block">
+                <HeroIllustration reducedMotion={reducedMotion} />
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">SaveDost Payments</p>
@@ -345,7 +456,7 @@ function HistoryContent() {
                 <p className="text-sm font-semibold text-white">Summary</p>
                 <p className="text-[11px] text-white/75">Based on current filters</p>
               </div>
-              <RechargeHistorySummary summary={summary} loading={summaryLoading} />
+              <RechargeHistorySummary summary={summary} loading={summaryLoading} reducedMotion={reducedMotion} />
               {summaryError ? <p className="mt-2 text-xs text-red-100">{summaryError}</p> : null}
             </div>
           </div>
@@ -360,7 +471,7 @@ function HistoryContent() {
               <p className="mt-1 text-sm text-slate-500">Filter, review, repeat, or download receipts.</p>
             </div>
             <div className="relative" ref={exportRef}>
-              <button type="button" onClick={() => setExportOpen((v) => !v)} disabled={!!exporting} aria-haspopup="menu" aria-expanded={exportOpen} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#cfe5eb] bg-white px-4 text-sm font-semibold text-[#026381] transition hover:bg-[#f7fafb] disabled:opacity-60">
+              <button type="button" onClick={() => setExportOpen((v) => !v)} disabled={!!exporting} aria-haspopup="menu" aria-expanded={exportOpen} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#cfe5eb] bg-white px-4 text-sm font-semibold text-[#026381] transition duration-200 hover:bg-[#f7fafb] active:scale-[0.98] disabled:opacity-60">
                 {exporting ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} Export <ChevronDown size={15} />
               </button>
               {exportOpen ? (
@@ -413,9 +524,9 @@ function HistoryContent() {
                 {activeFilterLabels.length ? <button type="button" onClick={clearFilters} className="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-[#cfe5eb] px-5 text-sm font-semibold text-[#026381] transition hover:bg-[#f7fafb]">Clear filters</button> : null}
               </div>
             ) : (
-              <div className={loading ? "space-y-3 opacity-60 transition-opacity" : "space-y-3"}>
+              <div key={listAnimKey} className={loading ? "space-y-3 opacity-60 transition-opacity" : "space-y-3"}>
                 {items.map((tx, i) => (
-                  <RechargeHistoryRow key={txKey(tx)} tx={tx} style={rowStyle(i)} isSaved={!!isSaved(tx)} savingFavorite={favSaving === txKey(tx)} onToggleFavorite={toggleFavorite} onDetails={openDetail} onReceipt={downloadReceipt} onShare={shareReceipt} onComplaint={(t) => { setComplaintError(""); setComplaintForm({ category: "recharge_not_received", description: "" }); setComplaintTarget(t); }} onCancel={(t) => setCancelTarget(t)} repeatHref={repeatHref} />
+                  <RechargeHistoryRow key={txKey(tx)} tx={tx} style={rowStyle(i)} animateStatus={!reducedMotion && i < 10} isSaved={!!isSaved(tx)} savingFavorite={favSaving === txKey(tx)} onToggleFavorite={toggleFavorite} onDetails={openDetail} onReceipt={downloadReceipt} onShare={shareReceipt} onComplaint={(t) => { setComplaintError(""); setComplaintForm({ category: "recharge_not_received", description: "" }); setComplaintTarget(t); }} onCancel={(t) => setCancelTarget(t)} repeatHref={repeatHref} />
                 ))}
               </div>
             )}
@@ -482,5 +593,5 @@ function HistoryContent() {
 }
 
 export default function RechargeHistoryPage() {
-  return <Suspense fallback={<main className="min-h-screen bg-[#f4f7fb]"><div className="mx-auto max-w-6xl px-4 py-10"><div className="h-24 animate-pulse rounded-xl bg-[#eef7fa]" /></div></main>}><HistoryContent /></Suspense>;
+  return <Suspense fallback={<main className="rh-page min-h-screen overflow-x-hidden bg-[#f4f7fb]"><div className="mx-auto max-w-6xl px-4 py-10"><div className="h-24 animate-pulse rounded-xl bg-[#eef7fa]" /></div></main>}><HistoryContent /></Suspense>;
 }

@@ -12,7 +12,7 @@ function MenuItem({ onClick, href, icon: Icon, label, danger = false, disabled =
   return <button type="button" onClick={onClick} disabled={disabled} className={cls}><Icon size={15} />{label}</button>;
 }
 
-export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onToggleFavorite, onDetails, onReceipt, onShare, onComplaint, onCancel, repeatHref, style }) {
+export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onToggleFavorite, onDetails, onReceipt, onShare, onComplaint, onCancel, repeatHref, style, animateStatus = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -40,7 +40,7 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
   const doCopy = async () => { const ok = await copyText(ref); if (ok) { setCopied(true); setTimeout(() => setCopied(false), 1400); } };
 
   return (
-    <article style={style} className="group rounded-2xl border border-[#dceef2] bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-[1px] hover:shadow-[0_10px_28px_rgba(12,61,76,0.08)]">
+    <article style={style} className="group rounded-2xl border border-[#dceef2] bg-white p-4 shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-[3px] hover:border-[#026381]/35 hover:shadow-[0_14px_32px_rgba(2,99,129,0.12)]">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex min-w-0 gap-3">
           <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-sm" style={{ backgroundColor: opColor }} aria-hidden="true">
@@ -76,14 +76,14 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
         <div className="flex items-start justify-between gap-3 border-t border-[#eef5f7] pt-3 lg:border-0 lg:pt-0 lg:text-right">
           <div className="lg:text-right">
             <p className="text-lg font-extrabold text-[#0C3D4C]">{formatINR(tx.amount)}</p>
-            <div className="mt-1.5"><RechargeStatusBadge status={tx.status} createdAt={tx.createdAt} /></div>
+            <div className="mt-1.5"><RechargeStatusBadge status={tx.status} createdAt={tx.createdAt} animate={animateStatus} /></div>
           </div>
 
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => onReceipt(tx)} className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition hover:bg-[#f7fafb] md:inline-flex"><Download size={14} />Receipt</button>
-            <button type="button" onClick={() => onDetails(tx)} className="inline-flex h-9 items-center rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition hover:bg-[#f7fafb]">Details</button>
+            <button type="button" onClick={() => onReceipt(tx)} className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition duration-200 hover:bg-[#026381] hover:text-white hover:border-[#026381] active:scale-[0.98] md:inline-flex"><Download size={14} />Receipt</button>
+            <button type="button" onClick={() => onDetails(tx)} className="inline-flex h-9 items-center rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition duration-200 hover:bg-[#eef7fa] hover:border-[#8ec7d8] active:scale-[0.98]">Details</button>
             <div className="relative" ref={menuRef}>
-              <button type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className="inline-grid h-9 w-9 place-items-center rounded-lg border border-[#cfe5eb] text-slate-500 transition hover:bg-[#f7fafb] hover:text-[#026381]">
+              <button type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className="inline-grid h-9 w-9 place-items-center rounded-lg border border-[#cfe5eb] text-slate-500 transition duration-200 hover:bg-[#f7fafb] hover:text-[#026381] hover:border-[#8ec7d8] active:scale-[0.98]">
                 <MoreVertical size={16} />
               </button>
               {menuOpen ? (

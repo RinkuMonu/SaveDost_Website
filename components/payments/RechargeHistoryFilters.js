@@ -83,10 +83,17 @@ export default function RechargeHistoryFilters({ filters, setFilters, onClear, o
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <span className="mb-1.5 block text-xs font-semibold text-slate-500">Date range</span>
-          <div className="flex flex-wrap gap-2">
-            {CHIPS.map((c) => (
-              <button key={c.key} type="button" onClick={() => onChip(c.key)} className={`rounded-full px-4 py-2 text-xs font-semibold transition ${chipActive(c.key) ? "bg-[#026381] text-white shadow-sm" : "bg-[#eef7fa] text-[#026381] hover:bg-[#dff0f5]"}`}>{c.label}</button>
-            ))}
+          <div className="relative inline-flex flex-wrap gap-2" role="radiogroup" aria-label="Date range">
+            {CHIPS.map((c) => {
+              const active = chipActive(c.key);
+              return (
+                <button key={c.key} type="button" role="radio" aria-checked={active} onClick={() => onChip(c.key)} className={`relative overflow-hidden rounded-full px-4 py-2 text-xs font-semibold transition duration-200 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00a8e8]/40 ${active ? "text-white shadow-sm" : "text-[#026381] hover:bg-[#dff0f5]"}`}>
+                  <span className={`absolute inset-0 rounded-full bg-[#026381] transition-[opacity,transform] duration-300 ease-out ${active ? "opacity-100 scale-100" : "opacity-0 scale-90"}`} aria-hidden="true" />
+                  <span className={`absolute inset-0 rounded-full ${active ? "" : "bg-[#eef7fa]"}`} aria-hidden="true" />
+                  <span className="relative z-[1]">{c.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:w-[360px]">
@@ -99,8 +106,8 @@ export default function RechargeHistoryFilters({ filters, setFilters, onClear, o
             </div>
           </label>
           <div className="flex items-end gap-2">
-            <button type="button" onClick={onSearch} className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-[#026381] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#03536d] active:translate-y-px">Search</button>
-            <button type="button" onClick={onClear} className="inline-flex h-11 items-center justify-center rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381] transition hover:bg-[#f7fafb]">Clear</button>
+            <button type="button" onClick={onSearch} className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-[#026381] px-4 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#03536d] active:scale-[0.98] active:translate-y-px">Search</button>
+            <button type="button" onClick={onClear} className="inline-flex h-11 items-center justify-center rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381] transition duration-200 hover:bg-[#f7fafb] active:scale-[0.98]">Clear</button>
           </div>
         </div>
       </div>
@@ -124,7 +131,7 @@ export default function RechargeHistoryFilters({ filters, setFilters, onClear, o
           <p className="text-sm font-bold text-[#0C3D4C]">Filters</p>
           <p className="text-xs text-slate-500">{activeChips.length ? `${activeChips.length} active` : "Search and narrow results"}</p>
         </div>
-        <button type="button" onClick={() => setMobileOpen(true)} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381]"><SlidersHorizontal size={16} /> Filters</button>
+        <button type="button" onClick={() => setMobileOpen(true)} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381] transition duration-200 hover:bg-[#f7fafb] active:scale-[0.98]"><SlidersHorizontal size={16} /> Filters</button>
       </div>
 
       <div className="hidden sm:block">{controls}</div>
@@ -141,7 +148,7 @@ export default function RechargeHistoryFilters({ filters, setFilters, onClear, o
               <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600"><X size={18} /></button>
             </div>
             {controls}
-            <button type="button" onClick={() => setMobileOpen(false)} className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#026381] text-sm font-semibold text-white">Show results</button>
+            <button type="button" onClick={() => setMobileOpen(false)} className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#026381] text-sm font-semibold text-white transition duration-200 hover:bg-[#03536d] active:scale-[0.98]">Show results</button>
           </div>
         </div>
       ) : null}
