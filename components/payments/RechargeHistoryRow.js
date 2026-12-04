@@ -81,7 +81,7 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
 
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => onReceipt(tx)} className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition duration-200 hover:bg-[#026381] hover:text-white hover:border-[#026381] active:scale-[0.98] md:inline-flex"><Download size={14} />Receipt</button>
-            <button type="button" onClick={() => onDetails(tx)} className="inline-flex h-9 items-center rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition duration-200 hover:bg-[#eef7fa] hover:border-[#8ec7d8] active:scale-[0.98]">Details</button>
+            <button type="button" onClick={(e) => onDetails(tx, e.currentTarget)} className="inline-flex h-9 items-center rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition duration-200 hover:bg-[#eef7fa] hover:border-[#8ec7d8] active:scale-[0.98]">Details</button>
             <div className="relative" ref={menuRef}>
               <button type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className="inline-grid h-9 w-9 place-items-center rounded-lg border border-[#cfe5eb] text-slate-500 transition duration-200 hover:bg-[#f7fafb] hover:text-[#026381] hover:border-[#8ec7d8] active:scale-[0.98]">
                 <MoreVertical size={16} />
@@ -94,7 +94,7 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
                   <MenuItem icon={Download} label="Download Receipt" onClick={() => { onReceipt(tx); setMenuOpen(false); }} />
                   <MenuItem icon={AlertCircle} label="Raise Complaint" onClick={() => { onComplaint(tx); setMenuOpen(false); }} />
                   {canCancel ? <MenuItem icon={Ban} label="Cancel Recharge" danger onClick={() => { onCancel(tx); setMenuOpen(false); }} /> : null}
-                  <button type="button" onClick={() => { onDetails(tx); setMenuOpen(false); }} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm text-[#0C3D4C] transition hover:bg-[#f5fafb] md:hidden"><FileText size={15} />View Details</button>
+                  <button type="button" onClick={(e) => { onDetails(tx, e.currentTarget); setMenuOpen(false); }} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm text-[#0C3D4C] transition hover:bg-[#f5fafb] md:hidden"><FileText size={15} />View Details</button>
                 </div>
               ) : null}
             </div>

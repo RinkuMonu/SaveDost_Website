@@ -192,6 +192,7 @@ function HistoryContent() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
   const [receiptLoading, setReceiptLoading] = useState("");
+  const detailTriggerRef = useRef(null);
   const [favorites, setFavorites] = useState([]);
   const [favSaving, setFavSaving] = useState("");
   const [complaintTarget, setComplaintTarget] = useState(null);
@@ -319,11 +320,17 @@ function HistoryContent() {
   const showingFrom = pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1;
   const showingTo = pagination.total === 0 ? 0 : Math.min(showingFrom + items.length - 1, pagination.total);
 
-  const openDetail = async (tx) => {
+  const openDetail = async (tx, triggerEl) => {
+    detailTriggerRef.current = triggerEl || (typeof document !== "undefined" ? document.activeElement : null);
     setSelected(tx); setDetail(null); setDetailError(""); setDetailLoading(true);
     try { const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(tx.referenceId)}`); setDetail(data?.data || data); }
     catch (e) { if (!(await handleAuth(e))) setDetailError(toErrorMessage(e?.data?.message || e?.message, "Unable to load details.")); }
     finally { setDetailLoading(false); }
+  };
+  const closeDetail = () => {
+    setSelected(null);
+    const el = detailTriggerRef.current;
+    if (el && typeof el.focus === "function") requestAnimationFrame(() => el.focus());
   };
 
   const downloadReceipt = async (tx) => {
@@ -538,7 +545,7 @@ function HistoryContent() {
         </div>
       </section>
 
-      {selected ? <RechargeHistoryDrawer tx={selected} detail={detail} loading={detailLoading} error={detailError} receiptLoading={receiptLoading === selected.referenceId} receiptError="" onClose={() => setSelected(null)} onReceipt={(ref) => downloadReceipt({ referenceId: ref })} repeatHref={repeatHref} /> : null}
+      {selected ? <RechargeHistoryDrawer tx={selected} detail={detail} loading={detailLoading} error={detailError} receiptLoading={receiptLoading === selected.referenceId} onClose={closeDetail} onReceipt={(t) => downloadReceipt({ referenceId: t?.referenceId || t })} onShare={shareReceipt} repeatHref={repeatHref} reducedMotion={reducedMotion} /> : null}
 
       {complaintTarget ? (
         <div className="fixed inset-0 z-[1200] flex items-center justify-center bg-[#132238]/55 p-4" onMouseDown={(e) => e.target === e.currentTarget && setComplaintTarget(null)}>
