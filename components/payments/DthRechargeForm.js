@@ -9,9 +9,10 @@ import { CheckCircle2, CircleUserRound, Clock3, Loader2, LockKeyhole, X, XCircle
 import { clearClientSession, getClientSession } from "../auth/sessionClient";
 import RechargeTypeTabs from "./RechargeTypeTabs";
 import RecentRecharges from "./RecentRecharges";
+import RechargeStatusScreen from "./RechargeStatusScreen";
 import FavoriteNumbers from "./FavoriteNumbers";
 import RechargeOffers from "./RechargeOffers";
-import { POLL_INTERVAL_MS, POLL_MAX_MS, apiFetch, formatDate, formatINR, genIdempotencyKey, getVerifyRef, normalizeList, setVerifyRef, sortOperatorsByGuide, statusTone, toErrorMessage } from "./rechargeShared";
+import { POLL_MAX_MS, apiFetch, formatDate, formatINR, genIdempotencyKey, getVerifyRef, normalizeList, setVerifyRef, sortOperatorsByGuide, statusTone, toErrorMessage } from "./rechargeShared";
 
 export default function DthRechargeForm({ slug = "dth" }) {
   const router = useRouter();
@@ -30,6 +31,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
   const [validating, setValidating] = useState(false);
   const [result, setResult] = useState(null);
   const [pollTimedOut, setPollTimedOut] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [recent, setRecent] = useState([]);
   const [recentLoading, setRecentLoading] = useState(false);
   const [recentError, setRecentError] = useState("");
@@ -175,7 +177,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
       } catch (e) { if (await handleAuthError(e)) stopPolling(); }
     };
     await tick();
-    pollRef.current = setInterval(tick, POLL_INTERVAL_MS);
+    pollRef.current = setInterval(tick, 3000);
   }, [handleAuthError, loadRecent]);
 
   const pollGateway = useCallback(async (referenceId) => {
@@ -193,7 +195,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
         if (paymentStatus && paymentStatus !== "pending" && paymentStatus !== "initiated" && paymentStatus !== "paid") { stopPolling(); setVerifying(false); setResult((prev)=>({ ...(prev||{}), status:"failed", failureReason: pay.failureReason || prev?.failureReason || "Payment failed." })); setVerifyRef(slug, ""); loadRecent(); return; }
       } catch (e) { if (await handleAuthError(e)) { stopPolling(); setVerifying(false); } }
     };
-    await tick(); pollRef.current = setInterval(tick, POLL_INTERVAL_MS);
+    await tick(); pollRef.current = setInterval(tick, 3000);
   }, [handleAuthError, loadRecent, loadWalletBalance, slug]);
   useEffect(() => { const ref = getVerifyRef(slug); if (!ref) return; setStep("result"); setResult((r)=>r?.referenceId?r:{ referenceId: ref, status: "pending" }); pollGateway(ref); }, [pollGateway, slug]);
 
@@ -242,6 +244,28 @@ export default function DthRechargeForm({ slug = "dth" }) {
   };
 
   const startFreshForm = () => { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setSubscriberId(""); setAmount(""); setOperator(""); setSelectedOffer(null); setPaymentMethod("wallet"); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); loadWalletBalance(); document.getElementById("recharge-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const checkStatusNow = async () => {
+    const ref = result?.referenceId; if (!ref) return;
+    setChecking(true);
+    try {
+      const isGateway = ["upi","card","netbanking"].includes(String(result?.paymentMethod || "wallet").toLowerCase());
+      if (isGateway) {
+        const [ps, st] = await Promise.all([apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/payment-status`).catch(() => null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`).catch(() => null)]);
+        const pay = ps?.data || ps || {}; const tx = st?.data || st || {};
+        const rechargeStatus = String(tx.status || pay.rechargeStatus || "").toLowerCase();
+        const paymentStatus = String(pay.paymentStatus || tx.paymentStatus || "").toLowerCase();
+        if (["failed","expired","cancelled"].includes(paymentStatus)) { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, status: rechargeStatus || "failed", paymentStatus })); loadRecent(); loadWalletBalance(); }
+        else if (rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, status: tx.status || rechargeStatus })); loadRecent(); loadWalletBalance(); }
+        else setResult((p)=>({ ...(p||{}), ...tx }));
+      } else {
+        const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`);
+        const tx = data?.data || data; const st = String(tx?.status || "").toLowerCase();
+        if (st && st !== "pending" && st !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, status: tx.status })); loadRecent(); loadWalletBalance(); }
+        else setResult((p)=>({ ...(p||{}), ...tx }));
+      }
+    } catch (e) { await handleAuthError(e); }
+    finally { setChecking(false); }
+  };
   const resetAll = startFreshForm;
 
   const rawStatus = String(result?.status || "").toLowerCase();
@@ -360,55 +384,19 @@ export default function DthRechargeForm({ slug = "dth" }) {
         )}
 
         {step === "result" && result && (
-          <div className="mt-5 space-y-4">
-            <div className={`rounded-2xl border p-5 text-center ${isSuccess ? "border-emerald-200 bg-emerald-50" : isPending ? "border-amber-200 bg-amber-50" : "border-red-200 bg-red-50"}`}>
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm">
-                {isSuccess ? <CheckCircle2 className="text-emerald-600" size={30} /> : isPending ? <Clock3 className="text-amber-600" size={30} /> : <XCircle className="text-red-600" size={30} />}
-              </div>
-              <h2 className={`text-lg font-extrabold ${isSuccess ? "text-emerald-800" : isPending ? "text-amber-800" : "text-red-800"}`}>
-                {isSuccess ? "Recharge successful" : isRefunded ? "Recharge refunded" : isPending ? (verifying ? "Verifying payment..." : "Recharge pending") : "Recharge failed"}
-              </h2>
-              <p className={`mt-1 text-sm ${isSuccess ? "text-emerald-700" : isPending ? "text-amber-700" : "text-red-700"}`}>
-                {isSuccess ? "Your DTH recharge has been completed." : isPending ? (verifying ? "We are verifying your payment and recharge status." : pollTimedOut ? "Status will update soon. Please check recent recharges." : "Your recharge is being processed. We are checking the status automatically.") : (toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed."))}
-              </p>
-              {isSuccess && selectedOffer ? <p className="mt-2 text-sm font-medium text-emerald-700">{"Cashback \u20B9"}{Number(selectedOffer.cashbackAmount || 0)} will be credited to your wallet after a successful recharge.</p> : null}
-              {(() => { const rs = String(result?.refund?.status || (String(result?.status).toLowerCase()==="refunded" ? "completed" : "")).toLowerCase(); const showRefund = rs === "completed" || rs === "initiated" || rs === "pending" || String(result?.status).toLowerCase()==="refunded"; return showRefund ? (
-                <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-left text-sm text-blue-800">
-                  <p className="font-semibold">Refund to wallet</p>
-                  <p>Status: {rs === "pending" ? "initiated" : (rs || "completed")}</p>
-                  <p>Amount: {formatINR(result?.refund?.amount || result?.amount)}</p>
-                  {result?.refund?.refundedAt ? <p>Date: {formatDate(result.refund.refundedAt)}</p> : null}
-                </div>
-              ) : isFailed ? <p className="mt-2 text-sm text-red-700">If payment was deducted, refund will be processed as per server status.</p> : null; })()}
-              {result?.referenceId ? <p className="mt-3 text-xs text-slate-500">Reference ID: <span className="font-semibold text-slate-700">{result.referenceId}</span></p> : null}
-            </div>
-
-            <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fafb] p-4 text-sm">
-              {(() => { const n = String(result?.subscriberId || result?.accountNumber || result?.number || subscriberId || "").replace(/\D/g,""); const masked = n ? (n.length<=4?n:"*".repeat(Math.max(0,n.length-4))+n.slice(-4)) : ""; return masked ? <div className="flex items-center justify-between"><span className="text-slate-500">Subscriber ID</span><span className="font-semibold text-[#0C3D4C]">{masked}</span></div> : null; })()}
-              { (result?.amount || amount) ? <div className="mt-2 flex items-center justify-between"><span className="text-slate-500">Amount</span><span className="font-semibold text-[#0C3D4C]">{formatINR(result?.amount || amount)}</span></div> : null }
-              { (result?.operator || selectedOperator?.label || operator) ? <div className="mt-2 flex items-center justify-between"><span className="text-slate-500">Operator</span><span className="font-semibold text-[#0C3D4C]">{result?.operator || selectedOperator?.label || operator}</span></div> : null }
-            </div>
-
-            <div className="space-y-3">
-              {isFailed ? (
-                <div className="grid grid-cols-2 gap-3">
-                  <button type="button" onClick={() => { idempotencyRef.current = genIdempotencyKey(); setStep("review"); setFormError(""); setVerifyRef(slug, ""); }} className="h-12 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Try again</button>
-                  <button type="button" onClick={startFreshForm} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Recharge another number</button>
-                </div>
-              ) : isPending ? (
-                <div className="grid grid-cols-2 gap-3">
-                  <button type="button" onClick={() => pollGateway(result?.referenceId)} className="h-12 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Check status</button>
-                  <button type="button" onClick={startFreshForm} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Recharge another number</button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 gap-3">
-                  <Link href="/" className="flex h-12 items-center justify-center rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Back to home</Link>
-                  <button type="button" onClick={resetAll} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">New Recharge</button>
-                </div>
-              )}
-              {(isFailed || isPending) ? <Link href="/" className="flex h-11 items-center justify-center rounded-xl border border-[#e6f0f3] px-4 text-sm font-semibold text-slate-500 transition hover:bg-[#f7fafb]">Back to home</Link> : null}
-            </div>
-          </div>
+          <RechargeStatusScreen
+            result={result}
+            type="dth"
+            formNumber={subscriberId}
+            formAmount={amount}
+            verifying={verifying}
+            pollTimedOut={pollTimedOut}
+            checking={checking}
+            onCheckStatus={checkStatusNow}
+            onTryAgain={tryAgain}
+            onNewRecharge={startFreshForm}
+            canRetry={true}
+          />
         )}
 
         <RecentRecharges type="dth" items={recent} loading={recentLoading} error={recentError} onRetry={loadRecent} onRepeat={refillFromRecent} />
