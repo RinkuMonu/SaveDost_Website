@@ -2,7 +2,6 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ChevronDown, Download, FileSpreadsheet, Loader2 } from "lucide-react";
 import RechargeHistoryFilters from "../../../../components/payments/RechargeHistoryFilters";
@@ -64,10 +63,7 @@ function useReducedMotion() {
 
 function HeroIllustration({ reducedMotion }) {
   const wrapRef = useRef(null);
-  const frameRef = useRef(0);
-  const target = useRef({ rx: 0, ry: 0 });
-  const current = useRef({ rx: 0, ry: 0 });
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, glareX: 50, glareY: 35, hovering: false });
+  const [par, setPar] = useState({ x: 0, y: 0, hover: false });
   const [coarse, setCoarse] = useState(false);
 
   useEffect(() => {
@@ -78,97 +74,104 @@ function HeroIllustration({ reducedMotion }) {
     return () => mq.removeEventListener?.("change", on);
   }, []);
 
-  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
-
-  useEffect(() => {
-    if (reducedMotion) { setTilt({ rx: 0, ry: 0, glareX: 50, glareY: 35, hovering: false }); return; }
-  }, [reducedMotion]);
-
-  const animateTo = useCallback(() => {
-    frameRef.current = 0;
-    const step = () => {
-      current.current.rx += (target.current.rx - current.current.rx) * 0.12;
-      current.current.ry += (target.current.ry - current.current.ry) * 0.12;
-      setTilt((p) => ({ ...p, rx: current.current.rx, ry: current.current.ry }));
-      const dx = Math.abs(target.current.rx - current.current.rx);
-      const dy = Math.abs(target.current.ry - current.current.ry);
-      if (dx > 0.08 || dy > 0.08) frameRef.current = requestAnimationFrame(step);
-      else frameRef.current = 0;
-    };
-    if (!frameRef.current) frameRef.current = requestAnimationFrame(step);
-  }, []);
-
   const onMove = (e) => {
     if (reducedMotion || coarse) return;
     const el = wrapRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    const ry = (px - 0.5) * 20;
-    const rx = (0.5 - py) * 20;
-    target.current = { rx, ry };
-    setTilt((p) => ({ ...p, hovering: true, glareX: px * 100, glareY: py * 100 }));
-    animateTo();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    setPar({ x: px, y: py, hover: true });
   };
-  const onLeave = () => {
-    target.current = { rx: 0, ry: 0 };
-    setTilt((p) => ({ ...p, hovering: false, glareX: 50, glareY: 35 }));
-    animateTo();
-  };
+  const onLeave = () => setPar({ x: 0, y: 0, hover: false });
 
-  const auto = !reducedMotion && coarse;
-  const idle = !reducedMotion && !tilt.hovering;
-  const phoneFloat = idle ? (auto ? "rhFloatA 8s ease-in-out infinite" : "rhFloatA 7s ease-in-out infinite") : "none";
-  const coinFloat = idle ? "rhFloatB 6.5s ease-in-out infinite" : "none";
-  const badgeFloat = idle ? "rhFloatC 7.5s ease-in-out infinite" : "none";
-  const badgePulse = !reducedMotion ? "rhCheckPulse 3.8s ease-in-out infinite" : "none";
+  const still = reducedMotion;
+  const t = (depth) => `translate3d(${par.x * depth}px, ${par.y * depth}px, 0)`;
+  const tr = still ? "none" : "transform 180ms ease-out";
+  const cardAnim = (name) => (still ? "none" : `${name} 6s cubic-bezier(.4,0,.2,1) infinite`);
+  const dotAnim = (delay) => (still ? "none" : `rhDot 4.8s ${delay}s ease-in-out infinite`);
 
   return (
-    <div ref={wrapRef} onMouseMove={onMove} onMouseLeave={onLeave} className="relative h-[160px] w-[160px] select-none" style={{ perspective: "900px" }}>
-      <div className={auto ? "rh-auto-sway h-full w-full" : "h-full w-full"} style={{ transformStyle: "preserve-3d", transition: reducedMotion ? "none" : "transform 120ms linear", transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`, animation: auto ? "rhSway 8s ease-in-out infinite" : "none" }}>
-        <div className="absolute inset-0 rounded-[28px] bg-white/10 ring-1 ring-white/15 shadow-[0_18px_40px_rgba(0,0,0,0.18)]" style={{ transform: "translateZ(0px)" }} />
-        <div className="absolute inset-0 overflow-hidden rounded-[28px]" style={{ transform: "translateZ(10px)", pointerEvents: "none" }}>
-          <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,255,255,${tilt.hovering ? 0.42 : 0.18}), rgba(255,255,255,0) 55%)`, transition: "background 180ms ease" }} />
-        </div>
+    <div ref={wrapRef} onMouseMove={onMove} onMouseLeave={onLeave} className="relative mx-auto w-[140px] sm:w-[200px] lg:w-[240px] select-none" aria-hidden="true">
+      <div className="absolute left-[10%] right-[10%] bottom-[6%] h-[18%] rounded-full bg-[#6ee7c8]/25 blur-xl" style={{ transform: t(2), transition: tr }} />
+      <svg viewBox="0 0 240 200" className="relative block h-auto w-full overflow-visible">
+        <defs>
+          <linearGradient id="rhCardG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.98" />
+            <stop offset="100%" stopColor="#eaf7fb" stopOpacity="0.96" />
+          </linearGradient>
+          <filter id="rhSoft" x="-10%" y="-10%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#063b4a" floodOpacity="0.18" />
+          </filter>
+        </defs>
 
-        <div className="absolute left-1/2 top-1/2" style={{ width: 86, height: 132, transform: "translate(-50%, -50%) translateZ(38px)", animation: phoneFloat }}>
-          <div className="relative h-full w-full rounded-[20px] bg-[linear-gradient(180deg,#0f7f98_0%,#065f75_100%)] p-[5px] shadow-[0_14px_26px_rgba(0,0,0,0.28)] ring-1 ring-white/20">
-            <div className="relative h-full w-full rounded-[15px] bg-[linear-gradient(180deg,#f7fdff_0%,#dff1f6_100%)] overflow-hidden">
-              <div className="absolute left-1/2 top-2 h-1.5 w-10 -translate-x-1/2 rounded-full bg-[#c7dbe2]" />
-              <div className="mx-3 mt-7 space-y-2">
-                <div className="h-2 w-10 rounded-full bg-[#b9d7e1]" />
-                <div className="h-7 rounded-lg bg-white/90 shadow-sm ring-1 ring-[#d4e8ee] flex items-center px-2">
-                  <div className="h-2 w-14 rounded-full bg-[#93c9d9]" />
-                </div>
-                <div className="grid grid-cols-3 gap-1.5 pt-1">
-                  {[1,2,3,4,5,6].map((n) => <div key={n} className="h-4 rounded-md bg-[#e8f3f7] ring-1 ring-[#d7e9ef]" />)}
-                </div>
-              </div>
-              <div className="absolute bottom-3 left-3 right-3 h-7 rounded-lg bg-[#0a8a5b] text-white text-[9px] font-bold flex items-center justify-center tracking-wide shadow-sm">RECHARGE</div>
-            </div>
-          </div>
-        </div>
+        <g style={{ transform: t(4), transition: tr }}>
+          <g style={{ transformOrigin: "120px 118px", animation: cardAnim("rhCardC") }}>
+            <g transform="translate(58 78)" filter="url(#rhSoft)" opacity="0.72">
+              <rect width="124" height="58" rx="12" fill="url(#rhCardG)" stroke="#cfe7ee" strokeWidth="1" />
+              <circle cx="18" cy="20" r="8" fill="#d8eef4" />
+              <rect x="34" y="14" width="52" height="5" rx="2.5" fill="#c9dfe7" />
+              <rect x="34" y="24" width="34" height="4" rx="2" fill="#d7e8ee" />
+              <rect x="86" y="38" width="26" height="6" rx="3" fill="#bcdbe6" />
+            </g>
+          </g>
+          <g style={{ transformOrigin: "120px 100px", animation: cardAnim("rhCardB") }}>
+            <g transform="translate(44 58)" filter="url(#rhSoft)" opacity="0.88">
+              <rect width="132" height="62" rx="13" fill="url(#rhCardG)" stroke="#c6e2ea" strokeWidth="1" />
+              <circle cx="20" cy="21" r="9" fill="#d2ebf1" />
+              <rect x="38" y="14" width="58" height="5" rx="2.5" fill="#bfd8e2" />
+              <rect x="38" y="25" width="38" height="4" rx="2" fill="#d2e5ec" />
+              <rect x="92" y="40" width="28" height="7" rx="3.5" fill="#a9ceda" />
+            </g>
+          </g>
+          <g style={{ transformOrigin: "120px 82px", animation: cardAnim("rhCardA") }}>
+            <g transform="translate(30 36)" filter="url(#rhSoft)">
+              <rect width="140" height="66" rx="14" fill="url(#rhCardG)" stroke="#bfe0e9" strokeWidth="1" />
+              <circle cx="22" cy="22" r="10" fill="#dff4ee" />
+              <path d="M18 22.5l3 3 6-7" stroke="#1aa36f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <rect x="40" y="15" width="62" height="6" rx="3" fill="#b7d6e1" />
+              <rect x="40" y="27" width="42" height="4" rx="2" fill="#ccdee6" />
+              <rect x="98" y="42" width="30" height="8" rx="4" fill="#8fc6b4" />
+              <g transform="translate(126 8)">
+                <circle cx="12" cy="12" r="12" fill="#1fb07a" />
+                <circle cx="12" cy="12" r="12" fill="none" stroke="#d7f7ea" strokeWidth="1" />
+                <path d="M7.5 12.5l3 3 6.5-7" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" style={still ? undefined : { strokeDasharray: 18, strokeDashoffset: 18, animation: "rhDraw 6s ease infinite" }} />
+              </g>
+            </g>
+          </g>
+        </g>
 
-        <div className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-[linear-gradient(180deg,#34d399_0%,#10a46a_100%)] text-white shadow-[0_10px_20px_rgba(16,164,106,0.45)] ring-2 ring-white/80" style={{ transform: "translateZ(72px)", animation: `${badgeFloat}${badgeFloat !== "none" && badgePulse !== "none" ? "," : ""}${badgePulse !== "none" ? ` ${badgePulse}` : ""}`.trim() || "none" }}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 12.5l4 4L18 8.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={!reducedMotion ? { strokeDasharray: 20, strokeDashoffset: 20, animation: "rhDraw .7s .2s ease forwards" } : undefined} />
-          </svg>
-        </div>
+        <g style={{ transform: t(10), transition: tr }}>
+          <g style={{ transformOrigin: "188px 132px", animation: still ? "none" : "rhCoinFloat 5.2s ease-in-out infinite" }}>
+            <g style={{ transformOrigin: "188px 132px", animation: still ? "none" : "rhCoinSpin 6s linear infinite" }}>
+              <ellipse cx="188" cy="136" rx="18" ry="5" fill="#083f50" opacity="0.18" />
+              <circle cx="188" cy="128" r="18" fill="url(#rhCoinG)" />
+              <circle cx="188" cy="128" r="18" fill="none" stroke="#ffe8a3" strokeWidth="1.2" />
+              <circle cx="188" cy="128" r="14" fill="none" stroke="#d79a1e" strokeWidth="1" opacity="0.55" />
+              <text x="188" y="134" textAnchor="middle" fontSize="20" fontWeight="800" fill="#8a5a00" fontFamily="Arial, sans-serif">{"\u20B9"}</text>
+            </g>
+          </g>
+        </g>
 
-        <div className="absolute bottom-4 left-4 grid h-10 w-10 place-items-center rounded-full bg-[linear-gradient(180deg,#ffd86a_0%,#f2b93b_100%)] text-[#8a5a00] shadow-[0_10px_18px_rgba(242,185,59,0.4)] ring-2 ring-[#fff2bf]" style={{ transform: "translateZ(58px) rotate(-12deg)", animation: coinFloat }}>
-          <span className="text-lg font-extrabold leading-none">?</span>
-        </div>
+        <defs>
+          <radialGradient id="rhCoinG" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stopColor="#fff0a8" />
+            <stop offset="100%" stopColor="#f0b63d" />
+          </radialGradient>
+        </defs>
 
-        <div className="absolute left-3 top-6 h-2 w-2 rounded-full bg-white/70" style={{ transform: "translateZ(55px)", animation: idle ? "rhFloatB 5.5s 0.4s ease-in-out infinite" : "none" }} />
-        <div className="absolute right-7 bottom-10 h-1.5 w-1.5 rounded-full bg-[#9ee7c8]" style={{ transform: "translateZ(48px)", animation: idle ? "rhFloatA 6s 0.8s ease-in-out infinite" : "none" }} />
-      </div>
-      <style>{`@keyframes rhSway{0%,100%{transform:rotateX(0deg) rotateY(-6deg)}50%{transform:rotateX(2deg) rotateY(6deg)}}`}</style>
+        <g style={{ transform: t(14), transition: tr }}>
+          <circle cx="34" cy="52" r="2.5" fill="#d7fff1" opacity="0.9" style={{ animation: dotAnim(0) }} />
+          <circle cx="210" cy="44" r="2" fill="#bff3df" opacity="0.85" style={{ animation: dotAnim(1.2) }} />
+          <circle cx="26" cy="146" r="1.8" fill="#d2f6ea" opacity="0.8" style={{ animation: dotAnim(2.1) }} />
+          <circle cx="218" cy="86" r="1.6" fill="#e8fff8" opacity="0.75" style={{ animation: dotAnim(0.7) }} />
+          <circle cx="120" cy="18" r="1.5" fill="#c9efe2" opacity="0.7" style={{ animation: dotAnim(1.8) }} />
+        </g>
+      </svg>
+      <style>{`@keyframes rhCardA{0%,8%{transform:translate(0,0) scale(1);opacity:1}22%{transform:translate(10px,-42px) scale(.98);opacity:0}23%{transform:translate(28px,42px) scale(.94);opacity:0}35%,100%{transform:translate(28px,42px) scale(.94);opacity:.72}}@keyframes rhCardB{0%,22%{transform:translate(0,0) scale(1);opacity:.88}35%,55%{transform:translate(-14px,-20px) scale(1.02);opacity:1}70%,100%{transform:translate(-14px,-20px) scale(1.02);opacity:1}}@keyframes rhCardC{0%,22%{transform:translate(0,0) scale(1);opacity:.72}35%,55%{transform:translate(-14px,-20px) scale(1.03);opacity:.88}70%,100%{transform:translate(-14px,-20px) scale(1.03);opacity:.88}}@keyframes rhCoinFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes rhCoinSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.84)}}@keyframes rhDot{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-18px);opacity:0}}@keyframes rhDraw{0%,10%{stroke-dashoffset:18;opacity:.4}22%,78%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}`}</style>
     </div>
   );
-}
-
-function HistoryContent() {
+}function HistoryContent() {
   const router = useRouter();
   const pathname = usePathname();
   const sp = useSearchParams();
@@ -447,21 +450,21 @@ function HistoryContent() {
           <Link href="/services" className="inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium text-white/85 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-white/40">
             <ArrowLeft size={16} /> Back
           </Link>
-          <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">
-            <div className="flex items-start gap-4">
-              <div className="hidden shrink-0 sm:block">
+          <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-end">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div className="shrink-0 self-center sm:self-start">
                 <HeroIllustration reducedMotion={reducedMotion} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">SaveDost Payments</p>
                 <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Recharge History</h1>
                 <p className="mt-2 max-w-xl text-sm text-white/85 sm:text-base">Your recent recharge transactions</p>
               </div>
             </div>
-            <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
-              <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="min-w-0 rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <p className="text-sm font-semibold text-white">Summary</p>
-                <p className="text-[11px] text-white/75">Based on current filters</p>
+                <p className="text-[11px] leading-4 text-white/75">Based on current filters</p>
               </div>
               <RechargeHistorySummary summary={summary} loading={summaryLoading} reducedMotion={reducedMotion} />
               {summaryError ? <p className="mt-2 text-xs text-red-100">{summaryError}</p> : null}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, IndianRupee, XCircle } from "lucide-react";
@@ -29,16 +29,30 @@ function formatCountINR(n) {
   return "\u20B9" + num.toLocaleString("en-IN");
 }
 
-function Card({ label, value, display, loading, tone, icon: Icon, iconBg, animate }) {
+function amountSizeClass(text) {
+  const len = String(text || "").length;
+  if (len > 11) return "text-[20px] sm:text-[22px]";
+  if (len > 8) return "text-[22px] sm:text-[24px]";
+  return "text-[24px] sm:text-[26px]";
+}
+
+function Card({ label, display, loading, tone, icon: Icon, iconBg, animate, className = "" }) {
+  const valueText = String(display ?? "");
   return (
-    <div className="rounded-2xl border border-[#dceef2] bg-white/90 p-4 shadow-sm backdrop-blur">
-      <div className="flex items-center gap-2.5">
-        <span className={`grid h-8 w-8 place-items-center rounded-full ${iconBg} ${animate ? "rh-icon-pop" : ""}`} style={animate ? { animation: "rhIconPop .45s cubic-bezier(.2,.8,.2,1) both" } : undefined}>
+    <div className={`min-w-0 rounded-2xl border border-[#dceef2] bg-white/95 p-3.5 sm:p-4 shadow-sm backdrop-blur ${className}`}>
+      <div className="flex items-center gap-2.5 min-w-0">
+        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${iconBg}`} style={animate ? { animation: "rhIconPop .45s cubic-bezier(.2,.8,.2,1) both" } : undefined}>
           <Icon size={15} aria-hidden="true" />
         </span>
-        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">{label}</p>
+        <p className="min-w-0 flex-1 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.03em] text-slate-500 whitespace-nowrap">{label}</p>
       </div>
-      {loading ? <div className="mt-3 h-8 w-28 animate-pulse rounded-lg bg-[#e8f3f7]" /> : <p className={`mt-2 text-2xl font-extrabold ${tone}`}>{display ?? value}</p>}
+      {loading ? (
+        <div className="mt-3 h-7 w-24 animate-pulse rounded-lg bg-[#e8f3f7]" />
+      ) : (
+        <p className={`mt-2 font-extrabold leading-tight tracking-tight ${tone} ${amountSizeClass(valueText)}`} title={valueText}>
+          <span className="block truncate">{valueText}</span>
+        </p>
+      )}
     </div>
   );
 }
@@ -48,13 +62,16 @@ export default function RechargeHistorySummary({ summary, loading, reducedMotion
   const amount = useCountUp(summary?.totalSuccessfulAmount ?? 0, active);
   const success = useCountUp(summary?.successCount ?? 0, active);
   const failed = useCountUp(summary?.failedCount ?? 0, active);
-  const animate = !loading;
+  const animate = !loading && !reducedMotion;
+  const amountValue = formatCountINR(active ? amount : (summary?.totalSuccessfulAmount ?? 0));
+  const successValue = active ? success : (summary?.successCount ?? 0);
+  const failedValue = active ? failed : (summary?.failedCount ?? 0);
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       <style>{`@keyframes rhIconPop{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}`}</style>
-      <Card label="Total recharge amount" value={formatCountINR(summary?.totalSuccessfulAmount ?? 0)} display={formatCountINR(active ? amount : (summary?.totalSuccessfulAmount ?? 0))} loading={loading} tone="text-[#026381]" icon={IndianRupee} iconBg="bg-[#e8f6fa] text-[#026381]" animate={animate} />
-      <Card label="Successful" value={summary?.successCount ?? 0} display={active ? success : (summary?.successCount ?? 0)} loading={loading} tone="text-emerald-700" icon={CheckCircle2} iconBg="bg-emerald-50 text-emerald-600" animate={animate} />
-      <Card label="Failed" value={summary?.failedCount ?? 0} display={active ? failed : (summary?.failedCount ?? 0)} loading={loading} tone="text-red-600" icon={XCircle} iconBg="bg-red-50 text-red-500" animate={animate} />
+      <Card className="col-span-2 sm:col-span-1" label="Total amount" display={amountValue} loading={loading} tone="text-[#026381]" icon={IndianRupee} iconBg="bg-[#e8f6fa] text-[#026381]" animate={animate} />
+      <Card label="Successful" display={successValue} loading={loading} tone="text-emerald-700" icon={CheckCircle2} iconBg="bg-emerald-50 text-emerald-600" animate={animate} />
+      <Card label="Failed" display={failedValue} loading={loading} tone="text-red-600" icon={XCircle} iconBg="bg-red-50 text-red-500" animate={animate} />
     </div>
   );
 }
