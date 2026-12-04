@@ -143,7 +143,7 @@ export default function RechargeHistoryPage() {
                     <button type="button" onClick={() => openDetail(tx)} className="min-w-0 flex-1 text-left">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="truncate text-sm font-bold text-[#0C3D4C]">{number}</p>
-                        <RechargeStatusBadge status={tx.status} />
+                        <RechargeStatusBadge status={tx.status} createdAt={tx.createdAt} />
                         {isRefundTab ? <span className="text-[11px] font-medium text-blue-700">Refund: {tx.refundStatus || tx.refund?.status || "completed"}</span> : null}
                       </div>
                       <p className="mt-1 text-xs text-slate-500">{tx.operator || "Operator"} • {formatDate(tx.createdAt)}{isRefundTab ? ` • Refund ${formatINR(tx.refundAmount || tx.refund?.amount || tx.amount)}` : ""}</p>
