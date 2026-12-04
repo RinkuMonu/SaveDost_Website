@@ -31,26 +31,26 @@ function formatCountINR(n) {
 
 function amountSizeClass(text) {
   const len = String(text || "").length;
-  if (len > 11) return "text-[20px] sm:text-[22px]";
-  if (len > 8) return "text-[22px] sm:text-[24px]";
-  return "text-[24px] sm:text-[26px]";
+  if (len > 11) return "text-[18px] leading-6 sm:text-[22px]";
+  if (len > 8) return "text-[20px] leading-6 sm:text-[24px]";
+  return "text-[22px] leading-7 sm:text-[26px]";
 }
 
 function Card({ label, display, loading, tone, icon: Icon, iconBg, animate, className = "" }) {
   const valueText = String(display ?? "");
   return (
-    <div className={`min-w-0 rounded-2xl border border-[#dceef2] bg-white/95 p-3.5 sm:p-4 shadow-sm backdrop-blur ${className}`}>
-      <div className="flex items-center gap-2.5 min-w-0">
-        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${iconBg}`} style={animate ? { animation: "rhIconPop .45s cubic-bezier(.2,.8,.2,1) both" } : undefined}>
+    <div className={`min-w-0 h-full rounded-2xl border border-[#dceef2] bg-white/95 p-3 sm:p-4 shadow-sm backdrop-blur flex flex-col ${className}`}>
+      <div className="flex items-start gap-2 sm:gap-2.5 min-w-0">
+        <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full ${iconBg}`} style={animate ? { animation: "rhIconPop .45s cubic-bezier(.2,.8,.2,1) both" } : undefined}>
           <Icon size={15} aria-hidden="true" />
         </span>
-        <p className="min-w-0 flex-1 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.03em] text-slate-500 whitespace-nowrap">{label}</p>
+        <p className="min-w-0 flex-1 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.02em] text-slate-500 leading-4 break-words">{label}</p>
       </div>
       {loading ? (
-        <div className="mt-3 h-7 w-24 animate-pulse rounded-lg bg-[#e8f3f7]" />
+        <div className="mt-3 h-7 w-full max-w-[96px] animate-pulse rounded-lg bg-[#e8f3f7]" />
       ) : (
-        <p className={`mt-2 font-extrabold leading-tight tracking-tight ${tone} ${amountSizeClass(valueText)}`} title={valueText}>
-          <span className="block truncate">{valueText}</span>
+        <p className={`mt-auto pt-3 font-extrabold tracking-tight ${tone} ${amountSizeClass(valueText)}`} title={valueText}>
+          <span className="block break-words [overflow-wrap:anywhere]">{valueText}</span>
         </p>
       )}
     </div>
