@@ -5,6 +5,7 @@ import Link from "next/link";
 const tabs = [
   { href: "/service-payment/mobile", label: "Mobile", slug: "mobile" },
   { href: "/service-payment/dth", label: "DTH", slug: "dth" },
+  { href: "/service-payment/recharge-history", label: "History", slug: "history" },
 ];
 
 export default function RechargeTypeTabs({ active }) {

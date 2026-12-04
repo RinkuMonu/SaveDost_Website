@@ -8,6 +8,8 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2, CircleUserRound, Clock3, Loader2, LockKeyhole, X, XCircle } from "lucide-react";
 import { clearClientSession, getClientSession } from "../auth/sessionClient";
 import RechargeTypeTabs from "./RechargeTypeTabs";
+import RecentRecharges from "./RecentRecharges";
+import FavoriteNumbers from "./FavoriteNumbers";
 import { POLL_INTERVAL_MS, POLL_MAX_MS, apiFetch, formatDate, formatINR, genIdempotencyKey, normalizeList, sortOperatorsByGuide, statusTone, toErrorMessage } from "./rechargeShared";
 
 export default function DthRechargeForm({ slug = "dth" }) {
@@ -29,6 +31,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
   const [pollTimedOut, setPollTimedOut] = useState(false);
   const [recent, setRecent] = useState([]);
   const [recentLoading, setRecentLoading] = useState(false);
+  const [recentError, setRecentError] = useState("");
   const [showSignin, setShowSignin] = useState(false);
   const [session, setSession] = useState(null);
   const idempotencyRef = useRef("");
@@ -40,11 +43,19 @@ export default function DthRechargeForm({ slug = "dth" }) {
   const selectedOperator = useMemo(() => operatorOptions.find((o)=>o.value===operator)||null, [operatorOptions,operator]);
   const handleAuthError = useCallback(async (err) => { if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push(`/login?returnTo=/service-payment/${slug}`); return true; } return false; }, [router, slug]);
   const loadOperators = useCallback(async () => { setOpsLoading(true); setOpsError(""); try { const data = await apiFetch("/api/recharge/operators?type=dth"); const list = normalizeList(data, ["data.operators","operators","data.data","data"]); const sorted = sortOperatorsByGuide(Array.isArray(list)?list:[], "dth"); if (mountedRef.current) setOperators(sorted); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setOperators([]); setOpsError(toErrorMessage(e?.data?.message || e?.message, "Unable to load operators. Retry")); } } finally { if(mountedRef.current) setOpsLoading(false);} }, [handleAuthError]);
-  const loadRecent = useCallback(async () => { setRecentLoading(true); try { const data = await apiFetch("/api/recharge/transactions?limit=5&page=1&type=dth"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(!(await handleAuthError(e))&&mountedRef.current) setRecent([]);} finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
+  const loadRecent = useCallback(async () => { setRecentLoading(true); setRecentError(""); try { const data = await apiFetch("/api/recharge/transactions?limit=5&page=1&type=dth"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setRecent([]); setRecentError(toErrorMessage(e?.data?.message || e?.message, "Unable to load recent recharges.")); } } finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
   const showError = useCallback((field) => Boolean(errors[field] && (submitAttempted || touched[field])), [errors, submitAttempted, touched]);
   const touchField = useCallback((field) => setTouched((p) => (p[field] ? p : { ...p, [field]: true })), []);
   useEffect(()=>{ getClientSession().then(setSession); },[]);
   useEffect(()=>{ loadOperators(); loadRecent(); },[loadOperators,loadRecent]);
+  useEffect(()=>{
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const num = sp.get("number") || sp.get("subscriberId") || sp.get("customerId") || ""; const op = sp.get("operator") || sp.get("operatorCode") || ""; const am = sp.get("amount") || "";
+    if (num) setSubscriberId(num.replace(/\D/g,"").slice(0,15));
+    if (op) setOperator(op);
+    if (am) setAmount(String(am).replace(/\D/g,"").slice(0,6));
+  }, []);
   useEffect(()=>()=>{ if(pollRef.current) clearInterval(pollRef.current); },[]);
   const validateSubscriberId = (v) => /^\d{6,15}$/.test(String(v || ""));
 
@@ -245,6 +256,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
 
               <label className="block">
                 <span className="mb-1.5 block text-xs font-medium text-slate-500">Subscriber / Customer ID</span>
+                <FavoriteNumbers type="dth" number={subscriberId} operatorCode={selectedOperator?.raw?.code || selectedOperator?.value || operator} circleCode="" onAuthError={handleAuthError} onSelect={(f)=>{ const n=String(f.number||"").replace(/\D/g,"").slice(0,15); if(n){setSubscriberId(n); if(touched.subscriberId||submitAttempted) setFieldError("subscriberId",n);} if(f.operatorCode){ const m=operatorOptions.find((o)=>o.value.toLowerCase()===String(f.operatorCode).toLowerCase()||String(o.raw?.code||"").toLowerCase()===String(f.operatorCode).toLowerCase()); if(m) setOperator(m.value);} }} />
                 <input id="dth-subscriber-id" name="subscriberId" type="text" inputMode="numeric" maxLength={15} placeholder="Enter Subscriber / Customer ID" value={subscriberId} onChange={(e) => onSubscriberChange(e.target.value)} onBlur={onSubscriberBlur} onFocus={requireSignin}
                   className={`h-12 w-full rounded-xl border px-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-2 ${showError("subscriberId") ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100" : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"}`} />
                 {showError("subscriberId") ? <p className="mt-1 text-[11px] text-red-600">{errors.subscriberId}</p> : null}
@@ -312,7 +324,14 @@ export default function DthRechargeForm({ slug = "dth" }) {
               <p className={`mt-1 text-sm ${isSuccess ? "text-emerald-700" : isPending ? "text-amber-700" : "text-red-700"}`}>
                 {isSuccess ? "Your DTH recharge has been completed." : isPending ? (pollTimedOut ? "Status will update soon. Please check recent recharges." : "Your recharge is being processed. We are checking the status automatically.") : (toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed."))}
               </p>
-              {isFailed && String(result?.status).toLowerCase() === "refunded" ? <p className="mt-2 text-sm font-medium text-red-700">The amount was refunded to your wallet.</p> : null}
+              {isFailed && String(result?.status).toLowerCase() === "refunded" ? (
+                <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-left text-sm text-blue-800">
+                  <p className="font-semibold">Refund to wallet</p>
+                  <p>Status: {result?.refund?.status || "completed"}</p>
+                  <p>Amount: {formatINR(result?.refund?.amount || result?.amount)}</p>
+                  {result?.refund?.refundedAt ? <p>Date: {formatDate(result.refund.refundedAt)}</p> : null}
+                </div>
+              ) : null}
               {result?.referenceId ? <p className="mt-3 text-xs text-slate-500">Reference ID: <span className="font-semibold text-slate-700">{result.referenceId}</span></p> : null}
             </div>
 
@@ -333,35 +352,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
           </div>
         )}
 
-        <div className="mt-6 border-t border-[#e6f0f3] pt-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#0C3D4C]">Recent DTH Recharges</h3>
-            <button type="button" onClick={loadRecent} className="text-xs font-semibold text-[#026381] hover:text-[#00a8e8]">Refresh</button>
-          </div>
-          {recentLoading ? (
-            <div className="flex items-center gap-2 text-sm text-slate-500"><Loader2 size={14} className="animate-spin" /> Loading...</div>
-          ) : recent.length === 0 ? (
-            <p className="text-sm text-slate-500">No recent DTH recharges yet.</p>
-          ) : (
-            <div className="space-y-2">
-              {recent.map((tx) => {
-                const st = String(tx.status || "").toLowerCase();
-                return (
-                  <button key={tx.referenceId || tx.id || tx.createdAt} type="button" onClick={() => refillFromRecent(tx)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#e6f0f3] bg-[#fbfdfe] px-3 py-2.5 text-left transition hover:border-[#bcdde6] hover:bg-white">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#0C3D4C]">{tx.mobileNumber || tx.mobile || "Mobile"} <span className="text-slate-400">•</span> {tx.operator || "Operator"}</p>
-                      <p className="text-[11px] text-slate-500">{formatDate(tx.createdAt || tx.created_at)}</p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="text-sm font-bold text-[#0C3D4C]">{formatINR(tx.amount)}</p>
-                      <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${statusTone[tx.status] || statusTone[st] || "text-slate-600 bg-slate-50 border-slate-200"}`}>{tx.status || "Unknown"}</span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        <RecentRecharges type="dth" items={recent} loading={recentLoading} error={recentError} onRetry={loadRecent} onRepeat={refillFromRecent} />
       </div>
 
       {showSignin && typeof document !== "undefined" && createPortal(
