@@ -1,94 +1,204 @@
-"use client";
+﻿"use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Download, Loader2, RotateCcw, Search, X } from "lucide-react";
-import RechargeStatusBadge from "../../../../components/payments/RechargeStatusBadge";
-import { apiFetch, formatDate, formatINR, normalizeList, toErrorMessage } from "../../../../components/payments/rechargeShared";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Download, Loader2 } from "lucide-react";
+import RechargeHistoryFilters from "../../../../components/payments/RechargeHistoryFilters";
+import RechargeHistorySummary from "../../../../components/payments/RechargeHistorySummary";
+import RechargeHistoryRow from "../../../../components/payments/RechargeHistoryRow";
+import RechargeHistoryDrawer from "../../../../components/payments/RechargeHistoryDrawer";
+import { apiFetch, normalizeList, toErrorMessage } from "../../../../components/payments/rechargeShared";
 import { clearClientSession } from "../../../../components/auth/sessionClient";
 
 const TABS = ["All", "Mobile", "DTH", "Refunds"];
-const STATUS_OPTIONS = ["", "success", "pending", "failed", "refunded"];
+const STATUS_VALUES = new Set(["", "success", "pending", "failed", "refunded", "not_completed"]);
+const SORT_VALUES = new Set(["newest", "oldest", "amount_high", "amount_low"]);
+const DEFAULTS = { tab: "All", status: "", q: "", from: "", to: "", sort: "newest", page: 1 };
 
-export default function RechargeHistoryPage() {
+function parseFilters(sp) {
+  const type = String(sp.get("type") || "").toLowerCase();
+  const tab = type === "mobile" ? "Mobile" : type === "dth" ? "DTH" : String(sp.get("tab") || "").toLowerCase() === "refunds" || String(sp.get("status") || "").toLowerCase() === "refunded" && sp.get("tab") === "Refunds" ? "Refunds" : "All";
+  const rawStatus = String(sp.get("status") || "").toLowerCase();
+  const status = STATUS_VALUES.has(rawStatus) ? rawStatus : "";
+  const sort = SORT_VALUES.has(String(sp.get("sort") || "")) ? String(sp.get("sort")) : "newest";
+  const page = Math.max(1, parseInt(sp.get("page") || "1", 10) || 1);
+  const q = String(sp.get("q") || sp.get("search") || sp.get("number") || "").replace(/\D/g, "");
+  return { tab, status: tab === "Refunds" ? "refunded" : status, q, from: sp.get("from") || "", to: sp.get("to") || "", sort, page };
+}
+function buildParams(f) {
+  const p = new URLSearchParams();
+  if (f.tab === "Mobile") p.set("type", "mobile");
+  if (f.tab === "DTH") p.set("type", "dth");
+  if (f.tab === "Refunds") { p.set("tab", "Refunds"); p.set("status", "refunded"); }
+  else if (f.status) p.set("status", f.status);
+  if (f.q) p.set("q", f.q);
+  if (f.from) p.set("from", f.from);
+  if (f.to) p.set("to", f.to);
+  if (f.sort && f.sort !== "newest") p.set("sort", f.sort);
+  if (f.page > 1) p.set("page", String(f.page));
+  return p;
+}
+function txKey(tx) { return String(tx.referenceId || tx._id || ""); }
+
+function HistoryContent() {
   const router = useRouter();
+  const pathname = usePathname();
   const sp = useSearchParams();
-  const initialType = sp.get("type") === "dth" ? "DTH" : sp.get("type") === "mobile" ? "Mobile" : "All";
-  const [tab, setTab] = useState(initialType);
-  const [status, setStatus] = useState("");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [search, setSearch] = useState("");
+  const spKey = sp.toString();
+  const [filters, setFilters] = useState(() => parseFilters(new URLSearchParams(spKey)));
+  const [debouncedQ, setDebouncedQ] = useState(filters.q);
   const [items, setItems] = useState([]);
-  const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
+  const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [summaryLoading, setSummaryLoading] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [error, setError] = useState("");
+  const [summaryError, setSummaryError] = useState("");
+  const [exportError, setExportError] = useState("");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [selected, setSelected] = useState(null);
   const [detail, setDetail] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
   const [receiptLoading, setReceiptLoading] = useState(false);
   const [receiptError, setReceiptError] = useState("");
+  const [favorites, setFavorites] = useState([]);
+  const [favSaving, setFavSaving] = useState("");
+  const listAbort = useRef(null);
+  const summaryAbort = useRef(null);
+
+  useEffect(() => { const parsed = parseFilters(new URLSearchParams(spKey)); setFilters(parsed); setDebouncedQ(parsed.q); }, [spKey]);
+  useEffect(() => { const t = setTimeout(() => setDebouncedQ(filters.q), 400); return () => clearTimeout(t); }, [filters.q]);
+  useEffect(() => { const next = buildParams(filters).toString(); if (next !== spKey) router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false }); }, [filters, pathname, router, spKey]);
 
   const handleAuth = useCallback(async (err) => {
     if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push("/login?returnTo=/service-payment/recharge-history"); return true; }
     return false;
   }, [router]);
 
-  const buildQuery = useCallback((p) => {
+  const queryString = useCallback((p, limit = 10) => {
     const q = new URLSearchParams();
-    q.set("page", String(p));
-    q.set("limit", "10");
-    if (tab === "Mobile") q.set("type", "mobile");
-    if (tab === "DTH") q.set("type", "dth");
-    if (status && tab !== "Refunds") q.set("status", status);
-    if (from) q.set("from", from);
-    if (to) q.set("to", to);
-    if (search.replace(/\D/g, "")) q.set("search", search.replace(/\D/g, ""));
+    q.set("page", String(p)); q.set("limit", String(limit));
+    if (filters.tab === "Mobile") q.set("type", "mobile");
+    if (filters.tab === "DTH") q.set("type", "dth");
+    const status = filters.tab === "Refunds" ? "refunded" : filters.status;
+    if (status) q.set("status", status);
+    if (filters.from) q.set("from", filters.from);
+    if (filters.to) q.set("to", filters.to);
+    if (debouncedQ) q.set("q", debouncedQ);
+    if (filters.sort) q.set("sort", filters.sort);
     return q.toString();
-  }, [tab, status, from, to, search]);
+  }, [filters.tab, filters.status, filters.from, filters.to, filters.sort, debouncedQ]);
 
-  const load = useCallback(async (p = 1, append = false) => {
+  const dateError = filters.from && filters.to && filters.from > filters.to ? "From date cannot be after To date." : "";
+
+  const loadList = useCallback(async (p = 1, append = false) => {
+    if (dateError) { setError(dateError); setItems([]); setTotal(0); return; }
+    listAbort.current?.abort();
+    const ctrl = new AbortController();
+    listAbort.current = ctrl;
     append ? setLoadingMore(true) : setLoading(true);
     setError("");
     try {
-      const endpoint = tab === "Refunds" ? `/api/recharge/refunds?${buildQuery(p)}` : `/api/recharge/transactions?${buildQuery(p)}`;
-      const data = await apiFetch(endpoint);
+      const endpoint = `/api/recharge/transactions?${queryString(p)}`;
+      const data = await apiFetch(endpoint, { signal: ctrl.signal });
       const list = normalizeList(data, ["data.items", "items", "data.transactions", "transactions", "data"]);
       const pg = data?.data?.pagination || data?.pagination || {};
-      if (append) setItems((prev) => [...prev, ...(Array.isArray(list) ? list : [])]);
-      else setItems(Array.isArray(list) ? list : []);
+      if (ctrl.signal.aborted) return;
+      setItems((prev) => append ? [...prev, ...(Array.isArray(list) ? list : [])] : (Array.isArray(list) ? list : []));
       setTotal(Number(pg.total || 0));
-      setPage(p);
-    } catch (e) { if (!(await handleAuth(e))) setError(toErrorMessage(e?.data?.message || e?.message, "Unable to load recharge history.")); }
-    finally { setLoading(false); setLoadingMore(false); }
-  }, [tab, buildQuery, handleAuth]);
+    } catch (e) {
+      if (e?.name === "AbortError" || ctrl.signal.aborted) return;
+      if (!(await handleAuth(e))) setError(toErrorMessage(e?.data?.message || e?.message, "Unable to load recharge history."));
+    } finally {
+      if (!ctrl.signal.aborted) { setLoading(false); setLoadingMore(false); }
+    }
+  }, [filters.tab, queryString, dateError, handleAuth]);
 
-  useEffect(() => { load(1, false); }, [tab]); // eslint-disable-line
+  const loadSummary = useCallback(async () => {
+    if (dateError) { setSummary(null); setSummaryError(dateError); return; }
+    summaryAbort.current?.abort();
+    const ctrl = new AbortController(); summaryAbort.current = ctrl;
+    setSummaryLoading(true); setSummaryError("");
+    try {
+      const data = await apiFetch(`/api/recharge/transactions/summary?${queryString(1)}`, { signal: ctrl.signal });
+      if (!ctrl.signal.aborted) setSummary(data?.data || data || null);
+    } catch (e) {
+      if (e?.name === "AbortError" || ctrl.signal.aborted) return;
+      if (!(await handleAuth(e))) setSummaryError(toErrorMessage(e?.data?.message || e?.message, "Unable to load summary."));
+    } finally { if (!ctrl.signal.aborted) setSummaryLoading(false); }
+  }, [queryString, dateError, handleAuth]);
 
+  const loadFavorites = useCallback(async () => {
+    try { const data = await apiFetch("/api/recharge/favorites"); setFavorites(normalizeList(data, ["data.items", "data.favorites", "items", "favorites", "data"])); } catch {}
+  }, []);
+
+  useEffect(() => { loadFavorites(); }, [loadFavorites]);
+  const lastFilterKey = useRef("");
+  const filterKey = `${filters.tab}|${filters.status}|${filters.from}|${filters.to}|${filters.sort}|${debouncedQ}`;
+  useEffect(() => {
+    if (lastFilterKey.current !== filterKey) {
+      lastFilterKey.current = filterKey;
+      setFilters((p) => (p.page === 1 ? p : { ...p, page: 1 }));
+      loadList(1, false);
+      loadSummary();
+    }
+  }, [filterKey]); // eslint-disable-line
+
+  // reset page on filter changes except page itself
+  const setFiltersAndReset = useCallback((updater) => {
+    setFilters((prev) => {
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      if (next.page === prev.page && (next.tab !== prev.tab || next.status !== prev.status || next.from !== prev.from || next.to !== prev.to || next.sort !== prev.sort || next.q !== prev.q)) return { ...next, page: 1 };
+      return next;
+    });
+  }, []);
+
+  const activeFilterLabels = useMemo(() => {
+    const labels = [];
+    if (filters.tab !== "All") labels.push(`Tab: ${filters.tab}`);
+    if (filters.status && filters.tab !== "Refunds") labels.push(`Status: ${filters.status.replace("_", " ")}`);
+    if (debouncedQ) labels.push(`Number: ${debouncedQ}`);
+    if (filters.from) labels.push(`From: ${filters.from}`);
+    if (filters.to) labels.push(`To: ${filters.to}`);
+    if (filters.sort !== "newest") labels.push(`Sort: ${filters.sort.replace(/_/g, " ")}`);
+    return labels;
+  }, [filters, debouncedQ]);
+
+  const clearFilters = () => { setDebouncedQ(""); setFilters({ ...DEFAULTS }); setMobileFiltersOpen(false); };
   const hasMore = items.length < total;
+  const showingFrom = items.length ? 1 : 0;
+  const showingTo = items.length ? showingFrom + items.length - 1 : 0;
+
   const openDetail = async (tx) => {
-    setSelected(tx); setDetail(null); setDetailError(""); setReceiptError("");
-    setDetailLoading(true);
+    setSelected(tx); setDetail(null); setDetailError(""); setReceiptError(""); setDetailLoading(true);
     try { const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(tx.referenceId)}`); setDetail(data?.data || data); }
     catch (e) { if (!(await handleAuth(e))) setDetailError(toErrorMessage(e?.data?.message || e?.message, "Unable to load details.")); }
     finally { setDetailLoading(false); }
   };
-
   const downloadReceipt = async (referenceId) => {
     setReceiptLoading(true); setReceiptError("");
     try {
       const res = await fetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/receipt`, { credentials: "include" });
       if (res.status === 401) { await handleAuth({ status: 401 }); return; }
       if (!res.ok) { let msg = "Unable to download receipt."; try { const j = await res.json(); msg = j?.message || j?.error || msg; } catch {} throw new Error(msg); }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `SaveDost-Receipt-${referenceId}.pdf`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `SaveDost-Receipt-${referenceId}.pdf`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     } catch (e) { setReceiptError(toErrorMessage(e?.message, "Unable to download receipt.")); }
     finally { setReceiptLoading(false); }
+  };
+  const exportCsv = async () => {
+    setExporting(true); setExportError("");
+    try {
+      const qs = queryString(1);
+      const res = await fetch(`/api/recharge/transactions/export?${qs}`, { credentials: "include" });
+      if (res.status === 401) { await handleAuth({ status: 401 }); return; }
+      if (!res.ok) { let msg = "Unable to export CSV."; try { const j = await res.json(); msg = j?.message || j?.error || msg; } catch {} throw new Error(msg); }
+      const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "SaveDost-Recharge-History.csv"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    } catch (e) { setExportError(toErrorMessage(e?.message, "Unable to export CSV.")); }
+    finally { setExporting(false); }
   };
 
   const repeatHref = (tx) => {
@@ -103,9 +213,25 @@ export default function RechargeHistoryPage() {
     return `/service-payment/${t}?${q.toString()}`;
   };
 
-  const detailRow = (label, value) => (
-    <div className="flex items-start justify-between gap-4 border-b border-[#edf5f7] py-2 text-sm"><span className="text-slate-500">{label}</span><span className="text-right font-medium text-[#0C3D4C] break-all">{value || "-"}</span></div>
-  );
+  const isSaved = (tx) => {
+    const num = String(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || "").replace(/\D/g, "");
+    const type = String(tx.serviceType || tx.type || "mobile").toLowerCase() === "dth" ? "dth" : "mobile";
+    return favorites.find((f) => String(f.number || "").replace(/\D/g, "") === num && String(f.type) === type);
+  };
+  const toggleFavorite = async (tx) => {
+    const existing = isSaved(tx);
+    const key = txKey(tx); setFavSaving(key);
+    try {
+      if (existing) { await apiFetch(`/api/recharge/favorites/${existing._id || existing.id}`, { method: "DELETE" }); }
+      else {
+        const num = String(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || "").replace(/\D/g, "");
+        const type = String(tx.serviceType || tx.type || "mobile").toLowerCase() === "dth" ? "dth" : "mobile";
+        await apiFetch("/api/recharge/favorites", { method: "POST", body: { name: (tx.operator || "Saved") + " " + num.slice(-4), number: num, type, operatorCode: tx.operatorCode || tx.operator || "", circleCode: tx.circleCode || tx.circle || "" } });
+      }
+      await loadFavorites();
+    } catch (e) { if (!(await handleAuth(e))) setError(toErrorMessage(e?.data?.message || e?.message, "Unable to update favorite.")); }
+    finally { setFavSaving(""); }
+  };
 
   return (
     <main className="min-h-screen bg-[#f4f7fb]">
@@ -119,84 +245,42 @@ export default function RechargeHistoryPage() {
 
       <section className="mx-auto -mt-10 max-w-6xl px-4 pb-12 sm:px-6">
         <div className="rounded-[24px] border border-[#d9edf2] bg-white p-4 shadow-[0_16px_38px_rgba(12,61,76,0.08)] sm:p-6">
-          <div className="flex flex-wrap gap-2">{TABS.map((t) => <button key={t} type="button" onClick={() => setTab(t)} className={`rounded-full px-4 py-2 text-sm font-semibold ${tab===t?"bg-[#026381] text-white":"bg-[#eef7fa] text-[#026381] hover:bg-[#dff0f5]"}`}>{t}</button>)}</div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap gap-2">{TABS.map((t) => <button key={t} type="button" onClick={() => setFiltersAndReset((p) => ({ ...p, tab: t, status: t === "Refunds" ? "refunded" : p.status === "refunded" ? "" : p.status, page: 1 }))} className={`rounded-full px-4 py-2 text-sm font-semibold ${filters.tab===t?"bg-[#026381] text-white":"bg-[#eef7fa] text-[#026381] hover:bg-[#dff0f5]"}`}>{t}</button>)}</div>
+            <button type="button" onClick={exportCsv} disabled={exporting} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381] hover:bg-[#f7fafb] disabled:opacity-60">{exporting ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} Export CSV</button>
+          </div>
+          {exportError ? <p className="mt-2 text-sm text-red-600">{exportError}</p> : null}
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">Search number</span><div className="relative"><Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input value={search} onChange={(e)=>setSearch(e.target.value.replace(/\D/g,""))} inputMode="numeric" placeholder="Number" className="h-11 w-full rounded-xl border border-[#cfe5eb] pl-9 pr-3 text-sm outline-none focus:border-[#00a8e8]" /></div></label>
-            <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">Status</span><select value={status} onChange={(e)=>setStatus(e.target.value)} disabled={tab==="Refunds"} className="h-11 w-full rounded-xl border border-[#cfe5eb] px-3 text-sm outline-none focus:border-[#00a8e8] disabled:bg-slate-100"><option value="">All statuses</option>{STATUS_OPTIONS.filter(Boolean).map(s=><option key={s} value={s}>{s.charAt(0).toUpperCase()+s.slice(1)}</option>)}</select></label>
-            <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">From</span><input type="date" value={from} onChange={(e)=>setFrom(e.target.value)} className="h-11 w-full rounded-xl border border-[#cfe5eb] px-3 text-sm outline-none focus:border-[#00a8e8]" /></label>
-            <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">To</span><input type="date" value={to} onChange={(e)=>setTo(e.target.value)} className="h-11 w-full rounded-xl border border-[#cfe5eb] px-3 text-sm outline-none focus:border-[#00a8e8]" /></label>
-            <div className="flex items-end"><button type="button" onClick={()=>load(1,false)} className="h-11 w-full rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Apply</button></div>
+          <RechargeHistorySummary summary={summary} loading={summaryLoading} />
+          {summaryError ? <p className="mt-2 text-xs text-red-600">{summaryError}</p> : null}
+
+          <RechargeHistoryFilters filters={filters} setFilters={setFiltersAndReset} onClear={clearFilters} mobileOpen={mobileFiltersOpen} setMobileOpen={setMobileFiltersOpen} activeChips={activeFilterLabels} />
+
+          {error ? <div className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-700">{error} <button type="button" onClick={() => { loadList(filters.page, false); loadSummary(); }} className="ml-2 font-semibold underline">Retry</button></div> : null}
+
+          <div className="mt-4 text-xs text-slate-500">{loading ? "Loading..." : `Showing ${showingFrom} to ${showingTo} of ${total}`}</div>
+
+          <div className="mt-3 space-y-3">
+            {loading ? Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-[#eef7fa]" />) : items.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-[#cfe5eb] p-8 text-center">
+                <p className="text-sm font-medium text-slate-600">No recharge records found.</p>
+                {activeFilterLabels.length ? <p className="mt-1 text-xs text-slate-500">Active filters: {activeFilterLabels.join(", ")}</p> : null}
+                <button type="button" onClick={clearFilters} className="mt-3 rounded-xl border border-[#cfe5eb] px-4 py-2 text-sm font-semibold text-[#026381]">Clear filters</button>
+              </div>
+            ) : items.map((tx) => (
+              <RechargeHistoryRow key={txKey(tx)} tx={tx} isSaved={!!isSaved(tx)} savingFavorite={favSaving === txKey(tx)} onToggleFavorite={toggleFavorite} onDetails={openDetail} repeatHref={repeatHref} />
+            ))}
           </div>
 
-          {error ? <div className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-700">{error} <button type="button" onClick={()=>load(1,false)} className="ml-2 font-semibold underline">Retry</button></div> : null}
-
-          <div className="mt-5 space-y-3">
-            {loading ? Array.from({length:5}).map((_,i)=><div key={i} className="h-20 animate-pulse rounded-xl bg-[#eef7fa]" />) : items.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#cfe5eb] p-8 text-center text-sm text-slate-500">No recharge records found for these filters.</div>
-            ) : items.map((tx) => {
-              const number = tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || "-";
-              const isRefundTab = tab === "Refunds";
-              return (
-                <div key={tx.referenceId} className="rounded-xl border border-[#e6f0f3] bg-[#fbfdfe] p-4">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <button type="button" onClick={() => openDetail(tx)} className="min-w-0 flex-1 text-left">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-sm font-bold text-[#0C3D4C]">{number}</p>
-                        <RechargeStatusBadge status={tx.status} createdAt={tx.createdAt} />
-                        {isRefundTab ? <span className="text-[11px] font-medium text-blue-700">Refund: {tx.refundStatus || tx.refund?.status || "completed"}</span> : null}
-                      </div>
-                      <p className="mt-1 text-xs text-slate-500">{tx.operator || "Operator"} • {formatDate(tx.createdAt)}{isRefundTab ? ` • Refund ${formatINR(tx.refundAmount || tx.refund?.amount || tx.amount)}` : ""}</p>
-                    </button>
-                    <div className="flex items-center justify-between gap-3 sm:justify-end">
-                      <p className="text-base font-extrabold text-[#0C3D4C]">{formatINR(tx.amount)}</p>
-                      <Link href={repeatHref(tx)} className="inline-flex items-center gap-1 rounded-lg border border-[#cfe5eb] px-3 py-2 text-xs font-semibold text-[#026381] hover:bg-white"><RotateCcw size={13} /> Repeat</Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {hasMore ? <div className="mt-5 flex justify-center"><button type="button" disabled={loadingMore} onClick={()=>load(page+1,true)} className="rounded-xl border border-[#cfe5eb] px-5 py-2.5 text-sm font-semibold text-[#026381] disabled:opacity-60">{loadingMore ? <span className="inline-flex items-center gap-2"><Loader2 size={14} className="animate-spin" /> Loading...</span> : "Load more"}</button></div> : null}
+          {hasMore ? <div className="mt-5 flex justify-center"><button type="button" disabled={loadingMore} onClick={() => { const next = filters.page + 1; setFilters((p) => ({ ...p, page: next })); loadList(next, true); }} className="rounded-xl border border-[#cfe5eb] px-5 py-2.5 text-sm font-semibold text-[#026381] disabled:opacity-60">{loadingMore ? <span className="inline-flex items-center gap-2"><Loader2 size={14} className="animate-spin" /> Loading...</span> : "Load more"}</button></div> : null}
         </div>
       </section>
 
-      {selected ? (
-        <div className="fixed inset-0 z-[1200] flex justify-end bg-[#132238]/55" onMouseDown={(e)=>e.target===e.currentTarget&&setSelected(null)}>
-          <div className="h-full w-full max-w-xl overflow-y-auto bg-white p-5 shadow-2xl sm:p-6" role="dialog" aria-modal="true">
-            <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-[#0C3D4C]">Recharge details</h2><button type="button" onClick={()=>setSelected(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600"><X size={18} /></button></div>
-            {detailLoading ? <div className="mt-6 flex items-center gap-2 text-sm text-slate-500"><Loader2 size={16} className="animate-spin" /> Loading details...</div> : detailError ? <p className="mt-4 text-sm text-red-600">{detailError}</p> : detail ? (
-              <div className="mt-4">
-                {detailRow("Reference ID", detail.referenceId)}
-                {detailRow("Status", String(detail.status || "").toUpperCase())}
-                {detailRow("Number", detail.number || detail.accountNumber || detail.mobileNumber || detail.subscriberId)}
-                {detailRow("Operator", detail.operator)}
-                {detailRow("Circle", detail.circle || detail.circleCode)}
-                {detailRow("Type", detail.serviceType || detail.type)}
-                {detailRow("Amount", formatINR(detail.amount))}
-                {detailRow("Payment method", detail.paymentMethod || "wallet")}
-                {detailRow("Date & time", formatDate(detail.timestamps?.createdAt || detail.createdAt))}
-                {detail.failureReason ? detailRow("Failure reason", detail.failureReason) : null}
-                {(detail.refund?.status && detail.refund.status !== "none") || detail.status === "refunded" ? (
-                  <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">
-                    <p className="font-semibold">Refund information</p>
-                    <p>Status: {detail.refund?.status || "completed"}</p>
-                    <p>Amount: {formatINR(detail.refund?.amount || detail.amount)}</p>
-                    {detail.refund?.refundedAt ? <p>Time: {formatDate(detail.refund.refundedAt)}</p> : null}
-                    {detail.refund?.reference ? <p className="break-all">Reference: {detail.refund.reference}</p> : null}
-                  </div>
-                ) : null}
-                {receiptError ? <p className="mt-3 text-sm text-red-600">{receiptError}</p> : null}
-                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                  <button type="button" onClick={()=>downloadReceipt(detail.referenceId)} disabled={receiptLoading || !["success","pending","refunded"].includes(String(detail.status).toLowerCase())} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#026381] px-4 text-sm font-semibold text-white disabled:opacity-60">{receiptLoading ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} Download Receipt</button>
-                  <Link href={repeatHref(detail)} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381]"><RotateCcw size={15} /> Repeat</Link>
-                </div>
-              </div>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
+      {selected ? <RechargeHistoryDrawer tx={selected} detail={detail} loading={detailLoading} error={detailError} receiptLoading={receiptLoading} receiptError={receiptError} onClose={() => setSelected(null)} onReceipt={downloadReceipt} repeatHref={repeatHref} /> : null}
     </main>
   );
+}
+
+export default function RechargeHistoryPage() {
+  return <Suspense fallback={<main className="min-h-screen bg-[#f4f7fb]"><div className="mx-auto max-w-6xl px-4 py-10"><div className="h-24 animate-pulse rounded-xl bg-[#eef7fa]" /></div></main>}><HistoryContent /></Suspense>;
 }
