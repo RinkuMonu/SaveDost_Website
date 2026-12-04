@@ -84,3 +84,14 @@ export function sortOperatorsByGuide(list, type) {
     return an.localeCompare(bn);
   });
 }
+
+export function getVerifyRef(type) {
+  if (typeof window === "undefined") return "";
+  const sp = new URLSearchParams(window.location.search);
+  return sp.get("verifyRef") || sessionStorage.getItem(`recharge_verify_${type}`) || "";
+}
+export function setVerifyRef(type, ref) {
+  if (typeof window === "undefined") return;
+  if (ref) sessionStorage.setItem(`recharge_verify_${type}`, ref);
+  else sessionStorage.removeItem(`recharge_verify_${type}`);
+}

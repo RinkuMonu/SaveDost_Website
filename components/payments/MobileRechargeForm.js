@@ -10,7 +10,8 @@ import { clearClientSession, getClientSession } from "../auth/sessionClient";
 import RechargeTypeTabs from "./RechargeTypeTabs";
 import RecentRecharges from "./RecentRecharges";
 import FavoriteNumbers from "./FavoriteNumbers";
-import { POLL_INTERVAL_MS, POLL_MAX_MS, apiFetch, formatDate, formatINR, genIdempotencyKey, normalizeList, sortOperatorsByGuide, statusTone, toErrorMessage } from "./rechargeShared";
+import RechargeOffers from "./RechargeOffers";
+import { POLL_INTERVAL_MS, POLL_MAX_MS, apiFetch, formatDate, formatINR, genIdempotencyKey, getVerifyRef, normalizeList, setVerifyRef, sortOperatorsByGuide, statusTone, toErrorMessage } from "./rechargeShared";
 
 export default function MobileRechargeForm({ slug = "mobile" }) {
   const router = useRouter();
@@ -43,6 +44,11 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const [recent, setRecent] = useState([]);
   const [recentLoading, setRecentLoading] = useState(false);
   const [recentError, setRecentError] = useState("");
+  const [selectedOffer, setSelectedOffer] = useState(null);
+  const [paymentMethod, setPaymentMethod] = useState("wallet");
+  const [walletBalance, setWalletBalance] = useState(null);
+  const [walletBalanceLoading, setWalletBalanceLoading] = useState(false);
+  const [verifying, setVerifying] = useState(false);
   const [showSignin, setShowSignin] = useState(false);
   const [session, setSession] = useState(null);
   const idempotencyRef = useRef("");
@@ -62,7 +68,17 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const showError = useCallback((field) => Boolean(errors[field] && (submitAttempted || touched[field])), [errors, submitAttempted, touched]);
   const touchField = useCallback((field) => setTouched((p) => (p[field] ? p : { ...p, [field]: true })), []);
   useEffect(()=>{ getClientSession().then(setSession); },[]);
-  useEffect(()=>{ loadOperators(); loadCircles(); loadRecent(); },[loadOperators,loadCircles,loadRecent]);
+  const loadWalletBalance = useCallback(async () => {
+    setWalletBalanceLoading(true);
+    try {
+      const data = await apiFetch("/api/wallet/balance");
+      const d = data?.data || data || {};
+      const bal = d.balance ?? d.walletBalance ?? d.eWallet ?? d.amount ?? d.availableBalance;
+      if (mountedRef.current) setWalletBalance(Number.isFinite(Number(bal)) ? Number(bal) : null);
+    } catch (e) { if (!(await handleAuthError(e)) && mountedRef.current) setWalletBalance(null); }
+    finally { if (mountedRef.current) setWalletBalanceLoading(false); }
+  }, [handleAuthError]);
+  useEffect(()=>{ loadOperators(); loadCircles(); loadRecent(); loadWalletBalance(); },[loadOperators,loadCircles,loadRecent,loadWalletBalance]);
   useEffect(()=>{
     if (typeof window === "undefined") return;
     const sp = new URLSearchParams(window.location.search);
@@ -244,9 +260,38 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     pollRef.current = setInterval(tick, POLL_INTERVAL_MS);
   }, [handleAuthError, loadRecent]);
 
+  const pollGateway = useCallback(async (referenceId) => {
+    if (!referenceId) return;
+    stopPolling(); setVerifying(true); pollStartRef.current = Date.now(); setPollTimedOut(false);
+    const tick = async () => {
+      if (Date.now() - pollStartRef.current > POLL_MAX_MS) { stopPolling(); setPollTimedOut(true); setVerifying(false); return; }
+      try {
+        const [ps, st] = await Promise.all([
+          apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/payment-status`).catch(() => null),
+          apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/status`).catch(() => null),
+        ]);
+        const pay = ps?.data || ps || {}; const tx = st?.data || st || {};
+        const rechargeStatus = String(tx.status || pay.rechargeStatus || "").toLowerCase();
+        const paymentStatus = String(pay.paymentStatus || pay.status || tx.paymentStatus || "").toLowerCase();
+        setResult((prev) => ({ ...(prev || {}), ...tx, ...pay, status: tx.status || prev?.status, paymentStatus }));
+        if (["success", "failed", "refunded"].includes(rechargeStatus)) { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); loadRecent(); loadWalletBalance(); return; }
+        if (["failed", "expired"].includes(paymentStatus)) { stopPolling(); setVerifying(false); setResult((prev)=>({ ...(prev||{}), status:"failed", failureReason: pay.failureReason || prev?.failureReason || "Payment failed." })); setVerifyRef(slug, ""); loadRecent(); return; }
+      } catch (e) { if (await handleAuthError(e)) { stopPolling(); setVerifying(false); } }
+    };
+    await tick(); pollRef.current = setInterval(tick, POLL_INTERVAL_MS);
+  }, [handleAuthError, loadRecent, loadWalletBalance, slug]);
+
+  useEffect(() => {
+    const ref = getVerifyRef(slug);
+    if (!ref) return;
+    setStep("result"); setResult((r) => r?.referenceId ? r : { referenceId: ref, status: "pending" });
+    pollGateway(ref);
+  }, [pollGateway, slug]);
+
   const doPay = async () => {
     if (submitting) return;
     if (!(await requireSignin())) return;
+    if (paymentMethod === "wallet" && walletBalance !== null && Number(walletBalance) < Number(amount)) { setFormError("INSUFFICIENT_BALANCE"); return; }
     setSubmitting(true);
     setFormError("");
     try {
@@ -254,14 +299,19 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       const data = await apiFetch("/api/recharge/mobile/pay", {
         method: "POST",
         headers: { "Idempotency-Key": idempotencyRef.current || genIdempotencyKey() },
-        body: { mobileNumber: mobile, operator: op.code || op.name || operator, operatorCode: op.code || operator, circle: selectedCircle?.raw?.code || selectedCircle?.raw?.name || circle, amount: Number(amount), type: mode.toLowerCase(), idempotencyKey: idempotencyRef.current },
+        body: { mobileNumber: mobile, operator: op.code || op.name || operator, operatorCode: op.code || operator, circle: selectedCircle?.raw?.code || selectedCircle?.raw?.name || circle, amount: Number(amount), type: mode.toLowerCase(), idempotencyKey: idempotencyRef.current, offerCode: selectedOffer?.code || undefined, paymentMethod },
       });
       const tx = data?.data || data;
       setResult(tx);
       setStep("result");
       const st = String(tx?.status || "").toLowerCase();
-      if (["pending", "initiated"].includes(st)) pollStatus(tx.referenceId);
-      else loadRecent();
+      if (paymentMethod !== "wallet") {
+        setVerifyRef(slug, tx.referenceId || "");
+        const link = tx.paymentLink || tx.paymentUrl || tx.url;
+        if (link && typeof window !== "undefined") window.open(link, "_blank", "noopener,noreferrer");
+        pollGateway(tx.referenceId);
+      } else if (["pending", "initiated"].includes(st)) pollStatus(tx.referenceId);
+      else { loadRecent(); loadWalletBalance(); }
     } catch (err) {
       if (await handleAuthError(err)) return;
       const msg = toErrorMessage(err?.data?.message || err?.data?.error || err?.message, "Recharge failed.");
@@ -298,7 +348,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const resetAll = () => { stopPolling(); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setMobile(""); setAmount(""); setOperator(""); setCircle(""); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); };
+  const resetAll = () => { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setMobile(""); setAmount(""); setOperator(""); setCircle(""); setSelectedOffer(null); setPaymentMethod("wallet"); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); loadWalletBalance(); };
 
   const status = String(result?.status || "").toLowerCase();
   const isSuccess = status === "success";
@@ -392,6 +442,8 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                 {showError("amount") ? <p className="mt-1 text-[11px] text-red-600">{errors.amount}</p> : null}
               </label>
 
+              <RechargeOffers type="mobile" operatorCode={selectedOperator?.raw?.code || selectedOperator?.value || operator} amount={amount} selectedOffer={selectedOffer} onApply={setSelectedOffer} onRemove={()=>setSelectedOffer(null)} onAuthError={handleAuthError} />
+
               {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
               {formError === "INSUFFICIENT_BALANCE" ? (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
@@ -416,6 +468,20 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                 <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Type</dt><dd className="font-semibold text-[#0C3D4C]">{mode}</dd></div>
                 <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Total Amount</dt><dd className="text-base font-extrabold text-[#026381]">{formatINR(amount)}</dd></div>
               </dl>
+              {selectedOffer ? <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><p className="font-semibold">{selectedOffer.title || "Offer applied"} ({selectedOffer.code})</p><p>{"You will get ₹"}{Number(selectedOffer.cashbackAmount || 0)} cashback in your wallet after a successful recharge</p></div> : null}
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-slate-500">Payment method</p>
+              {[{id:"wallet",label:"Wallet",desc: walletBalanceLoading?"Checking balance...": walletBalance===null?"Balance unavailable":"Balance: "+formatINR(walletBalance)},{id:"upi",label:"UPI",desc:"Pay using UPI"},{id:"card",label:"Card",desc:"Debit or credit card"},{id:"netbanking",label:"Net Banking",desc:"Pay from your bank"}].map((pm)=>{
+                const disabled = pm.id==="wallet" && walletBalance!==null && Number(walletBalance)<Number(amount);
+                return (
+                  <label key={pm.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${paymentMethod===pm.id?"border-[#026381] bg-[#f3fbfd]":"border-[#dceef2] bg-white"} ${disabled?"opacity-60":""}`}>
+                    <input type="radio" name="mobile-pay-method" checked={paymentMethod===pm.id} onChange={()=>!disabled&&setPaymentMethod(pm.id)} disabled={disabled} className="native-choice" />
+                    <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-[#0C3D4C]">{pm.label}</p><p className="text-[11px] text-slate-500">{pm.desc}{disabled?" — insufficient balance":""}</p></div>
+                  </label>
+                );
+              })}
             </div>
 
             {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
@@ -427,8 +493,8 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
 
             <div className="grid grid-cols-2 gap-3">
               <button type="button" disabled={submitting} onClick={() => { setStep("form"); setFormError(""); }} className="h-12 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb] disabled:cursor-not-allowed disabled:opacity-60">Back</button>
-              <button type="button" disabled={submitting} onClick={doPay} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
-                {submitting ? <><Loader2 size={16} className="animate-spin" /> Processing...</> : "Pay"}
+              <button type="button" disabled={submitting || (paymentMethod==="wallet" && walletBalance!==null && Number(walletBalance)<Number(amount))} onClick={doPay} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
+                {submitting ? <><Loader2 size={16} className="animate-spin" /> {paymentMethod==="wallet"?"Processing...":"Verifying..."}</> : paymentMethod==="wallet"?"Pay from Wallet":paymentMethod==="upi"?"Pay with UPI":paymentMethod==="card"?"Pay with Card":"Pay with Net Banking"}
               </button>
             </div>
           </div>
@@ -441,11 +507,12 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                 {isSuccess ? <CheckCircle2 className="text-emerald-600" size={30} /> : isPending ? <Clock3 className="text-amber-600" size={30} /> : <XCircle className="text-red-600" size={30} />}
               </div>
               <h2 className={`text-lg font-extrabold ${isSuccess ? "text-emerald-800" : isPending ? "text-amber-800" : "text-red-800"}`}>
-                {isSuccess ? "Recharge successful" : isPending ? "Recharge pending" : "Recharge failed"}
+                {isSuccess ? "Recharge successful" : isPending ? (verifying ? "Verifying payment..." : "Recharge pending") : "Recharge failed"}
               </h2>
               <p className={`mt-1 text-sm ${isSuccess ? "text-emerald-700" : isPending ? "text-amber-700" : "text-red-700"}`}>
-                {isSuccess ? "Your mobile recharge has been completed." : isPending ? (pollTimedOut ? "Status will update soon. Please check recent recharges." : "Your recharge is being processed. We are checking the status automatically.") : (toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed."))}
+                {isSuccess ? "Your mobile recharge has been completed." : isPending ? (verifying ? "We are verifying your payment and recharge status." : pollTimedOut ? "Status will update soon. Please check recent recharges." : "Your recharge is being processed. We are checking the status automatically.") : (toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed."))}
               </p>
+              {isSuccess && selectedOffer ? <p className="mt-2 text-sm font-medium text-emerald-700">{"Cashback ₹"}{Number(selectedOffer.cashbackAmount || 0)} will be credited to your wallet after a successful recharge.</p> : null}
               {isFailed && String(result?.status).toLowerCase() === "refunded" ? (
                 <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-left text-sm text-blue-800">
                   <p className="font-semibold">Refund to wallet</p>
@@ -453,7 +520,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                   <p>Amount: {formatINR(result?.refund?.amount || result?.amount)}</p>
                   {result?.refund?.refundedAt ? <p>Date: {formatDate(result.refund.refundedAt)}</p> : null}
                 </div>
-              ) : null}
+              ) : isFailed ? <p className="mt-2 text-sm text-red-700">If payment was deducted, refund will be processed as per server status.</p> : null}
               {result?.referenceId ? <p className="mt-3 text-xs text-slate-500">Reference ID: <span className="font-semibold text-slate-700">{result.referenceId}</span></p> : null}
             </div>
 
@@ -467,6 +534,8 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
               <Link href="/" className="flex h-12 items-center justify-center rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Back to home</Link>
               {isFailed ? (
                 <button type="button" onClick={() => { idempotencyRef.current = genIdempotencyKey(); setStep("review"); setFormError(""); }} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Try again</button>
+              ) : isPending ? (
+                <button type="button" onClick={() => pollGateway(result?.referenceId)} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Check status</button>
               ) : (
                 <button type="button" onClick={resetAll} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">New Recharge</button>
               )}
