@@ -7,59 +7,8 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, CircleUserRound, Clock3, Loader2, LockKeyhole, X, XCircle } from "lucide-react";
 import { clearClientSession, getClientSession } from "../auth/sessionClient";
-
-const POLL_INTERVAL_MS = 5000;
-const POLL_MAX_MS = 120000;
-
-function maskMobile(num) {
-  const s = String(num || "");
-  if (s.length <= 4) return s;
-  return s.slice(0, 2) + "******" + s.slice(-2);
-}
-function formatINR(v) {
-  const n = Number(v || 0);
-  if (!Number.isFinite(n)) return "₹0";
-  return "₹" + n.toLocaleString("en-IN");
-}
-function formatDate(d) {
-  if (!d) return "";
-  const dt = new Date(d);
-  if (Number.isNaN(dt.getTime())) return "";
-  return dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-}
-function genIdempotencyKey() {
-  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
-  return "idem-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
-}
-function toErrorMessage(value, fallback = "Request failed") {
-  if (typeof value === "string" && value.trim()) return value;
-  if (value && typeof value === "object") {
-    if (typeof value.message === "string" && value.message.trim()) return value.message;
-    if (typeof value.error === "string" && value.error.trim()) return value.error;
-    if (Array.isArray(value.errors)) {
-      const msgs = value.errors.map((e) => (typeof e === "string" ? e : e?.message)).filter(Boolean);
-      if (msgs.length) return msgs.join(", ");
-    }
-  }
-  return fallback;
-}
-async function apiFetch(path, options = {}) {
-  const { body, headers: optHeaders, ...rest } = options;
-  const hasBody = body !== undefined;
-  const isPlainObject = hasBody && typeof body === "object" && body !== null && !Array.isArray(body) && !(body instanceof FormData) && !(body instanceof Blob) && !(body instanceof ArrayBuffer) && !(body instanceof URLSearchParams);
-  const res = await fetch(path, {
-    credentials: "include",
-    cache: "no-store",
-    ...rest,
-    headers: { Accept: "application/json", ...(isPlainObject ? { "Content-Type": "application/json" } : {}), ...(optHeaders || {}) },
-    ...(hasBody ? { body: isPlainObject ? JSON.stringify(body) : body } : {}),
-  });
-  const text = await res.text();
-  let data; try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text || "Request failed" }; }
-  if (!res.ok) { const err = new Error(toErrorMessage(data?.message || data?.error || data, "Request failed")); err.status = res.status; err.data = data; throw err; }
-  return data;
-}
-const statusTone = { success: "text-emerald-700 bg-emerald-50 border-emerald-200", Success: "text-emerald-700 bg-emerald-50 border-emerald-200", failed: "text-red-700 bg-red-50 border-red-200", Failed: "text-red-700 bg-red-50 border-red-200", refunded: "text-red-700 bg-red-50 border-red-200", Refunded: "text-red-700 bg-red-50 border-red-200", pending: "text-amber-700 bg-amber-50 border-amber-200", Pending: "text-amber-700 bg-amber-50 border-amber-200", initiated: "text-amber-700 bg-amber-50 border-amber-200" };
+import RechargeTypeTabs from "./RechargeTypeTabs";
+import { POLL_INTERVAL_MS, POLL_MAX_MS, apiFetch, formatDate, formatINR, genIdempotencyKey, normalizeList, sortOperatorsByGuide, statusTone, toErrorMessage } from "./rechargeShared";
 
 export default function MobileRechargeForm({ slug = "mobile" }) {
   const router = useRouter();
@@ -99,15 +48,14 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const detectAbortRef = useRef(null);
   const mountedRef = useRef(true);
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
-  const normalizeList = (payload, keys = []) => { for (const key of keys) { const v = key.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), payload); if (Array.isArray(v)) return v; } if (Array.isArray(payload)) return payload; if (Array.isArray(payload?.data)) return payload.data; return []; };
   const operatorOptions = useMemo(() => (Array.isArray(operators)?operators:[]).map((o)=>({value:String(o.code||o.operatorCode||o.operator_code||o.id||o.name||"").trim(),label:String(o.name||o.operatorName||o.operator_name||o.code||o.operatorCode||"").trim(),raw:o})).filter((o)=>o.value && o.label), [operators]);
   const circleOptions = useMemo(() => (Array.isArray(circles)?circles:[]).map((c)=>({value:String(c.code||c.circleCode||c.circle_code||c.id||c.name||"").trim(),label:String(c.name||c.circleName||c.circle_name||c.code||c.circleCode||"").trim(),raw:c})).filter((c)=>c.value && c.label), [circles]);
   const selectedOperator = useMemo(() => operatorOptions.find((o)=>o.value===operator)||null, [operatorOptions,operator]);
   const selectedCircle = useMemo(() => circleOptions.find((c)=>c.value===circle)||null, [circleOptions,circle]);
   const handleAuthError = useCallback(async (err) => { if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push(`/login?returnTo=/service-payment/${slug}`); return true; } return false; }, [router, slug]);
-  const loadOperators = useCallback(async () => { setOpsLoading(true); setOpsError(""); try { const data = await apiFetch("/api/recharge/operators?type=mobile"); const list = normalizeList(data, ["data.operators","operators","data.data","data"]); if (mountedRef.current) setOperators(Array.isArray(list)?list:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setOperators([]); setOpsError(toErrorMessage(e?.data?.message || e?.message, "Unable to load operators. Retry")); } } finally { if(mountedRef.current) setOpsLoading(false);} }, [handleAuthError]);
+  const loadOperators = useCallback(async () => { setOpsLoading(true); setOpsError(""); try { const data = await apiFetch("/api/recharge/operators?type=mobile"); const list = normalizeList(data, ["data.operators","operators","data.data","data"]); const sorted = sortOperatorsByGuide(Array.isArray(list)?list:[], "mobile"); if (mountedRef.current) setOperators(sorted); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setOperators([]); setOpsError(toErrorMessage(e?.data?.message || e?.message, "Unable to load operators. Retry")); } } finally { if(mountedRef.current) setOpsLoading(false);} }, [handleAuthError]);
   const loadCircles = useCallback(async () => { setCirclesLoading(true); setCirclesError(""); try { const data = await apiFetch("/api/recharge/circles"); const list = normalizeList(data, ["data.circles","circles","data.data","data"]); if (mountedRef.current) setCircles(Array.isArray(list)?list:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setCircles([]); setCirclesError(toErrorMessage(e?.data?.message || e?.message, "Unable to load circles. Retry")); } } finally { if(mountedRef.current) setCirclesLoading(false);} }, [handleAuthError]);
-  const loadRecent = useCallback(async () => { setRecentLoading(true); try { const data = await apiFetch("/api/recharge/transactions?limit=5&page=1"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(!(await handleAuthError(e))&&mountedRef.current) setRecent([]);} finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
+  const loadRecent = useCallback(async () => { setRecentLoading(true); try { const data = await apiFetch("/api/recharge/transactions?limit=5&page=1&type=mobile"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(!(await handleAuthError(e))&&mountedRef.current) setRecent([]);} finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
   const showError = useCallback((field) => Boolean(errors[field] && (submitAttempted || touched[field])), [errors, submitAttempted, touched]);
   const touchField = useCallback((field) => setTouched((p) => (p[field] ? p : { ...p, [field]: true })), []);
   useEffect(()=>{ getClientSession().then(setSession); },[]);
@@ -354,6 +302,8 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
         <h1 className="mt-2 text-xl font-extrabold tracking-tight text-[#0C3D4C]">
           {step === "review" ? "Review Recharge" : step === "result" ? "Recharge Status" : "Recharge or Pay Mobile Bill"}
         </h1>
+        <p className="mt-1 text-sm text-slate-500">Recharge your phone and TV in a few taps.</p>
+        <RechargeTypeTabs active="mobile" />
 
         {step === "form" && (
           <>
