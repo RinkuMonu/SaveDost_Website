@@ -449,7 +449,7 @@ export default async function ServicePaymentPage({ params }) {
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-[radial-gradient(circle_at_top_right,rgba(130,201,80,0.16),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(0,168,232,0.14),transparent_34%),linear-gradient(135deg,#e9f6f8,#f7fbfc)] p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:grid lg:grid-cols-[450px_1fr] lg:items-stretch lg:gap-6 lg:p-7">
             <span className="pointer-events-none absolute left-[42%] top-8 h-3 w-3 rounded-full bg-[#82c950]" />
             <span className="pointer-events-none absolute bottom-10 right-[4%] h-5 w-5 rounded-full border-4 border-[#00a8e8]/30" />
-            <ScrollReveal direction="left" className="relative z-10 flex w-full justify-center lg:justify-start">
+            <ScrollReveal direction="left" className="relative z-10 flex w-full justify-center lg:items-start lg:justify-start">
               {activeService.slug === "mobile" ? (
                 <MobileRechargeForm slug={activeService.slug} />
               ) : activeService.slug === "dth" ? (
@@ -465,10 +465,12 @@ export default async function ServicePaymentPage({ params }) {
                 />
               )}
             </ScrollReveal>
-            <ServicePaymentIntro
-              serviceSlug={activeService.slug}
-              serviceTitle={activeService.label || activeService.title}
-            />
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <ServicePaymentIntro
+                serviceSlug={activeService.slug}
+                serviceTitle={activeService.label || activeService.title}
+              />
+            </div>
           </div>
         )}
         <ServiceProviderSelector service={service} />

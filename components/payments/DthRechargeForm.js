@@ -49,7 +49,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
   const selectedOperator = useMemo(() => operatorOptions.find((o)=>o.value===operator)||null, [operatorOptions,operator]);
   const handleAuthError = useCallback(async (err) => { if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push(`/login?returnTo=/service-payment/${slug}`); return true; } return false; }, [router, slug]);
   const loadOperators = useCallback(async () => { setOpsLoading(true); setOpsError(""); try { const data = await apiFetch("/api/recharge/operators?type=dth"); const list = normalizeList(data, ["data.operators","operators","data.data","data"]); const sorted = sortOperatorsByGuide(Array.isArray(list)?list:[], "dth"); if (mountedRef.current) setOperators(sorted); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setOperators([]); setOpsError(toErrorMessage(e?.data?.message || e?.message, "Unable to load operators. Retry")); } } finally { if(mountedRef.current) setOpsLoading(false);} }, [handleAuthError]);
-  const loadRecent = useCallback(async () => { setRecentLoading(true); setRecentError(""); try { const data = await apiFetch("/api/recharge/transactions?limit=5&page=1&type=dth"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setRecent([]); setRecentError(toErrorMessage(e?.data?.message || e?.message, "Unable to load recent recharges.")); } } finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
+  const loadRecent = useCallback(async () => { setRecentLoading(true); setRecentError(""); try { const data = await apiFetch("/api/recharge/transactions?limit=3&page=1&type=dth"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setRecent([]); setRecentError(toErrorMessage(e?.data?.message || e?.message, "Unable to load recent recharges.")); } } finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
   const showError = useCallback((field) => Boolean(errors[field] && (submitAttempted || touched[field])), [errors, submitAttempted, touched]);
   const touchField = useCallback((field) => setTouched((p) => (p[field] ? p : { ...p, [field]: true })), []);
   useEffect(()=>{ getClientSession().then(setSession); },[]);
@@ -238,10 +238,10 @@ export default function DthRechargeForm({ slug = "dth" }) {
     }
     if (tx.amount) setAmount(String(Math.round(Number(tx.amount))));
     setStep("form"); setResult(null); setFormError(""); setErrors({});
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("recharge-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const startFreshForm = () => { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setSubscriberId(""); setAmount(""); setOperator(""); setSelectedOffer(null); setPaymentMethod("wallet"); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); loadWalletBalance(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const startFreshForm = () => { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setSubscriberId(""); setAmount(""); setOperator(""); setSelectedOffer(null); setPaymentMethod("wallet"); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); loadWalletBalance(); document.getElementById("recharge-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   const resetAll = startFreshForm;
 
   const rawStatus = String(result?.status || "").toLowerCase();
@@ -253,7 +253,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
 
   return (
     <>
-      <div className="w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-6 lg:max-w-none lg:p-7">
+      <div id="recharge-form-card" className="w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-6 lg:max-w-none lg:p-7">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#026381]">SaveDost Payments</p>
           <Image src="/image/bharat-logo.webp" alt="Bharat Connect" width={1280} height={512} className="h-auto w-20 shrink-0 object-contain sm:w-24" />
