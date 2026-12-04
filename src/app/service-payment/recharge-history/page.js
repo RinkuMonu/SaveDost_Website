@@ -8,13 +8,15 @@ import RechargeHistoryFilters from "../../../../components/payments/RechargeHist
 import RechargeHistorySummary from "../../../../components/payments/RechargeHistorySummary";
 import RechargeHistoryRow from "../../../../components/payments/RechargeHistoryRow";
 import RechargeHistoryDrawer from "../../../../components/payments/RechargeHistoryDrawer";
+import Pagination from "../../../../components/Pagination";
 import { apiFetch, normalizeList, toErrorMessage } from "../../../../components/payments/rechargeShared";
 import { clearClientSession } from "../../../../components/auth/sessionClient";
 
 const TABS = ["All", "Mobile", "DTH", "Refunds"];
 const STATUS_VALUES = new Set(["", "success", "pending", "failed", "refunded", "not_completed"]);
 const SORT_VALUES = new Set(["newest", "oldest", "amount_high", "amount_low"]);
-const DEFAULTS = { tab: "All", status: "", q: "", from: "", to: "", sort: "newest", page: 1 };
+const LIMIT_VALUES = new Set([10, 20, 50]);
+const DEFAULTS = { tab: "All", status: "", q: "", from: "", to: "", sort: "newest", page: 1, limit: 10 };
 
 function parseFilters(sp) {
   const type = String(sp.get("type") || "").toLowerCase();
@@ -22,9 +24,12 @@ function parseFilters(sp) {
   const rawStatus = String(sp.get("status") || "").toLowerCase();
   const status = STATUS_VALUES.has(rawStatus) ? rawStatus : "";
   const sort = SORT_VALUES.has(String(sp.get("sort") || "")) ? String(sp.get("sort")) : "newest";
-  const page = Math.max(1, parseInt(sp.get("page") || "1", 10) || 1);
+  const rawPage = parseInt(sp.get("page") || "1", 10);
+  const rawLimit = parseInt(sp.get("limit") || "10", 10);
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
+  const limit = LIMIT_VALUES.has(rawLimit) ? rawLimit : 10;
   const q = String(sp.get("q") || sp.get("search") || sp.get("number") || "").replace(/\D/g, "");
-  return { tab, status: tab === "Refunds" ? "refunded" : status, q, from: sp.get("from") || "", to: sp.get("to") || "", sort, page };
+  return { tab, status: tab === "Refunds" ? "refunded" : status, q, from: sp.get("from") || "", to: sp.get("to") || "", sort, page, limit };
 }
 function buildParams(f) {
   const p = new URLSearchParams();
@@ -36,6 +41,7 @@ function buildParams(f) {
   if (f.from) p.set("from", f.from);
   if (f.to) p.set("to", f.to);
   if (f.sort && f.sort !== "newest") p.set("sort", f.sort);
+  if (f.limit && f.limit !== 10) p.set("limit", String(f.limit));
   if (f.page > 1) p.set("page", String(f.page));
   return p;
 }
@@ -52,7 +58,7 @@ function HistoryContent() {
   const [total, setTotal] = useState(0);
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
+  const [pagination, setPagination] = useState({ page: 1, limit: 10, total: 0, totalPages: 1, hasNext: false, hasPrev: false });
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState("");
@@ -79,9 +85,9 @@ function HistoryContent() {
     return false;
   }, [router]);
 
-  const queryString = useCallback((p, limit = 10) => {
+  const queryString = useCallback((p, limit) => {
     const q = new URLSearchParams();
-    q.set("page", String(p)); q.set("limit", String(limit));
+    q.set("page", String(p)); q.set("limit", String(limit || filters.limit || 10));
     if (filters.tab === "Mobile") q.set("type", "mobile");
     if (filters.tab === "DTH") q.set("type", "dth");
     const status = filters.tab === "Refunds" ? "refunded" : filters.status;
@@ -91,32 +97,39 @@ function HistoryContent() {
     if (debouncedQ) q.set("q", debouncedQ);
     if (filters.sort) q.set("sort", filters.sort);
     return q.toString();
-  }, [filters.tab, filters.status, filters.from, filters.to, filters.sort, debouncedQ]);
+  }, [filters.tab, filters.status, filters.from, filters.to, filters.sort, debouncedQ, filters.limit]);
 
   const dateError = filters.from && filters.to && filters.from > filters.to ? "From date cannot be after To date." : "";
 
-  const loadList = useCallback(async (p = 1, append = false) => {
-    if (dateError) { setError(dateError); setItems([]); setTotal(0); return; }
+  const loadList = useCallback(async (p = 1) => {
+    if (dateError) { setError(dateError); setItems([]); setTotal(0); setPagination((pg)=>({ ...pg, page: p, total: 0, totalPages: 1, hasNext: false, hasPrev: p > 1 })); return; }
     listAbort.current?.abort();
     const ctrl = new AbortController();
     listAbort.current = ctrl;
-    append ? setLoadingMore(true) : setLoading(true);
+    setLoading(true);
     setError("");
     try {
-      const endpoint = `/api/recharge/transactions?${queryString(p)}`;
+      const endpoint = `/api/recharge/transactions?${queryString(p, filters.limit)}`;
       const data = await apiFetch(endpoint, { signal: ctrl.signal });
       const list = normalizeList(data, ["data.items", "items", "data.transactions", "transactions", "data"]);
       const pg = data?.data?.pagination || data?.pagination || {};
       if (ctrl.signal.aborted) return;
-      setItems((prev) => append ? [...prev, ...(Array.isArray(list) ? list : [])] : (Array.isArray(list) ? list : []));
-      setTotal(Number(pg.total || 0));
+      const totalPages = Math.max(1, Number(pg.totalPages || 1));
+      const totalCount = Number(pg.total || 0);
+      if (p > totalPages && totalPages >= 1) {
+        setFilters((prev) => (prev.page === totalPages ? prev : { ...prev, page: totalPages }));
+        return;
+      }
+      setItems(Array.isArray(list) ? list : []);
+      setTotal(totalCount);
+      setPagination({ page: Number(pg.page || p), limit: Number(pg.limit || filters.limit || 10), total: totalCount, totalPages, hasNext: !!pg.hasNext, hasPrev: !!pg.hasPrev });
     } catch (e) {
       if (e?.name === "AbortError" || ctrl.signal.aborted) return;
       if (!(await handleAuth(e))) setError(toErrorMessage(e?.data?.message || e?.message, "Unable to load recharge history."));
     } finally {
-      if (!ctrl.signal.aborted) { setLoading(false); setLoadingMore(false); }
+      if (!ctrl.signal.aborted) setLoading(false);
     }
-  }, [filters.tab, queryString, dateError, handleAuth]);
+  }, [queryString, dateError, handleAuth, filters.limit]);
 
   const loadSummary = useCallback(async () => {
     if (dateError) { setSummary(null); setSummaryError(dateError); return; }
@@ -137,22 +150,24 @@ function HistoryContent() {
   }, []);
 
   useEffect(() => { loadFavorites(); }, [loadFavorites]);
+  const listTopRef = useRef(null);
   const lastFilterKey = useRef("");
-  const filterKey = `${filters.tab}|${filters.status}|${filters.from}|${filters.to}|${filters.sort}|${debouncedQ}`;
+  const filterKey = `${filters.tab}|${filters.status}|${filters.from}|${filters.to}|${filters.sort}|${debouncedQ}|${filters.limit}`;
   useEffect(() => {
     if (lastFilterKey.current !== filterKey) {
       lastFilterKey.current = filterKey;
-      setFilters((p) => (p.page === 1 ? p : { ...p, page: 1 }));
-      loadList(1, false);
+      if (filters.page !== 1) { setFilters((p) => ({ ...p, page: 1 })); return; }
+      loadList(1);
       loadSummary();
     }
   }, [filterKey]); // eslint-disable-line
+  useEffect(() => { if (lastFilterKey.current === filterKey) loadList(filters.page); }, [filters.page]); // eslint-disable-line
 
   // reset page on filter changes except page itself
   const setFiltersAndReset = useCallback((updater) => {
     setFilters((prev) => {
       const next = typeof updater === "function" ? updater(prev) : updater;
-      if (next.page === prev.page && (next.tab !== prev.tab || next.status !== prev.status || next.from !== prev.from || next.to !== prev.to || next.sort !== prev.sort || next.q !== prev.q)) return { ...next, page: 1 };
+      if (next.page === prev.page && (next.tab !== prev.tab || next.status !== prev.status || next.from !== prev.from || next.to !== prev.to || next.sort !== prev.sort || next.q !== prev.q || next.limit !== prev.limit)) return { ...next, page: 1 };
       return next;
     });
   }, []);
@@ -169,9 +184,8 @@ function HistoryContent() {
   }, [filters, debouncedQ]);
 
   const clearFilters = () => { setDebouncedQ(""); setFilters({ ...DEFAULTS }); setMobileFiltersOpen(false); };
-  const hasMore = items.length < total;
-  const showingFrom = items.length ? 1 : 0;
-  const showingTo = items.length ? showingFrom + items.length - 1 : 0;
+  const showingFrom = total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1;
+  const showingTo = total === 0 ? 0 : Math.min(showingFrom + items.length - 1, total);
 
   const openDetail = async (tx) => {
     setSelected(tx); setDetail(null); setDetailError(""); setReceiptError(""); setDetailLoading(true);
@@ -258,21 +272,37 @@ function HistoryContent() {
 
           {error ? <div className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-700">{error} <button type="button" onClick={() => { loadList(filters.page, false); loadSummary(); }} className="ml-2 font-semibold underline">Retry</button></div> : null}
 
-          <div className="mt-4 text-xs text-slate-500">{loading ? "Loading..." : `Showing ${showingFrom} to ${showingTo} of ${total}`}</div>
+          <div ref={listTopRef} className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="text-xs text-slate-500">{`Showing ${showingFrom} to ${showingTo} of ${total}`}</div>
+            <label className="flex items-center gap-2 text-xs text-slate-500">
+              <span>Rows per page</span>
+              <div className="native-select-wrap">
+                <select value={String(filters.limit)} onChange={(e) => setFiltersAndReset((p) => ({ ...p, limit: Number(e.target.value) || 10, page: 1 }))} className="h-9 appearance-none rounded-lg border border-[#cfe5eb] bg-white px-3 pr-9 text-xs font-medium text-[#0C3D4C] outline-none focus:border-[#00a8e8]">
+                  {[10, 20, 50].map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </div>
+            </label>
+          </div>
 
-          <div className="mt-3 space-y-3">
-            {loading ? Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-[#eef7fa]" />) : items.length === 0 ? (
+          <div className="mt-3 space-y-3" aria-busy={loading ? "true" : "false"}>
+            {loading && items.length === 0 ? Array.from({ length: Math.min(filters.limit, 5) }).map((_, i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-[#eef7fa]" />) : !loading && items.length === 0 ? (
               <div className="rounded-xl border border-dashed border-[#cfe5eb] p-8 text-center">
                 <p className="text-sm font-medium text-slate-600">No recharge records found.</p>
                 {activeFilterLabels.length ? <p className="mt-1 text-xs text-slate-500">Active filters: {activeFilterLabels.join(", ")}</p> : null}
                 <button type="button" onClick={clearFilters} className="mt-3 rounded-xl border border-[#cfe5eb] px-4 py-2 text-sm font-semibold text-[#026381]">Clear filters</button>
               </div>
-            ) : items.map((tx) => (
-              <RechargeHistoryRow key={txKey(tx)} tx={tx} isSaved={!!isSaved(tx)} savingFavorite={favSaving === txKey(tx)} onToggleFavorite={toggleFavorite} onDetails={openDetail} repeatHref={repeatHref} />
-            ))}
+            ) : (
+              <div className={loading ? "space-y-3 opacity-60 transition-opacity" : "space-y-3 transition-opacity"}>
+                {items.map((tx) => (
+                  <RechargeHistoryRow key={txKey(tx)} tx={tx} isSaved={!!isSaved(tx)} savingFavorite={favSaving === txKey(tx)} onToggleFavorite={toggleFavorite} onDetails={openDetail} repeatHref={repeatHref} />
+                ))}
+              </div>
+            )}
           </div>
 
-          {hasMore ? <div className="mt-5 flex justify-center"><button type="button" disabled={loadingMore} onClick={() => { const next = filters.page + 1; setFilters((p) => ({ ...p, page: next })); loadList(next, true); }} className="rounded-xl border border-[#cfe5eb] px-5 py-2.5 text-sm font-semibold text-[#026381] disabled:opacity-60">{loadingMore ? <span className="inline-flex items-center gap-2"><Loader2 size={14} className="animate-spin" /> Loading...</span> : "Load more"}</button></div> : null}
+          <div className="mt-5 flex flex-col items-center gap-3">
+            <Pagination page={pagination.page} totalPages={pagination.totalPages} disabled={loading} onPageChange={(nextPage) => { setFilters((p) => ({ ...p, page: nextPage })); requestAnimationFrame(() => listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
+          </div>
         </div>
       </section>
 
