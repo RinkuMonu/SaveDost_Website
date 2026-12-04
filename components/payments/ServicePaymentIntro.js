@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import Recharge3DScene from "./Recharge3DScene";
 import {
   BadgeIndianRupee,
   Bike,
@@ -136,28 +136,34 @@ export default function ServicePaymentIntro({
         <span className="absolute bottom-[9%] right-[10%] h-2.5 w-2.5 rounded-full bg-[#00a8e8] shadow-[0_0_18px_rgba(0,168,232,.75)]" />
       </motion.div>
 
-      <motion.div
-        animate={reduceMotion ? undefined : { y: [0, -12, 0], scale: [1, 1.035, 1] }}
-        transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-1/2 top-1/2 grid h-36 w-36 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[38px] border border-[#9eddea] bg-[linear-gradient(145deg,#ffffff,#dff5fb)] text-[#026381] shadow-[0_24px_55px_rgba(2,99,129,.2),inset_0_1px_0_rgba(255,255,255,.9)]"
-      >
-        <motion.span
-          animate={reduceMotion ? undefined : { rotate: [0, 8, -8, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="grid h-28 w-28 place-items-center overflow-hidden rounded-[30px] bg-transparent"
+      {serviceSlug === "mobile" || serviceSlug === "dth" ? (
+        <div className="absolute inset-x-0 bottom-[10%] top-[13%] z-10 flex items-center justify-center px-6">
+          <Recharge3DScene type={serviceSlug} />
+        </div>
+      ) : (
+        <motion.div
+          animate={reduceMotion ? undefined : { y: [0, -12, 0], scale: [1, 1.035, 1] }}
+          transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute left-1/2 top-1/2 grid h-36 w-36 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[38px] border border-[#9eddea] bg-[linear-gradient(145deg,#ffffff,#dff5fb)] text-[#026381] shadow-[0_24px_55px_rgba(2,99,129,.2),inset_0_1px_0_rgba(255,255,255,.9)]"
         >
-          <Image
-            src="/image/SaveDost-initial.png"
-            alt="SaveDost"
-            width={346}
-            height={405}
-            className="h-24 w-auto object-contain"
-          />
-        </motion.span>
-        <span className="absolute -bottom-3 -right-3 grid h-12 w-12 place-items-center rounded-2xl border-4 border-[#edf9fa] bg-white text-[#026381] shadow-[0_10px_24px_rgba(12,61,76,.18)]">
-          <PrimaryServiceIcon size={22} strokeWidth={1.9} />
-        </span>
-      </motion.div>
+          <motion.span
+            animate={reduceMotion ? undefined : { rotate: [0, 8, -8, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            className="grid h-28 w-28 place-items-center overflow-hidden rounded-[30px] bg-transparent"
+          >
+            <img
+              src="/image/SaveDost-initial.png"
+              alt="SaveDost"
+              width={346}
+              height={405}
+              className="h-24 w-auto object-contain"
+            />
+          </motion.span>
+          <span className="absolute -bottom-3 -right-3 grid h-12 w-12 place-items-center rounded-2xl border-4 border-[#edf9fa] bg-white text-[#026381] shadow-[0_10px_24px_rgba(12,61,76,.18)]">
+            <PrimaryServiceIcon size={22} strokeWidth={1.9} />
+          </span>
+        </motion.div>
+      )}
 
       <div className="absolute bottom-[17%] left-1/2 z-10 -translate-x-1/2 rounded-full border border-[#d3eaee] bg-white/80 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.14em] text-slate-500 shadow-sm backdrop-blur">
         Fast <span className="px-1 text-[#82c950]">•</span> Guided{" "}
