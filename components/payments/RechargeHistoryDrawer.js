@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, CheckCircle2, Clock3, Copy, Download, Loader2, Mail, Phone, RotateCcw, Share2, X, XCircle } from "lucide-react";
 import OperatorLogo from "./OperatorLogo";
-import { formatINR, copyText } from "./rechargeShared";
+import { formatINR, formatRechargeNumber, copyText } from "./rechargeShared";
 
 function pick(obj, keys) {
   for (const k of keys) { const v = obj?.[k]; if (v !== undefined && v !== null && String(v).trim() !== "") return v; }
@@ -88,6 +88,7 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
   const [show, setShow] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [numCopied, setNumCopied] = useState(false);
   const [dlState, setDlState] = useState("idle"); // idle | loading | done
   const panelRef = useRef(null);
   const closeRef = useRef(null);
@@ -99,7 +100,8 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
   const status = String(d.status || tx?.status || "").toLowerCase();
   const meta = statusMeta(status);
   const type = String(d.serviceType || d.type || tx?.serviceType || tx?.type || "mobile").toLowerCase() === "dth" ? "DTH" : "Mobile";
-  const number = String(pick(d, ["number", "accountNumber", "mobileNumber", "subscriberId"]) || pick(tx || {}, ["number", "accountNumber", "mobileNumber", "subscriberId"]) || "-");
+  const numberRaw = String(pick(d, ["mobileNumber", "accountNumber", "subscriberId", "number", "maskedNumber"]) || pick(tx || {}, ["mobileNumber", "accountNumber", "subscriberId", "number", "maskedNumber"]) || "-");
+  const number = formatRechargeNumber(numberRaw, type);
   const operator = String(d.operator || tx?.operator || "Operator");
   const operatorCode = String(d.operatorCode || tx?.operatorCode || d.operator || tx?.operator || "");
   const amount = d.amount ?? tx?.amount;
@@ -188,6 +190,7 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
 
   const doShareLink = async () => { setShareOpen(false); await onShare?.(d.referenceId ? d : tx); };
   const doCopy = async () => { const ok = await copyText(refId); if (ok) { setCopied(true); setTimeout(() => setCopied(false), 1400); } setShareOpen(false); };
+  const doCopyNumber = async () => { const ok = await copyText(numberRaw); if (ok) { setNumCopied(true); setTimeout(() => setNumCopied(false), 1400); } };
 
   const rows = [
     ["Transaction ID", refId],
@@ -265,7 +268,13 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
                     </div>
                     <div className="flex items-center gap-2 min-w-0">
                       <OperatorLogo name={operator} code={operatorCode} size="md" />
-                      <span className="text-xs font-semibold text-[#0C3D4C] truncate max-w-[120px]">{operator}</span>
+                      <div className="min-w-0 text-right">
+                        <p className="text-xs font-semibold text-[#0C3D4C] truncate max-w-[140px]">{operator}</p>
+                        <div className="mt-0.5 flex items-center justify-end gap-1.5">
+                          <p className="truncate max-w-[140px] text-[11px] text-slate-500 [font-variant-numeric:tabular-nums] whitespace-nowrap">{number}</p>
+                          <button type="button" onClick={doCopyNumber} aria-label="Copy number" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-md text-slate-400 transition hover:bg-[#f3f9fb] hover:text-[#026381]">{numCopied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 

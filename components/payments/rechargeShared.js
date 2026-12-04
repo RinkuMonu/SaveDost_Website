@@ -26,6 +26,30 @@ export function formatDateParts(d) {
   };
 }
 
+export function formatRechargeNumber(value, type = "mobile") {
+  const raw = String(value || "").trim();
+  const digits = raw.replace(/\D/g, "");
+  const isDth = String(type || "").toLowerCase() === "dth";
+  if (isDth) return raw || "-";
+  if (digits.length === 10) return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+  if (digits.length === 12 && digits.startsWith("91")) return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+  return raw || digits || "-";
+}
+
+export function maskRechargeNumber(value, type = "mobile") {
+  const raw = String(value || "").trim();
+  const digits = raw.replace(/\D/g, "");
+  const isDth = String(type || "").toLowerCase() === "dth";
+  if (isDth) {
+    if (!raw) return "-";
+    if (raw.length <= 4) return raw;
+    return `${"*".repeat(Math.max(0, raw.length - 4))}${raw.slice(-4)}`;
+  }
+  if (!digits) return "-";
+  const last4 = digits.slice(-4);
+  return `+91 ******${last4}`;
+}
+
 export function maskNumber(value, reveal = false) {
   const s = String(value || "").replace(/\D/g, "");
   if (!s) return "-";

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Copy, Download, Eye, EyeOff, MoreVertical, RotateCcw, Share2, Star, FileText, AlertCircle, Ban, Check } from "lucide-react";
 import RechargeStatusBadge from "./RechargeStatusBadge";
 import OperatorLogo from "./OperatorLogo";
-import { formatDateParts, formatINR, maskNumber, copyText } from "./rechargeShared";
+import { formatDateParts, formatINR, formatRechargeNumber, maskRechargeNumber, copyText } from "./rechargeShared";
 
 function MenuItem({ onClick, href, icon: Icon, label, danger = false, disabled = false }) {
   const cls = `flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm transition ${danger ? "text-red-600 hover:bg-red-50" : "text-[#0C3D4C] hover:bg-[#f5fafb]"} ${disabled ? "cursor-not-allowed opacity-50" : ""}`;
@@ -15,12 +15,12 @@ function MenuItem({ onClick, href, icon: Icon, label, danger = false, disabled =
 
 export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onToggleFavorite, onDetails, onReceipt, onShare, onComplaint, onCancel, repeatHref, style, animateStatus = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [revealed, setRevealed] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef(null);
-  const numberRaw = String(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || "");
-  const number = maskNumber(numberRaw, revealed);
   const type = String(tx.serviceType || tx.type || "mobile").toLowerCase() === "dth" ? "DTH" : "Mobile";
+  const numberRaw = String(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || tx.maskedNumber || "");
+  const number = hidden ? maskRechargeNumber(numberRaw, type) : formatRechargeNumber(numberRaw, type);
   const status = String(tx.status || "").toLowerCase();
   const canCancel = !!tx.canCancel && !["success", "failed", "refunded", "cancelled", "expired"].includes(status);
   const complaint = tx.complaint;
