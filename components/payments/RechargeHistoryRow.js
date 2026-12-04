@@ -50,8 +50,8 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <p className="text-[15px] font-bold tracking-wide text-[#0C3D4C]">{number}</p>
-              <button type="button" onClick={() => setRevealed((v) => !v)} aria-label={revealed ? "Hide number" : "Show number"} className="inline-grid h-7 w-7 place-items-center rounded-md text-slate-400 transition hover:bg-[#f3f9fb] hover:text-[#026381]">
-                {revealed ? <EyeOff size={14} /> : <Eye size={14} />}
+              <button type="button" onClick={() => setHidden((v) => !v)} aria-label={hidden ? "Show number" : "Hide number"} aria-pressed={hidden} className="inline-grid h-7 w-7 place-items-center rounded-md text-slate-400 transition hover:bg-[#f3f9fb] hover:text-[#026381]">
+                {hidden ? <Eye size={14} /> : <EyeOff size={14} />}
               </button>
               <span className="text-slate-300">•</span>
               <p className="text-sm font-medium text-slate-600">{opName}</p>
