@@ -164,10 +164,13 @@ export default function DthRechargeForm({ slug = "dth" }) {
         const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/status`);
         const tx = data?.data || data;
         const st = String(tx?.status || "").toLowerCase();
-        if (["success", "failed", "refunded"].includes(st)) {
+        if (st && st !== "pending" && st !== "initiated") {
           stopPolling();
+          setVerifying(false);
+          setVerifyRef(slug, "");
           setResult((prev) => ({ ...(prev || {}), ...tx, status: tx.status }));
           loadRecent();
+          loadWalletBalance();
         }
       } catch (e) { if (await handleAuthError(e)) stopPolling(); }
     };
@@ -186,8 +189,8 @@ export default function DthRechargeForm({ slug = "dth" }) {
         const rechargeStatus = String(tx.status || pay.rechargeStatus || "").toLowerCase();
         const paymentStatus = String(pay.paymentStatus || pay.status || tx.paymentStatus || "").toLowerCase();
         setResult((prev) => ({ ...(prev || {}), ...tx, ...pay, status: tx.status || prev?.status, paymentStatus }));
-        if (["success", "failed", "refunded"].includes(rechargeStatus)) { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); loadRecent(); loadWalletBalance(); return; }
-        if (["failed", "expired"].includes(paymentStatus)) { stopPolling(); setVerifying(false); setResult((prev)=>({ ...(prev||{}), status:"failed", failureReason: pay.failureReason || prev?.failureReason || "Payment failed." })); setVerifyRef(slug, ""); loadRecent(); return; }
+        if (rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((prev)=>({ ...(prev||{}), ...tx, ...pay, status: tx.status || rechargeStatus })); loadRecent(); loadWalletBalance(); return; }
+        if (paymentStatus && paymentStatus !== "pending" && paymentStatus !== "initiated" && paymentStatus !== "paid") { stopPolling(); setVerifying(false); setResult((prev)=>({ ...(prev||{}), status:"failed", failureReason: pay.failureReason || prev?.failureReason || "Payment failed." })); setVerifyRef(slug, ""); loadRecent(); return; }
       } catch (e) { if (await handleAuthError(e)) { stopPolling(); setVerifying(false); } }
     };
     await tick(); pollRef.current = setInterval(tick, POLL_INTERVAL_MS);
@@ -223,7 +226,8 @@ export default function DthRechargeForm({ slug = "dth" }) {
     } finally { setSubmitting(false); }
   };
 
-  useEffect(() => { if (step !== "result") stopPolling(); }, [step]);
+  useEffect(() => { if (step !== "result") { stopPolling(); setVerifying(false); } }, [step]);
+  useEffect(() => { if (step === "result" && result?.status) { const s=String(result.status).toLowerCase(); if (s && s!=="pending" && s!=="initiated") setVerifyRef(slug, ""); } }, [step, result?.status, slug]);
 
   const refillFromRecent = (tx) => {
     const id = String(tx.subscriberId || tx.accountNumber || tx.customerId || "").replace(/\D/g, "").slice(0, 15);
@@ -237,12 +241,15 @@ export default function DthRechargeForm({ slug = "dth" }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const resetAll = () => { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setSubscriberId(""); setAmount(""); setOperator(""); setSelectedOffer(null); setPaymentMethod("wallet"); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); loadWalletBalance(); };
+  const startFreshForm = () => { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setSubscriberId(""); setAmount(""); setOperator(""); setSelectedOffer(null); setPaymentMethod("wallet"); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); loadWalletBalance(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const resetAll = startFreshForm;
 
-  const status = String(result?.status || "").toLowerCase();
-  const isSuccess = status === "success";
-  const isPending = status === "pending" || status === "initiated";
-  const isFailed = status === "failed" || status === "refunded";
+  const rawStatus = String(result?.status || "").toLowerCase();
+  const isPending = rawStatus === "pending" || rawStatus === "initiated";
+  const isSuccess = rawStatus === "success";
+  const isRefunded = rawStatus === "refunded";
+  const isFailed = !isPending && !isSuccess; // any unknown/old final treated as final failed/refunded by status
+  const status = rawStatus;
 
   return (
     <>
@@ -359,38 +366,47 @@ export default function DthRechargeForm({ slug = "dth" }) {
                 {isSuccess ? <CheckCircle2 className="text-emerald-600" size={30} /> : isPending ? <Clock3 className="text-amber-600" size={30} /> : <XCircle className="text-red-600" size={30} />}
               </div>
               <h2 className={`text-lg font-extrabold ${isSuccess ? "text-emerald-800" : isPending ? "text-amber-800" : "text-red-800"}`}>
-                {isSuccess ? "Recharge successful" : isPending ? (verifying ? "Verifying payment..." : "Recharge pending") : "Recharge failed"}
+                {isSuccess ? "Recharge successful" : isRefunded ? "Recharge refunded" : isPending ? (verifying ? "Verifying payment..." : "Recharge pending") : "Recharge failed"}
               </h2>
               <p className={`mt-1 text-sm ${isSuccess ? "text-emerald-700" : isPending ? "text-amber-700" : "text-red-700"}`}>
                 {isSuccess ? "Your DTH recharge has been completed." : isPending ? (verifying ? "We are verifying your payment and recharge status." : pollTimedOut ? "Status will update soon. Please check recent recharges." : "Your recharge is being processed. We are checking the status automatically.") : (toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed."))}
               </p>
               {isSuccess && selectedOffer ? <p className="mt-2 text-sm font-medium text-emerald-700">{"Cashback \u20B9"}{Number(selectedOffer.cashbackAmount || 0)} will be credited to your wallet after a successful recharge.</p> : null}
-              {isFailed && String(result?.status).toLowerCase() === "refunded" ? (
+              {(() => { const rs = String(result?.refund?.status || (String(result?.status).toLowerCase()==="refunded" ? "completed" : "")).toLowerCase(); const showRefund = rs === "completed" || rs === "initiated" || rs === "pending" || String(result?.status).toLowerCase()==="refunded"; return showRefund ? (
                 <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-left text-sm text-blue-800">
                   <p className="font-semibold">Refund to wallet</p>
-                  <p>Status: {result?.refund?.status || "completed"}</p>
+                  <p>Status: {rs === "pending" ? "initiated" : (rs || "completed")}</p>
                   <p>Amount: {formatINR(result?.refund?.amount || result?.amount)}</p>
                   {result?.refund?.refundedAt ? <p>Date: {formatDate(result.refund.refundedAt)}</p> : null}
                 </div>
-              ) : isFailed ? <p className="mt-2 text-sm text-red-700">If payment was deducted, refund will be processed as per server status.</p> : null}
+              ) : isFailed ? <p className="mt-2 text-sm text-red-700">If payment was deducted, refund will be processed as per server status.</p> : null; })()}
               {result?.referenceId ? <p className="mt-3 text-xs text-slate-500">Reference ID: <span className="font-semibold text-slate-700">{result.referenceId}</span></p> : null}
             </div>
 
             <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fafb] p-4 text-sm">
-              <div className="flex items-center justify-between"><span className="text-slate-500">Subscriber ID</span><span className="font-semibold text-[#0C3D4C]">{subscriberId || result?.subscriberId || result?.accountNumber || "-"}</span></div>
-              <div className="mt-2 flex items-center justify-between"><span className="text-slate-500">Amount</span><span className="font-semibold text-[#0C3D4C]">{formatINR(result?.amount || amount)}</span></div>
-              <div className="mt-2 flex items-center justify-between"><span className="text-slate-500">Operator</span><span className="font-semibold text-[#0C3D4C]">{selectedOperator?.label || operator}</span></div>
+              {(() => { const n = String(result?.subscriberId || result?.accountNumber || result?.number || subscriberId || "").replace(/\D/g,""); const masked = n ? (n.length<=4?n:"*".repeat(Math.max(0,n.length-4))+n.slice(-4)) : ""; return masked ? <div className="flex items-center justify-between"><span className="text-slate-500">Subscriber ID</span><span className="font-semibold text-[#0C3D4C]">{masked}</span></div> : null; })()}
+              { (result?.amount || amount) ? <div className="mt-2 flex items-center justify-between"><span className="text-slate-500">Amount</span><span className="font-semibold text-[#0C3D4C]">{formatINR(result?.amount || amount)}</span></div> : null }
+              { (result?.operator || selectedOperator?.label || operator) ? <div className="mt-2 flex items-center justify-between"><span className="text-slate-500">Operator</span><span className="font-semibold text-[#0C3D4C]">{result?.operator || selectedOperator?.label || operator}</span></div> : null }
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <Link href="/" className="flex h-12 items-center justify-center rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Back to home</Link>
+            <div className="space-y-3">
               {isFailed ? (
-                <button type="button" onClick={() => { idempotencyRef.current = genIdempotencyKey(); setStep("review"); setFormError(""); }} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Try again</button>
+                <div className="grid grid-cols-2 gap-3">
+                  <button type="button" onClick={() => { idempotencyRef.current = genIdempotencyKey(); setStep("review"); setFormError(""); setVerifyRef(slug, ""); }} className="h-12 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Try again</button>
+                  <button type="button" onClick={startFreshForm} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Recharge another number</button>
+                </div>
               ) : isPending ? (
-                <button type="button" onClick={() => pollGateway(result?.referenceId)} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Check status</button>
+                <div className="grid grid-cols-2 gap-3">
+                  <button type="button" onClick={() => pollGateway(result?.referenceId)} className="h-12 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Check status</button>
+                  <button type="button" onClick={startFreshForm} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">Recharge another number</button>
+                </div>
               ) : (
-                <button type="button" onClick={resetAll} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">New Recharge</button>
+                <div className="grid grid-cols-2 gap-3">
+                  <Link href="/" className="flex h-12 items-center justify-center rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb]">Back to home</Link>
+                  <button type="button" onClick={resetAll} className="h-12 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white">New Recharge</button>
+                </div>
               )}
+              {(isFailed || isPending) ? <Link href="/" className="flex h-11 items-center justify-center rounded-xl border border-[#e6f0f3] px-4 text-sm font-semibold text-slate-500 transition hover:bg-[#f7fafb]">Back to home</Link> : null}
             </div>
           </div>
         )}
