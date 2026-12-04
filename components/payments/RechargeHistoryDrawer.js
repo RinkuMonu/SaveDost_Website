@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, CheckCircle2, Clock3, Copy, Download, Loader2, Mail, Phone, RotateCcw, Share2, X, XCircle } from "lucide-react";
-import { formatINR, operatorInitials, operatorColor, copyText } from "./rechargeShared";
+import OperatorLogo from "./OperatorLogo";
+import { formatINR, copyText } from "./rechargeShared";
 
 function pick(obj, keys) {
   for (const k of keys) { const v = obj?.[k]; if (v !== undefined && v !== null && String(v).trim() !== "") return v; }
@@ -100,6 +101,7 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
   const type = String(d.serviceType || d.type || tx?.serviceType || tx?.type || "mobile").toLowerCase() === "dth" ? "DTH" : "Mobile";
   const number = String(pick(d, ["number", "accountNumber", "mobileNumber", "subscriberId"]) || pick(tx || {}, ["number", "accountNumber", "mobileNumber", "subscriberId"]) || "-");
   const operator = String(d.operator || tx?.operator || "Operator");
+  const operatorCode = String(d.operatorCode || tx?.operatorCode || d.operator || tx?.operator || "");
   const amount = d.amount ?? tx?.amount;
   const dateVal = d.timestamps?.createdAt || d.createdAt || tx?.timestamps?.createdAt || tx?.createdAt;
   const refId = String(d.referenceId || tx?.referenceId || "-");
@@ -112,7 +114,7 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
   const supportEmail = pick(d, ["supportEmail", "email"]) || pick(d.support || {}, ["email"]) || pick(tx || {}, ["supportEmail"]);
   const supportPhone = pick(d, ["supportPhone", "helpline", "phone", "contactNumber"]) || pick(d.support || {}, ["phone", "contactNumber"]) || pick(tx || {}, ["supportPhone"]);
   const verifySeed = refId;
-  const opColor = operatorColor(operator);
+
 
   useEffect(() => { prevActive.current = document.activeElement; setMounted(true); const t = requestAnimationFrame(() => setShow(true)); return () => cancelAnimationFrame(t); }, []);
   useEffect(() => { if (show) closeRef.current?.focus(); }, [show]);
@@ -256,9 +258,15 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
                 </div>
 
                 <div className="px-5 py-4">
-                  <div className="mb-4 flex items-center gap-2.5">
-                    <span className={`grid h-8 w-8 place-items-center rounded-full ${meta.iconBg}`}><StatusIcon kind={meta.kind} reduced={reducedMotion} /></span>
-                    <p className={`text-sm font-bold ${meta.tone}`}>{meta.label}</p>
+                  <div className="mb-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className={`grid h-8 w-8 place-items-center rounded-full ${meta.iconBg}`}><StatusIcon kind={meta.kind} reduced={reducedMotion} /></span>
+                      <p className={`text-sm font-bold ${meta.tone}`}>{meta.label}</p>
+                    </div>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <OperatorLogo name={operator} code={operatorCode} size="md" />
+                      <span className="text-xs font-semibold text-[#0C3D4C] truncate max-w-[120px]">{operator}</span>
+                    </div>
                   </div>
 
                   <div className="overflow-hidden rounded-xl border border-[#e3edf2]">

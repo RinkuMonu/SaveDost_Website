@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import OperatorLogo from "./payments/OperatorLogo";
 import {
   SiAirbnb,
   SiAmazon,
@@ -323,6 +324,9 @@ export default function ServiceProviderSelector({ service }) {
               aria-pressed={active}
               className={`flex flex-col items-center rounded-xl border text-center transition ${isGiftCard ? "min-w-0 p-2" : "min-w-[7.375rem] px-3 py-4"} ${active ? "border-[#00a8e8] bg-[#e9f8fb] shadow-sm" : "border-transparent hover:border-[#c5e9f1] hover:bg-[#f7fbfc]"}`}
             >
+              {service === "mobile" && !BrandLogo && displayImage && !item.photo ? (
+                <OperatorLogo name={item.name} size={80} className="" />
+              ) : (
               <span
                 className={`grid place-items-center overflow-hidden border font-extrabold ${isGiftCard ? "h-20 w-full rounded-xl px-2 text-sm shadow-sm" : "h-20 w-20 rounded-full text-xl text-[#026381]"}`}
                 style={{
@@ -360,6 +364,7 @@ export default function ServiceProviderSelector({ service }) {
                     .toUpperCase()
                 )}
               </span>
+              )}
               {!isGiftCard && (
                 <span className="mt-3 text-xs font-semibold leading-4 text-slate-700">
                   {item.name}

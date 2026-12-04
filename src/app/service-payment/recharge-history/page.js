@@ -264,7 +264,6 @@ function HistoryContent() {
   }, [queryString, dateError, handleAuth, filters.limit]);
 
   const [pagination, setPagination] = useState({ page: 1, limit: 10, total: 0, totalPages: 1, hasNext: false, hasPrev: false });
-  const listAnimKey = `${filterKey}|${filters.page}`;
 
   const loadSummary = useCallback(async () => {
     if (dateError) { setSummary(null); setSummaryError(dateError); return; }
@@ -287,6 +286,7 @@ function HistoryContent() {
   }, [filters.status, filters.operator, filters.paymentMethod, filters.range, filters.from, filters.to, debouncedQ, dateError, handleAuth]);
 
   const filterKey = `${filters.status}|${filters.operator}|${filters.paymentMethod}|${filters.range}|${filters.from}|${filters.to}|${filters.sort}|${debouncedQ}|${filters.limit}`;
+  const listAnimKey = `${filterKey}|${filters.page}`;
   const lastFilterKey = useRef("");
   useEffect(() => {
     if (lastFilterKey.current !== filterKey) {
@@ -441,7 +441,7 @@ function HistoryContent() {
 
   return (
     <main className="rh-page min-h-screen overflow-x-hidden bg-[#f4f7fb]">
-      <style>{`@keyframes rhFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes rhFloatA{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}@keyframes rhFloatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}@keyframes rhFloatC{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-6px,0) rotate(-6deg)}}@keyframes rhCheckPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0)}50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(16,185,129,.12)}}.rh-page .pg-btn,.rh-page button[aria-label^="Page"],.rh-page nav[aria-label="Pagination"] button,.rh-page nav[aria-label="Pagination"] a{transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}.rh-page nav[aria-label="Pagination"] button:active,.rh-page nav[aria-label="Pagination"] a:active{transform:scale(.97)}@media (prefers-reduced-motion: reduce){.rh-page,.rh-page *,.rh-page *::before,.rh-page *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}`}</style>
+      <style>{`@keyframes rhFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes rhFloatA{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}@keyframes rhFloatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}@keyframes rhFloatC{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-6px,0) rotate(-6deg)}}@keyframes rhCheckPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0)}50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(16,185,129,.12)}}@keyframes rhLogoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}.rh-page .pg-btn,.rh-page button[aria-label^="Page"],.rh-page nav[aria-label="Pagination"] button,.rh-page nav[aria-label="Pagination"] a{transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}.rh-page nav[aria-label="Pagination"] button:active,.rh-page nav[aria-label="Pagination"] a:active{transform:scale(.97)}@media (prefers-reduced-motion: reduce){.rh-page,.rh-page *,.rh-page *::before,.rh-page *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}`}</style>
       <section className="bg-[linear-gradient(135deg,#026381_0%,#0a7a97_55%,#1389a3_100%)] px-4 pb-20 pt-5 text-white sm:px-6 sm:pb-24 sm:pt-6">
         <div className="mx-auto max-w-6xl">
           <Link href="/services" className="inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium text-white/85 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-white/40">

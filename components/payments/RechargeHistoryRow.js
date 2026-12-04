@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Copy, Download, Eye, EyeOff, MoreVertical, RotateCcw, Share2, Star, FileText, AlertCircle, Ban, Check } from "lucide-react";
 import RechargeStatusBadge from "./RechargeStatusBadge";
-import { formatDateParts, formatINR, maskNumber, operatorInitials, operatorColor, copyText } from "./rechargeShared";
+import OperatorLogo from "./OperatorLogo";
+import { formatDateParts, formatINR, maskNumber, copyText } from "./rechargeShared";
 
 function MenuItem({ onClick, href, icon: Icon, label, danger = false, disabled = false }) {
   const cls = `flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm transition ${danger ? "text-red-600 hover:bg-red-50" : "text-[#0C3D4C] hover:bg-[#f5fafb]"} ${disabled ? "cursor-not-allowed opacity-50" : ""}`;
@@ -26,7 +27,7 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
   const dt = formatDateParts(tx.createdAt || tx.timestamps?.createdAt);
   const ref = String(tx.referenceId || "");
   const opName = tx.operator || "Operator";
-  const opColor = operatorColor(opName);
+
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -43,8 +44,8 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
     <article style={style} className="group rounded-2xl border border-[#dceef2] bg-white p-4 shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-[3px] hover:border-[#026381]/35 hover:shadow-[0_14px_32px_rgba(2,99,129,0.12)]">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex min-w-0 gap-3">
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-sm" style={{ backgroundColor: opColor }} aria-hidden="true">
-            {operatorInitials(opName)}
+          <div className="shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.06]" style={animateStatus ? { animation: "rhLogoIn .34s ease both" } : undefined}>
+            <OperatorLogo name={opName} code={tx.operatorCode || tx.operator || ""} size="md" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

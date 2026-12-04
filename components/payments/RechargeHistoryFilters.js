@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
+import OperatorLogo from "./OperatorLogo";
 
 const STATUS_OPTIONS = [
   { value: "", label: "All Status" },
@@ -31,6 +32,50 @@ const CHIPS = [
   { key: "custom", label: "Custom" },
 ];
 
+function OperatorSelect({ value, options = [], onChange }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const selected = useMemo(() => options.find((o) => String(o.code || o.name) === String(value)) || null, [options, value]);
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDoc); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+  const pick = (v) => { onChange(v); setOpen(false); };
+  return (
+    <div className="relative" ref={ref}>
+      <button type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="flex h-11 w-full items-center justify-between gap-2 rounded-xl border border-[#cfe5eb] bg-white px-3 text-sm text-[#0C3D4C] outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/10">
+        <span className="flex min-w-0 items-center gap-2">
+          {selected ? <OperatorLogo name={selected.name || selected.code} code={selected.code || selected.name} size="sm" /> : <span className="grid h-10 w-10 place-items-center rounded-full border border-[#dceef2] bg-[#f7fafb] text-[10px] font-bold text-slate-400">All</span>}
+          <span className="truncate">{selected ? (selected.name || selected.code) : "All Operators"}</span>
+        </span>
+        <ChevronDown size={16} className={`shrink-0 text-slate-400 transition ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open ? (
+        <div role="listbox" className="absolute z-40 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-[#dceef2] bg-white py-1 shadow-[0_14px_30px_rgba(12,61,76,0.14)]">
+          <button type="button" role="option" aria-selected={!value} onClick={() => pick("")} className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition hover:bg-[#f5fafb] ${!value ? "bg-[#f4fbfd] text-[#026381]" : "text-[#0C3D4C]"}`}>
+            <span className="grid h-10 w-10 place-items-center rounded-full border border-[#dceef2] bg-[#f7fafb] text-[10px] font-bold text-slate-400">All</span>
+            <span>All Operators</span>
+          </button>
+          {options.map((op) => {
+            const val = String(op.code || op.name || "");
+            const active = val === String(value);
+            return (
+              <button key={val} type="button" role="option" aria-selected={active} onClick={() => pick(val)} className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition hover:bg-[#f5fafb] ${active ? "bg-[#f4fbfd] text-[#026381]" : "text-[#0C3D4C]"}`}>
+                <OperatorLogo name={op.name || op.code} code={op.code || op.name} size="sm" />
+                <span className="truncate">{op.name || op.code}</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export default function RechargeHistoryFilters({ filters, setFilters, onClear, onSearch, mobileOpen, setMobileOpen, activeChips, operators = [] }) {
   const [localQ, setLocalQ] = useState(filters.q || "");
   useEffect(() => { setLocalQ(filters.q || ""); }, [filters.q]);
@@ -55,12 +100,7 @@ export default function RechargeHistoryFilters({ filters, setFilters, onClear, o
         </label>
         <label className="block">
           <span className="mb-1.5 block text-xs font-semibold text-slate-500">Operator</span>
-          <div className="native-select-wrap">
-            <select value={filters.operator || ""} onChange={(e) => update({ operator: e.target.value })} className="h-11 w-full appearance-none rounded-xl border border-[#cfe5eb] bg-white px-3 pr-10 text-sm text-[#0C3D4C] outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/10">
-              <option value="">All Operators</option>
-              {operators.map((op) => <option key={op.code || op.name} value={op.code || op.name}>{op.name || op.code}</option>)}
-            </select>
-          </div>
+          <OperatorSelect value={filters.operator || ""} options={operators} onChange={(v) => update({ operator: v })} />
         </label>
         <label className="block">
           <span className="mb-1.5 block text-xs font-semibold text-slate-500">Status</span>
