@@ -16,6 +16,46 @@ export function formatDate(d) {
   return dt.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
 }
 
+export function formatDateParts(d) {
+  if (!d) return { date: "-", time: "" };
+  const dt = new Date(d);
+  if (Number.isNaN(dt.getTime())) return { date: "-", time: "" };
+  return {
+    date: dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+    time: dt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true }),
+  };
+}
+
+export function maskNumber(value, reveal = false) {
+  const s = String(value || "").replace(/\D/g, "");
+  if (!s) return "-";
+  if (reveal || s.length <= 4) return s;
+  return `${"*".repeat(Math.max(0, s.length - 4))}${s.slice(-4)}`;
+}
+
+export function operatorInitials(name = "") {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "OP";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+const OP_COLORS = ["#0f766e", "#0369a1", "#7c3aed", "#c2410c", "#be185d", "#15803d", "#4338ca", "#b45309"];
+export function operatorColor(name = "") {
+  const s = String(name || "operator").toLowerCase();
+  let hash = 0;
+  for (let i = 0; i < s.length; i++) hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+  return OP_COLORS[hash % OP_COLORS.length];
+}
+
+export async function copyText(text) {
+  const value = String(text || "");
+  if (!value) return false;
+  try { await navigator.clipboard.writeText(value); return true; } catch {
+    try { const ta = document.createElement("textarea"); ta.value = value; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); return true; } catch { return false; }
+  }
+}
+
 export function genIdempotencyKey() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
   return "idem-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);

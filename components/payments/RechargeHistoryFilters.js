@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
-import { Search, SlidersHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 
 const STATUS_OPTIONS = [
-  { value: "", label: "All" },
+  { value: "", label: "All Status" },
   { value: "success", label: "Success" },
   { value: "pending", label: "Pending" },
   { value: "failed", label: "Failed" },
@@ -11,64 +12,139 @@ const STATUS_OPTIONS = [
   { value: "not_completed", label: "Not completed" },
 ];
 const SORT_OPTIONS = [
-  { value: "newest", label: "Newest" },
-  { value: "oldest", label: "Oldest" },
+  { value: "newest", label: "Newest first" },
+  { value: "oldest", label: "Oldest first" },
   { value: "amount_high", label: "Amount high to low" },
   { value: "amount_low", label: "Amount low to high" },
 ];
+const PAYMENT_OPTIONS = [
+  { value: "", label: "All Payment Methods" },
+  { value: "wallet", label: "Wallet" },
+  { value: "upi", label: "UPI" },
+  { value: "card", label: "Card" },
+  { value: "netbanking", label: "Net Banking" },
+];
 const CHIPS = [
   { key: "today", label: "Today" },
-  { key: "7d", label: "Last 7 days" },
-  { key: "30d", label: "Last 30 days" },
-  { key: "month", label: "This month" },
+  { key: "7d", label: "7 Days" },
+  { key: "30d", label: "30 Days" },
+  { key: "custom", label: "Custom" },
 ];
 
-function isoDate(d) { return d.toISOString().slice(0, 10); }
-function getChipRange(key) {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  if (key === "today") return { from: isoDate(today), to: isoDate(today) };
-  if (key === "7d") { const f = new Date(today); f.setDate(f.getDate() - 6); return { from: isoDate(f), to: isoDate(today) }; }
-  if (key === "30d") { const f = new Date(today); f.setDate(f.getDate() - 29); return { from: isoDate(f), to: isoDate(today) }; }
-  if (key === "month") { const f = new Date(today.getFullYear(), today.getMonth(), 1); return { from: isoDate(f), to: isoDate(today) }; }
-  return { from: "", to: "" };
-}
+export default function RechargeHistoryFilters({ filters, setFilters, onClear, onSearch, mobileOpen, setMobileOpen, activeChips, operators = [] }) {
+  const [localQ, setLocalQ] = useState(filters.q || "");
+  useEffect(() => { setLocalQ(filters.q || ""); }, [filters.q]);
 
-export default function RechargeHistoryFilters({ filters, setFilters, onClear, mobileOpen, setMobileOpen, activeChips }) {
   const update = (patch) => setFilters((p) => ({ ...p, ...patch, page: 1 }));
-  const chipActive = (key) => { const r = getChipRange(key); return filters.from === r.from && filters.to === r.to; };
-  const onChip = (key) => { const r = getChipRange(key); if (chipActive(key)) update({ from: "", to: "" }); else update(r); };
-  const dateError = filters.from && filters.to && filters.from > filters.to ? "From date cannot be after To date." : "";
+  const chipActive = (key) => (filters.range || "") === key;
+  const onChip = (key) => {
+    if (key === "custom") { update({ range: "custom" }); return; }
+    if (chipActive(key)) update({ range: "", from: "", to: "" }); else update({ range: key, from: "", to: "" });
+  };
+  const dateError = filters.range === "custom" && filters.from && filters.to && filters.from > filters.to ? "From date cannot be after To date." : "";
 
   const controls = (
-    <>
-      <div className="flex flex-wrap gap-2">
-        {CHIPS.map((c) => (
-          <button key={c.key} type="button" onClick={() => onChip(c.key)} className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${chipActive(c.key) ? "bg-[#026381] text-white" : "bg-[#eef7fa] text-[#026381] hover:bg-[#dff0f5]"}`}>{c.label}</button>
-        ))}
+    <div className="space-y-4">
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-semibold text-slate-500">Search mobile number</span>
+          <div className="relative">
+            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input value={localQ} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setLocalQ(v); update({ q: v }); }} inputMode="numeric" placeholder="Enter mobile number" className="h-11 w-full rounded-xl border border-[#cfe5eb] bg-white pl-10 pr-3 text-sm text-[#0C3D4C] outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/10" />
+          </div>
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-semibold text-slate-500">Operator</span>
+          <div className="native-select-wrap">
+            <select value={filters.operator || ""} onChange={(e) => update({ operator: e.target.value })} className="h-11 w-full appearance-none rounded-xl border border-[#cfe5eb] bg-white px-3 pr-10 text-sm text-[#0C3D4C] outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/10">
+              <option value="">All Operators</option>
+              {operators.map((op) => <option key={op.code || op.name} value={op.code || op.name}>{op.name || op.code}</option>)}
+            </select>
+          </div>
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-semibold text-slate-500">Status</span>
+          <div className="native-select-wrap">
+            <select value={filters.status} onChange={(e) => update({ status: e.target.value })} className="h-11 w-full appearance-none rounded-xl border border-[#cfe5eb] bg-white px-3 pr-10 text-sm text-[#0C3D4C] outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/10">
+              {STATUS_OPTIONS.map((s) => <option key={s.value || "all"} value={s.value}>{s.label}</option>)}
+            </select>
+          </div>
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-semibold text-slate-500">Payment method</span>
+          <div className="native-select-wrap">
+            <select value={filters.paymentMethod || ""} onChange={(e) => update({ paymentMethod: e.target.value })} className="h-11 w-full appearance-none rounded-xl border border-[#cfe5eb] bg-white px-3 pr-10 text-sm text-[#0C3D4C] outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/10">
+              {PAYMENT_OPTIONS.map((s) => <option key={s.value || "all"} value={s.value}>{s.label}</option>)}
+            </select>
+          </div>
+        </label>
       </div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">Search number</span><div className="relative"><Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input value={filters.q} onChange={(e) => update({ q: e.target.value.replace(/\D/g, "") })} inputMode="numeric" placeholder="Digits only" className="h-11 w-full rounded-xl border border-[#cfe5eb] pl-9 pr-3 text-sm outline-none focus:border-[#00a8e8]" /></div></label>
-        <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">Status</span><div className="native-select-wrap"><select value={filters.status} onChange={(e) => update({ status: e.target.value })} disabled={filters.tab === "Refunds"} className="h-11 w-full appearance-none rounded-xl border border-[#cfe5eb] bg-white px-3 pr-10 text-sm outline-none focus:border-[#00a8e8] disabled:bg-slate-100">{STATUS_OPTIONS.map((s) => <option key={s.value || "all"} value={s.value}>{s.label}</option>)}</select></div></label>
-        <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">From</span><input type="date" value={filters.from} onChange={(e) => update({ from: e.target.value })} className="h-11 w-full rounded-xl border border-[#cfe5eb] px-3 text-sm outline-none focus:border-[#00a8e8]" /></label>
-        <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">To</span><input type="date" value={filters.to} onChange={(e) => update({ to: e.target.value })} className="h-11 w-full rounded-xl border border-[#cfe5eb] px-3 text-sm outline-none focus:border-[#00a8e8]" /></label>
-        <label className="block"><span className="mb-1 block text-xs font-medium text-slate-500">Sort</span><div className="native-select-wrap"><select value={filters.sort} onChange={(e) => update({ sort: e.target.value })} className="h-11 w-full appearance-none rounded-xl border border-[#cfe5eb] bg-white px-3 pr-10 text-sm outline-none focus:border-[#00a8e8]">{SORT_OPTIONS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div></label>
+
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <span className="mb-1.5 block text-xs font-semibold text-slate-500">Date range</span>
+          <div className="flex flex-wrap gap-2">
+            {CHIPS.map((c) => (
+              <button key={c.key} type="button" onClick={() => onChip(c.key)} className={`rounded-full px-4 py-2 text-xs font-semibold transition ${chipActive(c.key) ? "bg-[#026381] text-white shadow-sm" : "bg-[#eef7fa] text-[#026381] hover:bg-[#dff0f5]"}`}>{c.label}</button>
+            ))}
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:w-[360px]">
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-semibold text-slate-500">Sort by</span>
+            <div className="native-select-wrap">
+              <select value={filters.sort} onChange={(e) => update({ sort: e.target.value })} className="h-11 w-full appearance-none rounded-xl border border-[#cfe5eb] bg-white px-3 pr-10 text-sm text-[#0C3D4C] outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/10">
+                {SORT_OPTIONS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+              </select>
+            </div>
+          </label>
+          <div className="flex items-end gap-2">
+            <button type="button" onClick={onSearch} className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-[#026381] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#03536d] active:translate-y-px">Search</button>
+            <button type="button" onClick={onClear} className="inline-flex h-11 items-center justify-center rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381] transition hover:bg-[#f7fafb]">Clear</button>
+          </div>
+        </div>
       </div>
-      {dateError ? <p className="mt-2 text-xs text-red-600">{dateError}</p> : null}
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={onClear} className="rounded-xl border border-[#cfe5eb] px-4 py-2 text-sm font-semibold text-[#026381] hover:bg-[#f7fafb]">Clear filters</button>
-        {activeChips.length ? <span className="text-xs text-slate-500">Active: {activeChips.join(", ")}</span> : null}
-      </div>
-    </>
+
+      {filters.range === "custom" ? (
+        <div className="grid gap-3 rounded-xl border border-[#e6f0f3] bg-[#fbfdfe] p-3 sm:grid-cols-2">
+          <label className="block"><span className="mb-1.5 block text-xs font-semibold text-slate-500">From</span><input type="date" value={filters.from} onChange={(e) => update({ from: e.target.value })} className="h-11 w-full rounded-xl border border-[#cfe5eb] px-3 text-sm outline-none focus:border-[#00a8e8]" /></label>
+          <label className="block"><span className="mb-1.5 block text-xs font-semibold text-slate-500">To</span><input type="date" value={filters.to} onChange={(e) => update({ to: e.target.value })} className="h-11 w-full rounded-xl border border-[#cfe5eb] px-3 text-sm outline-none focus:border-[#00a8e8]" /></label>
+          {dateError ? <p className="text-xs text-red-600 sm:col-span-2">{dateError}</p> : null}
+        </div>
+      ) : null}
+
+      {activeChips.length ? <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500"><span className="font-medium text-slate-600">Active:</span>{activeChips.map((c) => <span key={c} className="rounded-full bg-[#eef7fa] px-2.5 py-1 text-[#026381]">{c}</span>)}</div> : null}
+    </div>
   );
 
   return (
-    <div className="mt-4">
-      <div className="sm:hidden">
-        <button type="button" onClick={() => setMobileOpen((s) => !s)} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381]"><SlidersHorizontal size={16} /> Filters</button>
-        {mobileOpen ? <div className="mt-3 rounded-xl border border-[#e6f0f3] bg-[#fbfdfe] p-3">{controls}</div> : null}
+    <div className="mt-5 rounded-2xl border border-[#dceef2] bg-white p-4 shadow-sm sm:p-5">
+      <div className="flex items-center justify-between gap-3 sm:hidden">
+        <div>
+          <p className="text-sm font-bold text-[#0C3D4C]">Filters</p>
+          <p className="text-xs text-slate-500">{activeChips.length ? `${activeChips.length} active` : "Search and narrow results"}</p>
+        </div>
+        <button type="button" onClick={() => setMobileOpen(true)} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#026381]"><SlidersHorizontal size={16} /> Filters</button>
       </div>
+
       <div className="hidden sm:block">{controls}</div>
+
+      {mobileOpen ? (
+        <div className="fixed inset-0 z-[1200] sm:hidden">
+          <button type="button" aria-label="Close filters" className="absolute inset-0 bg-[#132238]/45" onClick={() => setMobileOpen(false)} />
+          <div className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-[24px] bg-white p-4 shadow-2xl">
+            <div className="mb-3 flex items-center justify-between">
+              <div>
+                <p className="text-base font-extrabold text-[#0C3D4C]">Filters</p>
+                <p className="text-xs text-slate-500">Refine your recharge history</p>
+              </div>
+              <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600"><X size={18} /></button>
+            </div>
+            {controls}
+            <button type="button" onClick={() => setMobileOpen(false)} className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#026381] text-sm font-semibold text-white">Show results</button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

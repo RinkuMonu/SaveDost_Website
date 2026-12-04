@@ -1,49 +1,106 @@
-﻿"use client";
+"use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { RotateCcw, Star } from "lucide-react";
+import { Copy, Download, Eye, EyeOff, MoreVertical, RotateCcw, Share2, Star, FileText, AlertCircle, Ban, Check } from "lucide-react";
 import RechargeStatusBadge from "./RechargeStatusBadge";
-import { formatDate, formatINR } from "./rechargeShared";
+import { formatDateParts, formatINR, maskNumber, operatorInitials, operatorColor, copyText } from "./rechargeShared";
 
-function maskNumber(value) {
-  const s = String(value || "").replace(/\D/g, "");
-  if (!s) return "-";
-  if (s.length <= 4) return s;
-  return `${"*".repeat(Math.max(0, s.length - 4))}${s.slice(-4)}`;
+function MenuItem({ onClick, href, icon: Icon, label, danger = false, disabled = false }) {
+  const cls = `flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm transition ${danger ? "text-red-600 hover:bg-red-50" : "text-[#0C3D4C] hover:bg-[#f5fafb]"} ${disabled ? "cursor-not-allowed opacity-50" : ""}`;
+  if (href && !disabled) return <Link href={href} className={cls}><Icon size={15} />{label}</Link>;
+  return <button type="button" onClick={onClick} disabled={disabled} className={cls}><Icon size={15} />{label}</button>;
 }
 
-export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onToggleFavorite, onDetails, repeatHref }) {
-  const number = maskNumber(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number);
+export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onToggleFavorite, onDetails, onReceipt, onShare, onComplaint, onCancel, repeatHref, style }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const menuRef = useRef(null);
+  const numberRaw = String(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || "");
+  const number = maskNumber(numberRaw, revealed);
   const type = String(tx.serviceType || tx.type || "mobile").toLowerCase() === "dth" ? "DTH" : "Mobile";
   const status = String(tx.status || "").toLowerCase();
-  const refundStatus = String(tx.refundStatus || tx.refund?.status || "").toLowerCase();
-  const showRefund = status === "refunded" || ["initiated", "completed", "pending"].includes(refundStatus);
+  const canCancel = !!tx.canCancel && !["success", "failed", "refunded", "cancelled", "expired"].includes(status);
+  const complaint = tx.complaint;
+  const dt = formatDateParts(tx.createdAt || tx.timestamps?.createdAt);
+  const ref = String(tx.referenceId || "");
+  const opName = tx.operator || "Operator";
+  const opColor = operatorColor(opName);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDoc = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
+    const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDoc); document.removeEventListener("keydown", onKey); };
+  }, [menuOpen]);
+
+  const doCopy = async () => { const ok = await copyText(ref); if (ok) { setCopied(true); setTimeout(() => setCopied(false), 1400); } };
 
   return (
-    <div className="rounded-xl border border-[#e6f0f3] bg-[#fbfdfe] p-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-bold text-[#0C3D4C]">{number}</p>
-            <span className="text-xs text-slate-400">•</span>
-            <p className="text-sm text-slate-600">{tx.operator || "Operator"}</p>
-            <span className="rounded-full bg-[#eef7fa] px-2 py-0.5 text-[10px] font-semibold text-[#026381]">{type}</span>
-            <RechargeStatusBadge status={tx.status} createdAt={tx.createdAt} />
+    <article style={style} className="group rounded-2xl border border-[#dceef2] bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-[1px] hover:shadow-[0_10px_28px_rgba(12,61,76,0.08)]">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex min-w-0 gap-3">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-sm" style={{ backgroundColor: opColor }} aria-hidden="true">
+            {operatorInitials(opName)}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            {formatDate(tx.createdAt || tx.timestamps?.createdAt)}{tx.paymentMethod ? ` • ${String(tx.paymentMethod).toUpperCase()}` : ""}
-            {showRefund ? ` • Refund: ${refundStatus || "completed"}` : ""}
-          </p>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <p className="text-[15px] font-bold tracking-wide text-[#0C3D4C]">{number}</p>
+              <button type="button" onClick={() => setRevealed((v) => !v)} aria-label={revealed ? "Hide number" : "Show number"} className="inline-grid h-7 w-7 place-items-center rounded-md text-slate-400 transition hover:bg-[#f3f9fb] hover:text-[#026381]">
+                {revealed ? <EyeOff size={14} /> : <Eye size={14} />}
+              </button>
+              <span className="text-slate-300">•</span>
+              <p className="text-sm font-medium text-slate-600">{opName}</p>
+              <span className="rounded-full bg-[#eef7fa] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#026381]">{type}</span>
+              {complaint?.ticketId ? <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700">Complaint {complaint.ticketId} · {String(complaint.status || "open").replace("_", " ")}</span> : null}
+            </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+              <span>{dt.date}</span>
+              <span className="text-slate-300">|</span>
+              <span>{dt.time}</span>
+              {tx.paymentMethod ? <><span className="text-slate-300">|</span><span className="font-medium text-slate-600">{String(tx.paymentMethod).replace("_", " ").toUpperCase()}</span></> : null}
+            </div>
+            <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
+              <span className="shrink-0 text-slate-400">Txn ID:</span>
+              <span className="truncate font-mono text-[11px] text-slate-600" title={ref}>{ref || "-"}</span>
+              <button type="button" onClick={doCopy} aria-label="Copy transaction ID" className="inline-grid h-7 w-7 shrink-0 place-items-center rounded-md text-slate-400 transition hover:bg-[#f3f9fb] hover:text-[#026381]">
+                {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+              </button>
+            </div>
+          </div>
         </div>
-        <div className="flex items-center justify-between gap-3 sm:shrink-0 sm:flex-col sm:items-end sm:justify-start">
-          <p className="text-base font-extrabold text-[#0C3D4C]">{formatINR(tx.amount)}</p>
+
+        <div className="flex items-start justify-between gap-3 border-t border-[#eef5f7] pt-3 lg:border-0 lg:pt-0 lg:text-right">
+          <div className="lg:text-right">
+            <p className="text-lg font-extrabold text-[#0C3D4C]">{formatINR(tx.amount)}</p>
+            <div className="mt-1.5"><RechargeStatusBadge status={tx.status} createdAt={tx.createdAt} /></div>
+          </div>
+
           <div className="flex items-center gap-2">
-            <button type="button" aria-label={isSaved ? "Remove favorite" : "Save favorite"} disabled={savingFavorite} onClick={() => onToggleFavorite(tx)} className="grid h-9 w-9 place-items-center rounded-lg border border-[#cfe5eb] text-slate-500 hover:bg-white disabled:opacity-60"><Star size={15} className={isSaved ? "fill-[#f0b429] text-[#f0b429]" : ""} /></button>
-            <button type="button" onClick={() => onDetails(tx)} className="rounded-lg border border-[#cfe5eb] px-3 py-2 text-xs font-semibold text-[#026381] hover:bg-white">Details</button>
-            <Link href={repeatHref(tx)} className="inline-flex items-center gap-1 rounded-lg border border-[#cfe5eb] px-3 py-2 text-xs font-semibold text-[#026381] hover:bg-white"><RotateCcw size={13} /> Repeat</Link>
+            <button type="button" onClick={() => onReceipt(tx)} className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition hover:bg-[#f7fafb] md:inline-flex"><Download size={14} />Receipt</button>
+            <button type="button" onClick={() => onDetails(tx)} className="inline-flex h-9 items-center rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] transition hover:bg-[#f7fafb]">Details</button>
+            <div className="relative" ref={menuRef}>
+              <button type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className="inline-grid h-9 w-9 place-items-center rounded-lg border border-[#cfe5eb] text-slate-500 transition hover:bg-[#f7fafb] hover:text-[#026381]">
+                <MoreVertical size={16} />
+              </button>
+              {menuOpen ? (
+                <div role="menu" className="absolute right-0 top-11 z-30 w-52 overflow-hidden rounded-xl border border-[#dceef2] bg-white py-1 shadow-[0_14px_30px_rgba(12,61,76,0.14)]">
+                  <MenuItem href={repeatHref(tx)} icon={RotateCcw} label="Repeat Recharge" onClick={() => setMenuOpen(false)} />
+                  <MenuItem icon={Star} label={isSaved ? "Saved as Favorite" : "Save as Favorite"} onClick={() => { onToggleFavorite(tx); setMenuOpen(false); }} disabled={savingFavorite} />
+                  <MenuItem icon={Share2} label="Share Receipt" onClick={() => { onShare(tx); setMenuOpen(false); }} />
+                  <MenuItem icon={Download} label="Download Receipt" onClick={() => { onReceipt(tx); setMenuOpen(false); }} />
+                  <MenuItem icon={AlertCircle} label="Raise Complaint" onClick={() => { onComplaint(tx); setMenuOpen(false); }} />
+                  {canCancel ? <MenuItem icon={Ban} label="Cancel Recharge" danger onClick={() => { onCancel(tx); setMenuOpen(false); }} /> : null}
+                  <button type="button" onClick={() => { onDetails(tx); setMenuOpen(false); }} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm text-[#0C3D4C] transition hover:bg-[#f5fafb] md:hidden"><FileText size={15} />View Details</button>
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
