@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { Check, CheckCircle2, Clock3, Copy, Download, Loader2, Mail, Phone, RotateCcw, Share2, X, XCircle } from "lucide-react";
 import OperatorLogo from "./OperatorLogo";
 import { formatINR, formatRechargeNumber, copyText } from "./rechargeShared";
@@ -245,14 +246,15 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20" style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,0.35), rgba(255,255,255,0) 55%)", opacity: reducedMotion ? 0 : 1 }} />
 
                 <div className="px-5 pt-5 pb-4 text-center">
-                  <div className="mx-auto flex items-center justify-center gap-3">
-                    <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[linear-gradient(135deg,#ff8a3d_0%,#f26a2e_100%)] text-white shadow-sm">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7.5l7-3 7 3-7 3-7-3Z" fill="currentColor" fillOpacity=".95"/><path d="M7 10.2 12 12.4l5-2.2V15c0 .8-.4 1.5-1.1 1.9L12 19l-3.9-2.1A2.2 2.2 0 0 1 7 15v-4.8Z" fill="currentColor" fillOpacity=".75"/></svg>
-                    </div>
-                    <div className="text-left">
-                      <p className="text-[22px] font-extrabold leading-none tracking-tight text-[#0C3D4C]"><span className="text-[#f26a2e]">Save</span>Dost</p>
-                      <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-slate-500">Smart Savings, Easy Payments</p>
-                    </div>
+                  <div className="flex items-center justify-center">
+                    <Image
+                      src="/image/SaveDost logo.png"
+                      width={220}
+                      height={96}
+                      alt="SaveDost"
+                      className="h-9 w-auto object-contain sm:h-11"
+                      priority={false}
+                    />
                   </div>
                 </div>
 
@@ -309,8 +311,8 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
                   ) : null}
 
                   <div className="mt-5 text-center" style={!reducedMotion ? { animation: "rcFadeUp .4s ease both", animationDelay: "280ms" } : undefined}>
-                    <p className="text-lg font-extrabold tracking-tight text-[#0C3D4C]"><span className="text-[#f26a2e]">Thank</span> You!</p>
-                    <p className="mx-auto mt-1 max-w-[320px] text-[11px] leading-relaxed text-slate-500">For using SaveDost for your recharge. We appreciate your trust.</p>
+                    <p className="text-lg font-extrabold tracking-tight text-[#0C3D4C]">Thank you for using SaveDost!</p>
+                    <p className="mx-auto mt-1 max-w-[320px] text-[11px] leading-relaxed text-slate-500">We appreciate your trust.</p>
                     {(supportEmail || supportPhone) ? (
                       <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
                         {supportEmail ? <span className="inline-flex items-center gap-1.5"><Mail size={12} className="text-[#026381]" />{supportEmail}</span> : null}
