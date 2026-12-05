@@ -18,7 +18,6 @@ function fmtDateTime(d) {
   const time = dt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
   return `${date}, ${time}`;
 }
-function maskRef(v) { const s = String(v || ""); if (s.length <= 8) return s || "-"; return `${s.slice(0, 4)}****${s.slice(-4)}`; }
 
 function statusMeta(status) {
   const s = String(status || "").toLowerCase();
@@ -100,8 +99,9 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
 
   const status = String(d.status || tx?.status || "").toLowerCase();
   const meta = statusMeta(status);
-  const type = String(d.serviceType || d.type || tx?.serviceType || tx?.type || "mobile").toLowerCase() === "dth" ? "DTH" : "Mobile";
-  const numberRaw = String(pick(d, ["mobileNumber", "accountNumber", "subscriberId", "number", "maskedNumber"]) || pick(tx || {}, ["mobileNumber", "accountNumber", "subscriberId", "number", "maskedNumber"]) || "-");
+  const type = String(d.serviceType || d.type || tx?.serviceType || tx?.type || "mobile").toLowerCase();
+  const typeLabel = type === "dth" ? "DTH" : type === "fastag" ? "FASTag" : "Mobile";
+  const numberRaw = String(pick(d, ["mobileNumber", "accountNumber", "subscriberId", "number", "vehicleNumber", "customerNumber", "consumerNumber", "maskedNumber"]) || pick(tx || {}, ["mobileNumber", "accountNumber", "subscriberId", "number", "vehicleNumber", "customerNumber", "consumerNumber", "maskedNumber"]) || "-");
   const number = formatRechargeNumber(numberRaw, type);
   const operator = String(d.operator || tx?.operator || "Operator");
   const operatorCode = String(d.operatorCode || tx?.operatorCode || d.operator || tx?.operator || "");
@@ -196,7 +196,7 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
   const rows = [
     ["Transaction ID", refId],
     ["Recharge Date & Time", fmtDateTime(dateVal)],
-    [type === "DTH" ? "Subscriber ID" : "Mobile Number", number],
+    [type === "dth" ? "Subscriber ID" : type === "fastag" ? "Vehicle / FASTag Number" : "Mobile Number", number],
     ["Operator", operator],
     ["Recharge Amount", typeof amount === "number" || (amount !== undefined && amount !== null && amount !== "") ? formatINR(amount) : ""],
     ["Payment Method", payMethod || ""],
@@ -257,7 +257,7 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
                 </div>
 
                 <div className="bg-[linear-gradient(90deg,#0a6b97_0%,#1a95b8_100%)] px-4 py-3 text-center text-white">
-                  <p className="text-[18px] font-extrabold tracking-wide">{type} Recharge Receipt</p>
+                  <p className="text-[18px] font-extrabold tracking-wide">{typeLabel} Recharge Receipt</p>
                 </div>
 
                 <div className="px-5 py-4">

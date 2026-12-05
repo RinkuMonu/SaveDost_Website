@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import RechargeStatusBadge from "./RechargeStatusBadge";
-import { formatDate, formatINR } from "./rechargeShared";
-
-function maskNumber(value) {
-  const s = String(value || "").replace(/\D/g, "");
-  if (!s) return "-";
-  if (s.length <= 4) return s;
-  return `${"*".repeat(Math.max(0, s.length - 4))}${s.slice(-4)}`;
-}
+import { formatDate, formatINR, formatRechargeNumber } from "./rechargeShared";
 
 export default function RecentRecharges({ items = [], loading, error, onRetry, onRepeat, type = "mobile" }) {
   const label = type === "dth" ? "Recent DTH Recharges" : "Recent Recharges";
@@ -36,7 +29,8 @@ export default function RecentRecharges({ items = [], loading, error, onRetry, o
       ) : (
         <div className="space-y-2">
           {visible.map((tx) => {
-            const number = maskNumber(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number);
+            const serviceType = String(tx.serviceType || tx.type || type || "mobile").toLowerCase();
+            const number = formatRechargeNumber(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || tx.vehicleNumber || tx.customerNumber || tx.consumerNumber, serviceType);
             return (
               <div key={tx.referenceId || tx._id || tx.createdAt} className="flex min-h-[68px] items-center justify-between gap-3 rounded-xl border border-[#e6f0f3] bg-[#fbfdfe] px-3 py-2">
                 <div className="min-w-0 flex-1">

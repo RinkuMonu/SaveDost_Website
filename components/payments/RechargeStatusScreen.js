@@ -3,14 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock3, Copy, Loader2, XCircle } from "lucide-react";
-import { formatDate, formatINR, toErrorMessage } from "./rechargeShared";
-
-function maskNumber(value) {
-  const s = String(value || "").replace(/\D/g, "");
-  if (!s) return "";
-  if (s.length <= 4) return s;
-  return `${"*".repeat(Math.max(0, s.length - 4))}${s.slice(-4)}`;
-}
+import { formatDate, formatINR, formatRechargeNumber, toErrorMessage } from "./rechargeShared";
 
 function Step({ label, state }) {
   const active = state === "active";
@@ -48,7 +41,10 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
   const step2 = isSuccess ? "done" : isPending && paymentConfirmed ? "active" : isPending ? "todo" : "done";
   const step3 = isSuccess ? "done" : "todo";
 
-  const number = maskNumber(result?.mobileNumber || result?.accountNumber || result?.subscriberId || result?.number || formNumber);
+  const number = formatRechargeNumber(
+    result?.mobileNumber || result?.accountNumber || result?.subscriberId || result?.number || result?.vehicleNumber || result?.customerNumber || result?.consumerNumber || formNumber,
+    type
+  );
   const amount = result?.amount ?? formAmount;
   const ref = result?.referenceId || "";
   const rs = String(result?.refund?.status || (isRefunded ? "completed" : "")).toLowerCase();
@@ -91,7 +87,7 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
       </div>
 
       <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fafb] p-4 text-sm">
-        {number ? <div className="flex items-center justify-between gap-3"><span className="text-slate-500">{type === "dth" ? "Subscriber ID" : "Mobile"}</span><span className="font-semibold text-[#0C3D4C]">{number}</span></div> : null}
+        {number && number !== "-" ? <div className="flex items-center justify-between gap-3"><span className="text-slate-500">{type === "dth" ? "Subscriber ID" : type === "fastag" ? "Vehicle / FASTag" : "Mobile"}</span><span className="font-semibold text-[#0C3D4C]">{number}</span></div> : null}
         {result?.operator ? <div className="mt-2 flex items-center justify-between gap-3"><span className="text-slate-500">Operator</span><span className="text-right font-semibold text-[#0C3D4C]">{result.operator}</span></div> : null}
         {amount !== undefined && amount !== null && amount !== "" ? <div className="mt-2 flex items-center justify-between gap-3"><span className="text-slate-500">Amount</span><span className="font-semibold text-[#0C3D4C]">{formatINR(amount)}</span></div> : null}
         {paymentMethod ? <div className="mt-2 flex items-center justify-between gap-3"><span className="text-slate-500">Payment method</span><span className="font-semibold text-[#0C3D4C]">{paymentMethod.toUpperCase()}</span></div> : null}

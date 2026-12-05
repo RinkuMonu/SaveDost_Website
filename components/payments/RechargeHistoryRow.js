@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Copy, Download, Eye, EyeOff, MoreVertical, RotateCcw, Share2, Star, FileText, AlertCircle, Ban, Check } from "lucide-react";
+import { Copy, Download, MoreVertical, RotateCcw, Share2, Star, FileText, AlertCircle, Ban, Check } from "lucide-react";
 import RechargeStatusBadge from "./RechargeStatusBadge";
 import OperatorLogo from "./OperatorLogo";
-import { formatDateParts, formatINR, formatRechargeNumber, maskRechargeNumber, copyText } from "./rechargeShared";
+import { formatDateParts, formatINR, formatRechargeNumber, copyText } from "./rechargeShared";
 
 function MenuItem({ onClick, href, icon: Icon, label, danger = false, disabled = false }) {
   const cls = `flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm transition ${danger ? "text-red-600 hover:bg-red-50" : "text-[#0C3D4C] hover:bg-[#f5fafb]"} ${disabled ? "cursor-not-allowed opacity-50" : ""}`;
@@ -15,12 +15,12 @@ function MenuItem({ onClick, href, icon: Icon, label, danger = false, disabled =
 
 export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onToggleFavorite, onDetails, onReceipt, onShare, onComplaint, onCancel, repeatHref, style, animateStatus = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef(null);
-  const type = String(tx.serviceType || tx.type || "mobile").toLowerCase() === "dth" ? "DTH" : "Mobile";
-  const numberRaw = String(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || tx.maskedNumber || "");
-  const number = hidden ? maskRechargeNumber(numberRaw, type) : formatRechargeNumber(numberRaw, type);
+  const type = String(tx.serviceType || tx.type || "mobile").toLowerCase();
+  const typeLabel = type === "dth" ? "DTH" : type === "fastag" ? "FASTag" : type ? type.replace(/[-_]/g, " ").toUpperCase() : "Mobile";
+  const numberRaw = String(tx.mobileNumber || tx.accountNumber || tx.subscriberId || tx.number || tx.vehicleNumber || tx.customerNumber || tx.consumerNumber || "");
+  const number = formatRechargeNumber(numberRaw, type);
   const status = String(tx.status || "").toLowerCase();
   const canCancel = !!tx.canCancel && !["success", "failed", "refunded", "cancelled", "expired"].includes(status);
   const complaint = tx.complaint;
@@ -50,13 +50,10 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <p className="text-[15px] font-bold tracking-wide text-[#0C3D4C]">{number}</p>
-              <button type="button" onClick={() => setHidden((v) => !v)} aria-label={hidden ? "Show number" : "Hide number"} aria-pressed={hidden} className="inline-grid h-7 w-7 place-items-center rounded-md text-slate-400 transition hover:bg-[#f3f9fb] hover:text-[#026381]">
-                {hidden ? <Eye size={14} /> : <EyeOff size={14} />}
-              </button>
-              <span className="text-slate-300">•</span>
+              <span className="text-slate-300">â€¢</span>
               <p className="text-sm font-medium text-slate-600">{opName}</p>
-              <span className="rounded-full bg-[#eef7fa] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#026381]">{type}</span>
-              {complaint?.ticketId ? <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700">Complaint {complaint.ticketId} · {String(complaint.status || "open").replace("_", " ")}</span> : null}
+              <span className="rounded-full bg-[#eef7fa] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#026381]">{typeLabel}</span>
+              {complaint?.ticketId ? <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700">Complaint {complaint.ticketId} Â· {String(complaint.status || "open").replace("_", " ")}</span> : null}
             </div>
             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
               <span>{dt.date}</span>
