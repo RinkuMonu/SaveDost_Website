@@ -245,17 +245,15 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
               <div ref={cardRef} onMouseMove={onCardMove} onMouseLeave={onCardLeave} className="relative mx-auto w-full max-w-[540px] overflow-hidden rounded-[20px] border border-[#d9e8ef] bg-white shadow-[0_18px_45px_rgba(12,61,76,0.12)]" style={{ transform: reducedMotion ? "none" : "rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))", transformStyle: "preserve-3d", transition: "transform 120ms linear", animation: reducedMotion ? "none" : "rcFlipIn 500ms cubic-bezier(.2,.8,.2,1) both" }}>
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20" style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,0.35), rgba(255,255,255,0) 55%)", opacity: reducedMotion ? 0 : 1 }} />
 
-                <div className="px-5 pt-5 pb-4 text-center">
-                  <div className="flex items-center justify-center">
-                    <Image
-                      src="/image/SaveDost logo.png"
-                      width={220}
-                      height={96}
-                      alt="SaveDost"
-                      className="h-9 w-auto object-contain sm:h-11"
-                      priority={false}
-                    />
-                  </div>
+                <div className="px-6 py-5">
+                  <Image
+                    src="/image/SaveDost logo.png"
+                    width={1686}
+                    height={933}
+                    alt="SaveDost"
+                    className="block h-11 w-auto max-w-full object-contain [image-rendering:auto] sm:h-[52px]"
+                    priority={false}
+                  />
                 </div>
 
                 <div className="bg-[linear-gradient(90deg,#0a6b97_0%,#1a95b8_100%)] px-4 py-3 text-center text-white">
