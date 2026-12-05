@@ -555,7 +555,7 @@ function Coin({ size = 40 }) {
                 <p className="mt-2 max-w-xl text-sm text-cyan-50/85 sm:text-base">Your recent recharge transactions</p>
               </div>
             </div>
-            <div className="relative min-w-0 rounded-[24px] border border-white/25 bg-white/[0.14] p-4 shadow-[0_12px_34px_rgba(2,20,35,0.18)] backdrop-blur-md sm:p-5 lg:min-w-[460px]" style={{ animation: reducedMotion ? "none" : "rhPanelIn 560ms cubic-bezier(.2,.8,.2,1) both" }}>
+            <div className="relative min-w-0 rounded-[24px] border border-white/25 bg-white/[0.14] p-4 shadow-[0_12px_34px_rgba(2,20,35,0.18)] backdrop-blur-md sm:min-w-[540px] sm:p-5 lg:min-w-0 xl:min-w-[540px]" style={{ animation: reducedMotion ? "none" : "rhPanelIn 560ms cubic-bezier(.2,.8,.2,1) both" }}>
               <div className="pointer-events-none absolute -left-1 -top-1" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" style={{ animation: reducedMotion ? "none" : "rhSpark 2.8s ease-in-out infinite" }}>
                   <path d="M2 14L14 2" stroke="#fb923c" strokeWidth="1.8" strokeLinecap="round" />
