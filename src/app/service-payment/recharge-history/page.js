@@ -252,7 +252,7 @@ function Coin({ size = 40 }) {
   const [summary, setSummary] = useState(null);
   const [operators, setOperators] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [summaryLoading, setSummaryLoading] = useState(false);
+  const [summaryLoading, setSummaryLoading] = useState(true);
   const [exporting, setExporting] = useState("");
   const [error, setError] = useState("");
   const [summaryError, setSummaryError] = useState("");
@@ -301,18 +301,24 @@ function Coin({ size = 40 }) {
 
   const dateError = filters.range === "custom" && filters.from && filters.to && filters.from > filters.to ? "From date cannot be after To date." : "";
 
-  const queryString = useCallback((p = 1, limitOverride) => {
+  const buildFilterParams = useCallback(() => {
     const q = new URLSearchParams();
-    q.set("page", String(p)); q.set("limit", String(limitOverride || filters.limit || 10));
     if (filters.status) q.set("status", filters.status);
     if (filters.operator) q.set("operator", filters.operator);
     if (filters.paymentMethod) q.set("paymentMethod", filters.paymentMethod);
     if (filters.range && filters.range !== "custom") q.set("range", filters.range);
     if (filters.range === "custom") { if (filters.from) q.set("from", filters.from); if (filters.to) q.set("to", filters.to); }
     if (debouncedQ) q.set("q", debouncedQ);
+    return q;
+  }, [filters.status, filters.operator, filters.paymentMethod, filters.range, filters.from, filters.to, debouncedQ]);
+
+  const queryString = useCallback((p = 1, limitOverride) => {
+    const q = buildFilterParams();
+    q.set("page", String(p));
+    q.set("limit", String(limitOverride || filters.limit || 10));
     if (filters.sort) q.set("sort", filters.sort);
     return q.toString();
-  }, [filters.status, filters.operator, filters.paymentMethod, filters.range, filters.from, filters.to, filters.sort, filters.limit, debouncedQ]);
+  }, [buildFilterParams, filters.sort, filters.limit]);
 
   const loadList = useCallback(async (p = 1) => {
     if (dateError) { setError(dateError); setItems([]); return; }
@@ -338,33 +344,45 @@ function Coin({ size = 40 }) {
   const [pagination, setPagination] = useState({ page: 1, limit: 10, total: 0, totalPages: 1, hasNext: false, hasPrev: false });
 
   const loadSummary = useCallback(async () => {
-    if (dateError) { setSummary(null); setSummaryError(dateError); return; }
+    if (dateError) { setSummaryError(dateError); return; }
     summaryAbort.current?.abort(); const ctrl = new AbortController(); summaryAbort.current = ctrl;
     setSummaryLoading(true); setSummaryError("");
     try {
-      const q = new URLSearchParams();
-      if (filters.status) q.set("status", filters.status);
-      if (filters.operator) q.set("operator", filters.operator);
-      if (filters.paymentMethod) q.set("paymentMethod", filters.paymentMethod);
-      if (filters.range && filters.range !== "custom") q.set("range", filters.range);
-      if (filters.range === "custom") { if (filters.from) q.set("from", filters.from); if (filters.to) q.set("to", filters.to); }
-      if (debouncedQ) q.set("q", debouncedQ);
+      const q = buildFilterParams();
       const data = await apiFetch(`/api/recharge/transactions/summary?${q.toString()}`, { signal: ctrl.signal });
-      if (!ctrl.signal.aborted) setSummary(data?.data || data || null);
+      if (ctrl.signal.aborted) return;
+      const s = data?.data || data || {};
+      const totalAmountRaw = s.totalAmount ?? s.totalSuccessfulAmount;
+      const successRaw = s.successCount;
+      const failedRaw = s.failedCount;
+      setSummary({
+        totalAmount: Number(totalAmountRaw || 0),
+        totalSuccessfulAmount: Number(totalAmountRaw || 0),
+        successCount: Number(successRaw || 0),
+        failedCount: Number(failedRaw || 0),
+      });
     } catch (e) {
       if (e?.name === "AbortError" || ctrl.signal.aborted) return;
       if (!(await handleAuth(e))) setSummaryError(toErrorMessage(e?.data?.message || e?.message, "Unable to load summary."));
     } finally { if (!ctrl.signal.aborted) setSummaryLoading(false); }
-  }, [filters.status, filters.operator, filters.paymentMethod, filters.range, filters.from, filters.to, debouncedQ, dateError, handleAuth]);
+  }, [buildFilterParams, dateError, handleAuth]);
 
-  const filterKey = `${filters.status}|${filters.operator}|${filters.paymentMethod}|${filters.range}|${filters.from}|${filters.to}|${filters.sort}|${debouncedQ}|${filters.limit}`;
+  const summaryFilterKey = `${filters.status}|${filters.operator}|${filters.paymentMethod}|${filters.range}|${filters.from}|${filters.to}|${debouncedQ}`;
+  const filterKey = `${summaryFilterKey}|${filters.sort}|${filters.limit}`;
   const listAnimKey = `${filterKey}|${filters.page}`;
   const lastFilterKey = useRef("");
+  const lastSummaryKey = useRef("");
+  useEffect(() => {
+    if (lastSummaryKey.current !== summaryFilterKey) {
+      lastSummaryKey.current = summaryFilterKey;
+      loadSummary();
+    }
+  }, [summaryFilterKey, loadSummary]);
   useEffect(() => {
     if (lastFilterKey.current !== filterKey) {
       lastFilterKey.current = filterKey;
       if (filters.page !== 1) { setFilters((p) => ({ ...p, page: 1 })); return; }
-      loadList(1); loadSummary();
+      loadList(1);
     }
   }, [filterKey]); // eslint-disable-line
   useEffect(() => { if (lastFilterKey.current === filterKey) loadList(filters.page); }, [filters.page]); // eslint-disable-line
@@ -410,10 +428,35 @@ function Coin({ size = 40 }) {
     if (!referenceId) return;
     setReceiptLoading(referenceId); setNotice("");
     try {
-      const res = await fetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/receipt`, { credentials: "include" });
+      const res = await fetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/receipt`, {
+        credentials: "include",
+        headers: { Accept: "application/pdf" },
+      });
       if (res.status === 401) { await handleAuth({ status: 401 }); return; }
-      if (!res.ok) { let msg = "Unable to download receipt."; try { const j = await res.json(); msg = j?.message || j?.error || msg; } catch {} throw new Error(msg); }
-      const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `SaveDost-Receipt-${referenceId}.pdf`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      const contentType = String(res.headers.get("content-type") || "").toLowerCase();
+      const disposition = String(res.headers.get("content-disposition") || "");
+      if (!res.ok || !contentType.includes("application/pdf")) {
+        let msg = "Unable to download receipt.";
+        try {
+          const text = await res.text();
+          if (text) {
+            try { const j = JSON.parse(text); msg = j?.message || j?.error || msg; } catch { msg = text.slice(0, 200) || msg; }
+          }
+        } catch {}
+        throw new Error(msg);
+      }
+      const data = await res.blob();
+      const blob = new Blob([data], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const match = disposition.match(/filename\*?=(?:UTF-8''|"?)([^";\n]+)/i);
+      const fileName = match ? decodeURIComponent(match[1].replace(/"/g, "").trim()) : `SaveDost-Receipt-${referenceId}.pdf`;
+      a.href = url;
+      a.download = fileName || `SaveDost-Receipt-${referenceId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (e) { setNotice(toErrorMessage(e?.message, "Unable to download receipt.")); }
     finally { setReceiptLoading(""); }
   };
@@ -565,10 +608,12 @@ function Coin({ size = 40 }) {
               </div>
               <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                 <p className="text-[15px] font-bold tracking-tight text-white">Summary</p>
-                <p className="text-[11px] leading-4 text-white/75 sm:text-right">Based on current filters</p>
+                <div className="flex items-center gap-2 sm:justify-end">
+                  <p className="text-[11px] leading-4 text-white/75 sm:text-right">Based on current filters</p>
+                  {summaryError ? <button type="button" onClick={() => loadSummary()} className="text-[11px] font-semibold text-white/95 underline underline-offset-2">Retry</button> : null}
+                </div>
               </div>
-              <RechargeHistorySummary summary={summary} loading={summaryLoading} reducedMotion={reducedMotion} />
-              {summaryError ? <p className="mt-2 text-xs text-red-100">{summaryError}</p> : null}
+              <RechargeHistorySummary summary={summary} loading={summaryLoading} error={summaryError} reducedMotion={reducedMotion} />
             </div>
           </div>
         </div>

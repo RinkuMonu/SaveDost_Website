@@ -6,18 +6,20 @@ import { Check, IndianRupee, X } from "lucide-react";
 function useCountUp(target, active, duration = 800) {
   const [value, setValue] = useState(0);
   const raf = useRef(0);
+  const fromRef = useRef(0);
   useEffect(() => {
     const end = Number(target || 0);
-    if (!active) { setValue(end); return; }
-    const from = 0;
+    if (!active) { fromRef.current = end; setValue(end); return; }
+    const from = fromRef.current;
     const start = performance.now();
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setValue(Math.round(from + (end - from) * eased));
+      const next = Math.round(from + (end - from) * eased);
+      setValue(next);
       if (t < 1) raf.current = requestAnimationFrame(tick);
+      else fromRef.current = end;
     };
-    setValue(0);
     raf.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf.current);
   }, [target, active, duration]);
@@ -109,15 +111,20 @@ function Card({ label, display, loading, tone, icon, delay, reducedMotion, class
   );
 }
 
-export default function RechargeHistorySummary({ summary, loading, reducedMotion = false }) {
-  const active = !loading && !reducedMotion;
-  const amount = useCountUp(summary?.totalSuccessfulAmount ?? 0, active, 800);
-  const success = useCountUp(summary?.successCount ?? 0, active, 800);
-  const failed = useCountUp(summary?.failedCount ?? 0, active, 800);
+export default function RechargeHistorySummary({ summary, loading, error = "", reducedMotion = false }) {
+  const amountTarget = summary?.totalAmount ?? summary?.totalSuccessfulAmount;
+  const successTarget = summary?.successCount;
+  const failedTarget = summary?.failedCount;
+  const hasValue = (v) => v !== undefined && v !== null && v !== "" && !Number.isNaN(Number(v));
+  const canCount = !loading && !error && hasValue(amountTarget) && hasValue(successTarget) && hasValue(failedTarget);
+  const active = canCount && !reducedMotion;
+  const amount = useCountUp(hasValue(amountTarget) ? amountTarget : 0, active, 800);
+  const success = useCountUp(hasValue(successTarget) ? successTarget : 0, active, 800);
+  const failed = useCountUp(hasValue(failedTarget) ? failedTarget : 0, active, 800);
 
-  const amountValue = loading ? "" : formatINR(active ? amount : (summary?.totalSuccessfulAmount ?? 0));
-  const successValue = loading ? "" : formatCount(active ? success : (summary?.successCount ?? 0));
-  const failedValue = loading ? "" : formatCount(active ? failed : (summary?.failedCount ?? 0));
+  const amountValue = loading ? "" : !canCount ? "-" : formatINR(active ? amount : (amountTarget ?? 0));
+  const successValue = loading ? "" : !canCount ? "-" : formatCount(active ? success : (successTarget ?? 0));
+  const failedValue = loading ? "" : !canCount ? "-" : formatCount(active ? failed : (failedTarget ?? 0));
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-[minmax(150px,1.3fr)_minmax(150px,1.1fr)_minmax(125px,0.9fr)]">
