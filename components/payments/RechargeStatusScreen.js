@@ -16,6 +16,38 @@ function Step({ label, state }) {
   );
 }
 
+function StatusIcon({ kind }) {
+  if (kind === "success") {
+    return (
+      <span className="status-pop grid h-14 w-14 place-items-center rounded-full bg-white text-emerald-600 shadow-sm">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle className="status-circle" cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+          <path className="status-draw" d="M7.5 12.3l3 3 6-6.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    );
+  }
+  if (kind === "failed") {
+    return (
+      <span className="status-shake grid h-14 w-14 place-items-center rounded-full bg-white text-red-600 shadow-sm">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle className="status-circle" cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+          <path className="status-cross" d="M8.2 8.2 15.8 15.8M15.8 8.2 8.2 15.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </span>
+    );
+  }
+  return (
+    <span className="status-pop grid h-14 w-14 place-items-center rounded-full bg-white text-amber-600 shadow-sm">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <g className="status-hand"><line x1="12" y1="12" x2="12" y2="8.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></g>
+      </svg>
+    </span>
+  );
+}
+
 export default function RechargeStatusScreen({ result, type = "mobile", formNumber, formAmount, verifying, pollTimedOut, checking, onCheckStatus, onTryAgain, onNewRecharge, canRetry }) {
   const [copied, setCopied] = useState(false);
   const [mockBusy, setMockBusy] = useState("");
@@ -75,10 +107,10 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
 
   return (
     <div className="mt-5 space-y-4 motion-safe:animate-[fadeSlideIn_.25s_ease-out]">
-      <style>{`@keyframes fadeSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media (prefers-reduced-motion: reduce){.motion-safe\\:animate-[fadeSlideIn_.25s_ease-out]{animation:none!important}}`}</style>
+      <style>{`@keyframes fadeSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes statusPop{0%{transform:scale(.6);opacity:.4}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes statusDraw{to{stroke-dashoffset:0}}@keyframes statusShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}@keyframes statusSpin{to{transform:rotate(360deg)}}.status-pop{animation:statusPop .35s ease-out both}.status-circle{stroke-dasharray:72;stroke-dashoffset:72;animation:statusDraw .5s .1s ease forwards}.status-draw{stroke-dasharray:20;stroke-dashoffset:20;animation:statusDraw .45s .35s ease forwards}.status-cross{stroke-dasharray:24;stroke-dashoffset:24;animation:statusDraw .35s .35s ease forwards}.status-shake{animation:statusPop .35s ease-out both, statusShake .35s .45s ease-in-out}.status-hand{transform-origin:12px 12px;animation:statusSpin 6s linear infinite}@media (prefers-reduced-motion: reduce){.motion-safe\\:animate-[fadeSlideIn_.25s_ease-out],.status-pop,.status-circle,.status-draw,.status-cross,.status-shake,.status-hand{animation:none!important;stroke-dashoffset:0!important;transform:none!important;opacity:1!important}}`}</style>
       <div className={`rounded-2xl border p-4 text-center sm:p-5 ${isSuccess ? "border-emerald-200 bg-emerald-50" : isPending ? "border-amber-200 bg-amber-50" : "border-red-200 bg-red-50"}`}>
-        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm">
-          {isSuccess ? <CheckCircle2 className="text-emerald-600" size={30} /> : isPending ? <Clock3 className="text-amber-600" size={30} /> : <XCircle className="text-red-600" size={30} />}
+        <div className="mx-auto mb-3 flex items-center justify-center">
+          <StatusIcon kind={isSuccess ? "success" : isPending ? "pending" : "failed"} />
         </div>
         <h2 className={`text-lg font-extrabold ${isSuccess ? "text-emerald-800" : isPending ? "text-amber-800" : "text-red-800"}`}>{title}</h2>
         <p className={`mt-1 text-sm ${isSuccess ? "text-emerald-700" : isPending ? "text-amber-700" : "text-red-700"}`}>{body}</p>

@@ -200,6 +200,19 @@ export default function DthRechargeForm({ slug = "dth" }) {
   }, [handleAuthError, loadRecent, loadWalletBalance, slug]);
   useEffect(() => { const ref = getVerifyRef(slug); if (!ref) return; setStep("result"); setResult((r)=>r?.referenceId?r:{ referenceId: ref, status: "pending" }); pollGateway(ref); }, [pollGateway, slug]);
 
+  const tiltMove = (e) => {
+    const el = e.currentTarget;
+    if (el.dataset.disabled === "true") return;
+    if (typeof window === "undefined" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty("--rx", `${(-y * 12).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${(x * 12).toFixed(2)}deg`);
+  };
+  const tiltLeave = (e) => { e.currentTarget.style.setProperty("--rx", "0deg"); e.currentTarget.style.setProperty("--ry", "0deg"); };
+
   const doPay = async () => {
     if (payInFlightRef.current) return;
     if (!(await requireSignin())) return;
@@ -375,14 +388,15 @@ export default function DthRechargeForm({ slug = "dth" }) {
               {selectedOffer ? <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><p className="font-semibold">{selectedOffer.title || "Offer applied"} ({selectedOffer.code})</p><p>{"You will get ₹"}{Number(selectedOffer.cashbackAmount || 0)} cashback in your wallet after a successful recharge</p></div> : null}
             </div>
 
-                        <div className=""space-y-2"">
+                                    <div className=""space-y-2"">
               <p className=""text-xs font-medium text-slate-500"">Payment method</p>
               {[{id:""wallet"",label:""Wallet""},{id:""upi"",label:""UPI"",desc:""Pay using UPI""},{id:""card"",label:""Card"",desc:""Debit or credit card""},{id:""netbanking"",label:""Net Banking"",desc:""Pay from your bank""}].map((pm)=>{
                 const lowBalance = pm.id===""wallet"" && walletBalance!==null && Number(walletBalance)<Number(amount);
                 const disabled = submitting || lowBalance;
+                const selected = paymentMethod===pm.id;
                 return (
-                  <label key={pm.id} className={lex cursor-pointer items-center gap-3 rounded-xl border p-3   }>
-                    <input type=""radio"" name=""dth-pay-method"" checked={paymentMethod===pm.id} onChange={()=>{ if(!disabled) setPaymentMethod(pm.id); }} disabled={disabled} className=""native-choice"" />
+                  <label key={pm.id} data-disabled={disabled?""true"":""false""} onMouseMove={tiltMove} onMouseLeave={tiltLeave} className={pm-card relative flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-[transform,box-shadow,border-color,background-color,opacity] duration-300   } style={{ transformStyle: ""preserve-3d"", ['--py']: selected ? '-2px' : '0px' }}>
+                    <input type=""radio"" name=""dth-pay-method"" checked={selected} onChange={()=>{ if(!disabled) setPaymentMethod(pm.id); }} disabled={disabled} className=""native-choice"" />
                     <div className=""min-w-0 flex-1"">
                       <div className=""flex items-center justify-between gap-2"">
                         <p className=""text-sm font-semibold text-[#0C3D4C]"">{pm.label}</p>
@@ -391,9 +405,16 @@ export default function DthRechargeForm({ slug = "dth" }) {
                       <p className=""text-[11px] text-slate-500"">{pm.id===""wallet"" ? (walletBalanceLoading ? ""Checking balance..."" : walletBalance===null ? ""Balance unavailable"" : Balance: ) : pm.desc}</p>
                       {pm.id===""wallet"" && lowBalance ? <Link href=""/service-payment/add-money"" onClick={(e)=>e.stopPropagation()} className=""mt-1 inline-block text-[11px] font-semibold text-[#026381] underline"">Add Money</Link> : null}
                     </div>
+                    <span aria-hidden=""true"" className={pointer-events-none absolute right-2 top-2 grid h-5 w-5 place-items-center rounded-full bg-[#026381] text-[11px] font-bold text-white transition-[transform,opacity] duration-300 } style={{transform:selected?""scale(1)"":""scale(0.5)"", transitionTimingFunction: selected ? ""cubic-bezier(.34,1.56,.64,1)"" : ""ease""}}>?</span>
                   </label>
                 );
               })}
+              <style>{
+                .pm-card{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--py,0px));}
+                @media (hover:hover) and (pointer:fine){ .pm-card{transition:transform 180ms ease, box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease, opacity 280ms ease;} .pm-card:not([data-disabled=""true""]):hover{transition:transform 90ms linear, box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease, opacity 280ms ease;} }
+                @media (hover:none), (pointer:coarse){ .pm-card{transform:none !important;} }
+                @media (prefers-reduced-motion: reduce){ .pm-card,.pm-card:hover{transition:none !important; transform:none !important;} .pm-card span{transition:none !important;} }
+              }</style>
             </div>
             {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
             {formError === "INSUFFICIENT_BALANCE" ? (
