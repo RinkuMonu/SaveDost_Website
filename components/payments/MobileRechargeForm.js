@@ -269,22 +269,33 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const pollGateway = useCallback(async (referenceId) => {
     if (!referenceId) return;
     stopPolling(); setVerifying(true); pollStartRef.current = Date.now(); setPollTimedOut(false);
+    let paymentConfirmed = false;
     const tick = async () => {
       if (Date.now() - pollStartRef.current > POLL_MAX_MS) { stopPolling(); setPollTimedOut(true); setVerifying(false); return; }
       try {
-        const [ps, st] = await Promise.all([
-          apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/payment-status`).catch(() => null),
-          apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/status`).catch(() => null),
-        ]);
-        const pay = ps?.data || ps || {}; const tx = st?.data || st || {};
-        const rechargeStatus = String(tx.status || pay.rechargeStatus || "").toLowerCase();
-        const paymentStatus = String(pay.paymentStatus || pay.status || tx.paymentStatus || "").toLowerCase();
-        setResult((prev) => ({ ...(prev || {}), ...tx, ...pay, status: tx.status || prev?.status, paymentStatus }));
-        if (rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((prev)=>({ ...(prev||{}), ...tx, ...pay, status: tx.status || rechargeStatus })); loadRecent(); loadWalletBalance(); return; }
-        if (paymentStatus && paymentStatus !== "pending" && paymentStatus !== "initiated" && paymentStatus !== "paid") { stopPolling(); setVerifying(false); setResult((prev)=>({ ...(prev||{}), status:"failed", failureReason: pay.failureReason || prev?.failureReason || "Payment failed." })); setVerifyRef(slug, ""); loadRecent(); return; }
+        if (!paymentConfirmed) {
+          const ps = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/payment-status`).catch(() => null);
+          const pay = ps?.data || ps || {};
+          const paymentStatusRaw = String(pay.paymentStatus || "").toLowerCase();
+          const paymentStatus = ["paid","pending","failed","expired"].includes(paymentStatusRaw) ? paymentStatusRaw : "pending";
+          const rechargeStatus = String(pay.rechargeStatus || "").toLowerCase();
+          setResult((prev) => ({ ...(prev || {}), ...pay, status: prev?.status || (rechargeStatus || "initiated"), paymentStatus }));
+          if (["failed","expired"].includes(paymentStatus)) { stopPolling(); setVerifying(false); setResult((prev)=>({ ...(prev||{}), status:"failed", paymentStatus, failureReason: pay.failureReason || prev?.failureReason || "Payment failed." })); setVerifyRef(slug, ""); loadRecent(); return; }
+          if (paymentStatus === "paid") {
+            paymentConfirmed = true;
+            if (rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((prev)=>({ ...(prev||{}), ...pay, status: rechargeStatus, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); return; }
+            setResult((prev)=>({ ...(prev||{}), paymentStatus: "paid", status: rechargeStatus && rechargeStatus !== "initiated" ? rechargeStatus : (prev?.status === "initiated" ? "pending" : prev?.status || "pending") }));
+          }
+        } else {
+          const st = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/status`).catch(() => null);
+          const tx = st?.data || st || {};
+          const rechargeStatus = String(tx.status || "").toLowerCase();
+          if (rechargeStatus) setResult((prev)=>({ ...(prev||{}), ...tx, paymentStatus: "paid", status: tx.status || prev?.status }));
+          if (rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); loadRecent(); loadWalletBalance(); return; }
+        }
       } catch (e) { if (await handleAuthError(e)) { stopPolling(); setVerifying(false); } }
     };
-    await tick(); pollRef.current = setInterval(tick, 3000); // 3s poll
+    await tick(); pollRef.current = setInterval(tick, 3000);
   }, [handleAuthError, loadRecent, loadWalletBalance, slug]);
 
   useEffect(() => {
@@ -293,17 +304,22 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     let cancelled = false;
     (async () => {
       try {
-        const [sRes, dRes] = await Promise.all([apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}`).catch(()=>null)]);
-        const tx = { ...(dRes?.data || dRes || {}), ...(sRes?.data || sRes || {}) };
+        const [sRes, dRes, pRes] = await Promise.all([apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/payment-status`).catch(()=>null)]);
+        const tx = { ...(dRes?.data || dRes || {}), ...(sRes?.data || sRes || {}), ...(pRes?.data || pRes || {}) };
         if (cancelled) return;
-        setStep("result"); setResult((r) => ({ ...(r||{}), ...tx, referenceId: ref }));
+        const method = String(tx.paymentMethod || "wallet").toLowerCase();
+        const psRaw = String(tx.paymentStatus || "").toLowerCase();
+        const paymentStatus = ["paid","pending","failed","expired"].includes(psRaw) ? psRaw : (["upi","card","netbanking"].includes(method) ? "pending" : "paid");
+        setStep("result"); setResult((r) => ({ ...(r||{}), ...tx, referenceId: ref, paymentStatus }));
         const st = String(tx.status || "").toLowerCase();
-        if (st && st !== "pending" && st !== "initiated") { setVerifyRef(slug, ""); setVerifying(false); loadRecent(); }
-        else { pollGateway(ref); }
-      } catch { if (!cancelled) { setStep("result"); setResult((r)=>r?.referenceId?r:{ referenceId: ref, status:"pending" }); pollGateway(ref); } }
+        const done = (st && st !== "pending" && st !== "initiated") || ["failed","expired"].includes(paymentStatus);
+        if (done) { setVerifyRef(slug, ""); setVerifying(false); loadRecent(); }
+        else if (["upi","card","netbanking"].includes(method)) { pollGateway(ref); }
+        else { pollStatus(ref); }
+      } catch { if (!cancelled) { setStep("result"); setResult((r)=>r?.referenceId?r:{ referenceId: ref, status:"pending", paymentStatus: "pending", paymentMethod: "upi" }); pollGateway(ref); } }
     })();
     return () => { cancelled = true; };
-  }, [pollGateway, slug, loadRecent]);
+  }, [pollGateway, pollStatus, slug, loadRecent]);
 
   const tiltMove = (e) => {
     const el = e.currentTarget;
@@ -336,13 +352,16 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       setResult(tx);
       setStep("result");
       const st = String(tx?.status || "").toLowerCase();
+      const ps = String(tx?.paymentStatus || "").toLowerCase();
       if (paymentMethod !== "wallet") {
+        const normalizedPs = ["paid", "pending", "failed", "expired"].includes(ps) ? ps : "pending";
+        setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: normalizedPs }));
         setVerifyRef(slug, tx.referenceId || "");
         const link = tx.paymentLink || tx.paymentUrl || tx.url || tx?.data?.paymentLink || tx?.data?.paymentUrl;
         if (link && typeof window !== "undefined") { window.location.assign(String(link)); return; }
         pollGateway(tx.referenceId);
-      } else if (["pending", "initiated"].includes(st)) pollStatus(tx.referenceId);
-      else { loadRecent(); loadWalletBalance(); }
+      } else if (["pending", "initiated"].includes(st)) { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); pollStatus(tx.referenceId); }
+      else { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
     } catch (err) {
       if (await handleAuthError(err)) return;
       const isNetwork = err instanceof TypeError || /failed to fetch|networkerror|network request failed|load failed|abort/i.test(String(err?.message || ""));
@@ -404,15 +423,15 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
         const [ps, st] = await Promise.all([apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/payment-status`).catch(() => null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`).catch(() => null)]);
         const pay = ps?.data || ps || {}; const tx = st?.data || st || {};
         const rechargeStatus = String(tx.status || pay.rechargeStatus || "").toLowerCase();
-        const paymentStatus = String(pay.paymentStatus || tx.paymentStatus || "").toLowerCase();
-        if (["failed","expired","cancelled"].includes(paymentStatus)) { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, status: rechargeStatus || "failed", paymentStatus })); loadRecent(); loadWalletBalance(); }
-        else if (rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, status: tx.status || rechargeStatus })); loadRecent(); loadWalletBalance(); }
-        else setResult((p)=>({ ...(p||{}), ...tx }));
+        const paymentStatus = ["paid","pending","failed","expired"].includes(String(pay.paymentStatus || tx.paymentStatus || "").toLowerCase()) ? String(pay.paymentStatus || tx.paymentStatus || "").toLowerCase() : "pending";
+        if (["failed","expired"].includes(paymentStatus)) { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, ...pay, status: rechargeStatus || "failed", paymentStatus })); loadRecent(); loadWalletBalance(); }
+        else if (paymentStatus === "paid" && rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, ...pay, status: tx.status || rechargeStatus, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
+        else setResult((p)=>({ ...(p||{}), ...tx, ...pay, paymentStatus, status: tx.status || p?.status || (paymentStatus === "paid" ? "pending" : "initiated") }));
       } else {
         const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`);
         const tx = data?.data || data; const st = String(tx?.status || "").toLowerCase();
-        if (st && st !== "pending" && st !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, status: tx.status })); loadRecent(); loadWalletBalance(); }
-        else setResult((p)=>({ ...(p||{}), ...tx }));
+        if (st && st !== "pending" && st !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, status: tx.status, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
+        else setResult((p)=>({ ...(p||{}), ...tx, paymentStatus: "paid" }));
       }
     } catch (e) { await handleAuthError(e); }
     finally { setChecking(false); }
@@ -543,33 +562,38 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
               {selectedOffer ? <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><p className="font-semibold">{selectedOffer.title || "Offer applied"} ({selectedOffer.code})</p><p>{"You will get ₹"}{Number(selectedOffer.cashbackAmount || 0)} cashback in your wallet after a successful recharge</p></div> : null}
             </div>
 
-                        <div className=""space-y-2"">
-              <p className=""text-xs font-medium text-slate-500"">Payment method</p>
-              {[{id:""wallet"",label:""Wallet""},{id:""upi"",label:""UPI"",desc:""Pay using UPI""},{id:""card"",label:""Card"",desc:""Debit or credit card""},{id:""netbanking"",label:""Net Banking"",desc:""Pay from your bank""}].map((pm)=>{
-                const lowBalance = pm.id===""wallet"" && walletBalance!==null && Number(walletBalance)<Number(amount);
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-slate-500">Payment method</p>
+              {[
+                { id: "wallet", label: "Wallet" },
+                { id: "upi", label: "UPI", desc: "Pay using UPI" },
+                { id: "card", label: "Card", desc: "Debit or credit card" },
+                { id: "netbanking", label: "Net Banking", desc: "Pay from your bank" },
+              ].map((pm) => {
+                const lowBalance = pm.id === "wallet" && walletBalance !== null && Number(walletBalance) < Number(amount);
                 const disabled = submitting || lowBalance;
-                const selected = paymentMethod===pm.id;
+                const selected = paymentMethod === pm.id;
                 return (
-                  <label key={pm.id} data-disabled={disabled?""true"":""false""} onMouseMove={tiltMove} onMouseLeave={tiltLeave} className={pm-card relative flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-[transform,box-shadow,border-color,background-color,opacity] duration-300   } style={{ transformStyle: ""preserve-3d"", ['--py']: selected ? '-2px' : '0px' }}>
-                    <input type=""radio"" name=""mobile-pay-method"" checked={selected} onChange={()=>{ if(!disabled) setPaymentMethod(pm.id); }} disabled={disabled} className=""native-choice"" />
-                    <div className=""min-w-0 flex-1"">
-                      <div className=""flex items-center justify-between gap-2"">
-                        <p className=""text-sm font-semibold text-[#0C3D4C]"">{pm.label}</p>
-                        {pm.id===""wallet"" && lowBalance ? <span className=""text-[11px] font-semibold text-amber-700"">Low balance</span> : null}
+                  <label key={pm.id} data-disabled={disabled ? "true" : "false"} onMouseMove={tiltMove} onMouseLeave={tiltLeave} className={`pm-card relative flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-[transform,box-shadow,border-color,background-color,opacity] duration-300 ${selected ? "border-[#026381] bg-[#f3fbfd] shadow-[0_10px_24px_rgba(2,99,129,0.16)]" : "border-[#dceef2] bg-white shadow-none"} ${disabled ? "opacity-60" : ""} ${submitting ? "cursor-not-allowed" : ""}`} style={{ transformStyle: "preserve-3d", "--py": selected ? "-2px" : "0px" }}>
+                    <input type="radio" name="mobile-pay-method" checked={selected} onChange={() => { if (!disabled) setPaymentMethod(pm.id); }} disabled={disabled} className="native-choice" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-sm font-semibold text-[#0C3D4C]">{pm.label}</p>
+                        {pm.id === "wallet" && lowBalance ? <span className="text-[11px] font-semibold text-amber-700">Low balance</span> : null}
                       </div>
-                      <p className=""text-[11px] text-slate-500"">{pm.id===""wallet"" ? (walletBalanceLoading ? ""Checking balance..."" : walletBalance===null ? ""Balance unavailable"" : Balance: ) : pm.desc}</p>
-                      {pm.id===""wallet"" && lowBalance ? <Link href=""/service-payment/add-money"" onClick={(e)=>e.stopPropagation()} className=""mt-1 inline-block text-[11px] font-semibold text-[#026381] underline"">Add Money</Link> : null}
+                      <p className="text-[11px] text-slate-500">{pm.id === "wallet" ? (walletBalanceLoading ? "Checking balance..." : walletBalance === null ? "Balance unavailable" : `Balance: ${formatINR(walletBalance)}`) : pm.desc}</p>
+                      {pm.id === "wallet" && lowBalance ? <Link href="/service-payment/add-money" onClick={(e) => e.stopPropagation()} className="mt-1 inline-block text-[11px] font-semibold text-[#026381] underline">Add Money</Link> : null}
                     </div>
-                    <span aria-hidden=""true"" className={pointer-events-none absolute right-2 top-2 grid h-5 w-5 place-items-center rounded-full bg-[#026381] text-[11px] font-bold text-white transition-[transform,opacity] duration-300 } style={{transform:selected?""scale(1)"":""scale(0.5)"", transitionTimingFunction: selected ? ""cubic-bezier(.34,1.56,.64,1)"" : ""ease""}}>?</span>
+                    <span aria-hidden="true" className={`pointer-events-none absolute right-2 top-2 grid h-5 w-5 place-items-center rounded-full bg-[#026381] text-[11px] font-bold text-white transition-[transform,opacity] duration-300 ${selected ? "opacity-100" : "opacity-0"}`} style={{ transform: selected ? "scale(1)" : "scale(0.5)", transitionTimingFunction: selected ? "cubic-bezier(.34,1.56,.64,1)" : "ease" }}>✓</span>
                   </label>
                 );
               })}
-              <style>{
+              <style>{`
                 .pm-card{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--py,0px));}
-                @media (hover:hover) and (pointer:fine){ .pm-card{transition:transform 180ms ease, box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease, opacity 280ms ease;} .pm-card:not([data-disabled=""true""]):hover{transition:transform 90ms linear, box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease, opacity 280ms ease;} }
+                @media (hover:hover) and (pointer:fine){ .pm-card{transition:transform 180ms ease, box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease, opacity 280ms ease;} .pm-card:not([data-disabled="true"]):hover{transition:transform 90ms linear, box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease, opacity 280ms ease;} }
                 @media (hover:none), (pointer:coarse){ .pm-card{transform:none !important;} }
                 @media (prefers-reduced-motion: reduce){ .pm-card,.pm-card:hover{transition:none !important; transform:none !important;} .pm-card span{transition:none !important;} }
-              }</style>
+              `}</style>
             </div>
             {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
             {formError === "INSUFFICIENT_BALANCE" ? (

@@ -53,27 +53,42 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
   const [mockBusy, setMockBusy] = useState("");
   const [mockError, setMockError] = useState("");
   const rawStatus = String(result?.status || "").toLowerCase();
-  const isPending = rawStatus === "pending" || rawStatus === "initiated";
   const isSuccess = rawStatus === "success";
   const isRefunded = rawStatus === "refunded";
-  const isFailed = !isPending && !isSuccess;
   const paymentMethod = String(result?.paymentMethod || "wallet").toLowerCase();
   const isGateway = ["upi", "card", "netbanking"].includes(paymentMethod);
-  const paymentConfirmed = !isGateway || String(result?.paymentStatus || "").toLowerCase() === "paid" || ["pending", "initiated", "success", "failed", "refunded"].includes(rawStatus);
-  const verifyingPayment = isPending && isGateway && !paymentConfirmed;
+  const rawPaymentStatus = String(result?.paymentStatus || "").toLowerCase();
+  const paymentStatus = ["paid", "pending", "failed", "expired"].includes(rawPaymentStatus)
+    ? rawPaymentStatus
+    : (isGateway ? "pending" : "paid");
+  const paymentPending = isGateway && paymentStatus === "pending";
+  const paymentFailed = isGateway && (paymentStatus === "failed" || paymentStatus === "expired");
+  const isPending = !paymentFailed && (paymentPending || rawStatus === "pending" || rawStatus === "initiated");
+  const isFailed = paymentFailed || (!isPending && !isSuccess);
+  const verifyingPayment = paymentPending;
   const isMockMode = process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock";
 
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
 
-  const title = isSuccess ? "Recharge successful" : isRefunded ? "Recharge refunded" : isPending ? (verifyingPayment ? "Verifying payment..." : "Recharge in progress") : "Recharge failed";
+  const title = isSuccess
+    ? "Recharge successful"
+    : isRefunded
+      ? "Recharge refunded"
+      : verifyingPayment
+        ? "Waiting for payment"
+        : isPending
+          ? "Recharge in progress"
+          : "Recharge failed";
   const body = isSuccess
     ? `Your ${type === "dth" ? "DTH" : "mobile"} recharge has been completed.`
-    : isPending
-      ? (verifyingPayment ? "We are confirming your payment with the payment provider." : pollTimedOut ? "This is taking longer than usual. You do not need to wait here. We will update the status in your recharge history." : "We are sending your recharge to the operator. This usually takes less than a minute.")
-      : toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed.");
+    : verifyingPayment
+      ? "Complete the payment to continue. We will start your recharge as soon as the payment is confirmed."
+      : isPending
+        ? (pollTimedOut ? "This is taking longer than usual. You do not need to wait here. We will update the status in your recharge history." : "We are sending your recharge to the operator. This usually takes less than a minute.")
+        : toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed.");
 
-  const step1 = isPending ? (paymentConfirmed ? "done" : "active") : "done";
-  const step2 = isSuccess ? "done" : isPending && paymentConfirmed ? "active" : isPending ? "todo" : "done";
+  const step1 = isSuccess ? "done" : verifyingPayment ? "active" : isPending ? "done" : isFailed ? "done" : "done";
+  const step2 = isSuccess ? "done" : verifyingPayment ? "todo" : isPending ? "active" : "todo";
   const step3 = isSuccess ? "done" : "todo";
 
   const number = formatRechargeNumber(
@@ -118,7 +133,7 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
 
         {isPending ? (
           <div className="mt-4 flex items-start gap-2 rounded-xl bg-white/70 px-3 py-3">
-            <Step label="Payment received" state={step1} />
+            <Step label={verifyingPayment ? "Payment pending" : "Payment received"} state={step1} />
             <div className={`mt-3 h-px flex-1 ${step2 !== "todo" ? "bg-amber-300" : "bg-slate-200"}`} />
             <Step label="Sending to operator" state={step2} />
             <div className={`mt-3 h-px flex-1 ${step3 === "done" ? "bg-emerald-300" : "bg-slate-200"}`} />
@@ -126,7 +141,7 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
           </div>
         ) : null}
 
-        {isPending && isGateway && isMockMode ? (
+        {isPending && isGateway && isMockMode && verifyingPayment ? (
           <div className="mt-3 rounded-xl border border-violet-200 bg-violet-50 p-3 text-left text-sm text-violet-900">
             <p className="font-semibold">Test mode</p>
             <p className="mt-1 text-[12px] text-violet-800">Use these buttons to simulate the payment result for this reference.</p>
