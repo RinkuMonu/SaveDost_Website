@@ -9,6 +9,7 @@ import RechargeHistorySummary from "../../../../components/payments/RechargeHist
 import RechargeHistoryRow from "../../../../components/payments/RechargeHistoryRow";
 import RechargeHistoryDrawer from "../../../../components/payments/RechargeHistoryDrawer";
 import Pagination from "../../../../components/Pagination";
+import OperatorLogo from "../../../../components/payments/OperatorLogo";
 import { apiFetch, normalizeList, toErrorMessage, sortOperatorsByGuide, copyText } from "../../../../components/payments/rechargeShared";
 import { clearClientSession } from "../../../../components/auth/sessionClient";
 
@@ -63,9 +64,14 @@ function useReducedMotion() {
 
 function HeroIllustration({ reducedMotion }) {
   const wrapRef = useRef(null);
-  const [par, setPar] = useState({ x: 0, y: 0, hover: false });
+  const target = useRef({ x: 0, y: 0 });
+  const current = useRef({ x: 0, y: 0 });
+  const rafRef = useRef(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [coarse, setCoarse] = useState(false);
+  const [entered, setEntered] = useState(false);
 
+  useEffect(() => { const t = setTimeout(() => setEntered(true), 30); return () => clearTimeout(t); }, []);
   useEffect(() => {
     const mq = window.matchMedia("(pointer: coarse)");
     const on = () => setCoarse(!!mq.matches);
@@ -74,101 +80,164 @@ function HeroIllustration({ reducedMotion }) {
     return () => mq.removeEventListener?.("change", on);
   }, []);
 
+  useEffect(() => {
+    if (reducedMotion) { target.current = { x: 0, y: 0 }; current.current = { x: 0, y: 0 }; setTilt({ x: 0, y: 0 }); return; }
+    let t = 0;
+    const tick = () => {
+      if (coarse) {
+        t += 0.016;
+        target.current = { x: Math.sin(t * (Math.PI * 2 / 8)) * 0.35, y: Math.cos(t * (Math.PI * 2 / 8)) * 0.25 };
+      }
+      current.current.x += (target.current.x - current.current.x) * 0.08;
+      current.current.y += (target.current.y - current.current.y) * 0.08;
+      setTilt({ x: current.current.x, y: current.current.y });
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [coarse, reducedMotion]);
+
   const onMove = (e) => {
     if (reducedMotion || coarse) return;
     const el = wrapRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    setPar({ x: px, y: py, hover: true });
+    target.current = { x: ((e.clientX - r.left) / r.width - 0.5) * 2, y: ((e.clientY - r.top) / r.height - 0.5) * 2 };
   };
-  const onLeave = () => setPar({ x: 0, y: 0, hover: false });
+  const onLeave = () => { target.current = { x: 0, y: 0 }; };
 
   const still = reducedMotion;
-  const t = (depth) => `translate3d(${par.x * depth}px, ${par.y * depth}px, 0)`;
-  const tr = still ? "none" : "transform 180ms ease-out";
-  const cardAnim = (name) => (still ? "none" : `${name} 6s cubic-bezier(.4,0,.2,1) infinite`);
-  const dotAnim = (delay) => (still ? "none" : `rhDot 4.8s ${delay}s ease-in-out infinite`);
+  const ry = tilt.x * 8;
+  const rx = -tilt.y * 8;
+  const layer = (d) => ({ transform: `translate3d(${tilt.x * d}px, ${tilt.y * d}px, 0)`, transition: "transform 80ms linear" });
+  const show = (delay, y = 18) => ({
+    opacity: entered ? 1 : 0,
+    transform: entered ? "translateY(0) scale(1)" : `translateY(${y}px) scale(0.96)`,
+    transition: still ? "none" : `opacity 520ms cubic-bezier(.2,.8,.2,1) ${delay}ms, transform 520ms cubic-bezier(.2,.8,.2,1) ${delay}ms`,
+  });
 
   return (
-    <div ref={wrapRef} onMouseMove={onMove} onMouseLeave={onLeave} className="relative mx-auto w-[140px] sm:w-[200px] lg:w-[240px] select-none" aria-hidden="true">
-      <div className="absolute left-[10%] right-[10%] bottom-[6%] h-[18%] rounded-full bg-[#6ee7c8]/25 blur-xl" style={{ transform: t(2), transition: tr }} />
-      <svg viewBox="0 0 240 200" className="relative block h-auto w-full overflow-visible">
-        <defs>
-          <linearGradient id="rhCardG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.98" />
-            <stop offset="100%" stopColor="#eaf7fb" stopOpacity="0.96" />
-          </linearGradient>
-          <filter id="rhSoft" x="-10%" y="-10%" width="130%" height="140%">
-            <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#063b4a" floodOpacity="0.18" />
-          </filter>
-        </defs>
+    <div ref={wrapRef} onMouseMove={onMove} onMouseLeave={onLeave} className="rh-hero-scene relative mx-auto w-[240px] sm:w-[300px] lg:w-[360px] select-none" aria-hidden="true" style={{ perspective: "1000px" }}>
+      <div className="pointer-events-none absolute inset-x-[10%] bottom-[2%] top-[10%] rounded-full bg-cyan-300/20 blur-3xl" style={layer(2)} />
+      <div className="relative mx-auto" style={{ transformStyle: "preserve-3d", transform: `rotateX(${rx}deg) rotateY(${ry}deg)`, transition: "transform 120ms ease-out" }}>
 
-        <g style={{ transform: t(4), transition: tr }}>
-          <g style={{ transformOrigin: "120px 118px", animation: cardAnim("rhCardC") }}>
-            <g transform="translate(58 78)" filter="url(#rhSoft)" opacity="0.72">
-              <rect width="124" height="58" rx="12" fill="url(#rhCardG)" stroke="#cfe7ee" strokeWidth="1" />
-              <circle cx="18" cy="20" r="8" fill="#d8eef4" />
-              <rect x="34" y="14" width="52" height="5" rx="2.5" fill="#c9dfe7" />
-              <rect x="34" y="24" width="34" height="4" rx="2" fill="#d7e8ee" />
-              <rect x="86" y="38" width="26" height="6" rx="3" fill="#bcdbe6" />
-            </g>
-          </g>
-          <g style={{ transformOrigin: "120px 100px", animation: cardAnim("rhCardB") }}>
-            <g transform="translate(44 58)" filter="url(#rhSoft)" opacity="0.88">
-              <rect width="132" height="62" rx="13" fill="url(#rhCardG)" stroke="#c6e2ea" strokeWidth="1" />
-              <circle cx="20" cy="21" r="9" fill="#d2ebf1" />
-              <rect x="38" y="14" width="58" height="5" rx="2.5" fill="#bfd8e2" />
-              <rect x="38" y="25" width="38" height="4" rx="2" fill="#d2e5ec" />
-              <rect x="92" y="40" width="28" height="7" rx="3.5" fill="#a9ceda" />
-            </g>
-          </g>
-          <g style={{ transformOrigin: "120px 82px", animation: cardAnim("rhCardA") }}>
-            <g transform="translate(30 36)" filter="url(#rhSoft)">
-              <rect width="140" height="66" rx="14" fill="url(#rhCardG)" stroke="#bfe0e9" strokeWidth="1" />
-              <circle cx="22" cy="22" r="10" fill="#dff4ee" />
-              <path d="M18 22.5l3 3 6-7" stroke="#1aa36f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              <rect x="40" y="15" width="62" height="6" rx="3" fill="#b7d6e1" />
-              <rect x="40" y="27" width="42" height="4" rx="2" fill="#ccdee6" />
-              <rect x="98" y="42" width="30" height="8" rx="4" fill="#8fc6b4" />
-              <g transform="translate(126 8)">
-                <circle cx="12" cy="12" r="12" fill="#1fb07a" />
-                <circle cx="12" cy="12" r="12" fill="none" stroke="#d7f7ea" strokeWidth="1" />
-                <path d="M7.5 12.5l3 3 6.5-7" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" style={still ? undefined : { strokeDasharray: 18, strokeDashoffset: 18, animation: "rhDraw 6s ease infinite" }} />
-              </g>
-            </g>
-          </g>
-        </g>
+        <div className="absolute left-1/2 top-[70%] h-[72px] w-[78%] -translate-x-1/2 -translate-y-1/2 sm:h-[90px]" style={{ ...layer(2), ...show(0, 10) }}>
+          <div className="absolute inset-x-[8%] bottom-0 top-[28%] rounded-[999px] bg-[radial-gradient(ellipse_at_center,#67e8f9_0%,#0ea5c6_40%,#075f78_100%)] shadow-[0_18px_40px_rgba(0,0,0,0.28)]" />
+          <div className="absolute inset-x-[16%] bottom-[18%] top-[44%] rounded-[999px] bg-[radial-gradient(ellipse_at_center,#a5f3fc_0%,#22b8d6_55%,transparent_100%)] opacity-80" />
+          <div className="absolute left-1/2 top-[24%] h-[74%] w-[86%] -translate-x-1/2 rounded-full border border-cyan-200/60" style={{ animation: still ? "none" : "rhRingPulse 3.2s ease-in-out infinite" }} />
+          <div className="absolute left-1/2 top-[30%] h-[56%] w-[68%] -translate-x-1/2 rounded-full border border-white/35" style={{ animation: still ? "none" : "rhRingPulse 3.2s ease-in-out 1.2s infinite" }} />
+        </div>
 
-        <g style={{ transform: t(10), transition: tr }}>
-          <g style={{ transformOrigin: "188px 132px", animation: still ? "none" : "rhCoinFloat 5.2s ease-in-out infinite" }}>
-            <g style={{ transformOrigin: "188px 132px", animation: still ? "none" : "rhCoinSpin 6s linear infinite" }}>
-              <ellipse cx="188" cy="136" rx="18" ry="5" fill="#083f50" opacity="0.18" />
-              <circle cx="188" cy="128" r="18" fill="url(#rhCoinG)" />
-              <circle cx="188" cy="128" r="18" fill="none" stroke="#ffe8a3" strokeWidth="1.2" />
-              <circle cx="188" cy="128" r="14" fill="none" stroke="#d79a1e" strokeWidth="1" opacity="0.55" />
-              <text x="188" y="134" textAnchor="middle" fontSize="20" fontWeight="800" fill="#8a5a00" fontFamily="Arial, sans-serif">{"\u20B9"}</text>
-            </g>
-          </g>
-        </g>
+        <div className="absolute left-[-6%] top-[22%] hidden h-[118px] w-[84px] sm:block" style={{ ...layer(8), ...show(260, 24), transform: `${layer(8).transform} rotate(-14deg)` }}>
+          <div className="rh-receipt h-full w-full rounded-[10px] border border-white/80 bg-white/95 p-2.5 shadow-[0_12px_28px_rgba(2,20,35,0.25)]" style={{ animation: still ? "none" : "rhFloat 5.8s ease-in-out infinite" }}>
+            <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-slate-200" />
+            <div className="space-y-1.5">
+              <div className="h-1.5 w-full rounded bg-slate-200" />
+              <div className="h-1.5 w-[78%] rounded bg-slate-100" />
+              <div className="h-1.5 w-[88%] rounded bg-slate-100" />
+              <div className="mt-2 border-t border-dashed border-slate-200 pt-2">
+                <div className="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>Paid</span><span className="text-[#0f9f6e]">{"\u20B9"}</span></div>
+              </div>
+              <div className="h-1.5 w-[60%] rounded bg-slate-100" />
+            </div>
+          </div>
+        </div>
 
-        <defs>
-          <radialGradient id="rhCoinG" cx="35%" cy="30%" r="75%">
-            <stop offset="0%" stopColor="#fff0a8" />
-            <stop offset="100%" stopColor="#f0b63d" />
-          </radialGradient>
-        </defs>
+        <div className="relative mx-auto h-[250px] w-[220px] sm:h-[290px] sm:w-[260px] lg:h-[320px] lg:w-[290px]" style={{ transformStyle: "preserve-3d" }}>
+          <div className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 sm:h-[260px] sm:w-[260px]" style={{ ...layer(4), transform: `${layer(4).transform} translateZ(10px) rotateX(72deg)` }}>
+            <div style={{ width: "100%", height: "100%", animation: still ? "none" : "rhOrbitSpin 16s linear infinite" }}>
+              <svg viewBox="0 0 260 260" className="h-full w-full overflow-visible">
+                <defs>
+                  <linearGradient id="rhOrbitG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0.95" />
+                    <stop offset="50%" stopColor="#67e8f9" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="130" cy="130" rx="118" ry="52" fill="none" stroke="url(#rhOrbitG)" strokeWidth="1.6" />
+                <ellipse cx="130" cy="130" rx="118" ry="52" fill="none" stroke="#cffafe" strokeWidth="0.8" opacity="0.45" />
+                <circle cx="248" cy="130" r="3" fill="#a5f3fc" opacity="0.9" />
+                <circle cx="12" cy="130" r="2" fill="#67e8f9" opacity="0.7" />
+              </svg>
+            </div>
+          </div>
 
-        <g style={{ transform: t(14), transition: tr }}>
-          <circle cx="34" cy="52" r="2.5" fill="#d7fff1" opacity="0.9" style={{ animation: dotAnim(0) }} />
-          <circle cx="210" cy="44" r="2" fill="#bff3df" opacity="0.85" style={{ animation: dotAnim(1.2) }} />
-          <circle cx="26" cy="146" r="1.8" fill="#d2f6ea" opacity="0.8" style={{ animation: dotAnim(2.1) }} />
-          <circle cx="218" cy="86" r="1.6" fill="#e8fff8" opacity="0.75" style={{ animation: dotAnim(0.7) }} />
-          <circle cx="120" cy="18" r="1.5" fill="#c9efe2" opacity="0.7" style={{ animation: dotAnim(1.8) }} />
-        </g>
-      </svg>
-      <style>{`@keyframes rhCardA{0%,8%{transform:translate(0,0) scale(1);opacity:1}22%{transform:translate(10px,-42px) scale(.98);opacity:0}23%{transform:translate(28px,42px) scale(.94);opacity:0}35%,100%{transform:translate(28px,42px) scale(.94);opacity:.72}}@keyframes rhCardB{0%,22%{transform:translate(0,0) scale(1);opacity:.88}35%,55%{transform:translate(-14px,-20px) scale(1.02);opacity:1}70%,100%{transform:translate(-14px,-20px) scale(1.02);opacity:1}}@keyframes rhCardC{0%,22%{transform:translate(0,0) scale(1);opacity:.72}35%,55%{transform:translate(-14px,-20px) scale(1.03);opacity:.88}70%,100%{transform:translate(-14px,-20px) scale(1.03);opacity:.88}}@keyframes rhCoinFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes rhCoinSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.84)}}@keyframes rhDot{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-18px);opacity:0}}@keyframes rhDraw{0%,10%{stroke-dashoffset:18;opacity:.4}22%,78%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}`}</style>
+          <div className="absolute left-1/2 top-1/2" style={{ ...show(120, 30), transform: `${show(120, 30).transform} translateZ(40px)`, transformStyle: "preserve-3d" }}>
+            <div className="absolute" style={{ width: 126, height: 228, marginLeft: -63, marginTop: -118, transformStyle: "preserve-3d" }}>
+              <div className="absolute left-1/2 top-1/2" style={{ width: 126, height: 228, transform: "translate(-50%,-50%) rotateY(-12deg) rotateX(8deg)", transformStyle: "preserve-3d" }}>
+                <div className="relative h-full w-full rounded-[28px] border border-slate-300/80 bg-[linear-gradient(180deg,#f8fafc_0%,#dbe4ee_100%)] p-[7px] shadow-[0_26px_50px_rgba(1,20,35,0.42)]">
+                  <div className="absolute left-1/2 top-[10px] z-10 h-[10px] w-[44px] -translate-x-1/2 rounded-full bg-slate-800" />
+                  <div className="relative h-full w-full overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#0f7ea0_0%,#0a607f_100%)] px-3 pt-8 pb-3">
+                    <div className="mx-auto grid h-[68px] w-[68px] place-items-center rounded-full bg-emerald-500/20 ring-4 ring-emerald-300/25" style={{ animation: still ? "none" : "rhCheckPulse 2.8s ease-in-out infinite" }}>
+                      <div className="grid h-[46px] w-[46px] place-items-center rounded-full bg-emerald-500 shadow-[0_8px_18px_rgba(16,185,129,0.45)]">
+                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                          <path d="M5.5 12.5l4.2 4.2 8.8-9" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 24, strokeDashoffset: still ? 0 : 24, animation: still ? "none" : "rhCheckDraw 8s ease-in-out infinite" }} />
+                        </svg>
+                      </div>
+                    </div>
+                    <p className="mt-4 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-100/80">SaveDost</p>
+                    <p className="mt-1 text-center text-[15px] font-extrabold leading-tight text-white">Recharge<br />Successful</p>
+                    <div className="mx-auto mt-3 h-1.5 w-16 rounded-full bg-white/20" />
+                    <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-white/10" />
+                    <div className="absolute -right-5 -bottom-6 h-20 w-20 rounded-full bg-cyan-300/10 blur-2xl" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="absolute left-1/2 top-1/2" style={{ width: 0, height: 0, transformStyle: "preserve-3d", transform: `${layer(10).transform} translateZ(70px)` }}>
+            <div style={{ position: "absolute", left: -114, top: -24, ...show(220) }}>
+              <div style={{ animation: still ? "none" : "rhFloat 4.6s ease-in-out infinite" }}>
+                <div className="rounded-full bg-white/10 p-1 shadow-[0_10px_24px_rgba(0,0,0,0.2)] backdrop-blur-[2px]" style={{ transform: "translateZ(30px)" }}>
+                  <OperatorLogo code="jio" name="Jio" size={56} className="shadow-[0_8px_18px_rgba(0,0,0,0.18)]" />
+                </div>
+              </div>
+            </div>
+            <div style={{ position: "absolute", left: 56, top: -78, ...show(300) }}>
+              <div style={{ animation: still ? "none" : "rhFloat 5.2s ease-in-out 0.6s infinite" }}>
+                <div className="rounded-full bg-white/10 p-1 shadow-[0_10px_24px_rgba(0,0,0,0.2)] backdrop-blur-[2px]" style={{ transform: "translateZ(52px)" }}>
+                  <OperatorLogo code="airtel" name="Airtel" size={56} className="shadow-[0_8px_18px_rgba(0,0,0,0.18)]" />
+                </div>
+              </div>
+            </div>
+            <div style={{ position: "absolute", left: 58, top: 58, ...show(380) }}>
+              <div style={{ animation: still ? "none" : "rhFloat 4.2s ease-in-out 1s infinite" }}>
+                <div className="rounded-full bg-white/10 p-1 shadow-[0_10px_24px_rgba(0,0,0,0.2)] backdrop-blur-[2px]" style={{ transform: "translateZ(18px)" }}>
+                  <OperatorLogo code="bsnl" name="BSNL" size={56} className="shadow-[0_8px_18px_rgba(0,0,0,0.18)]" />
+                </div>
+              </div>
+            </div>
+
+            <div style={{ position: "absolute", left: -104, top: -92, ...show(260) }}>
+              <div style={{ animation: still ? "none" : "rhCoinSpin 5.5s linear infinite" }}>
+                <Coin size={40} />
+              </div>
+            </div>
+            <div className="hidden sm:block" style={{ position: "absolute", left: 92, top: -12, ...show(340) }}>
+              <div style={{ animation: still ? "none" : "rhCoinSpin 6.5s linear 0.8s infinite" }}>
+                <Coin size={34} />
+              </div>
+            </div>
+          </div>
+
+          <div className="absolute left-[10%] top-[16%] h-2 w-2 rounded-full bg-cyan-100/90 shadow-[0_0_10px_rgba(165,243,252,0.9)]" style={{ ...layer(16), animation: still ? "none" : "rhTwinkle 2.8s ease-in-out infinite" }} />
+          <div className="absolute right-[12%] top-[26%] h-1.5 w-1.5 rounded-full bg-white/90 shadow-[0_0_10px_rgba(255,255,255,0.9)]" style={{ ...layer(14), animation: still ? "none" : "rhTwinkle 3.4s ease-in-out 0.7s infinite" }} />
+          <div className="absolute left-[22%] bottom-[18%] h-1.5 w-1.5 rounded-full bg-amber-100/90 shadow-[0_0_10px_rgba(253,230,138,0.9)]" style={{ ...layer(12), animation: still ? "none" : "rhTwinkle 3s ease-in-out 1.2s infinite" }} />
+          <div className="absolute right-[24%] bottom-[24%] h-2 w-2 rounded-full bg-cyan-50/90 shadow-[0_0_10px_rgba(207,250,254,0.9)]" style={{ ...layer(18), animation: still ? "none" : "rhTwinkle 2.6s ease-in-out 0.3s infinite" }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Coin({ size = 40 }) {
+  return (
+    <div className="relative" style={{ width: size, height: size }}>
+      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff3a6_0%,#f6c84e_35%,#d9961e_100%)] shadow-[0_8px_16px_rgba(0,0,0,0.22)]" />
+      <div className="absolute inset-[3px] rounded-full border border-[#ffe9a8]/80" />
+      <div className="absolute inset-[7px] rounded-full border border-[#b87412]/35" />
+      <div className="absolute inset-0 grid place-items-center text-[18px] font-extrabold text-[#8a5600]" style={{ fontSize: size * 0.48 }}>{"\u20B9"}</div>
     </div>
   );
 }function HistoryContent() {
@@ -444,24 +513,49 @@ function HeroIllustration({ reducedMotion }) {
 
   return (
     <main className="rh-page min-h-screen overflow-x-hidden bg-[#f4f7fb]">
-      <style>{`@keyframes rhFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes rhFloatA{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}@keyframes rhFloatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}@keyframes rhFloatC{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-6px,0) rotate(-6deg)}}@keyframes rhCheckPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0)}50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(16,185,129,.12)}}@keyframes rhLogoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}.rh-page .pg-btn,.rh-page button[aria-label^="Page"],.rh-page nav[aria-label="Pagination"] button,.rh-page nav[aria-label="Pagination"] a{transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}.rh-page nav[aria-label="Pagination"] button:active,.rh-page nav[aria-label="Pagination"] a:active{transform:scale(.97)}@media (prefers-reduced-motion: reduce){.rh-page,.rh-page *,.rh-page *::before,.rh-page *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}`}</style>
-      <section className="bg-[linear-gradient(135deg,#026381_0%,#0a7a97_55%,#1389a3_100%)] px-4 pb-20 pt-5 text-white sm:px-6 sm:pb-24 sm:pt-6">
-        <div className="mx-auto max-w-6xl">
+      <style>{`@keyframes rhFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes rhWaveDrift{0%{transform:translateX(0)}50%{transform:translateX(-3%)}100%{transform:translateX(0)}}@keyframes rhWaveDriftB{0%{transform:translateX(0)}50%{transform:translateX(2.5%)}100%{transform:translateX(0)}}@keyframes rhTitleUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes rhRingPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.06);opacity:1}}@keyframes rhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes rhCoinSpin{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}@keyframes rhOrbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes rhCheckPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0)}50%{transform:scale(1.05);box-shadow:0 0 0 10px rgba(16,185,129,.12)}}@keyframes rhCheckDraw{0%,8%{stroke-dashoffset:24;opacity:.35}18%,72%{stroke-dashoffset:0;opacity:1}88%,100%{stroke-dashoffset:0;opacity:.35}}@keyframes rhTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}@keyframes rhLogoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}.rh-page .pg-btn,.rh-page button[aria-label^="Page"],.rh-page nav[aria-label="Pagination"] button,.rh-page nav[aria-label="Pagination"] a{transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}.rh-page nav[aria-label="Pagination"] button:active,.rh-page nav[aria-label="Pagination"] a:active{transform:scale(.97)}@media (prefers-reduced-motion: reduce){.rh-page,.rh-page *,.rh-page *::before,.rh-page *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}`}</style>
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#042f52_0%,#0a5f86_45%,#0ea5b7_100%)] px-4 pb-20 pt-5 text-white sm:px-6 sm:pb-24 sm:pt-6">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 420" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="rhWaveA" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#67e8f9" stopOpacity="0.04" />
+              </linearGradient>
+              <linearGradient id="rhWaveB" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0.16" />
+                <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.02" />
+              </linearGradient>
+            </defs>
+            <g style={{ animation: reducedMotion ? "none" : "rhWaveDrift 20s ease-in-out infinite", transformOrigin: "center" }}>
+              <path d="M-40 280 C 180 220, 320 360, 560 300 C 800 240, 980 120, 1220 190 C 1360 230, 1440 210, 1520 180 L 1520 460 L -40 460 Z" fill="url(#rhWaveA)" />
+            </g>
+            <g style={{ animation: reducedMotion ? "none" : "rhWaveDriftB 20s ease-in-out infinite", transformOrigin: "center" }}>
+              <path d="M-40 360 C 160 320, 360 400, 620 340 C 860 285, 1040 330, 1260 290 C 1380 268, 1460 300, 1520 285 L 1520 460 L -40 460 Z" fill="url(#rhWaveB)" />
+            </g>
+          </svg>
+          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-cyan-300/10 blur-3xl" />
+          <div className="absolute right-[10%] top-8 h-48 w-48 rounded-full bg-sky-200/10 blur-3xl" />
+        </div>
+        <div className="relative mx-auto max-w-6xl">
           <Link href="/services" className="inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium text-white/85 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-white/40">
             <ArrowLeft size={16} /> Back
           </Link>
           <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-end">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <div className="shrink-0 self-center sm:self-start">
                 <HeroIllustration reducedMotion={reducedMotion} />
               </div>
-              <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">SaveDost Payments</p>
-                <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Recharge History</h1>
-                <p className="mt-2 max-w-xl text-sm text-white/85 sm:text-base">Your recent recharge transactions</p>
+              <div className="min-w-0" style={{ animation: reducedMotion ? "none" : "rhTitleUp 700ms cubic-bezier(.2,.8,.2,1) both" }}>
+                <p className="inline-flex flex-col items-start text-xs font-bold uppercase tracking-[0.18em] text-cyan-100/85">
+                  <span>SaveDost Payments</span>
+                  <span className="mt-2 h-[2px] w-20 rounded-full bg-[linear-gradient(90deg,#fb923c_0%,#fbbf24_45%,rgba(251,191,36,0)_100%)]" />
+                </p>
+                <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Recharge History</h1>
+                <p className="mt-2 max-w-xl text-sm text-cyan-50/85 sm:text-base">Your recent recharge transactions</p>
               </div>
             </div>
-            <div className="min-w-0 rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm sm:p-4 lg:min-w-[460px]">
+            <div className="min-w-0 rounded-2xl border border-white/20 bg-white/10 p-3 shadow-[0_10px_30px_rgba(0,0,0,0.12)] backdrop-blur-sm sm:p-4 lg:min-w-[460px]">
               <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                 <p className="text-sm font-semibold text-white">Summary</p>
                 <p className="text-[11px] leading-4 text-white/75 sm:text-right">Based on current filters</p>
