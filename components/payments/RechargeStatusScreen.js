@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock3, Copy, Loader2, XCircle } from "lucide-react";
-import { formatDate, formatINR, formatRechargeNumber, toErrorMessage } from "./rechargeShared";
+import { apiFetch, formatDate, formatINR, formatRechargeNumber, toErrorMessage } from "./rechargeShared";
 
 function Step({ label, state }) {
   const active = state === "active";
@@ -18,6 +18,8 @@ function Step({ label, state }) {
 
 export default function RechargeStatusScreen({ result, type = "mobile", formNumber, formAmount, verifying, pollTimedOut, checking, onCheckStatus, onTryAgain, onNewRecharge, canRetry }) {
   const [copied, setCopied] = useState(false);
+  const [mockBusy, setMockBusy] = useState("");
+  const [mockError, setMockError] = useState("");
   const rawStatus = String(result?.status || "").toLowerCase();
   const isPending = rawStatus === "pending" || rawStatus === "initiated";
   const isSuccess = rawStatus === "success";
@@ -27,6 +29,7 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
   const isGateway = ["upi", "card", "netbanking"].includes(paymentMethod);
   const paymentConfirmed = !isGateway || String(result?.paymentStatus || "").toLowerCase() === "paid" || ["pending", "initiated", "success", "failed", "refunded"].includes(rawStatus);
   const verifyingPayment = isPending && isGateway && !paymentConfirmed;
+  const isMockMode = process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock";
 
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
 
@@ -55,6 +58,21 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
     try { await navigator.clipboard.writeText(ref); setCopied(true); } catch { setCopied(false); }
   };
 
+  const runMockVerify = async (status) => {
+    if (!ref || mockBusy) return;
+    setMockBusy(status);
+    setMockError("");
+    try {
+      await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/verify-payment`, { method: "POST", body: { status } });
+      await onCheckStatus?.();
+    } catch (e) {
+      const msg = e?.data?.message || e?.data?.error;
+      setMockError(typeof msg === "string" && msg.trim() ? msg : "Something went wrong. Please try again.");
+    } finally {
+      setMockBusy("");
+    }
+  };
+
   return (
     <div className="mt-5 space-y-4 motion-safe:animate-[fadeSlideIn_.25s_ease-out]">
       <style>{`@keyframes fadeSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media (prefers-reduced-motion: reduce){.motion-safe\\:animate-[fadeSlideIn_.25s_ease-out]{animation:none!important}}`}</style>
@@ -73,6 +91,18 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
             <Step label="Sending to operator" state={step2} />
             <div className={`mt-3 h-px flex-1 ${step3 === "done" ? "bg-emerald-300" : "bg-slate-200"}`} />
             <Step label="Recharge confirmed" state={step3} />
+          </div>
+        ) : null}
+
+        {isPending && isGateway && isMockMode ? (
+          <div className="mt-3 rounded-xl border border-violet-200 bg-violet-50 p-3 text-left text-sm text-violet-900">
+            <p className="font-semibold">Test mode</p>
+            <p className="mt-1 text-[12px] text-violet-800">Use these buttons to simulate the payment result for this reference.</p>
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+              <button type="button" onClick={() => runMockVerify("success")} disabled={!!mockBusy || !ref} className="inline-flex h-10 min-h-[44px] items-center justify-center rounded-lg bg-emerald-600 px-3 text-sm font-semibold text-white disabled:opacity-60">{mockBusy === "success" ? "Processing..." : "Simulate success"}</button>
+              <button type="button" onClick={() => runMockVerify("failed")} disabled={!!mockBusy || !ref} className="inline-flex h-10 min-h-[44px] items-center justify-center rounded-lg border border-red-200 bg-white px-3 text-sm font-semibold text-red-700 disabled:opacity-60">{mockBusy === "failed" ? "Processing..." : "Simulate failed"}</button>
+            </div>
+            {mockError ? <p className="mt-2 text-[12px] text-red-700">{mockError}</p> : null}
           </div>
         ) : null}
 

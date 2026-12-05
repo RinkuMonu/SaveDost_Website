@@ -45,6 +45,7 @@ export default function DthRechargeForm({ slug = "dth" }) {
   const idempotencyRef = useRef("");
   const pollRef = useRef(null);
   const pollStartRef = useRef(0);
+  const payInFlightRef = useRef(false);
   const mountedRef = useRef(true);
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
   const operatorOptions = useMemo(() => (Array.isArray(operators)?operators:[]).map((o)=>({value:String(o.code||o.operatorCode||o.operator_code||o.id||o.name||"").trim(),label:String(o.name||o.operatorName||o.operator_name||o.code||o.operatorCode||"").trim(),raw:o})).filter((o)=>o.value && o.label), [operators]);
@@ -200,9 +201,10 @@ export default function DthRechargeForm({ slug = "dth" }) {
   useEffect(() => { const ref = getVerifyRef(slug); if (!ref) return; setStep("result"); setResult((r)=>r?.referenceId?r:{ referenceId: ref, status: "pending" }); pollGateway(ref); }, [pollGateway, slug]);
 
   const doPay = async () => {
-    if (submitting) return;
+    if (payInFlightRef.current) return;
     if (!(await requireSignin())) return;
     if (paymentMethod === "wallet" && walletBalance !== null && Number(walletBalance) < Number(amount)) { setFormError("INSUFFICIENT_BALANCE"); return; }
+    payInFlightRef.current = true;
     setSubmitting(true);
     setFormError("");
     try {
@@ -215,17 +217,23 @@ export default function DthRechargeForm({ slug = "dth" }) {
       const tx = data?.data || data;
       setResult(tx); setStep("result");
       const st = String(tx?.status || "").toLowerCase();
-      if (paymentMethod !== "wallet") { setVerifyRef(slug, tx.referenceId || ""); const link = tx.paymentLink || tx.paymentUrl || tx.url; if (link && typeof window !== "undefined") window.open(link, "_blank", "noopener,noreferrer"); pollGateway(tx.referenceId); }
-      else if (["pending", "initiated"].includes(st)) pollStatus(tx.referenceId);
+      if (paymentMethod !== "wallet") {
+        setVerifyRef(slug, tx.referenceId || "");
+        const link = tx.paymentLink || tx.paymentUrl || tx.url || tx?.data?.paymentLink || tx?.data?.paymentUrl;
+        if (link && typeof window !== "undefined") { window.location.assign(String(link)); return; }
+        pollGateway(tx.referenceId);
+      } else if (["pending", "initiated"].includes(st)) pollStatus(tx.referenceId);
       else { loadRecent(); loadWalletBalance(); }
     } catch (err) {
       if (await handleAuthError(err)) return;
-      const msg = toErrorMessage(err?.data?.message || err?.data?.error || err?.message, "Recharge failed.");
-      if (err?.status === 400 && String(msg).toLowerCase().includes("insufficient")) setFormError("INSUFFICIENT_BALANCE");
-      else if (err?.status === 409 || String(msg).toLowerCase().includes("duplicate")) { const tx = err?.data?.data || err?.data; if (tx?.referenceId) { setResult(tx); setStep("result"); loadRecent(); } else setFormError("This recharge request was already submitted. Please check recent recharges."); }
-      else if (err?.status === 503) setFormError("Recharge service is temporarily unavailable. Please try again later.");
-      else setFormError(msg);
-    } finally { setSubmitting(false); }
+      const isNetwork = err instanceof TypeError || /failed to fetch|networkerror|network request failed|load failed|abort/i.test(String(err?.message || ""));
+      if (isNetwork) { setFormError("Check your internet connection and try again."); return; }
+      const msg = err?.data?.message || err?.data?.error;
+      const safeMsg = typeof msg === "string" && msg.trim() ? msg : "Something went wrong. Please try again.";
+      if (err?.status === 400 && String(safeMsg).toLowerCase().includes("insufficient")) setFormError("INSUFFICIENT_BALANCE");
+      else if (err?.status === 409 || String(safeMsg).toLowerCase().includes("duplicate")) { const tx = err?.data?.data || err?.data; if (tx?.referenceId) { setResult(tx); setStep("result"); loadRecent(); } else setFormError("This recharge request was already submitted. Please check recent recharges."); }
+      else setFormError(safeMsg);
+    } finally { payInFlightRef.current = false; setSubmitting(false); }
   };
 
   useEffect(() => { if (step !== "result") { stopPolling(); setVerifying(false); } }, [step]);
@@ -367,19 +375,26 @@ export default function DthRechargeForm({ slug = "dth" }) {
               {selectedOffer ? <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><p className="font-semibold">{selectedOffer.title || "Offer applied"} ({selectedOffer.code})</p><p>{"You will get ₹"}{Number(selectedOffer.cashbackAmount || 0)} cashback in your wallet after a successful recharge</p></div> : null}
             </div>
 
-            <div className="space-y-2">
-              <p className="text-xs font-medium text-slate-500">Payment method</p>
-              {[{id:"wallet",label:"Wallet",desc: walletBalanceLoading?"Checking balance...": walletBalance===null?"Balance unavailable":"Balance: "+formatINR(walletBalance)},{id:"upi",label:"UPI",desc:"Pay using UPI"},{id:"card",label:"Card",desc:"Debit or credit card"},{id:"netbanking",label:"Net Banking",desc:"Pay from your bank"}].map((pm)=>{
-                const disabled = pm.id==="wallet" && walletBalance!==null && Number(walletBalance)<Number(amount);
+                        <div className=""space-y-2"">
+              <p className=""text-xs font-medium text-slate-500"">Payment method</p>
+              {[{id:""wallet"",label:""Wallet""},{id:""upi"",label:""UPI"",desc:""Pay using UPI""},{id:""card"",label:""Card"",desc:""Debit or credit card""},{id:""netbanking"",label:""Net Banking"",desc:""Pay from your bank""}].map((pm)=>{
+                const lowBalance = pm.id===""wallet"" && walletBalance!==null && Number(walletBalance)<Number(amount);
+                const disabled = submitting || lowBalance;
                 return (
-                  <label key={pm.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${paymentMethod===pm.id?"border-[#026381] bg-[#f3fbfd]":"border-[#dceef2] bg-white"} ${disabled?"opacity-60":""}`}>
-                    <input type="radio" name="dth-pay-method" checked={paymentMethod===pm.id} onChange={()=>!disabled&&setPaymentMethod(pm.id)} disabled={disabled} className="native-choice" />
-                    <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-[#0C3D4C]">{pm.label}</p><p className="text-[11px] text-slate-500">{pm.desc}{disabled?" — insufficient balance":""}</p></div>
+                  <label key={pm.id} className={lex cursor-pointer items-center gap-3 rounded-xl border p-3   }>
+                    <input type=""radio"" name=""dth-pay-method"" checked={paymentMethod===pm.id} onChange={()=>{ if(!disabled) setPaymentMethod(pm.id); }} disabled={disabled} className=""native-choice"" />
+                    <div className=""min-w-0 flex-1"">
+                      <div className=""flex items-center justify-between gap-2"">
+                        <p className=""text-sm font-semibold text-[#0C3D4C]"">{pm.label}</p>
+                        {pm.id===""wallet"" && lowBalance ? <span className=""text-[11px] font-semibold text-amber-700"">Low balance</span> : null}
+                      </div>
+                      <p className=""text-[11px] text-slate-500"">{pm.id===""wallet"" ? (walletBalanceLoading ? ""Checking balance..."" : walletBalance===null ? ""Balance unavailable"" : Balance: ) : pm.desc}</p>
+                      {pm.id===""wallet"" && lowBalance ? <Link href=""/service-payment/add-money"" onClick={(e)=>e.stopPropagation()} className=""mt-1 inline-block text-[11px] font-semibold text-[#026381] underline"">Add Money</Link> : null}
+                    </div>
                   </label>
                 );
               })}
             </div>
-
             {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
             {formError === "INSUFFICIENT_BALANCE" ? (
               <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
