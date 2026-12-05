@@ -355,16 +355,21 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       const ps = String(tx?.paymentStatus || "").toLowerCase();
       if (paymentMethod !== "wallet") {
         const normalizedPs = ["paid", "pending", "failed", "expired"].includes(ps) ? ps : "pending";
-        setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: normalizedPs }));
-        setVerifyRef(slug, tx.referenceId || "");
+        const refId = String(tx?.referenceId || tx?.reference_id || "").trim();
+        setResult((prev) => ({ ...(prev || {}), ...tx, referenceId: refId || tx?.referenceId, paymentStatus: normalizedPs }));
+        if (refId) setVerifyRef(slug, refId);
         const link = tx.paymentLink || tx.paymentUrl || tx.url || tx?.data?.paymentLink || tx?.data?.paymentUrl;
-        if (link && typeof window !== "undefined") { window.location.assign(String(link)); return; }
-        if (process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock" && typeof window !== "undefined") {
+        const isMock = process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock";
+        const isInternalMockLink = typeof link === "string" && link.startsWith("/mock-gateway/");
+        if (link && !isInternalMockLink && typeof window !== "undefined") { window.location.assign(String(link)); return; }
+        if (isMock && typeof window !== "undefined") {
+          if (!refId) { setFormError("Unable to start test payment. Please try again."); return; }
           const returnTo = window.location.pathname + window.location.search;
-          router.push(`/payment/test-checkout?ref=${encodeURIComponent(tx.referenceId || "")}&returnTo=${encodeURIComponent(returnTo)}`);
+          router.push(`/payment/test-checkout?ref=${encodeURIComponent(refId)}&returnTo=${encodeURIComponent(returnTo)}`);
           return;
         }
-        pollGateway(tx.referenceId);
+        if (refId) pollGateway(refId);
+        else setFormError("Unable to start payment. Please try again.");
       } else if (["pending", "initiated"].includes(st)) { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); pollStatus(tx.referenceId); }
       else { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
     } catch (err) {

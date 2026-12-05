@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
@@ -32,18 +32,19 @@ function methodMeta(method) {
 
 function friendlyError(e, fallback) {
   const isNetwork = e instanceof TypeError || /failed to fetch|networkerror|network request failed|load failed|abort/i.test(String(e?.message || ""));
-  if (isNetwork) return "Check your internet connection and try again.";
+  if (isNetwork) return { message: "Check your internet connection and try again.", kind: "transient" };
   const raw = String(e?.data?.message || e?.data?.error || e?.message || "").trim();
   const lower = raw.toLowerCase();
-  if (lower.includes("mock mode") || lower.includes("payment verification is only available")) {
-    return "Test payment is currently unavailable. Please try again later or return to the payment page.";
+  if (lower.includes("mock mode") || lower.includes("payment verification is only available") || lower.includes("test payment is currently unavailable")) {
+    return { message: "Test payment is currently unavailable. Please try again later or return to the payment page.", kind: "unavailable" };
   }
-  if (e?.status === 401) return "Your session has expired. Please sign in again to continue.";
-  if (e?.status === 403) return "You do not have access to this payment. Please return to the payment page.";
-  if (e?.status === 404) return "We could not find this payment request. Please return to the payment page.";
-  if (e?.status >= 500) return "Something went wrong on our side. Please try again in a moment.";
-  if (raw && !lower.includes("stack") && !lower.includes("exception") && raw.length < 160) return raw;
-  return fallback || "Something went wrong. Please try again.";
+  if (e?.status === 401) return { message: "Your session has expired. Please sign in again to continue.", kind: "auth" };
+  if (e?.status === 403) return { message: "You do not have access to this payment request. Please return to the payment page.", kind: "forbidden" };
+  if (e?.status === 404) return { message: "We could not find this payment request. It may be invalid or expired. Please return to the payment page.", kind: "missing" };
+  if (lower.includes("expired")) return { message: "This payment session has expired. Please return to the payment page and try again.", kind: "expired" };
+  if (e?.status >= 500) return { message: "Something went wrong on our side. Please try again in a moment.", kind: "transient" };
+  if (raw && !lower.includes("stack") && !lower.includes("exception") && raw.length < 160) return { message: raw, kind: e?.status >= 400 && e?.status < 500 ? "invalid" : "transient" };
+  return { message: fallback || "Something went wrong. Please try again.", kind: "transient" };
 }
 
 function isMockUnavailableError(e) {
@@ -71,6 +72,7 @@ function TestCheckoutInner() {
   const [tx, setTx] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [errorKind, setErrorKind] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
   const [result, setResult] = useState("");
@@ -87,16 +89,34 @@ function TestCheckoutInner() {
   }, [isMock, router]);
 
   const loadTx = async (cancelledRef) => {
-    if (!isMock || !ref) { setLoading(false); if (!ref) setError("Missing payment reference. Please return to the payment page."); return; }
-    setLoading(true); setError("");
+    if (!isMock || !ref) { setLoading(false); if (!ref) { setError("Missing payment reference. Please return to the payment page."); setErrorKind("missing"); } return; }
+    setLoading(true); setError(""); setErrorKind("");
     try {
       const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}`);
       const t = data?.data || data || {};
-      if (!cancelledRef?.current) setTx(t);
+      if (cancelledRef?.current) return;
+      const method = String(t?.paymentMethod || "").toLowerCase();
+      const st = String(t?.status || "").toLowerCase();
+      const ps = String(t?.paymentStatus || "").toLowerCase();
+      if (method === "wallet") {
+        setError("This payment was completed using wallet balance. Please return to the payment page to view its status.");
+        setErrorKind("invalid");
+        setTx(t);
+        return;
+      }
+      if (["success", "failed", "refunded"].includes(st) || ["failed", "expired"].includes(ps)) {
+        const expiredState = ps === "expired" || st === "expired";
+        setError(expiredState ? "This payment session has expired. Please return to the payment page and try again." : "This payment request is no longer awaiting test confirmation. Please return to the payment page to view its status.");
+        setErrorKind(expiredState ? "expired" : "invalid");
+        setTx(t);
+        return;
+      }
+      setTx(t);
     } catch (e) {
       if (cancelledRef?.current) return;
       if (e?.status === 401) { router.replace(`/login?returnTo=${encodeURIComponent(`/payment/test-checkout?ref=${encodeURIComponent(ref)}&returnTo=${encodeURIComponent(returnTo)}`)}`); return; }
-      setError(friendlyError(e, "Unable to load payment details. Please try again."));
+      const info = friendlyError(e, "Unable to load payment details. Please try again.");
+      setError(info.message); setErrorKind(info.kind);
     } finally { if (!cancelledRef?.current) setLoading(false); }
   };
 
@@ -129,7 +149,7 @@ function TestCheckoutInner() {
   const doVerify = async (status) => {
     if (busyRef.current || !ref || expired || mockUnavailable) return;
     busyRef.current = true;
-    setBusy(status); setError(""); setNotice("");
+    setBusy(status); setError(""); setErrorKind(""); setNotice("");
     try {
       await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/verify-payment`, { method: "POST", body: { status } });
       setResult(status);
@@ -139,8 +159,10 @@ function TestCheckoutInner() {
       }, 1400);
     } catch (e) {
       if (e?.status === 401) { router.replace(`/login?returnTo=${encodeURIComponent(`/payment/test-checkout?ref=${encodeURIComponent(ref)}&returnTo=${encodeURIComponent(returnTo)}`)}`); return; }
-      if (isMockUnavailableError(e)) setMockUnavailable(true);
-      setError(friendlyError(e, "Something went wrong. Please try again."));
+      const info = friendlyError(e, "Something went wrong. Please try again.");
+      if (info.kind === "unavailable" || isMockUnavailableError(e)) setMockUnavailable(true);
+      if (info.kind === "expired") setRemaining(0);
+      setError(info.message); setErrorKind(info.kind);
       setBusy("");
       busyRef.current = false;
     }
@@ -157,9 +179,9 @@ function TestCheckoutInner() {
   const PmIcon = pm.Icon;
   const amount = tx?.amount ?? tx?.data?.amount;
   const number = tx?.mobileNumber || tx?.accountNumber || tx?.subscriberId || tx?.number || "";
-  const canAct = !!tx && !loading && !result && !expired && !mockUnavailable;
-  const payStatus = result === "success" ? "Success" : result === "failed" ? "Failed" : expired ? "Expired" : mockUnavailable ? "Unavailable" : "Pending";
-  const payTone = result === "success" ? "green" : result === "failed" ? "red" : expired ? "red" : mockUnavailable ? "slate" : "amber";
+  const requestInvalid = ["missing","notfound","invalid","forbidden","expired"].includes(errorKind);`n  const canAct = !!tx && !loading && !result && !expired && !mockUnavailable && !requestInvalid;`n  const canRetryLoad = !!ref && !loading && !tx && ["transient"].includes(errorKind);
+  const payStatus = result === "success" ? "Success" : result === "failed" ? "Failed" : expired ? "Expired" : mockUnavailable ? "Unavailable" : requestInvalid ? "Unavailable" : "Pending";
+  const payTone = result === "success" ? "green" : result === "failed" ? "red" : (expired || requestInvalid) ? "red" : mockUnavailable ? "slate" : "amber";
 
   return (
     <main className="min-h-[calc(100vh-80px)] bg-[linear-gradient(180deg,#eef8fb_0%,#f7fbfc_45%,#f3f8fa_100%)] px-4 py-6 sm:py-10">
@@ -220,13 +242,13 @@ function TestCheckoutInner() {
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-red-600 ring-1 ring-red-100"><AlertTriangle size={18} /></span>
                     <div>
-                      <p className="text-sm font-semibold text-red-800">Unable to load checkout</p>
+                      <p className="text-sm font-semibold text-red-800">Unable to load payment request</p>
                       <p className="mt-1 text-sm leading-6 text-red-700">{error}</p>
                     </div>
                   </div>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <button type="button" onClick={() => loadTx({ current: false })} className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#cfe3ea] bg-white px-4 text-sm font-semibold text-[#0C3D4C] hover:bg-[#f7fbfc]"><RefreshCw size={16} /> Try again</button>
+                  {canRetryLoad ? <button type="button" onClick={() => loadTx({ current: false })} className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#cfe3ea] bg-white px-4 text-sm font-semibold text-[#0C3D4C] hover:bg-[#f7fbfc]"><RefreshCw size={16} /> Try again</button> : null}
                   <button type="button" onClick={goBack} className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-5 text-sm font-bold text-white">Return to payment page</button>
                 </div>
               </div>
@@ -361,7 +383,7 @@ function TestCheckoutInner() {
                           Cancel and return
                         </button>
                       </div>
-                      {error && !mockUnavailable && !busy ? (
+                      {error && !mockUnavailable && !busy && !requestInvalid ? (
                         <button type="button" onClick={() => { setError(""); setNotice("You can try the test action again."); }} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#026381] hover:text-[#0C3D4C]">
                           <RefreshCw size={14} /> Retry payment action
                         </button>
