@@ -141,7 +141,7 @@ export function sortOperatorsByGuide(list, type) {
 export function getVerifyRef(type) {
   if (typeof window === "undefined") return "";
   const sp = new URLSearchParams(window.location.search);
-  return sp.get("verifyRef") || sessionStorage.getItem(`recharge_verify_${type}`) || "";
+  return sp.get("verifyRef") || sp.get("ref") || sessionStorage.getItem(`recharge_verify_${type}`) || "";
 }
 export function setVerifyRef(type, ref) {
   if (typeof window === "undefined") return;

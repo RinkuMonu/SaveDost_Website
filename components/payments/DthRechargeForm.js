@@ -272,6 +272,11 @@ export default function DthRechargeForm({ slug = "dth" }) {
         setVerifyRef(slug, tx.referenceId || "");
         const link = tx.paymentLink || tx.paymentUrl || tx.url || tx?.data?.paymentLink || tx?.data?.paymentUrl;
         if (link && typeof window !== "undefined") { window.location.assign(String(link)); return; }
+        if (process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock" && typeof window !== "undefined") {
+          const returnTo = window.location.pathname + window.location.search;
+          router.push(`/payment/test-checkout?ref=${encodeURIComponent(tx.referenceId || "")}&returnTo=${encodeURIComponent(returnTo)}`);
+          return;
+        }
         pollGateway(tx.referenceId);
       } else if (["pending", "initiated"].includes(st)) { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); pollStatus(tx.referenceId); }
       else { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
