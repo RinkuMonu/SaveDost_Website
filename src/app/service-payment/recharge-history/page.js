@@ -461,10 +461,10 @@ function HeroIllustration({ reducedMotion }) {
                 <p className="mt-2 max-w-xl text-sm text-white/85 sm:text-base">Your recent recharge transactions</p>
               </div>
             </div>
-            <div className="min-w-0 rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
-              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <div className="min-w-0 rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm sm:p-4 lg:min-w-[460px]">
+              <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                 <p className="text-sm font-semibold text-white">Summary</p>
-                <p className="text-[11px] leading-4 text-white/75">Based on current filters</p>
+                <p className="text-[11px] leading-4 text-white/75 sm:text-right">Based on current filters</p>
               </div>
               <RechargeHistorySummary summary={summary} loading={summaryLoading} reducedMotion={reducedMotion} />
               {summaryError ? <p className="mt-2 text-xs text-red-100">{summaryError}</p> : null}
