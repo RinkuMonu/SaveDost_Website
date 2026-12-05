@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, IndianRupee, XCircle } from "lucide-react";
+import { Check, IndianRupee, X } from "lucide-react";
 
 function useCountUp(target, active, duration = 800) {
   const [value, setValue] = useState(0);
@@ -9,8 +9,8 @@ function useCountUp(target, active, duration = 800) {
   useEffect(() => {
     const end = Number(target || 0);
     if (!active) { setValue(end); return; }
-    const start = performance.now();
     const from = 0;
+    const start = performance.now();
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
@@ -24,47 +24,112 @@ function useCountUp(target, active, duration = 800) {
   return value;
 }
 
-function formatCountINR(n) {
-  const num = Number(n || 0);
-  return "\u20B9" + num.toLocaleString("en-IN");
+function formatCount(n) {
+  return Number(n || 0).toLocaleString("en-IN");
+}
+function formatINR(n) {
+  return "\u20B9" + Number(n || 0).toLocaleString("en-IN");
 }
 
-function Card({ label, display, loading, tone, icon: Icon, iconBg, animate, className = "" }) {
-  const valueText = String(display ?? "");
+function Wave({ tone, reducedMotion }) {
+  const colors = {
+    blue: ["#d9f1fb", "#8fd3ea"],
+    green: ["#dcf7ea", "#8edcbc"],
+    red: ["#fde3e3", "#f2a9a9"],
+  };
+  const [c1, c2] = colors[tone] || colors.blue;
+  const id = `rh-wave-${tone}`;
   return (
-    <div className={`min-w-0 h-full rounded-2xl border border-[#dceef2] bg-white/95 p-4 shadow-sm backdrop-blur flex flex-col list-none ${className}`}>
-      <div className="flex items-center gap-3 min-w-0">
-        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${iconBg}`} style={animate ? { animation: "rhIconPop .45s cubic-bezier(.2,.8,.2,1) both" } : undefined}>
-          <Icon size={16} aria-hidden="true" />
-        </span>
-        <p className="min-w-0 text-[13px] sm:text-[14px] font-semibold text-slate-500 leading-5 whitespace-nowrap [word-break:normal] [overflow-wrap:normal] [hyphens:none]">{label}</p>
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 overflow-hidden rounded-b-[18px]" aria-hidden="true">
+      <div className="absolute inset-0" style={{ width: "180%", animation: reducedMotion ? "none" : "rhWaveSlide 7s linear infinite" }}>
+        <svg className="absolute bottom-0 left-0 h-full w-1/2" viewBox="0 0 240 48" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id={id} x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor={c1} stopOpacity="0.9" />
+              <stop offset="100%" stopColor={c2} stopOpacity="0.55" />
+            </linearGradient>
+          </defs>
+          <path d="M0 30 C 30 18, 50 18, 80 28 C 110 38, 130 40, 160 28 C 190 16, 210 16, 240 28 L 240 48 L 0 48 Z" fill={`url(#${id})`} />
+        </svg>
+        <svg className="absolute bottom-0 left-1/2 h-full w-1/2" viewBox="0 0 240 48" preserveAspectRatio="none">
+          <path d="M0 30 C 30 18, 50 18, 80 28 C 110 38, 130 40, 160 28 C 190 16, 210 16, 240 28 L 240 48 L 0 48 Z" fill={`url(#${id})`} />
+        </svg>
       </div>
-      {loading ? (
-        <div className="mt-3 h-8 w-full max-w-[110px] animate-pulse rounded-lg bg-[#e8f3f7]" />
-      ) : (
-        <p className={`mt-auto pt-3 font-bold leading-none tracking-tight ${tone}`} title={valueText} style={{ fontSize: "clamp(20px, 2.8vw, 32px)" }}>
-          <span className="block whitespace-nowrap">{valueText}</span>
-        </p>
-      )}
+    </div>
+  );
+}
+
+function Card({ label, display, loading, tone, icon, delay, reducedMotion, className = "" }) {
+  const toneMap = {
+    blue: { value: "text-[#026381]", iconBg: "bg-[#e6f4fa]", iconColor: "text-[#0a7ea5]", ring: "" },
+    green: { value: "text-[#179a63]", iconBg: "bg-[#1fb87a]", iconColor: "text-white", ring: "rh-success-ring" },
+    red: { value: "text-[#e24b4b]", iconBg: "bg-[#ef5a5a]", iconColor: "text-white", ring: "" },
+  };
+  const t = toneMap[tone] || toneMap.blue;
+  const enterStyle = reducedMotion ? undefined : {
+    animation: `rhCardIn 520ms cubic-bezier(.2,.8,.2,1) both`,
+    animationDelay: `${delay}ms`,
+  };
+  return (
+    <div
+      className={`rh-sum-card relative flex min-w-0 list-none flex-col overflow-hidden rounded-[18px] border border-[#e6eef2] bg-white p-4 shadow-[0_2px_10px_rgba(15,40,55,0.04)] ${className}`}
+      style={enterStyle}
+    >
+      <div className="relative z-[1] flex min-w-0 items-center gap-3">
+        <span className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full ${t.iconBg}`} style={reducedMotion ? undefined : { animation: "rhIconBounce 560ms cubic-bezier(.2,.8,.2,1) both", animationDelay: `${delay + 80}ms` }}>
+          {tone === "green" && !reducedMotion ? <span className="absolute inset-0 rounded-full bg-emerald-400/30" style={{ animation: "rhPulseRing 3.2s ease-out infinite" }} /> : null}
+          <span className={`relative ${t.iconColor}`}>{icon}</span>
+        </span>
+        <p className="min-w-0 text-[13px] font-semibold leading-5 text-slate-500 whitespace-nowrap [word-break:normal] [overflow-wrap:normal] [hyphens:none] sm:text-[14px]">{label}</p>
+      </div>
+      <div className="relative z-[1] mt-auto pt-3">
+        {loading ? (
+          <div className="h-9 w-full max-w-[132px] overflow-hidden rounded-lg bg-[#edf5f8]">
+            <div className="h-full w-1/2 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.9),transparent)]" style={{ animation: reducedMotion ? "none" : "rhShimmer 1.4s ease-in-out infinite" }} />
+          </div>
+        ) : (
+          <p className={`font-bold leading-none tracking-tight ${t.value}`} title={String(display)} style={{ fontSize: "clamp(20px,4.8vw,34px)" }}>
+            <span className="block whitespace-nowrap">{display}</span>
+          </p>
+        )}
+      </div>
+      <Wave tone={tone} reducedMotion={reducedMotion} />
     </div>
   );
 }
 
 export default function RechargeHistorySummary({ summary, loading, reducedMotion = false }) {
   const active = !loading && !reducedMotion;
-  const amount = useCountUp(summary?.totalSuccessfulAmount ?? 0, active);
-  const success = useCountUp(summary?.successCount ?? 0, active);
-  const failed = useCountUp(summary?.failedCount ?? 0, active);
-  const animate = !loading && !reducedMotion;
-  const amountValue = formatCountINR(active ? amount : (summary?.totalSuccessfulAmount ?? 0));
-  const successValue = active ? success : (summary?.successCount ?? 0);
-  const failedValue = active ? failed : (summary?.failedCount ?? 0);
+  const amount = useCountUp(summary?.totalSuccessfulAmount ?? 0, active, 800);
+  const success = useCountUp(summary?.successCount ?? 0, active, 800);
+  const failed = useCountUp(summary?.failedCount ?? 0, active, 800);
+
+  const amountValue = loading ? "" : formatINR(active ? amount : (summary?.totalSuccessfulAmount ?? 0));
+  const successValue = loading ? "" : formatCount(active ? success : (summary?.successCount ?? 0));
+  const failedValue = loading ? "" : formatCount(active ? failed : (summary?.failedCount ?? 0));
+
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-[1.4fr_1fr_1fr]">
-      <style>{`@keyframes rhIconPop{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}`}</style>
-      <Card className="col-span-2 sm:col-span-1" label="Total amount" display={amountValue} loading={loading} tone="text-[#026381]" icon={IndianRupee} iconBg="bg-[#e8f6fa] text-[#026381]" animate={animate} />
-      <Card label="Successful" display={successValue} loading={loading} tone="text-emerald-700" icon={CheckCircle2} iconBg="bg-emerald-50 text-emerald-600" animate={animate} />
-      <Card label="Failed" display={failedValue} loading={loading} tone="text-red-600" icon={XCircle} iconBg="bg-red-50 text-red-500" animate={animate} />
+      <style>{`
+        @keyframes rhCardIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+        @keyframes rhIconBounce{0%{opacity:0;transform:scale(.5)}60%{transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
+        @keyframes rhPulseRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.1);opacity:0}}
+        @keyframes rhWaveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+        @keyframes rhShimmer{from{transform:translateX(-120%)}to{transform:translateX(260%)}}
+        .rh-sum-card{transition:transform 220ms ease, box-shadow 220ms ease;}
+        @media (hover:hover) and (pointer:fine){
+          .rh-sum-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,40,55,0.12);}
+        }
+        @media (prefers-reduced-motion: reduce){
+          .rh-sum-card,.rh-sum-card *{animation:none!important;transition:none!important;}
+        }
+      `}</style>
+      <Card className="col-span-2 sm:col-span-1" label="Total amount" display={amountValue} loading={loading} tone="blue" delay={0} reducedMotion={reducedMotion}
+        icon={<IndianRupee size={18} strokeWidth={2.2} aria-hidden="true" />} />
+      <Card label="Successful" display={successValue} loading={loading} tone="green" delay={80} reducedMotion={reducedMotion}
+        icon={<Check size={18} strokeWidth={2.4} aria-hidden="true" />} />
+      <Card label="Failed" display={failedValue} loading={loading} tone="red" delay={160} reducedMotion={reducedMotion}
+        icon={<X size={18} strokeWidth={2.4} aria-hidden="true" />} />
     </div>
   );
 }
