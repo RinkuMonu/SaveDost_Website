@@ -4,8 +4,9 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AlertTriangle, BadgeCheck, Banknote, CheckCircle2, ChevronDown, Clock3, Copy, CreditCard, Landmark, Loader2, Lock, Phone, RefreshCw, ShieldCheck, Smartphone, Timer, X, XCircle } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Banknote, CheckCircle2, ChevronDown, Clock3, Copy, CreditCard, Landmark, Loader2, Lock, Mail, Phone, RefreshCw, ShieldCheck, Smartphone, Timer, X, XCircle } from "lucide-react";
 import { apiFetch } from "../../../../components/payments/rechargeShared";
+import saveDostData from "../../../../save_dost.json";
 
 function maskLast4(value) {
   const raw = String(value || "").trim();
@@ -36,7 +37,7 @@ function friendlyError(e, fallback) {
   const raw = String(e?.data?.message || e?.data?.error || e?.message || "").trim();
   const lower = raw.toLowerCase();
   if (lower.includes("mock mode") || lower.includes("payment verification is only available") || lower.includes("test payment is currently unavailable")) {
-    return { message: "Test payment is currently unavailable. Please try again later or return to the payment page.", kind: "unavailable" };
+    return { message: "Payment verification is currently unavailable. Please try again later or return to the payment page.", kind: "unavailable" };
   }
   if (e?.status === 401) return { message: "Your session has expired. Please sign in again to continue.", kind: "auth" };
   if (e?.status === 403) return { message: "You do not have access to this payment request. Please return to the payment page.", kind: "forbidden" };
@@ -49,7 +50,7 @@ function friendlyError(e, fallback) {
 
 function isMockUnavailableError(e) {
   const raw = String(e?.data?.message || e?.data?.error || e?.message || "").toLowerCase();
-  return raw.includes("mock mode") || raw.includes("payment verification is only available");
+  return raw.includes("mock mode") || raw.includes("payment verification is only available") || raw.includes("currently unavailable");
 }
 
 function StatusPill({ tone, children }) {
@@ -67,7 +68,7 @@ function TestCheckoutInner() {
   const router = useRouter();
   const sp = useSearchParams();
   const isMock = process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock";
-  const ref = String(sp.get("ref") || "").trim();
+  const ref = String(sp.get("ref") || sp.get("referenceId") || sp.get("verifyRef") || "").trim();
   const returnTo = safeReturnTo(sp.get("returnTo"));
   const [tx, setTx] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -80,9 +81,11 @@ function TestCheckoutInner() {
   const [remaining, setRemaining] = useState(5 * 60);
   const [showDetails, setShowDetails] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
-  const [mockUnavailable, setMockUnavailable] = useState(!isMock);
+  const [mockUnavailable, setMockUnavailable] = useState(false);
   const busyRef = useRef(false);
   const expired = remaining <= 0 && !result;
+  const supportEmail = saveDostData?.contact_us?.customer_support_email || "help@savedost.com";
+  const supportPhone = saveDostData?.contact_us?.customer_support_phone || "8503886688";
 
   useEffect(() => {
     if (!isMock) { router.replace("/"); }
@@ -106,7 +109,7 @@ function TestCheckoutInner() {
       }
       if (["success", "failed", "refunded"].includes(st) || ["failed", "expired"].includes(ps)) {
         const expiredState = ps === "expired" || st === "expired";
-        setError(expiredState ? "This payment session has expired. Please return to the payment page and try again." : "This payment request is no longer awaiting test confirmation. Please return to the payment page to view its status.");
+        setError(expiredState ? "This payment session has expired. Please return to the payment page and try again." : "This payment request is no longer awaiting confirmation. Please return to the payment page to view its status.");
         setErrorKind(expiredState ? "expired" : "invalid");
         setTx(t);
         return;
@@ -116,6 +119,7 @@ function TestCheckoutInner() {
       if (cancelledRef?.current) return;
       if (e?.status === 401) { router.replace(`/login?returnTo=${encodeURIComponent(`/payment/test-checkout?ref=${encodeURIComponent(ref)}&returnTo=${encodeURIComponent(returnTo)}`)}`); return; }
       const info = friendlyError(e, "Unable to load payment details. Please try again.");
+      if (info.kind === "unavailable" || isMockUnavailableError(e)) setMockUnavailable(true);
       setError(info.message); setErrorKind(info.kind);
     } finally { if (!cancelledRef?.current) setLoading(false); }
   };
@@ -151,7 +155,7 @@ function TestCheckoutInner() {
     busyRef.current = true;
     setBusy(status); setError(""); setErrorKind(""); setNotice("");
     try {
-      await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/verify-payment`, { method: "POST", body: { status } });
+      await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/verify-payment`, { method: "POST", body: { status, referenceId: ref } });
       setResult(status);
       setTimeout(() => {
         const url = `${returnTo}${returnTo.includes("?") ? "&" : "?"}ref=${encodeURIComponent(ref)}`;
@@ -179,7 +183,9 @@ function TestCheckoutInner() {
   const PmIcon = pm.Icon;
   const amount = tx?.amount ?? tx?.data?.amount;
   const number = tx?.mobileNumber || tx?.accountNumber || tx?.subscriberId || tx?.number || "";
-  const requestInvalid = ["missing","notfound","invalid","forbidden","expired"].includes(errorKind);`n  const canAct = !!tx && !loading && !result && !expired && !mockUnavailable && !requestInvalid;`n  const canRetryLoad = !!ref && !loading && !tx && ["transient"].includes(errorKind);
+  const requestInvalid = ["missing","notfound","invalid","forbidden","expired"].includes(errorKind);
+  const canAct = !!tx && !loading && !result && !expired && !mockUnavailable && !requestInvalid;
+  const canRetryLoad = !!ref && !loading && !tx && ["transient"].includes(errorKind);
   const payStatus = result === "success" ? "Success" : result === "failed" ? "Failed" : expired ? "Expired" : mockUnavailable ? "Unavailable" : requestInvalid ? "Unavailable" : "Pending";
   const payTone = result === "success" ? "green" : result === "failed" ? "red" : (expired || requestInvalid) ? "red" : mockUnavailable ? "slate" : "amber";
 
@@ -208,7 +214,6 @@ function TestCheckoutInner() {
           <Image src="/image/SaveDost logo.png" alt="SaveDost Logo" width={150} height={44} className="h-10 w-auto" priority />
           <div className="flex flex-wrap items-center justify-center gap-2">
             <StatusPill tone="blue"><ShieldCheck size={13} /> Secure checkout</StatusPill>
-            <StatusPill tone="amber"><BadgeCheck size={13} /> TEST MODE - no real money is used</StatusPill>
           </div>
         </div>
 
@@ -218,9 +223,10 @@ function TestCheckoutInner() {
           <div className="border-b border-[#dceff4] bg-[linear-gradient(135deg,#0c5f7a_0%,#0284a8_55%,#12a9c7_100%)] px-5 py-5 text-white sm:px-7 sm:py-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">SaveDost Test Checkout</p>
-                <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-[30px]">Complete your test payment</h1>
-                <p className="mt-2 max-w-xl text-sm text-white/85">This is a safe test checkout for verifying the payment flow. No real money is collected.</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">SaveDost Checkout</p>
+                <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-[30px]">Complete your payment</h1>
+                <p className="mt-2 max-w-xl text-sm text-white/85">Complete your payment to verify the payment flow.</p>
+                <p className="mt-2 text-[11px] text-white/75">Demo mode: no real money will be charged.</p>
               </div>
               <div className="shrink-0 rounded-2xl bg-white/12 px-4 py-3 ring-1 ring-white/20 backdrop-blur-sm">
                 <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-white/75">Amount payable</p>
@@ -267,7 +273,7 @@ function TestCheckoutInner() {
                 </div>
                 <StatusPill tone={result === "success" ? "green" : "red"}>{result === "success" ? <CheckCircle2 size={13} /> : <XCircle size={13} />}{result === "success" ? "Payment confirmed" : "Payment failed"}</StatusPill>
                 <h2 className={`mt-4 text-2xl font-extrabold ${result === "success" ? "text-emerald-700" : "text-red-700"}`}>{result === "success" ? "Payment successful" : "Payment failed"}</h2>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">{result === "success" ? "Your test payment was confirmed. We are taking you back to complete your recharge status." : "The test payment was marked as failed. We are taking you back to the payment page."}</p>
+                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">{result === "success" ? "Your payment was confirmed. We are taking you back to complete your recharge status." : "The payment was marked as failed. We are taking you back to the payment page."}</p>
                 <p className="mt-5 text-xs font-medium text-slate-500">Redirecting you back...</p>
               </div>
             ) : expired ? (
@@ -275,7 +281,7 @@ function TestCheckoutInner() {
                 <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-amber-50 text-amber-600 ring-8 ring-amber-50/70"><Timer size={30} /></div>
                 <StatusPill tone="red"><Clock3 size={13} /> Session expired</StatusPill>
                 <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">Payment session expired</h2>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">This test payment session timed out for your security. No payment was confirmed. You can return to the payment page and try again.</p>
+                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">This payment session timed out for your security. No payment was confirmed. You can return to the payment page and try again.</p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                   <button type="button" onClick={goBack} className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-6 text-sm font-bold text-white">Return to payment page</button>
                 </div>
@@ -322,14 +328,14 @@ function TestCheckoutInner() {
                       <div className="flex items-center justify-between gap-3">
                         <div>
                           <p className="text-sm font-bold text-[#0C3D4C]">Payment details</p>
-                          <p className="mt-1 text-xs text-slate-500">Review the details before confirming this test payment.</p>
+                          <p className="mt-1 text-xs text-slate-500">Review the details before confirming this payment.</p>
                         </div>
                         <StatusPill tone="blue"><Lock size={12} /> Secure</StatusPill>
                       </div>
                       <dl className="mt-4 divide-y divide-[#edf3f6] text-sm">
                         <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Mobile / Account</dt><dd className="font-semibold text-[#0C3D4C]">{maskLast4(number)}</dd></div>
                         <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Operator / Biller</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.operator || "-"}</dd></div>
-                        <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Reference ID</dt><dd className="flex items-center gap-2 font-semibold text-[#0C3D4C]"><span className="max-w-[140px] truncate sm:max-w-[240px]">{ref || "-"}</span><button type="button" onClick={copyRef} aria-label="Copy reference ID" className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#d7e8ee] text-[#026381] transition hover:bg-[#f4fafc]"><Copy size={14} /></button></dd></div>
+                        <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Reference ID</dt><dd className="flex items-center gap-2 font-semibold text-[#0C3D4C]"><span className="max-w-[140px] truncate sm:max-w-[240px]" title={ref || "-"}>{ref || "-"}</span><button type="button" onClick={copyRef} aria-label="Copy reference ID" className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#d7e8ee] text-[#026381] transition hover:bg-[#f4fafc]"><Copy size={14} /></button></dd></div>
                       </dl>
                       {copied ? <p className="mt-1 text-right text-[11px] font-medium text-emerald-600">Reference ID copied</p> : null}
                       <button type="button" onClick={() => setShowDetails((v) => !v)} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#026381] hover:text-[#0C3D4C]">
@@ -340,7 +346,7 @@ function TestCheckoutInner() {
                         <div className="mt-3 rounded-xl bg-[#f7fbfc] p-4 ring-1 ring-[#e6f0f3]">
                           <dl className="grid gap-3 text-sm sm:grid-cols-2">
                             <div><dt className="text-xs text-slate-500">Service</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{tx?.serviceType === "dth" ? "DTH Recharge" : "Mobile Recharge"}</dd></div>
-                            <div><dt className="text-xs text-slate-500">Transaction status</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{String(tx?.status || "initiated")}</dd></div>
+                            <div><dt className="text-xs text-slate-500">Order status</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{String(tx?.status || "initiated")}</dd></div>
                             <div><dt className="text-xs text-slate-500">Payment method</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{pm.label}</dd></div>
                             <div><dt className="text-xs text-slate-500">Amount</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{"\u20B9"}{Number(amount || 0).toLocaleString("en-IN")}</dd></div>
                           </dl>
@@ -351,13 +357,13 @@ function TestCheckoutInner() {
 
                   <div className="space-y-4">
                     <div className="rounded-2xl border border-[#dceef2] bg-white p-5 shadow-[0_8px_24px_rgba(12,61,76,0.04)]">
-                      <p className="text-sm font-bold text-[#0C3D4C]">Confirm test action</p>
-                      <p className="mt-1 text-xs leading-5 text-slate-500">Choose an outcome to simulate this test payment. No real money will be charged.</p>
+                      <p className="text-sm font-bold text-[#0C3D4C]">Confirm payment action</p>
+                      <p className="mt-1 text-xs leading-5 text-slate-500">Choose an outcome to simulate this payment. No real money will be charged.</p>
                       {mockUnavailable ? (
                         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3">
                           <div className="flex items-start gap-2.5">
                             <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-700" />
-                            <p className="text-sm leading-6 text-amber-800">Test payment is currently unavailable. Please try again later or return to the payment page.</p>
+                            <p className="text-sm leading-6 text-amber-800">Payment verification is currently unavailable. Please try again later or return to the payment page.</p>
                           </div>
                         </div>
                       ) : null}
@@ -373,27 +379,25 @@ function TestCheckoutInner() {
                       <div className="mt-5 space-y-3">
                         <button type="button" onClick={() => doVerify("success")} disabled={!canAct || !!busy} className="inline-flex h-12 min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-[0_8px_18px_rgba(5,150,105,0.22)] transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none">
                           {busy === "success" ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
-                          {busy === "success" ? "Processing payment..." : "Pay Successfully"}
+                          {busy === "success" ? "Processing payment..." : "Pay"}
                         </button>
                         <button type="button" onClick={() => doVerify("failed")} disabled={!canAct || !!busy} className="inline-flex h-12 min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-red-300 bg-white px-4 text-sm font-bold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-55">
                           {busy === "failed" ? <Loader2 size={16} className="animate-spin" /> : <XCircle size={16} />}
-                          {busy === "failed" ? "Processing..." : "Fail Payment"}
+                          {busy === "failed" ? "Processing..." : "Fail"}
+                        </button>
+                        <button type="button" onClick={() => { setError(""); setErrorKind(""); setNotice("You can try the action again."); }} disabled={!canAct || !!busy} className="inline-flex h-11 min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#cfe3ea] bg-white px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fbfc] disabled:cursor-not-allowed disabled:opacity-55">
+                          <RefreshCw size={15} /> Retry
                         </button>
                         <button type="button" onClick={() => setConfirmCancel(true)} disabled={!!busy || !!result} className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl px-4 text-sm font-semibold text-slate-500 transition hover:bg-slate-50 hover:text-[#026381] disabled:cursor-not-allowed disabled:opacity-55">
-                          Cancel and return
+                          Cancel
                         </button>
                       </div>
-                      {error && !mockUnavailable && !busy && !requestInvalid ? (
-                        <button type="button" onClick={() => { setError(""); setNotice("You can try the test action again."); }} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#026381] hover:text-[#0C3D4C]">
-                          <RefreshCw size={14} /> Retry payment action
-                        </button>
-                      ) : null}
                     </div>
 
                     <div className="rounded-2xl border border-[#e3eff3] bg-[#f8fcfd] p-4">
-                      <p className="text-sm font-semibold text-[#0C3D4C]">Secure test environment</p>
+                      <p className="text-sm font-semibold text-[#0C3D4C]">Secure demo environment</p>
                       <ul className="mt-3 space-y-2 text-xs leading-5 text-slate-600">
-                        <li className="flex items-start gap-2"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#026381]" /><span>No real money is collected in test mode.</span></li>
+                        <li className="flex items-start gap-2"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#026381]" /><span>No real money is collected in demo mode.</span></li>
                         <li className="flex items-start gap-2"><Lock size={14} className="mt-0.5 shrink-0 text-[#026381]" /><span>Do not enter real card, UPI PIN, or bank credentials here.</span></li>
                         <li className="flex items-start gap-2"><BadgeCheck size={14} className="mt-0.5 shrink-0 text-[#026381]" /><span>Payment outcome is confirmed only through backend verification.</span></li>
                       </ul>
@@ -401,9 +405,13 @@ function TestCheckoutInner() {
 
                     <div className="rounded-2xl border border-[#e3eff3] bg-white p-4">
                       <p className="text-sm font-semibold text-[#0C3D4C]">Need help?</p>
-                      <p className="mt-1 text-xs leading-5 text-slate-500">If your payment is stuck or you were charged unexpectedly, our support team can help.</p>
+                      <p className="mt-1 text-xs leading-5 text-slate-500">If your payment is stuck or you need assistance, our support team can help.</p>
+                      <div className="mt-3 space-y-2 text-sm">
+                        <a href={`mailto:${supportEmail}`} className="flex items-center gap-2 font-semibold text-[#026381] hover:text-[#0C3D4C]"><Mail size={14} /> {supportEmail}</a>
+                        <a href={`tel:${supportPhone}`} className="flex items-center gap-2 font-semibold text-[#026381] hover:text-[#0C3D4C]"><Phone size={14} /> +91 {supportPhone}</a>
+                      </div>
                       <div className="mt-3 flex flex-wrap gap-3">
-                        <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-[#026381] hover:text-[#0C3D4C]"><Phone size={14} /> Contact support</Link>
+                        <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#026381]">Contact page</Link>
                         <Link href={returnTo} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#026381]">Return to payment page</Link>
                       </div>
                     </div>
@@ -414,7 +422,7 @@ function TestCheckoutInner() {
           </div>
         </div>
 
-        <p className="mt-4 text-center text-[11px] text-slate-500">Powered by SaveDost secure test checkout</p>
+        <p className="mt-4 text-center text-[11px] text-slate-500">Powered by SaveDost secure checkout</p>
       </div>
 
       {confirmCancel ? (
@@ -424,7 +432,7 @@ function TestCheckoutInner() {
               <div className="flex items-start gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber-50 text-amber-700"><AlertTriangle size={18} /></span>
                 <div>
-                  <h2 className="text-lg font-extrabold text-[#0C3D4C]">Cancel this test payment?</h2>
+                  <h2 className="text-lg font-extrabold text-[#0C3D4C]">Cancel this payment?</h2>
                   <p className="mt-2 text-sm leading-6 text-slate-600">You will return to the payment page. No payment will be confirmed, and the pending request may expire if not completed.</p>
                 </div>
               </div>
