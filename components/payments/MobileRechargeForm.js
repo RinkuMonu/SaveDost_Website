@@ -14,6 +14,8 @@ import FavoriteNumbers from "./FavoriteNumbers";
 import RechargeOffers from "./RechargeOffers";
 import { POLL_MAX_MS, apiFetch, formatDate, formatINR, genIdempotencyKey, getVerifyRef, normalizeList, setVerifyRef, sortOperatorsByGuide, statusTone, toErrorMessage } from "./rechargeShared";
 
+const CATEGORY_MAP = { Popular: "popular", Unlimited: "unlimited", Data: "data", Validity: "validity", Talktime: "talktime" };
+
 export default function MobileRechargeForm({ slug = "mobile" }) {
   const router = useRouter();
   const [mode, setMode] = useState("Prepaid");
@@ -33,6 +35,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const [plansLoading, setPlansLoading] = useState(false);
   const [plansError, setPlansError] = useState("");
   const [activePlanTab, setActivePlanTab] = useState("Popular");
+  const [selectedPlanId, setSelectedPlanId] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("");
   const [priceFilter, setPriceFilter] = useState("");
@@ -197,11 +200,14 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       const cats = [...new Set(norm.map((p) => p.category).filter(Boolean))];
       setActivePlanTab(cats[0] || "Popular");
     } catch (e) {
-      if (!(await handleAuthError(e))) setPlansError(toErrorMessage(e?.message, "Unable to load plans."));
+      if (!(await handleAuthError(e))) {
+        const raw = String(e?.message || "");
+        const isHtml = /<[a-z][\s>]/i.test(raw) || raw.includes("<!DOCTYPE") || raw.includes("<html");
+        setPlansError(isHtml ? "Plans are not available right now. Please try again." : (raw || "Plans are not available right now. Please try again."));
+      }
     } finally { setPlansLoading(false); }
   };
 
-  const CATEGORY_MAP = { Popular: "popular", Unlimited: "unlimited", Data: "data", Validity: "validity", Talktime: "talktime" };
   const validityDays = useCallback((v) => { const m = String(v || "").match(/\d+/); return m ? Number(m[0]) : 0; }, []);
   const badgeMap = useMemo(() => {
     const map = new Map();
@@ -236,7 +242,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     if (sortBy === "price_asc") list = [...list].sort((a, b) => Number(a.amount || 0) - Number(b.amount || 0));
     if (sortBy === "price_desc") list = [...list].sort((a, b) => Number(b.amount || 0) - Number(a.amount || 0));
     return list;
-  }, [plans, activePlanTab, searchQuery, priceFilter, sortBy, validityDays, CATEGORY_MAP]);
+  }, [plans, activePlanTab, searchQuery, priceFilter, sortBy]);
 
   const validateForm = () => {
     const e = {
@@ -782,10 +788,6 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                   })}
                 </div>
               )}
-            </div>
-          </div>
-        </div>, document.body
-      )}
             </div>
           </div>
         </div>, document.body
