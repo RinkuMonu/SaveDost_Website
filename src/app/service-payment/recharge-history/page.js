@@ -425,22 +425,56 @@ function Coin({ size = 40 }) {
 
   const downloadReceipt = async (tx) => {
     const referenceId = tx?.referenceId;
-    if (!referenceId) return;
+    if (!referenceId || receiptLoading) return;
     setReceiptLoading(referenceId); setNotice("");
+    let resStatus;
+    let resContentType = "";
+    const safeReason = (value, fallback) => {
+      let reason = typeof value === "string" ? value.trim() : "";
+      if (!reason) reason = fallback;
+      if (reason.startsWith("%PDF")) reason = fallback;
+      return reason.slice(0, 120);
+    };
     try {
-      const res = await fetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/receipt`, {
+      const response = await fetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/receipt`, {
+        method: "GET",
         credentials: "include",
         headers: { Accept: "application/pdf" },
+        cache: "no-store",
       });
-      if (res.status === 401) { await handleAuth({ status: 401 }); return; }
-      const contentType = String(res.headers.get("content-type") || "").toLowerCase();
-      if (!res.ok || !contentType.includes("application/pdf")) {
-        throw new Error(res.ok ? "Receipt is not available as a PDF." : "Unable to download receipt. Please try again.");
+      resStatus = response.status;
+      resContentType = String(response.headers.get("content-type") || "");
+      if (response.status === 401) { await handleAuth({ status: 401 }); return; }
+
+      if (!response.ok) {
+        const text = await response.text();
+        let message = "";
+        try {
+          const parsed = JSON.parse(text);
+          message = toErrorMessage(parsed?.message || parsed?.error || parsed, "");
+        } catch {
+          message = "";
+        }
+        console.error("[receipt-download]", { status: resStatus, contentType: resContentType });
+        if (message) {
+          setNotice(`Unable to download receipt: ${safeReason(message, `error ${response.status}`)}`);
+        } else {
+          setNotice(`Unable to download receipt (error ${response.status})`);
+        }
+        return;
       }
-      const blob = await res.blob();
-      const pdfBlob = blob.type.toLowerCase().includes("application/pdf") ? blob : new Blob([blob], { type: "application/pdf" });
-      if (!pdfBlob.size) throw new Error("Receipt file is empty. Please try again.");
-      const disposition = String(res.headers.get("content-disposition") || "");
+
+      const arrayBuffer = await response.arrayBuffer();
+      const bytes = new Uint8Array(arrayBuffer);
+      const isPdf = bytes.length >= 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
+      if (!isPdf) {
+        console.error("[receipt-download]", { status: resStatus, contentType: resContentType });
+        setNotice("Unable to download receipt: unexpected file");
+        return;
+      }
+
+      const pdfBlob = new Blob([arrayBuffer], { type: "application/pdf" });
+      const disposition = String(response.headers.get("content-disposition") || "");
       const match = disposition.match(/filename\*?=(?:UTF-8''|"?)([^";\n]+)/i);
       const fileName = match ? decodeURIComponent(match[1].replace(/"/g, "").trim()) : `SaveDost-Receipt-${referenceId}.pdf`;
       const url = URL.createObjectURL(pdfBlob);
@@ -451,7 +485,11 @@ function Coin({ size = 40 }) {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch (e) { setNotice(toErrorMessage(e?.message, "Unable to download receipt. Please try again.")); }
+    } catch (e) {
+      const reason = !resStatus ? "network error" : safeReason(e?.message, "network error");
+      console.error("[receipt-download]", { status: resStatus, contentType: resContentType });
+      setNotice(`Unable to download receipt: ${reason}`);
+    }
     finally { setReceiptLoading(""); }
   };
 

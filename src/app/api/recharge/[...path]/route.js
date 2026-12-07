@@ -8,9 +8,10 @@ async function handler(request, { params }) {
   const url = `${API_BASE}/api/recharge/${segments}${request.nextUrl.search}`;
 
   const headers = {
-    Accept: "application/json",
-    "Content-Type": request.headers.get("content-type") || "application/json",
+    Accept: request.headers.get("accept") || "application/json, */*",
   };
+  const contentType = request.headers.get("content-type");
+  if (contentType) headers["Content-Type"] = contentType;
   const cookie = request.headers.get("cookie");
   if (cookie) headers.cookie = cookie;
   const auth = request.headers.get("authorization");
@@ -29,12 +30,36 @@ async function handler(request, { params }) {
       body,
       cache: "no-store",
     });
+
+    const responseContentType = String(backendRes.headers.get("content-type") || "").toLowerCase();
+    const isBinary = responseContentType.includes("application/pdf")
+      || responseContentType.startsWith("application/octet-stream")
+      || responseContentType.startsWith("image/")
+      || responseContentType.startsWith("audio/")
+      || responseContentType.startsWith("video/");
+
+    const passthroughHeaders = new Headers();
+    const setCookies = backendRes.headers.getSetCookie?.() || [];
+    for (const c of setCookies) passthroughHeaders.append("set-cookie", c);
+    const contentDisposition = backendRes.headers.get("content-disposition");
+    if (contentDisposition) passthroughHeaders.set("content-disposition", contentDisposition);
+    const contentLength = backendRes.headers.get("content-length");
+    if (contentLength) passthroughHeaders.set("content-length", contentLength);
+    const cacheControl = backendRes.headers.get("cache-control");
+    if (cacheControl) passthroughHeaders.set("cache-control", cacheControl);
+    const xContentTypeOptions = backendRes.headers.get("x-content-type-options");
+    if (xContentTypeOptions) passthroughHeaders.set("x-content-type-options", xContentTypeOptions);
+
+    if (isBinary) {
+      const buffer = await backendRes.arrayBuffer();
+      passthroughHeaders.set("content-type", backendRes.headers.get("content-type") || "application/octet-stream");
+      return new NextResponse(buffer, { status: backendRes.status, headers: passthroughHeaders });
+    }
+
     const text = await backendRes.text();
     let data;
     try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text }; }
-    const res = NextResponse.json(data, { status: backendRes.status });
-    const setCookies = backendRes.headers.getSetCookie?.() || [];
-    for (const c of setCookies) res.headers.append("set-cookie", c);
+    const res = NextResponse.json(data, { status: backendRes.status, headers: passthroughHeaders });
     return res;
   } catch {
     return NextResponse.json({ success: false, message: "Unable to reach server. Please try again." }, { status: 502 });
