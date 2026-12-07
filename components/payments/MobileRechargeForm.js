@@ -59,6 +59,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const [walletBalanceLoading, setWalletBalanceLoading] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [showSignin, setShowSignin] = useState(false);
+const [selectedOperatorCard, setSelectedOperatorCard] = useState("");
   const [session, setSession] = useState(null);
   const idempotencyRef = useRef("");
   const pollRef = useRef(null);
@@ -213,7 +214,15 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     setErrors((p) => ({ ...p, amount: "" }));
   };
   const onAmountBlur = () => { touchField("amount"); setFieldError("amount", amount); validatePlanAmount(); };
-  const onOperatorChange = (v) => { setOperator(v); setErrors((p) => ({ ...p, operator: "" })); if (touched.operator || submitAttempted) setFieldError("operator", v); };
+  const onOperatorChange = (v) => {
+    setOperator(v);
+    setSelectedOperatorCard(v);
+    setAmount("");
+    setSelectedPlanId("");
+    setSelectedOffer(null);
+    setErrors((p) => ({ ...p, operator: "", amount: "" }));
+    if (touched.operator || submitAttempted) setFieldError("operator", v);
+  };
   const onOperatorBlur = () => { touchField("operator"); setFieldError("operator", operator); };
   const onCircleChange = (v) => { setCircle(v); setErrors((p) => ({ ...p, circle: "" })); if (touched.circle || submitAttempted) setFieldError("circle", v); };
   const onCircleBlur = () => { touchField("circle"); setFieldError("circle", circle); };
