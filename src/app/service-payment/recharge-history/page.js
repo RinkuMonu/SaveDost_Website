@@ -423,6 +423,11 @@ function Coin({ size = 40 }) {
     if (el && typeof el.focus === "function") requestAnimationFrame(() => el.focus());
   };
 
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) router.back();
+    else router.push("/service-payment/mobile-recharge");
+  };
+
   const downloadReceipt = async (tx) => {
     const referenceId = tx?.referenceId;
     if (!referenceId || receiptLoading) return;
@@ -613,9 +618,9 @@ function Coin({ size = 40 }) {
           <div className="absolute right-[10%] top-8 h-48 w-48 rounded-full bg-sky-200/10 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-6xl">
-          <Link href="/services" className="inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium text-white/85 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-white/40">
+          <button type="button" onClick={handleBack} className="relative z-10 inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium text-white/85 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-white/40">
             <ArrowLeft size={16} /> Back
-          </Link>
+          </button>
           <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-end">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <div className="shrink-0 self-center sm:self-start">

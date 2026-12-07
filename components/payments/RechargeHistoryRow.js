@@ -50,10 +50,10 @@ export default function RechargeHistoryRow({ tx, isSaved, savingFavorite, onTogg
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <p className="text-[15px] font-bold tracking-wide text-[#0C3D4C]">{number}</p>
-              <span className="text-slate-300">â€¢</span>
+              <span className="text-slate-300">{"\u2022"}</span>
               <p className="text-sm font-medium text-slate-600">{opName}</p>
               <span className="rounded-full bg-[#eef7fa] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#026381]">{typeLabel}</span>
-              {complaint?.ticketId ? <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700">Complaint {complaint.ticketId} Â· {String(complaint.status || "open").replace("_", " ")}</span> : null}
+              {complaint?.ticketId ? <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700">Complaint {complaint.ticketId} {"\u00B7"} {String(complaint.status || "open").replace("_", " ")}</span> : null}
             </div>
             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
               <span>{dt.date}</span>

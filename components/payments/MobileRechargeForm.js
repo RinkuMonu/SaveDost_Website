@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, CircleUserRound, Clock3, Loader2, LockKeyhole, X, XCircle } from "lucide-react";
+import { BarChart2, Calendar, CheckCircle2, CircleUserRound, Clock3, Filter, Infinity, Loader2, LockKeyhole, Phone, Search, Star, X, XCircle } from "lucide-react";
 import { clearClientSession, getClientSession } from "../auth/sessionClient";
 import RechargeTypeTabs from "./RechargeTypeTabs";
 import RecentRecharges from "./RecentRecharges";
@@ -32,7 +32,10 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const [plans, setPlans] = useState([]);
   const [plansLoading, setPlansLoading] = useState(false);
   const [plansError, setPlansError] = useState("");
-  const [activePlanTab, setActivePlanTab] = useState("");
+  const [activePlanTab, setActivePlanTab] = useState("Popular");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState("");
+  const [priceFilter, setPriceFilter] = useState("");
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
@@ -165,6 +168,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const loadPlans = async () => {
     if (!operator) { setErrors((p) => ({ ...p, operator: "Select an operator to browse plans." })); return; }
     if (!(await requireSignin())) return;
+    setSearchQuery(""); setPriceFilter(""); setSortBy("");
     setPlansOpen(true); setPlansLoading(true); setPlansError(""); setPlans([]);
     try {
       const op = selectedOperator?.raw || {};
@@ -173,24 +177,66 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       const ciCode = ci.code || ci.circleCode || circle || "";
       const qs = new URLSearchParams({ operator: opCode });
       if (ciCode) qs.set("circle", ciCode);
-      const data = await apiFetch(`/api/recharge/plans?${qs.toString()}`);
+      const cat = CATEGORY_MAP[activePlanTab];
+      if (cat) qs.set("category", cat);
+      if (searchQuery.trim()) qs.set("search", searchQuery.trim());
+      if (priceFilter === "0-300") { qs.set("minPrice", "0"); qs.set("maxPrice", "300"); }
+      else if (priceFilter === "301-500") { qs.set("minPrice", "301"); qs.set("maxPrice", "500"); }
+      else if (priceFilter === "501-800") { qs.set("minPrice", "501"); qs.set("maxPrice", "800"); }
+      else if (priceFilter === "800-plus") { qs.set("minPrice", "801"); }
+      if (sortBy) qs.set("sort", sortBy);
+      const data = await apiFetch(`/api/v1/recharge/plans?${qs.toString()}`);
       const raw = data?.data?.plans || data?.plans || data?.data || [];
       let list = [];
       if (Array.isArray(raw)) list = raw;
       else if (raw && typeof raw === "object") {
-        list = Object.entries(raw).flatMap(([cat, arr]) => (Array.isArray(arr) ? arr : []).map((p) => ({ ...p, category: p.category || cat })));
+        list = Object.entries(raw).flatMap(([c, arr]) => (Array.isArray(arr) ? arr : []).map((p) => ({ ...p, category: p.category || c })));
       }
-      const norm = list.map((p, i) => ({ id: p.id || p.planId || i, amount: p.amount || p.price || p.rs || "", validity: p.validity || p.validityPeriod || "", data: p.data || p.dataBenefit || p.benefit || "", description: p.description || p.desc || p.shortDescription || "", category: p.category || p.planCategory || p.type || "Plans" }));
+      const norm = list.map((p, i) => ({ id: p.id || p.planId || String(i), amount: p.amount || p.price || p.rs || "", validity: p.validity || p.validityPeriod || "", data: p.data || p.dataBenefit || p.benefit || "", description: p.description || p.desc || p.shortDescription || "", category: p.category || p.planCategory || p.type || "Plans" }));
       setPlans(norm);
       const cats = [...new Set(norm.map((p) => p.category).filter(Boolean))];
-      setActivePlanTab(cats[0] || "Plans");
+      setActivePlanTab(cats[0] || "Popular");
     } catch (e) {
       if (!(await handleAuthError(e))) setPlansError(toErrorMessage(e?.message, "Unable to load plans."));
     } finally { setPlansLoading(false); }
   };
 
-  const planCategories = useMemo(() => [...new Set(plans.map((p) => p.category).filter(Boolean))], [plans]);
-  const visiblePlans = useMemo(() => plans.filter((p) => !activePlanTab || p.category === activePlanTab), [plans, activePlanTab]);
+  const CATEGORY_MAP = { Popular: "popular", Unlimited: "unlimited", Data: "data", Validity: "validity", Talktime: "talktime" };
+  const validityDays = useCallback((v) => { const m = String(v || "").match(/\d+/); return m ? Number(m[0]) : 0; }, []);
+  const badgeMap = useMemo(() => {
+    const map = new Map();
+    let best = null; let bestScore = -1;
+    plans.forEach((p) => {
+      const price = Number(p.amount || 0);
+      const score = price > 0 ? validityDays(p.validity) / price : 0;
+      if (score > bestScore) { bestScore = score; best = p; }
+    });
+    plans.forEach((p) => {
+      let badge = null;
+      if (String(p.category || "").toLowerCase() === "popular") badge = { text: "Most Popular", color: "bg-green-100 text-green-700" };
+      else if (best && String(p.id) === String(best.id) && bestScore > 0) badge = { text: "Best Value", color: "bg-purple-100 text-purple-700" };
+      map.set(String(p.id), badge);
+    });
+    return map;
+  }, [plans, validityDays]);
+  const visiblePlans = useMemo(() => {
+    let list = plans.filter((p) => !activePlanTab || String(p.category || "").toLowerCase() === CATEGORY_MAP[activePlanTab]?.toLowerCase() || String(p.category || "").toLowerCase() === activePlanTab.toLowerCase());
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      list = list.filter((p) => [p.amount, p.validity, p.data, p.calling, p.sms, p.description, p.category].join(" ").toLowerCase().includes(q));
+    }
+    if (priceFilter) {
+      let lo, hi;
+      if (priceFilter === "0-300") { lo = 0; hi = 300; }
+      else if (priceFilter === "301-500") { lo = 301; hi = 500; }
+      else if (priceFilter === "501-800") { lo = 501; hi = 800; }
+      else if (priceFilter === "800-plus") { lo = 801; hi = Infinity; }
+      list = list.filter((p) => { const pr = Number(p.amount || 0); return pr >= lo && pr <= hi; });
+    }
+    if (sortBy === "price_asc") list = [...list].sort((a, b) => Number(a.amount || 0) - Number(b.amount || 0));
+    if (sortBy === "price_desc") list = [...list].sort((a, b) => Number(b.amount || 0) - Number(a.amount || 0));
+    return list;
+  }, [plans, activePlanTab, searchQuery, priceFilter, sortBy, validityDays, CATEGORY_MAP]);
 
   const validateForm = () => {
     const e = {
@@ -642,42 +688,104 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
 
       {plansOpen && typeof document !== "undefined" && createPortal(
         <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-[#132238]/70 p-4" role="dialog" aria-modal="true" onMouseDown={(e)=>e.target===e.currentTarget&&setPlansOpen(false)}>
-          <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-[0_28px_80px_rgba(0,0,0,.35)]">
+          <div className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-[0_28px_80px_rgba(0,0,0,.35)] animate-in fade-in zoom-in duration-300">
             <div className="flex items-center justify-between border-b border-[#e6f0f3] px-5 py-4">
-              <div>
-                <h2 className="text-lg font-extrabold text-[#0C3D4C]">Browse Plans</h2>
-                <p className="text-xs text-slate-500">{selectedOperator?.label || "Select operator"} {selectedCircle?.label ? `• ${selectedCircle.label}` : ""}</p>
+              <div className="flex items-center gap-3">
+                <div className="grid h-9 w-9 place-items-center rounded-full bg-[#eef7fa] text-[#00a8e8]"><Phone size={20} /></div>
+                <div>
+                  <h2 className="text-lg font-extrabold text-[#0C3D4C]">Browse Plans</h2>
+                  <p className="text-xs text-slate-500">Choose the best recharge plan for your number</p>
+                </div>
               </div>
-              <button type="button" onClick={()=>setPlansOpen(false)} aria-label="Close plans" className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-[#e4f5f8] hover:text-[#026381]"><X size={18} /></button>
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 rounded-lg border border-[#cfe5eb] bg-[#f7fafb] px-2.5 py-1 text-xs text-[#026381]">
+                  {selectedOperator?.label || operator || "Jio"}
+                  {selectedCircle?.label ? <span className="mx-0.5 text-slate-500">• {selectedCircle.label}</span> : null}
+                </div>
+                <button type="button" onClick={()=>setPlansOpen(false)} aria-label="Close plans" className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-[#e4f5f8] hover:text-[#026381]"><X size={18} /></button>
+              </div>
             </div>
-            <div className="max-h-[70vh] overflow-y-auto p-5">
+            <div className="p-5">
+              <div className="mb-4 flex flex-wrap gap-2">
+                {[["Popular","Star"],["Unlimited","Infinity"],["Data","BarChart2"],["Validity","Calendar"],["Talktime","Phone"]].map(([cat, IconName]) => {
+                  const Icon = IconName === "Star" ? Star : IconName === "Infinity" ? Infinity : IconName === "BarChart2" ? BarChart2 : IconName === "Calendar" ? Calendar : Phone;
+                  return (
+                    <button key={cat} type="button" onClick={()=>{setActivePlanTab(cat); setSearchQuery(""); setPriceFilter(""); setSortBy("");}} className={`rounded-full px-3 py-1.5 text-xs font-semibold transition flex items-center gap-1.5 ${activePlanTab===cat ? "bg-[#026381] text-white shadow-sm" : "bg-[#eef7fa] text-[#026381] hover:bg-[#dff0f5]"}`}>
+                      <Icon size={13} />
+                      <span>{cat}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="mb-4 grid grid-cols-12 gap-3">
+                <div className="col-span-7 relative">
+                  <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input type="text" placeholder="Search plans..." value={searchQuery} onChange={(e)=>setSearchQuery(e.target.value)} className="h-10 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-[#00a8e8] focus:ring-1 focus:ring-[#00a8e8]" />
+                </div>
+                <div className="col-span-3 relative">
+                  <Filter size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <select value={priceFilter||""} onChange={(e)=>setPriceFilter(e.target.value)} className="h-10 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-10 pr-4 text-sm text-slate-700 outline-none focus:border-[#00a8e8] focus:ring-1 focus:ring-[#00a8e8]">
+                    <option value="">Filter by Price</option>
+                    <option value="0-300">₹0 – ₹300</option>
+                    <option value="301-500">₹301 – ₹500</option>
+                    <option value="501-800">₹501 – ₹800</option>
+                    <option value="800-plus">₹800+</option>
+                  </select>
+                </div>
+                <div className="col-span-2">
+                  <select value={sortBy||""} onChange={(e)=>setSortBy(e.target.value)} className="h-10 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-3 pr-2 text-sm text-slate-700 outline-none focus:border-[#00a8e8]">
+                    <option value="">Sort by: Low to High</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                  </select>
+                </div>
+              </div>
               {plansLoading ? (
-                <div className="flex items-center justify-center gap-2 py-12 text-sm text-slate-500"><Loader2 size={18} className="animate-spin" /> Loading plans...</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-10">
+                  {[...Array(6)].map((_, i) => (
+                    <div key={i} className="flex flex-col gap-3 rounded-xl border border-[#dceef2] p-4 bg-[#f7fcfd]">
+                      <div className="h-8 w-32 rounded bg-[#eef7fa] animate-pulse" />
+                      <div className="h-4 w-24 rounded bg-[#eef7fa] animate-pulse" />
+                      <div className="h-4 w-40 rounded bg-[#eef7fa] animate-pulse" />
+                      <div className="mt-auto flex items-center gap-2">
+                        <div className="h-6 w-16 rounded bg-[#eef7fa] animate-pulse" />
+                        <div className="h-6 w-20 rounded-full bg-[#eef7fa] animate-pulse" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
               ) : plansError ? (
                 <div className="py-10 text-center"><p className="text-sm text-red-600">{plansError}</p><button type="button" onClick={loadPlans} className="mt-3 text-sm font-semibold text-[#026381] underline">Try again</button></div>
-              ) : plans.length === 0 ? (
+              ) : visiblePlans.length === 0 ? (
                 <div className="py-10 text-center text-sm text-slate-500">No plans available for the selected operator/circle.</div>
               ) : (
-                <>
-                  <div className="mb-4 flex flex-wrap gap-2">
-                    {planCategories.map((cat) => (
-                      <button key={cat} type="button" onClick={()=>setActivePlanTab(cat)} className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${activePlanTab===cat ? "bg-[#026381] text-white" : "bg-[#eef7fa] text-[#026381] hover:bg-[#dff0f5]"}`}>{cat}</button>
-                    ))}
-                  </div>
-                  <div className="space-y-3">
-                    {visiblePlans.map((p) => (
-                      <button key={p.id} type="button" onClick={() => { setAmount(String(Math.round(Number(p.amount)||0))); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""})); }} className="flex w-full items-start justify-between gap-4 rounded-xl border border-[#dceef2] p-4 text-left transition hover:border-[#8ecfe0] hover:bg-[#f7fcfd]">
-                        <div className="min-w-0">
-                          <p className="text-sm font-bold text-[#0C3D4C]">{formatINR(p.amount)} {p.validity ? <span className="ml-2 text-xs font-medium text-slate-500">Validity: {p.validity}</span> : null}</p>
-                          {p.data ? <p className="mt-0.5 text-xs text-slate-600">Data: {p.data}</p> : null}
-                          {p.description ? <p className="mt-1 text-xs text-slate-500">{p.description}</p> : null}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {visiblePlans.map((p) => {
+                    const badge = badgeMap.get(String(p.id));
+                    const isSelected = String(p.id) === String(selectedPlanId);
+                    const opLabel = String(selectedOperator?.label || operator || "Jio").toUpperCase().slice(0, 8);
+                    return (
+                      <button key={p.id} type="button" onClick={()=>{setAmount(String(Math.round(Number(p.amount||0)))); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""}));}} className={`relative flex flex-col rounded-xl border p-4 text-left transition ${isSelected ? "ring-2 ring-[#00a8e8] bg-[#f0fcff] border-[#00a8e8]" : "border-[#dceef2] hover:border-[#8ecfe0] hover:bg-[#f7fcfd]"}`}>
+                        {badge && <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold {badge.color}">{badge.text}</span>}
+                        <div className="flex justify-between items-start mb-2">
+                          <p className="text-2xl font-extrabold text-[#0C3D4C]">{formatINR(p.amount)}</p>
+                          <div className="grid h-8 w-8 place-items-center rounded-full bg-[#eef7fa] text-[#00a8e8] text-xs font-bold">{opLabel}</div>
                         </div>
-                        <span className="shrink-0 rounded-lg bg-[#eef7fa] px-3 py-1.5 text-xs font-semibold text-[#026381]">Select</span>
+                        {p.validity && <div className="flex items-center gap-1 text-xs text-slate-500 mb-1"><Calendar size={12} className="shrink-0" /><span className="ml-0.5">{p.validity}</span></div>}
+                        <p className="text-xs text-slate-600 mb-3 flex-1">{[p.data&&`Data: ${p.data}`, p.calling&&`Calling: ${p.calling}`, p.sms&&`SMS: ${p.sms}`].filter(Boolean).join(" • ")}</p>
+                        <div className="mt-auto flex items-center justify-between gap-2">
+                          <a href="#" onClick={(e)=>{e.preventDefault();}} className="text-xs text-[#00a8e8] font-semibold hover:underline">View Details →</a>
+                          <button type="button" onClick={(e)=>{e.stopPropagation(); setAmount(String(Math.round(Number(p.amount||0)))); setSelectedPlanId(String(p.id)); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""}));}} className="flex items-center justify-center gap-1 rounded-xl bg-[#00a8e8] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#026381] transition">Select Plan</button>
+                        </div>
                       </button>
-                    ))}
-                  </div>
-                </>
+                    );
+                  })}
+                </div>
               )}
+            </div>
+          </div>
+        </div>, document.body
+      )}
             </div>
           </div>
         </div>, document.body
