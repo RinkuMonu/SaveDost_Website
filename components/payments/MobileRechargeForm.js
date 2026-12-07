@@ -36,6 +36,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const [plansError, setPlansError] = useState("");
   const [activePlanTab, setActivePlanTab] = useState("Popular");
   const [selectedPlanId, setSelectedPlanId] = useState("");
+  const [expandedPlanId, setExpandedPlanId] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("");
   const [priceFilter, setPriceFilter] = useState("");
@@ -771,20 +772,42 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                   {visiblePlans.map((p) => {
                     const badge = badgeMap.get(String(p.id));
                     const isSelected = String(p.id) === String(selectedPlanId);
+                    const isExpanded = String(p.id) === String(expandedPlanId);
                     const opLabel = String(selectedOperator?.label || operator || "Jio").toUpperCase().slice(0, 8);
                     return (
                       <button key={p.id} type="button" onClick={()=>{setAmount(String(Math.round(Number(p.amount||0)))); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""}));}} className={`relative flex flex-col rounded-xl border p-4 text-left transition ${isSelected ? "ring-2 ring-[#00a8e8] bg-[#f0fcff] border-[#00a8e8]" : "border-[#dceef2] hover:border-[#8ecfe0] hover:bg-[#f7fcfd]"}`}>
-                        {badge && <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold {badge.color}">{badge.text}</span>}
+                        {badge && <span className="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold {badge.color}">{badge.text}</span>}
                         <div className="flex justify-between items-start mb-2">
                           <p className="text-2xl font-extrabold text-[#0C3D4C]">{formatINR(p.amount)}</p>
                           <div className="grid h-8 w-8 place-items-center rounded-full bg-[#eef7fa] text-[#00a8e8] text-xs font-bold">{opLabel}</div>
                         </div>
-                        {p.validity && <div className="flex items-center gap-1 text-xs text-slate-500 mb-1"><Calendar size={12} className="shrink-0" /><span className="ml-0.5">{p.validity}</span></div>}
-                        <p className="text-xs text-slate-600 mb-3 flex-1">{[p.data&&`Data: ${p.data}`, p.calling&&`Calling: ${p.calling}`, p.sms&&`SMS: ${p.sms}`].filter(Boolean).join(" • ")}</p>
-                        <div className="mt-auto flex items-center justify-between gap-2">
-                          <a href="#" onClick={(e)=>{e.preventDefault();}} className="text-xs text-[#00a8e8] font-semibold hover:underline">View Details →</a>
-                          <button type="button" onClick={(e)=>{e.stopPropagation(); setAmount(String(Math.round(Number(p.amount||0)))); setSelectedPlanId(String(p.id)); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""}));}} className="flex items-center justify-center gap-1 rounded-xl bg-[#00a8e8] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#026381] transition">Select Plan</button>
+                        <div className="flex items-center gap-1 text-xs text-slate-500 mb-1">
+                          <Calendar size={12} className="shrink-0" />
+                          <span className="ml-0.5">{p.validity}</span>
                         </div>
+                        <p className="text-xs text-slate-600 mb-3 flex-1">{[p.dailyData&&`Data: ${p.dailyData}`, p.calling&&`Calling: ${p.calling}`, p.sms&&`SMS: ${p.sms}`].filter(Boolean).join(" • ")}</p>
+                        <div className="mt-auto flex items-center justify-between gap-2">
+                          <button type="button" onClick={(e)=>{e.stopPropagation(); setExpandedPlanId(isExpanded ? "" : String(p.id));}} className="flex-1 flex items-center justify-center gap-1 rounded-xl border border-[#cfe5eb] bg-white px-2 py-1.5 text-xs font-semibold text-[#026381] transition hover:bg-[#eef7fa]">{isExpanded ? "Hide Details" : "View Details"} →</button>
+                          <button type="button" onClick={(e)=>{e.stopPropagation(); setAmount(String(Math.round(Number(p.amount||0)))); setSelectedPlanId(String(p.id)); setExpandedPlanId(""); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""}));}} className="flex items-center justify-center gap-1 rounded-xl bg-[#00a8e8] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#026381] transition">Select Plan</button>
+                        </div>
+                        {isExpanded && (
+                          <div className="mt-3 pt-3 border-t border-[#dceef2] rounded-b-xl bg-[#f7fcfd]">
+                            <p className="text-[10px] font-bold uppercase tracking-[.1em] text-[#00a8e8] mb-2">Plan Details</p>
+                            <div className="grid grid-cols-2 gap-2 text-xs text-slate-600">
+                              <div className="flex items-center gap-1"><Calendar size={12} className="shrink-0" /><span className="ml-0.5">Validity</span></div>
+                              <div className="text-right">{p.validity}</div>
+                              <div className="flex items-center gap-1"><span className="ml-0.5">Daily Data</span></div>
+                              <div className="text-right">{p.dailyData}</div>
+                              <div className="flex items-center gap-1"><span className="ml-0.5">Calling</span></div>
+                              <div className="text-right">{p.calling}</div>
+                              <div className="flex items-center gap-1"><span className="ml-0.5">SMS</span></div>
+                              <div className="text-right">{p.sms}</div>
+                            </div>
+                            {p.description && (
+                              <p className="mt-2 text-xs text-slate-500">{p.description}</p>
+                            )}
+                          </div>
+                        )}
                       </button>
                     );
                   })}
