@@ -59,7 +59,6 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const [walletBalanceLoading, setWalletBalanceLoading] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [showSignin, setShowSignin] = useState(false);
-const [selectedOperatorCard, setSelectedOperatorCard] = useState("");
   const [session, setSession] = useState(null);
   const idempotencyRef = useRef("");
   const pollRef = useRef(null);
