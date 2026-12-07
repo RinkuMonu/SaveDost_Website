@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { BarChart2, Calendar, CheckCircle2, CircleUserRound, Clock3, Filter, Infinity, Loader2, LockKeyhole, Phone, Search, Star, X, XCircle } from "lucide-react";
+import { BarChart2, Calendar, ChevronDown, CheckCircle2, CircleUserRound, Clock3, Filter, Infinity, Loader2, LockKeyhole, Phone, Search, Star, X, XCircle } from "lucide-react";
 import { clearClientSession, getClientSession } from "../auth/sessionClient";
 import RechargeTypeTabs from "./RechargeTypeTabs";
 import RecentRecharges from "./RecentRecharges";
@@ -188,7 +188,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       else if (priceFilter === "501-800") { qs.set("minPrice", "501"); qs.set("maxPrice", "800"); }
       else if (priceFilter === "800-plus") { qs.set("minPrice", "801"); }
       if (sortBy) qs.set("sort", sortBy);
-      const data = await apiFetch(`/api/v1/recharge/plans?${qs.toString()}`);
+      const data = await apiFetch(`/api/recharge/plans?${qs.toString()}`);
       const raw = data?.data?.plans || data?.plans || data?.data || [];
       let list = [];
       if (Array.isArray(raw)) list = raw;
@@ -723,14 +723,15 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                   );
                 })}
               </div>
-              <div className="mb-4 grid grid-cols-12 gap-3">
-                <div className="col-span-7 relative">
+              <div className="mb-4 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+                <div className="relative col-span-1 md:col-span-2">
                   <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input type="text" placeholder="Search plans..." value={searchQuery} onChange={(e)=>setSearchQuery(e.target.value)} className="h-10 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-[#00a8e8] focus:ring-1 focus:ring-[#00a8e8]" />
                 </div>
-                <div className="col-span-3 relative">
+                <div className="relative col-span-1 md:col-span-1">
                   <Filter size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <select value={priceFilter||""} onChange={(e)=>setPriceFilter(e.target.value)} className="h-10 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-10 pr-4 text-sm text-slate-700 outline-none focus:border-[#00a8e8] focus:ring-1 focus:ring-[#00a8e8]">
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <select value={priceFilter||""} onChange={(e)=>setPriceFilter(e.target.value)} className="h-10 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-10 pr-10 text-sm text-slate-700 outline-none focus:border-[#00a8e8] focus:ring-1 focus:ring-[#00a8e8] appearance-none cursor-pointer">
                     <option value="">Filter by Price</option>
                     <option value="0-300">₹0 – ₹300</option>
                     <option value="301-500">₹301 – ₹500</option>
@@ -738,9 +739,10 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                     <option value="800-plus">₹800+</option>
                   </select>
                 </div>
-                <div className="col-span-2">
-                  <select value={sortBy||""} onChange={(e)=>setSortBy(e.target.value)} className="h-10 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-3 pr-2 text-sm text-slate-700 outline-none focus:border-[#00a8e8]">
-                    <option value="">Sort by: Low to High</option>
+                <div className="relative col-span-1 md:col-span-1">
+                  <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <select value={sortBy||""} onChange={(e)=>setSortBy(e.target.value)} className="h-10 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-4 pr-10 text-sm text-slate-700 outline-none focus:border-[#00a8e8] focus:ring-1 focus:ring-[#00a8e8] appearance-none cursor-pointer">
+                    <option value="">Low to High</option>
                     <option value="price_asc">Price: Low to High</option>
                     <option value="price_desc">Price: High to Low</option>
                   </select>
