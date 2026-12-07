@@ -215,7 +215,6 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const onAmountBlur = () => { touchField("amount"); setFieldError("amount", amount); validatePlanAmount(); };
   const onOperatorChange = (v) => {
     setOperator(v);
-    setSelectedOperatorCard(v);
     setAmount("");
     setSelectedPlanId("");
     setSelectedOffer(null);
