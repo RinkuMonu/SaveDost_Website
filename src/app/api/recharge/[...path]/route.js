@@ -58,7 +58,16 @@ async function handler(request, { params }) {
 
     const text = await backendRes.text();
     let data;
-    try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text }; }
+    try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text || "Request failed" }; }
+
+    if (!backendRes.ok) {
+      const rawMsg = typeof data === "object" && data?.message ? String(data.message) : "";
+      const msg = /<[a-z][\s>]/i.test(rawMsg) || rawMsg.includes("<!DOCTYPE") || rawMsg.includes("<html")
+        ? "Unable to fetch plans. Please try again."
+        : (rawMsg || "Unable to fetch plans. Please try again.");
+      return NextResponse.json({ success: false, message: msg }, { status: backendRes.status, headers: passthroughHeaders });
+    }
+
     const res = NextResponse.json(data, { status: backendRes.status, headers: passthroughHeaders });
     return res;
   } catch {
