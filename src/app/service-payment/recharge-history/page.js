@@ -434,30 +434,24 @@ function Coin({ size = 40 }) {
       });
       if (res.status === 401) { await handleAuth({ status: 401 }); return; }
       const contentType = String(res.headers.get("content-type") || "").toLowerCase();
-      const disposition = String(res.headers.get("content-disposition") || "");
       if (!res.ok || !contentType.includes("application/pdf")) {
-        let msg = "Unable to download receipt.";
-        try {
-          const text = await res.text();
-          if (text) {
-            try { const j = JSON.parse(text); msg = j?.message || j?.error || msg; } catch { msg = text.slice(0, 200) || msg; }
-          }
-        } catch {}
-        throw new Error(msg);
+        throw new Error(res.ok ? "Receipt is not available as a PDF." : "Unable to download receipt. Please try again.");
       }
-      const data = await res.blob();
-      const blob = new Blob([data], { type: "application/pdf" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+      const blob = await res.blob();
+      const pdfBlob = blob.type.toLowerCase().includes("application/pdf") ? blob : new Blob([blob], { type: "application/pdf" });
+      if (!pdfBlob.size) throw new Error("Receipt file is empty. Please try again.");
+      const disposition = String(res.headers.get("content-disposition") || "");
       const match = disposition.match(/filename\*?=(?:UTF-8''|"?)([^";\n]+)/i);
       const fileName = match ? decodeURIComponent(match[1].replace(/"/g, "").trim()) : `SaveDost-Receipt-${referenceId}.pdf`;
+      const url = URL.createObjectURL(pdfBlob);
+      const a = document.createElement("a");
       a.href = url;
       a.download = fileName || `SaveDost-Receipt-${referenceId}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch (e) { setNotice(toErrorMessage(e?.message, "Unable to download receipt.")); }
+    } catch (e) { setNotice(toErrorMessage(e?.message, "Unable to download receipt. Please try again.")); }
     finally { setReceiptLoading(""); }
   };
 
