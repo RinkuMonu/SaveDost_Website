@@ -452,8 +452,9 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     setSubmitting(true);
     setFormError("");
     try {
+      const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
       const op = selectedOperator?.raw || {};
-      const data = await apiFetch("/api/recharge/mobile/pay", {
+      const data = await apiFetch(`${API_BASE}/api/recharge/mobile/pay`, {
         method: "POST",
         headers: { "Idempotency-Key": idempotencyRef.current || genIdempotencyKey() },
         body: { mobileNumber: mobile, operator: op.code || op.name || operator, operatorCode: op.code || operator, circle: selectedCircle?.raw?.code || selectedCircle?.raw?.name || circle, amount: Number(amount), type: mode.toLowerCase(), idempotencyKey: idempotencyRef.current, offerCode: selectedOffer?.code || undefined, paymentMethod },
@@ -488,10 +489,10 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       else { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
     } catch (err) {
       if (await handleAuthError(err)) return;
-      const isNetwork = err instanceof TypeError || !err?.status || err?.status === 0 || /failed to fetch|networkerror|network request failed|load failed|abort/i.test(String(err?.message || ""));
+      const isNetwork = err instanceof TypeError || /failed to fetch|networkerror|network request failed|load failed|abort/i.test(String(err?.message || ""));
       if (isNetwork) { setFormError("Please check your internet connection and try again."); return; }
-      if (err?.status >= 500) { setFormError("Something went wrong. Please try again."); return; }
-      const msg = err?.data?.message || err?.data?.error;
+      if (err?.status >= 500) { setFormError("Something went wrong on the server. Please try again."); return; }
+      const msg = err?.data?.message || err?.data?.error || err?.message;
       const safeMsg = typeof msg === "string" && msg.trim() ? msg : "Something went wrong. Please try again.";
       if (err?.status === 400 && String(safeMsg).toLowerCase().includes("insufficient")) {
         setFormError("INSUFFICIENT_BALANCE");
@@ -852,7 +853,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                     const isExpanded = String(p.id) === String(expandedPlanId);
                     const opLabel = String(selectedOperator?.label || operator || "Jio").toUpperCase().slice(0, 8);
                     return (
-                      <button key={p.id} type="button" onClick={()=>{setAmount(String(Math.round(Number(p.amount||0)))); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""}));}} className={`relative flex flex-col rounded-xl border p-4 text-left transition ${isSelected ? "ring-2 ring-[#00a8e8] bg-[#f0fcff] border-[#00a8e8]" : "border-[#dceef2] hover:border-[#8ecfe0] hover:bg-[#f7fcfd]"}`}>
+                      <div key={p.id} role="button" tabIndex={0} onClick={()=>{setAmount(String(Math.round(Number(p.amount||0)))); setPlansOpen(false); setErrors((prev)=>({...prev,amount:""}));}} onKeyDown={(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setAmount(String(Math.round(Number(p.amount||0))));setPlansOpen(false);setErrors((prev)=>({...prev,amount:""}));}}} className={`relative flex flex-col rounded-xl border p-4 text-left transition cursor-pointer ${isSelected ? "ring-2 ring-[#00a8e8] bg-[#f0fcff] border-[#00a8e8]" : "border-[#dceef2] hover:border-[#8ecfe0] hover:bg-[#f7fcfd]"}`}>
                         {badge && <span className="mb-2 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold {badge.color}">{badge.text}</span>}
                         <div className="flex justify-between items-start mb-2">
                           <p className="text-2xl font-extrabold text-[#0C3D4C]">{formatINR(p.amount)}</p>
@@ -885,7 +886,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                             )}
                           </div>
                         )}
-                      </button>
+                      </div>
                     );
                   })}
                 </div>
