@@ -88,7 +88,54 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     } catch (e) { if (!(await handleAuthError(e)) && mountedRef.current) setWalletBalance(null); }
     finally { if (mountedRef.current) setWalletBalanceLoading(false); }
   }, [handleAuthError]);
+
+  const loadPlans = useCallback(async () => {
+    if (!operator) { setErrors((p) => ({ ...p, operator: "Select an operator to browse plans." })); return; }
+    if (!(await requireSignin())) return;
+    setSearchQuery(""); setPriceFilter(""); setSortBy("");
+    setPlansOpen(true); setPlansLoading(true); setPlansError(""); setPlans([]);
+    try {
+      const op = selectedOperator?.raw || {};
+      const opCode = op.code || op.operatorCode || operator;
+      const ci = selectedCircle?.raw || {};
+      const ciCode = ci.code || ci.circleCode || circle || "";
+      const qs = new URLSearchParams({ operator: opCode });
+      if (ciCode) qs.set("circle", ciCode);
+      const cat = CATEGORY_MAP[activePlanTab];
+      if (cat) qs.set("category", cat);
+      if (searchQuery.trim()) qs.set("search", searchQuery.trim());
+      if (priceFilter === "0-300") { qs.set("minPrice", "0"); qs.set("maxPrice", "300"); }
+      else if (priceFilter === "301-500") { qs.set("minPrice", "301"); qs.set("maxPrice", "500"); }
+      else if (priceFilter === "501-800") { qs.set("minPrice", "501"); qs.set("maxPrice", "800"); }
+      else if (priceFilter === "800-plus") { qs.set("minPrice", "801"); }
+      if (sortBy) qs.set("sort", sortBy);
+      const data = await apiFetch(`/api/recharge/plans?${qs.toString()}`);
+      const raw = data?.data?.plans || data?.plans || data?.data || [];
+      let list = [];
+      if (Array.isArray(raw)) list = raw;
+      else if (raw && typeof raw === "object") {
+        list = Object.entries(raw).flatMap(([c, arr]) => (Array.isArray(arr) ? arr : []).map((p) => ({ ...p, category: p.category || c })));
+      }
+      const norm = list.map((p, i) => ({ id: p.id || p.planId || String(i), amount: p.amount || p.price || p.rs || "", validity: p.validity || p.validityPeriod || "", data: p.data || p.dataBenefit || p.benefit || "", description: p.description || p.desc || p.shortDescription || "", category: p.category || p.planCategory || p.type || "Plans" }));
+      setPlans(norm);
+      const cats = [...new Set(norm.map((p) => p.category).filter(Boolean))];
+      setActivePlanTab(cats[0] || "Popular");
+    } catch (e) {
+      if (!(await handleAuthError(e))) {
+        const raw = String(e?.message || "");
+        const isHtml = /<[a-z][\s>]/i.test(raw) || raw.includes("<!DOCTYPE") || raw.includes("<html");
+        setPlansError(isHtml ? "Plans are not available right now. Please try again." : (raw || "Plans are not available right now. Please try again."));
+      }
+    } finally { setPlansLoading(false); }
+  }, [operator, selectedOperator, selectedCircle, circle, activePlanTab, searchQuery, priceFilter, sortBy, setPlansOpen, setPlansLoading, setPlansError, setPlans, setActivePlanTab, handleAuthError]);
   useEffect(()=>{ loadOperators(); loadCircles(); loadRecent(); loadWalletBalance(); },[loadOperators,loadCircles,loadRecent,loadWalletBalance]);
+
+  // Auto-load plans when operator and circle are both selected so we can validate amounts
+  useEffect(() => {
+    if (operator && circle && !plansLoading && !plansError && plans.length === 0) {
+      loadPlans();
+    }
+  }, [operator, circle, plansLoading, plansError, plans.length, loadPlans]);
   useEffect(()=>{
     if (typeof window === "undefined") return;
     const sp = new URLSearchParams(window.location.search);
@@ -140,14 +187,16 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const fieldError = (field, value) => {
     if (field === "mobile") {
       if (!value) return "Mobile number is required.";
-      if (!/^[6-9]/.test(value)) return "Mobile number must start with 6, 7, 8, or 9.";
-      if (!validateMobile(value)) return "Enter a valid 10-digit mobile number.";
+      if (!/^[6-9]/.test(value)) return "Please enter a valid 10 digit mobile number.";
+      if (!validateMobile(value)) return "Please enter a valid 10 digit mobile number.";
     }
     if (field === "operator" && !value) return "Operator is required.";
     if (field === "circle" && !value) return "Circle is required.";
     if (field === "amount") {
-      if (!value) return "Amount is required.";
-      if (!/^\d+$/.test(value) || Number(value) <= 0) return "Enter a valid amount.";
+      if (!value) return "Please enter an amount or select a plan from Browse Plans.";
+      const num = Number(value);
+      if (!Number.isFinite(num) || num <= 0) return "Please enter a valid amount.";
+      if (num < 1 || num > 10000) return "Amount must be between ₹1 and ₹10000.";
     }
     return "";
   };
@@ -161,55 +210,30 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   const onAmountChange = (v) => {
     const digits = v.replace(/\D/g, "").slice(0, 6);
     setAmount(digits);
-    if (touched.amount || submitAttempted) setFieldError("amount", digits);
+    setErrors((p) => ({ ...p, amount: "" }));
   };
-  const onAmountBlur = () => { touchField("amount"); setFieldError("amount", amount); };
+  const onAmountBlur = () => { touchField("amount"); setFieldError("amount", amount); validatePlanAmount(); };
   const onOperatorChange = (v) => { setOperator(v); setErrors((p) => ({ ...p, operator: "" })); if (touched.operator || submitAttempted) setFieldError("operator", v); };
   const onOperatorBlur = () => { touchField("operator"); setFieldError("operator", operator); };
   const onCircleChange = (v) => { setCircle(v); setErrors((p) => ({ ...p, circle: "" })); if (touched.circle || submitAttempted) setFieldError("circle", v); };
   const onCircleBlur = () => { touchField("circle"); setFieldError("circle", circle); };
 
-  const loadPlans = async () => {
-    if (!operator) { setErrors((p) => ({ ...p, operator: "Select an operator to browse plans." })); return; }
-    if (!(await requireSignin())) return;
-    setSearchQuery(""); setPriceFilter(""); setSortBy("");
-    setPlansOpen(true); setPlansLoading(true); setPlansError(""); setPlans([]);
-    try {
-      const op = selectedOperator?.raw || {};
-      const opCode = op.code || op.operatorCode || operator;
-      const ci = selectedCircle?.raw || {};
-      const ciCode = ci.code || ci.circleCode || circle || "";
-      const qs = new URLSearchParams({ operator: opCode });
-      if (ciCode) qs.set("circle", ciCode);
-      const cat = CATEGORY_MAP[activePlanTab];
-      if (cat) qs.set("category", cat);
-      if (searchQuery.trim()) qs.set("search", searchQuery.trim());
-      if (priceFilter === "0-300") { qs.set("minPrice", "0"); qs.set("maxPrice", "300"); }
-      else if (priceFilter === "301-500") { qs.set("minPrice", "301"); qs.set("maxPrice", "500"); }
-      else if (priceFilter === "501-800") { qs.set("minPrice", "501"); qs.set("maxPrice", "800"); }
-      else if (priceFilter === "800-plus") { qs.set("minPrice", "801"); }
-      if (sortBy) qs.set("sort", sortBy);
-      const data = await apiFetch(`/api/recharge/plans?${qs.toString()}`);
-      const raw = data?.data?.plans || data?.plans || data?.data || [];
-      let list = [];
-      if (Array.isArray(raw)) list = raw;
-      else if (raw && typeof raw === "object") {
-        list = Object.entries(raw).flatMap(([c, arr]) => (Array.isArray(arr) ? arr : []).map((p) => ({ ...p, category: p.category || c })));
-      }
-      const norm = list.map((p, i) => ({ id: p.id || p.planId || String(i), amount: p.amount || p.price || p.rs || "", validity: p.validity || p.validityPeriod || "", data: p.data || p.dataBenefit || p.benefit || "", description: p.description || p.desc || p.shortDescription || "", category: p.category || p.planCategory || p.type || "Plans" }));
-      setPlans(norm);
-      const cats = [...new Set(norm.map((p) => p.category).filter(Boolean))];
-      setActivePlanTab(cats[0] || "Popular");
-    } catch (e) {
-      if (!(await handleAuthError(e))) {
-        const raw = String(e?.message || "");
-        const isHtml = /<[a-z][\s>]/i.test(raw) || raw.includes("<!DOCTYPE") || raw.includes("<html");
-        setPlansError(isHtml ? "Plans are not available right now. Please try again." : (raw || "Plans are not available right now. Please try again."));
-      }
-    } finally { setPlansLoading(false); }
-  };
-
   const validityDays = useCallback((v) => { const m = String(v || "").match(/\d+/); return m ? Number(m[0]) : 0; }, []);
+
+  const amountIsValidPlan = useMemo(() => {
+    const amt = Number(amount);
+    if (!Number.isFinite(amt) || amt <= 0) return false;
+    if (plans.length === 0) return true; // cannot validate until plans are loaded
+    return plans.some((p) => Number(p.amount || 0) === amt);
+  }, [amount, plans]);
+
+  const validatePlanAmount = useCallback(() => {
+    const amt = Number(amount);
+    if (!Number.isFinite(amt) || amt <= 0 || plans.length === 0) return;
+    const hasPlan = plans.some((p) => Number(p.amount || 0) === amt);
+    if (!hasPlan) setErrors((p) => ({ ...p, amount: "Please select a plan from Browse Plans." }));
+    else setErrors((p) => ({ ...p, amount: p.amount || "" }));
+  }, [amount, plans]);
   const badgeMap = useMemo(() => {
     const map = new Map();
     let best = null; let bestScore = -1;
@@ -252,6 +276,14 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       circle: fieldError("circle", circle),
       amount: fieldError("amount", amount),
     };
+    // Plan rule: amount must match a plan from Browse Plans
+    if (!e.amount) {
+      const amt = Number(amount);
+      if (Number.isFinite(amt) && amt > 0 && plans.length > 0) {
+        const hasPlan = plans.some((p) => Number(p.amount || 0) === amt);
+        if (!hasPlan) e.amount = "Please select a plan from Browse Plans.";
+      }
+    }
     setErrors(e);
     return !Object.values(e).some(Boolean);
   };
@@ -263,6 +295,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
     setTouched({ mobile: true, operator: true, circle: true, amount: true });
     if (!validateForm()) return;
     if (!(await requireSignin())) return;
+
     setValidating(true);
     try {
       const op = selectedOperator?.raw || {};
@@ -274,6 +307,17 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       setStep("review");
     } catch (err) {
       if (await handleAuthError(err)) return;
+      const isNetworkErr = !err?.status || err?.status === 0 || err instanceof TypeError;
+      if (isNetworkErr) {
+        setFormError("Please check your internet connection and try again.");
+        setValidating(false);
+        return;
+      }
+      if (err?.status >= 500) {
+        setFormError("Something went wrong. Please try again.");
+        setValidating(false);
+        return;
+      }
       const msg = toErrorMessage(err?.data?.message || err?.data?.error || err?.message, "Validation failed.");
       if (err?.status === 400 || err?.status === 422) {
         const lower = String(msg).toLowerCase();
@@ -352,24 +396,37 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
   }, [handleAuthError, loadRecent, loadWalletBalance, slug]);
 
   useEffect(() => {
-    const ref = getVerifyRef(slug);
-    if (!ref) return;
+    // On refresh, ref may linger in sessionStorage only - clear it and show normal form
+    const sp = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+    const urlRef = sp.get("verifyRef") || sp.get("ref") || "";
+    if (!urlRef) {
+      // No ref in URL: clear any session-only ref on refresh, show normal form
+      if (typeof window !== "undefined") sessionStorage.removeItem(`recharge_verify_${slug}`);
+      return;
+    }
+    // Ref in URL: user just came back from payment - show status once, then strip ref from URL
     let cancelled = false;
     (async () => {
       try {
-        const [sRes, dRes, pRes] = await Promise.all([apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/payment-status`).catch(()=>null)]);
+        const [sRes, dRes, pRes] = await Promise.all([apiFetch(`/api/recharge/transactions/${encodeURIComponent(urlRef)}/status`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(urlRef)}`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(urlRef)}/payment-status`).catch(()=>null)]);
         const tx = { ...(dRes?.data || dRes || {}), ...(sRes?.data || sRes || {}), ...(pRes?.data || pRes || {}) };
         if (cancelled) return;
         const method = String(tx.paymentMethod || "wallet").toLowerCase();
         const psRaw = String(tx.paymentStatus || "").toLowerCase();
         const paymentStatus = ["paid","pending","failed","expired"].includes(psRaw) ? psRaw : (["upi","card","netbanking"].includes(method) ? "pending" : "paid");
-        setStep("result"); setResult((r) => ({ ...(r||{}), ...tx, referenceId: ref, paymentStatus }));
+        setStep("result"); setResult((r) => ({ ...(r||{}), ...tx, referenceId: urlRef, paymentStatus }));
         const st = String(tx.status || "").toLowerCase();
         const done = (st && st !== "pending" && st !== "initiated") || ["failed","expired"].includes(paymentStatus);
         if (done) { setVerifyRef(slug, ""); setVerifying(false); loadRecent(); }
-        else if (["upi","card","netbanking"].includes(method)) { pollGateway(ref); }
-        else { pollStatus(ref); }
-      } catch { if (!cancelled) { setStep("result"); setResult((r)=>r?.referenceId?r:{ referenceId: ref, status:"pending", paymentStatus: "pending", paymentMethod: "upi" }); pollGateway(ref); } }
+        else if (["upi","card","netbanking"].includes(method)) { pollGateway(urlRef); }
+        else { pollStatus(urlRef); }
+        // Strip ref from URL so a refresh shows the normal form, not the status screen again
+        if (typeof window !== "undefined" && window.history.replaceState) {
+          const newSp = new URLSearchParams(window.location.search);
+          newSp.delete("verifyRef"); newSp.delete("ref");
+          window.history.replaceState(null, "", `${window.location.pathname}${newSp.toString() ? "?" + newSp.toString() : ""}`);
+        }
+      } catch { if (!cancelled) { setStep("result"); setResult((r)=>r?.referenceId?r:{ referenceId: urlRef, status:"pending", paymentStatus: "pending", paymentMethod: "upi" }); pollGateway(urlRef); if (typeof window !== "undefined" && window.history.replaceState) { const newSp = new URLSearchParams(window.location.search); newSp.delete("verifyRef"); newSp.delete("ref"); window.history.replaceState(null, "", `${window.location.pathname}${newSp.toString() ? "?" + newSp.toString() : ""}`); } } }
     })();
     return () => { cancelled = true; };
   }, [pollGateway, pollStatus, slug, loadRecent]);
@@ -403,7 +460,6 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
       });
       const tx = data?.data || data;
       setResult(tx);
-      setStep("result");
       const st = String(tx?.status || "").toLowerCase();
       const ps = String(tx?.paymentStatus || "").toLowerCase();
       if (paymentMethod !== "wallet") {
@@ -421,14 +477,20 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
           router.push(`/payment/test-checkout?ref=${encodeURIComponent(refId)}&returnTo=${encodeURIComponent(returnTo)}`);
           return;
         }
-        if (refId) pollGateway(refId);
-        else setFormError("Unable to start payment. Please try again.");
+        if (refId) {
+          // Go straight to checkout page for gateway payments (no intermediate status flash)
+          const returnTo = window.location.pathname + window.location.search;
+          router.push(`/payment/test-checkout?ref=${encodeURIComponent(refId)}&returnTo=${encodeURIComponent(returnTo)}`);
+          return;
+        }
+        setFormError("Unable to start payment. Please try again.");
       } else if (["pending", "initiated"].includes(st)) { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); pollStatus(tx.referenceId); }
       else { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
     } catch (err) {
       if (await handleAuthError(err)) return;
-      const isNetwork = err instanceof TypeError || /failed to fetch|networkerror|network request failed|load failed|abort/i.test(String(err?.message || ""));
-      if (isNetwork) { setFormError("Check your internet connection and try again."); return; }
+      const isNetwork = err instanceof TypeError || !err?.status || err?.status === 0 || /failed to fetch|networkerror|network request failed|load failed|abort/i.test(String(err?.message || ""));
+      if (isNetwork) { setFormError("Please check your internet connection and try again."); return; }
+      if (err?.status >= 500) { setFormError("Something went wrong. Please try again."); return; }
       const msg = err?.data?.message || err?.data?.error;
       const safeMsg = typeof msg === "string" && msg.trim() ? msg : "Something went wrong. Please try again.";
       if (err?.status === 400 && String(safeMsg).toLowerCase().includes("insufficient")) {
@@ -605,7 +667,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                 </div>
               ) : null}
 
-              <button type="submit" disabled={validating} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 hover:from-[#18b6ec] hover:to-[#0C3D4C] disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="submit" disabled={validating || !amountIsValidPlan} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 hover:from-[#18b6ec] hover:to-[#0C3D4C] disabled:cursor-not-allowed disabled:opacity-70">
                 {validating ? <><Loader2 size={16} className="animate-spin" /> Validating...</> : "Proceed to Recharge"}
               </button>
             </form>
@@ -620,9 +682,24 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                 <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Operator</dt><dd className="font-semibold text-[#0C3D4C]">{selectedOperator?.label || operator}</dd></div>
                 <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Circle</dt><dd className="font-semibold text-[#0C3D4C]">{selectedCircle?.label || circle}</dd></div>
                 <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Type</dt><dd className="font-semibold text-[#0C3D4C]">{mode}</dd></div>
-                <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Total Amount</dt><dd className="text-base font-extrabold text-[#026381]">{formatINR(amount)}</dd></div>
+                <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Recharge Amount</dt><dd className="text-base font-extrabold text-[#026381]">{formatINR(amount)}</dd></div>
+                {selectedOffer && (
+                  <>
+                    <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Offer Name</dt><dd className="font-semibold text-[#0C3D4C]">{selectedOffer.title}</dd></div>
+                    {selectedOffer.discountAmount && selectedOffer.discountAmount > 0 ? (
+                      <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Discount</dt><dd className="text-base font-extrabold text-[#026381]">- {formatINR(selectedOffer.discountAmount)}</dd></div>
+                    ) : (
+                      <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Cashback</dt><dd className="text-base font-extrabold text-[#026381]">You will get {formatINR(selectedOffer.cashbackAmount || 0)} cashback</dd></div>
+                    )}
+                    <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Total Payable</dt><dd className="text-2xl font-extrabold text-[#026381]">{formatINR(Number(amount) - Number(selectedOffer.discountAmount || 0))}</dd></div>
+                  </>
+                )}
               </dl>
-              {selectedOffer ? <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><p className="font-semibold">{selectedOffer.title || "Offer applied"} ({selectedOffer.code})</p><p>{"You will get ₹"}{Number(selectedOffer.cashbackAmount || 0)} cashback in your wallet after a successful recharge</p></div> : null}
+              {selectedOffer && selectedOffer.discountAmount && selectedOffer.discountAmount > 0 ? (
+                <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><p className="font-semibold">{selectedOffer.title || "Offer applied"} ({selectedOffer.code})</p><p>{"Discount applied: "}{formatINR(selectedOffer.discountAmount)}</p></div>
+              ) : selectedOffer ? (
+                <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><p className="font-semibold">{selectedOffer.title || "Offer applied"} ({selectedOffer.code})</p><p>{"You will get "}{formatINR(selectedOffer.cashbackAmount || 0)}{" cashback in your wallet after a successful recharge"}</p></div>
+              ) : null}
             </div>
 
             <div className="space-y-2">
@@ -668,7 +745,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
             <div className="grid grid-cols-2 gap-3">
               <button type="button" disabled={submitting} onClick={() => { setStep("form"); setFormError(""); }} className="h-12 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb] disabled:cursor-not-allowed disabled:opacity-60">Back</button>
               <button type="button" disabled={submitting || (paymentMethod==="wallet" && walletBalance!==null && Number(walletBalance)<Number(amount))} onClick={doPay} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
-                {submitting ? <><Loader2 size={16} className="animate-spin" /> Processing...</> : `${paymentMethod==="upi" ? `Pay \u20B9${Number(amount||0).toLocaleString("en-IN")} with UPI` : paymentMethod==="card" ? `Pay \u20B9${Number(amount||0).toLocaleString("en-IN")} with Card` : paymentMethod==="netbanking" ? `Pay \u20B9${Number(amount||0).toLocaleString("en-IN")} with Net Banking` : `Pay \u20B9${Number(amount||0).toLocaleString("en-IN")} from Wallet`}`}
+                {submitting ? <><Loader2 size={16} className="animate-spin" /> Processing...</> : `${paymentMethod==="upi" ? `Pay \u20B9${Number(amount - Number(selectedOffer?.discountAmount || 0)).toLocaleString("en-IN")} with UPI` : paymentMethod==="card" ? `Pay \u20B9${Number(amount - Number(selectedOffer?.discountAmount || 0)).toLocaleString("en-IN")} with Card` : paymentMethod==="netbanking" ? `Pay \u20B9${Number(amount - Number(selectedOffer?.discountAmount || 0)).toLocaleString("en-IN")} with Net Banking` : `Pay \u20B9${Number(amount - Number(selectedOffer?.discountAmount || 0)).toLocaleString("en-IN")} from Wallet`}`}
               </button>
             </div>
           </div>

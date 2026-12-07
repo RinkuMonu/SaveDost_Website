@@ -7,15 +7,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Banknote, ChevronDown, CheckCircle2, Clock3, Copy, CreditCard, Landmark, Loader2, Lock, Mail, Phone, RefreshCw, ShieldCheck, Smartphone, Timer, XCircle, X } from "lucide-react";
 import { apiFetch } from "../../../../components/payments/rechargeShared";
 
-function maskLast4(value) {
-  const raw = String(value || "").trim();
-  const digits = raw.replace(/\D/g, "");
-  const src = digits || raw;
-  if (!src) return "-";
-  if (src.length <= 4) return src;
-  return `${"*".repeat(Math.max(0, src.length - 4))}${src.slice(-4)}`;
-}
-
 function safeReturnTo(v) {
   const s = String(v || "").trim();
   if (s.startsWith("/") && !s.startsWith("//")) return s;
@@ -296,8 +287,21 @@ function TestCheckoutInner() {
                     <StatusPill tone="blue"><Lock size={12} /> Secure</StatusPill>
                   </div>
                   <dl className="mt-4 divide-y divide-[#f1f5f9] text-sm">
-                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Mobile / Account</dt><dd className="font-semibold text-[#0C3D4C]">{maskLast4(number)}</dd></div>
-                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Operator / Biller</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.operator || "-"}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Mobile Number</dt><dd className="font-semibold text-[#0C3D4C]">{number}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Operator</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.operator || "-"}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Circle</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.circle || "-"}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Plan Type</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.type ? String(tx.type).charAt(0).toUpperCase() + String(tx.type).slice(1) : "-"}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Plan Validity</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.planDetails?.validity || "-"}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3 border-t border-[#f1f5f9] pt-3"><dt className="text-slate-500">Recharge Amount</dt><dd className="text-right font-semibold text-[#0C3D4C]">{"\u20B9"}{Number(amount || 0).toLocaleString("en-IN")}</dd></div>
+                    {tx?.offerName ? (
+                      <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Offer Name</dt><dd className="text-right font-semibold text-[#026381]">{tx.offerName}</dd></div>
+                    ) : null}
+                    {tx?.discountAmount && tx.discountAmount > 0 ? (
+                      <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Discount</dt><dd className="text-right font-semibold text-[#026381]">- {"\u20B9"}{Number(tx.discountAmount).toLocaleString("en-IN")}</dd></div>
+                    ) : null}
+                    <div className="flex items-center justify-between gap-4 py-3 border-t border-[#f1f5f9] pt-3"><dt className="text-slate-500">Total Payable</dt><dd className="text-right text-lg font-extrabold text-[#026381]">{"\u20B9"}{Number(tx?.totalPayable || amount || 0).toLocaleString("en-IN")}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Payment Method</dt><dd className="text-right font-semibold text-[#0C3D4C]">{pm.label}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Date & Time</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.createdAt ? new Date(tx.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }) : "-"}</dd></div>
                     <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Reference ID</dt><dd className="flex items-center gap-2 font-semibold text-[#0C3D4C]"><span className="max-w-[140px] truncate sm:max-w-[240px]" title={ref || "-"}>{ref || "-"}</span><button type="button" onClick={copyRef} aria-label="Copy reference ID" className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#cbd5e1] text-[#026381] transition hover:bg-[#f8fafc]"><Copy size={14} /></button></dd></div>
                   </dl>
                   {copied ? <p className="mt-1 text-right text-[11px] font-medium text-emerald-600">Reference ID copied</p> : null}
@@ -309,9 +313,8 @@ function TestCheckoutInner() {
                     <div className="mt-3 rounded-xl bg-[#f8fafc] p-4 ring-1 ring-[#e2e8f0]">
                       <dl className="grid gap-3 text-sm sm:grid-cols-2">
                         <div><dt className="text-xs text-slate-500">Service</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{tx?.serviceType === "dth" ? "DTH Recharge" : "Mobile Recharge"}</dd></div>
-                        <div><dt className="text-xs text-slate-500">Order status</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{String(tx?.status || "initiated")}</dd></div>
-                        <div><dt className="text-xs text-slate-500">Payment method</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{pm.label}</dd></div>
-                        <div><dt className="text-xs text-slate-500">Amount</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{"\u20B9"}{Number(amount || 0).toLocaleString("en-IN")}</dd></div>
+                        <div><dt className="text-xs text-slate-500">Order Status</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{String(tx?.status || "initiated")}</dd></div>
+                        <div><dt className="text-xs text-slate-500">Reference ID</dt><dd className="mt-1 font-medium text-[#0C3D4C]">{ref || "-"}</dd></div>
                       </dl>
                     </div>
                   ) : null}
@@ -322,7 +325,7 @@ function TestCheckoutInner() {
               <div className="space-y-3">
                 <button type="button" onClick={() => doVerify("success")} disabled={!canAct || !!busy} className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-bold text-white shadow-[0_8px_18px_rgba(5,150,105,0.22)] transition hover:bg-[#047857] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none`}>
                   {busy === "success" ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
-                  {busy === "success" ? "Processing payment..." : `Pay \u20B9${Number(amount || 0).toLocaleString("en-IN")}`}
+                  {busy === "success" ? "Processing payment..." : `Pay \u20B9${Number(tx?.totalPayable || amount || 0).toLocaleString("en-IN")}`}
                 </button>
                 <button type="button" onClick={goBack} disabled={!!busy || !!result} className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-[#cbd5e1] px-4 text-sm font-semibold text-slate-600 transition hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-55">
                   Cancel
