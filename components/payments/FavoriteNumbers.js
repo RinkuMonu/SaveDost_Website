@@ -1,7 +1,9 @@
 ﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Loader2, Pencil, Star, Trash2, X } from "lucide-react";
+import { clearClientSession } from "../auth/sessionClient";
 import { apiFetch, normalizeList, toErrorMessage } from "./rechargeShared";
 
 export default function FavoriteNumbers({ type, number, operatorCode, circleCode, onSelect, onAuthError }) {
@@ -14,6 +16,18 @@ export default function FavoriteNumbers({ type, number, operatorCode, circleCode
   const [rename, setRename] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [msg, setMsg] = useState("");
+  const router = useRouter();
+
+  const localAuthError = async (err) => {
+    if (err?.status === 401) {
+      try { await fetch("/api/auth/logout", { method: "POST" }); } catch {}
+      clearClientSession();
+      router.push(`/login?returnTo=/service-payment/${type}`);
+      setMsg("Please login again to save numbers");
+      return true;
+    }
+    return false;
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -21,9 +35,12 @@ export default function FavoriteNumbers({ type, number, operatorCode, circleCode
       const data = await apiFetch("/api/recharge/favorites");
       const list = normalizeList(data, ["data.items", "data.favorites", "items", "favorites", "data"]);
       setItems((Array.isArray(list) ? list : []).filter((f) => String(f.type) === type));
-    } catch (e) { if (!(await onAuthError?.(e))) setMsg(toErrorMessage(e?.data?.message || e?.message, "Unable to load favorites.")); }
+    } catch (e) {
+      if (await localAuthError(e)) return;
+      if (!(await onAuthError?.(e))) setMsg(toErrorMessage(e?.data?.message || e?.message, "Unable to load favorites."));
+    }
     finally { setLoading(false); }
-  }, [type, onAuthError]);
+  }, [type, onAuthError, router, clearClientSession]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -39,9 +56,9 @@ export default function FavoriteNumbers({ type, number, operatorCode, circleCode
       await apiFetch("/api/recharge/favorites", { method: "POST", body: { name: n, number, type, operatorCode, circleCode: circleCode || "" } });
       setShowAdd(false); setName(""); await load();
     } catch (e) {
-      if (await onAuthError?.(e)) return;
+      if (await localAuthError(e)) return;
       const code = e?.data?.code || e?.data?.data?.code;
-      if (e?.status === 400 && (code === "FAVORITE_LIMIT_REACHED" || String(e?.message).toLowerCase().includes("limit"))) setMsg("You’ve reached the 20 favorite limit. Remove one to add another.");
+      if (e?.status === 400 && (code === "FAVORITE_LIMIT_REACHED" || String(e?.message).toLowerCase().includes("limit"))) setMsg("You've reached the 20 favorite limit. Remove one to add another.");
       else if (e?.status === 409 || code === "FAVORITE_DUPLICATE") setMsg("This number is already saved.");
       else setMsg(toErrorMessage(e?.data?.message || e?.message, "Unable to save favorite."));
     } finally { setSaving(false); }
@@ -49,11 +66,11 @@ export default function FavoriteNumbers({ type, number, operatorCode, circleCode
   const doRename = async (id) => {
     const n = String(rename || "").trim(); if (!n) return;
     try { await apiFetch(`/api/recharge/favorites/${id}`, { method: "PUT", body: { name: n } }); setManageId(null); setRename(""); await load(); }
-    catch (e) { if (!(await onAuthError?.(e))) setMsg(toErrorMessage(e?.data?.message || e?.message, "Unable to rename.")); }
+    catch (e) { if (await localAuthError(e)) return; if (!(await onAuthError?.(e))) setMsg(toErrorMessage(e?.data?.message || e?.message, "Unable to rename.")); }
   };
   const doDelete = async (id) => {
     try { await apiFetch(`/api/recharge/favorites/${id}`, { method: "DELETE" }); setConfirmDeleteId(null); setManageId(null); await load(); }
-    catch (e) { if (!(await onAuthError?.(e))) setMsg(toErrorMessage(e?.data?.message || e?.message, "Unable to delete.")); }
+    catch (e) { if (await localAuthError(e)) return; if (!(await onAuthError?.(e))) setMsg(toErrorMessage(e?.data?.message || e?.message, "Unable to delete.")); }
   };
 
   return (
