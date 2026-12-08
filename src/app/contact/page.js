@@ -27,7 +27,6 @@ function Contact() {
   });
 
   const [errors, setErrors] = useState({});
-  const [copied, setCopied] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -176,20 +175,6 @@ function Contact() {
                 >
                   <MdOutlineMail className="text-lg" /> Email Us
                 </a>
-                <div className="flex items-center gap-1">
-                  <span className="text-[10px] text-slate-500">{saveDostData.contact_us.customer_support_email}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.clipboard.writeText(saveDostData.contact_us.customer_support_email);
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 2000);
-                    }}
-                    className="h-6 w-6 rounded-full border border-[#cfe5eb] bg-white text-xs font-semibold text-[#026381] flex items-center justify-center hover:bg-[#f7fafb]"
-                  >
-                    {copied ? "Copied" : <span className="text-[10px]">📋</span>}
-                  </button>
-                </div>
               </div>
             </div>
           </div>
