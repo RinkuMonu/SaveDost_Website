@@ -162,7 +162,7 @@ function Contact() {
               query and our support team will help you.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href={`mailto:${saveDostData.contact_us.customer_support_email}`} className="pan-hero-button gap-2">
+              <a href={`mailto:${saveDostData.contact_us.customer_support_email}?subject=SaveDost+support`} className="pan-hero-button gap-2">
                 <MdOutlineMail className="text-lg" /> Email Us
               </a>
             </div>
