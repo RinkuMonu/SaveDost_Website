@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const SEND_OTP_URL = "https://server.finuniques.in/api/v1/auth/send-otp";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
 
 export async function POST(request) {
   try {
@@ -14,7 +14,7 @@ export async function POST(request) {
       );
     }
 
-    const response = await fetch(SEND_OTP_URL, {
+    const response = await fetch(`${API_BASE}/api/v1/auth/send-otp`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -36,7 +36,7 @@ export async function POST(request) {
     return NextResponse.json(data, { status: response.status });
   } catch {
     return NextResponse.json(
-      { success: false, message: "Unable to send OTP. Please try again." },
+      { success: false, message: "Server is not reachable. Please try again in a moment." },
       { status: 502 }
     );
   }
