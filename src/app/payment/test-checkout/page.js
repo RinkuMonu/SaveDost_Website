@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Banknote, ChevronDown, CheckCircle2, Clock3, Copy, CreditCard, Landmark, Loader2, Lock, Mail, Phone, RefreshCw, ShieldCheck, Smartphone, Timer, XCircle, X } from "lucide-react";
-import { apiFetch } from "../../../../components/payments/rechargeShared";
+import { apiFetch, formatDate } from "../../../../components/payments/rechargeShared";
 
 function safeReturnTo(v) {
   const s = String(v || "").trim();
@@ -301,7 +301,7 @@ function TestCheckoutInner() {
                     ) : null}
                     <div className="flex items-center justify-between gap-4 py-3 border-t border-[#f1f5f9] pt-3"><dt className="text-slate-500">Total Payable</dt><dd className="text-right text-lg font-extrabold text-[#026381]">{"\u20B9"}{Number(tx?.totalPayable || amount || 0).toLocaleString("en-IN")}</dd></div>
                     <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Payment Method</dt><dd className="text-right font-semibold text-[#0C3D4C]">{pm.label}</dd></div>
-                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Date & Time</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.createdAt ? new Date(tx.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }) : "-"}</dd></div>
+                    <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Date & Time</dt><dd className="text-right font-semibold text-[#0C3D4C]">{formatDate(tx?.createdAt || tx?.created_at || tx?.createdOn || tx?.paymentCreatedAt || tx?.timestamps?.createdAt) || "-"}</dd></div>
                     <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Reference ID</dt><dd className="flex items-center gap-2 font-semibold text-[#0C3D4C]"><span className="max-w-[140px] truncate sm:max-w-[240px]" title={ref || "-"}>{ref || "-"}</span><button type="button" onClick={copyRef} aria-label="Copy reference ID" className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#cbd5e1] text-[#026381] transition hover:bg-[#f8fafc]"><Copy size={14} /></button></dd></div>
                   </dl>
                   {copied ? <p className="mt-1 text-right text-[11px] font-medium text-emerald-600">Reference ID copied</p> : null}

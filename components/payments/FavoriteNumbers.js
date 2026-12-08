@@ -60,6 +60,7 @@ export default function FavoriteNumbers({ type, number, operatorCode, circleCode
 
   const digits = function (v) { return String(v || "").replace(/\D/g, ""); };
   const exists = items.find(function (f) { return digits(f.number) === digits(number); });
+
   const toggleAdd = function () { clearMsg(); setShowAdd(function (s) { return !s; }); setName(""); };
 
   const save = async function () {
@@ -86,7 +87,7 @@ export default function FavoriteNumbers({ type, number, operatorCode, circleCode
       clearMsg();
       if (await localAuthError(e)) return;
       const code = e?.data?.code || e?.data?.data?.code;
-      if (e?.status === 400 && (code === "FAVORITE_LIMIT_REACHED" || String(e?.message).toLowerCase().includes("limit"))) setMsg("You've reached the 20 favorite limit. Remove one to add another.");
+      if (e?.status === 400 && (code === "FAVORITE_LIMIT_REACHED" || String(e?.message).toLowerCase().includes("limit"))) setMsg("You've reached the 10 favorite limit. Remove one to add another.");
       else if (e?.status === 409 || code === "FAVORITE_DUPLICATE") {
         setMsg("Number already saved");
         msgTimeoutRef.current = setTimeout(function () { setMsg(""); }, 3000);
@@ -135,14 +136,13 @@ export default function FavoriteNumbers({ type, number, operatorCode, circleCode
             const isSelected = selectedChipId === id;
             const rawNumber = digits(f.number);
             return (
-              <div key={id} className="shrink-0 relative group">
-                <div role="button" tabIndex={0} onClick={function () { handleChipClick(f); }} onKeyDown={function (e) { if (e.key === "Enter") { handleChipClick(f); } }} className={"flex flex-col items-center gap-1 min-w-[110px] rounded-xl border-2 px-3 py-2 text-[11px] font-medium transition-all duration-200 " + (isSelected ? "border-[#026381] bg-[#eef7fa] text-[#026381]" : "border-[#d7ebf0] bg-[#f7fafb] text-[#0C3D4C] hover:border-[#8ecfe0] hover:bg-white")}>
-                  <span className="font-semibold text-[10px]">{f.name || "Saved"}</span>
-                  <span className="text-[11px] tabular-nums">{rawNumber}</span>
-                  {isSelected && <Check size={10} className="text-[#026381]" />}
+              <div key={id} className="relative group shrink-0">
+                <div role="button" tabIndex={0} onClick={function () { handleChipClick(f); }} onKeyDown={function (e) { if (e.key === "Enter") { handleChipClick(f); } }} className={"rounded-full border-2 px-3 py-1.5 text-[11px] font-medium transition-all duration-200 shrink-0 " + (isSelected ? "border-[#026381] bg-[#eef7fa] text-[#026381]" : "border-[#d7ebf0] bg-[#f7fafb] text-[#0C3D4C] hover:border-[#8ecfe0] hover:bg-white")}>
+                  {f.name || "Saved"}: {rawNumber}
+                  {isSelected && <Check size={10} className="ml-1 text-[#026381]" />}
                 </div>
-                <div className="absolute top-1 right-1 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <button type="button" aria-label={"Rename " + f.name} onClick={(e) => { e.stopPropagation(); setManageId(id); setRename(f.name || ""); setConfirmDeleteId(null); }} className="text-slate-400 hover:text-[#026381]"><Pencil size={11} /></button>
+                <div className="mt-1 flex justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <button type="button" aria-label={"Edit " + f.name} onClick={(e) => { e.stopPropagation(); setManageId(id); setRename(f.name || ""); setConfirmDeleteId(null); }} className="text-slate-400 hover:text-[#026381]"><Pencil size={11} /></button>
                   <button type="button" aria-label={"Delete " + f.name} onClick={(e) => { e.stopPropagation(); setManageId(id); setConfirmDeleteId(id); setRename(""); }} className="text-slate-400 hover:text-red-600"><Trash2 size={11} /></button>
                 </div>
               </div>
