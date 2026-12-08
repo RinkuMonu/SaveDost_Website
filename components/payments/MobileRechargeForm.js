@@ -693,7 +693,7 @@ export default function MobileRechargeForm({ slug = "mobile" }) {
                 <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Recharge Amount</dt><dd className="text-base font-extrabold text-[#026381]">{formatINR(amount)}</dd></div>
                 {selectedOffer && (
                   <>
-                    <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Offer Name</dt><dd className="font-semibold text-[#0C3D4C]">{selectedOffer.title}</dd></div>
+                    <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Offer Name</dt><dd className="font-semibold text-[#0C3D4C]">{String(selectedOffer.title || "")}</dd></div>
                     {selectedOffer.discountAmount && selectedOffer.discountAmount > 0 ? (
                       <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Discount</dt><dd className="text-base font-extrabold text-[#026381]">- {formatINR(selectedOffer.discountAmount)}</dd></div>
                     ) : (

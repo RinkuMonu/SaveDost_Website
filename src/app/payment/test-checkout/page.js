@@ -294,10 +294,10 @@ function TestCheckoutInner() {
                     <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Plan Validity</dt><dd className="text-right font-semibold text-[#0C3D4C]">{tx?.planDetails?.validity || "-"}</dd></div>
                     <div className="flex items-center justify-between gap-4 py-3 border-t border-[#f1f5f9] pt-3"><dt className="text-slate-500">Recharge Amount</dt><dd className="text-right font-semibold text-[#0C3D4C]">{"\u20B9"}{Number(amount || 0).toLocaleString("en-IN")}</dd></div>
                     {tx?.offerName ? (
-                      <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Offer Name</dt><dd className="text-right font-semibold text-[#026381]">{tx.offerName}</dd></div>
+                      <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Offer Name</dt><dd className="text-right font-semibold text-[#026381]">{String(tx.offerName || "")}</dd></div>
                     ) : null}
                     {tx?.discountAmount && tx.discountAmount > 0 ? (
-                      <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Discount</dt><dd className="text-right font-semibold text-[#026381]">- {"\u20B9"}{Number(tx.discountAmount).toLocaleString("en-IN")}</dd></div>
+                      <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Discount</dt><dd className="text-right font-semibold text-[#026381]">- {"\u20B9"}{Number(tx.discountAmount || 0).toLocaleString("en-IN")}</dd></div>
                     ) : null}
                     <div className="flex items-center justify-between gap-4 py-3 border-t border-[#f1f5f9] pt-3"><dt className="text-slate-500">Total Payable</dt><dd className="text-right text-lg font-extrabold text-[#026381]">{"\u20B9"}{Number(tx?.totalPayable || amount || 0).toLocaleString("en-IN")}</dd></div>
                     <div className="flex items-center justify-between gap-4 py-3"><dt className="text-slate-500">Payment Method</dt><dd className="text-right font-semibold text-[#0C3D4C]">{pm.label}</dd></div>
