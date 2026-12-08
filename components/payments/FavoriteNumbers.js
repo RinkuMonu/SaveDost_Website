@@ -136,7 +136,7 @@ export default function FavoriteNumbers({ type, number, operatorCode, circleCode
             const rawNumber = digits(f.number);
             return (
               <div key={id} className="shrink-0 relative group">
-                <div role="button" tabIndex={0} onClick={function () { handleChipClick(f); }} onKeyDown={function (e) { if (e.key === "Enter") { handleChipClick(f); } }} className={`flex flex-col items-center gap-1 min-w-[110px] rounded-xl border-2 px-3 py-2 text-[11px] font-medium transition-all duration-200 ${isSelected ? "border-[#026381] bg-[#eef7fa] text-[#026381]" : "border-[#d7ebf0] bg-[#f7fafb] text-[#0C3D4C] hover:border-[#8ecfe0] hover:bg-white"}`}>
+                <div role="button" tabIndex={0} onClick={function () { handleChipClick(f); }} onKeyDown={function (e) { if (e.key === "Enter") { handleChipClick(f); } }} className={"flex flex-col items-center gap-1 min-w-[110px] rounded-xl border-2 px-3 py-2 text-[11px] font-medium transition-all duration-200 " + (isSelected ? "border-[#026381] bg-[#eef7fa] text-[#026381]" : "border-[#d7ebf0] bg-[#f7fafb] text-[#0C3D4C] hover:border-[#8ecfe0] hover:bg-white")}>
                   <span className="font-semibold text-[10px]">{f.name || "Saved"}</span>
                   <span className="text-[11px] tabular-nums">{rawNumber}</span>
                   {isSelected && <Check size={10} className="text-[#026381]" />}
