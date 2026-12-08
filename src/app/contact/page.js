@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { MdOutlineMail } from "react-icons/md";
 import { FaRegClock } from "react-icons/fa6";
-import axios from "axios";
+import { apiFetch } from "../../../components/payments/rechargeShared";
 import Swal from "sweetalert2";
 import saveDostData from "../../../save_dost.json";
 
@@ -29,6 +29,7 @@ function Contact() {
   const [errors, setErrors] = useState({});
   const [copied, setCopied] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const validate = () => {
     let newErrors = {};
@@ -46,6 +47,8 @@ function Contact() {
       newErrors.phone = "Only digits are allowed";
     } else if (formData.phone.length !== 10) {
       newErrors.phone = "Phone number must be 10 digits";
+    } else if (!/^[6789]/.test(formData.phone)) {
+      newErrors.phone = "Mobile number must start with 6, 7, 8 or 9";
     }
 
     if (!formData.message.trim()) newErrors.message = "Message is required";
@@ -92,37 +95,28 @@ function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
-    // setLoading(true);
+    if (submitting) return;
+    setSubmitting(true);
+    setErrors({});
 
-    const postData = {
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      message: formData.message,
-      service: "N/A",
-      website_id: 6,
-    };
+    const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
 
     try {
-      const response = await axios.post(
-        "https://cms.sevenunique.com/apis/contact-query/set-contact-details.php",
-        postData,
-        {
-          headers: {
-            Authorization: "Bearer jibhfiugh84t3324fefei#*fef",
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const data = await apiFetch(`${API_BASE}/api/contact`, {
+        method: "POST",
+        body: {
+          name: formData.name,
+          email: formData.email,
+          mobile: formData.phone,
+          subject: "Contact Query",
+          message: formData.message,
+        },
+      });
 
-      console.log("Response:", response.data);
-      if (response.data.status !== "success") {
-        throw new Error("Failed to send message");
-      }
       Swal.fire({
         icon: "success",
-        title: "Success!",
-        text: "Your message has been sent successfully.",
+        title: "Thank you!",
+        text: data?.message || "Your message has been sent.",
         confirmButtonColor: "#ffb300",
       });
 
@@ -136,15 +130,15 @@ function Contact() {
       setErrors({});
     } catch (error) {
       console.error("Error sending message:", error);
-
+      const msg = error?.data?.message || error?.message || "Failed to send message. Please try again later.";
       Swal.fire({
         icon: "error",
         title: "Oops!",
-        text: "Failed to send message. Please try again later.",
+        text: msg,
         confirmButtonColor: "#ffb300",
       });
     } finally {
-      // setLoading(false);
+      setSubmitting(false);
     }
   };
 
@@ -327,9 +321,10 @@ function Contact() {
               {/* Submit */}
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#026381] py-3.5 text-sm font-bold text-white shadow-[0_9px_20px_rgba(2,99,129,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#0C3D4C]"
+                disabled={submitting}
+                className={`w-full rounded-xl py-3.5 text-sm font-bold text-white shadow-[0_9px_20px_rgba(2,99,129,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#0C3D4C] disabled:opacity-60 disabled:cursor-not-allowed ${submitting ? "bg-[#0C3D4C]" : "bg-[#026381]"}`}
               >
-                Submit
+                {submitting ? "Sending..." : "Submit"}
               </button>
             </form>
           </div>
