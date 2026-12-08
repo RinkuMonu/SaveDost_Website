@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { MdOutlineMail } from "react-icons/md";
 import { FaRegClock } from "react-icons/fa6";
@@ -27,6 +27,8 @@ function Contact() {
   });
 
   const [errors, setErrors] = useState({});
+  const [copied, setCopied] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const validate = () => {
     let newErrors = {};
@@ -145,6 +147,11 @@ function Contact() {
       // setLoading(false);
     }
   };
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
+
   return (
     <>
       {/* UI REDESIGN: Contact hero only; form and submission logic are unchanged. */}
@@ -162,9 +169,34 @@ function Contact() {
               query and our support team will help you.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href={`mailto:${saveDostData.contact_us.customer_support_email}?subject=SaveDost+support`} className="pan-hero-button gap-2">
-                <MdOutlineMail className="text-lg" /> Email Us
-              </a>
+              <div className="flex flex-col items-center gap-2">
+                <a
+                  href={
+                    isMobile
+                      ? `mailto:${saveDostData.contact_us.customer_support_email}?subject=SaveDost%20support`
+                      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(saveDostData.contact_us.customer_support_email)}&su=SaveDost%20support`
+                  }
+                  target={isMobile ? undefined : "_blank"}
+                  rel={isMobile ? undefined : "noopener noreferrer"}
+                  className="pan-hero-button gap-2"
+                >
+                  <MdOutlineMail className="text-lg" /> Email Us
+                </a>
+                <div className="flex items-center gap-1">
+                  <span className="text-[10px] text-slate-500">{saveDostData.contact_us.customer_support_email}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(saveDostData.contact_us.customer_support_email);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2000);
+                    }}
+                    className="h-6 w-6 rounded-full border border-[#cfe5eb] bg-white text-xs font-semibold text-[#026381] flex items-center justify-center hover:bg-[#f7fafb]"
+                  >
+                    {copied ? "Copied" : <span className="text-[10px]">📋</span>}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
