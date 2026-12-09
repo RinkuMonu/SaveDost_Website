@@ -93,6 +93,11 @@ const moreServices = [
   ["digital-gold", "Digital Gold", Coins],
   ["digital-silver", "Digital Silver", Coins],
   ["add-money", "Add Money / Wallet", Wallet],
+  ["contact-book", "Contact Book", Users, null, "/contact-book"],
+  ["payouts", "Payouts", BadgeIndianRupee, null, "/payouts"],
+  ["money-transfer", "Money Transfer", Repeat2, null, "/money-transfer"],
+  ["aeps-banking", "AEPS Banking", ScanLine, null, "/aeps/portal"],
+  ["collections", "Collections", Landmark, null, "/collections"],
 ];
 
 const mobileMainServices = mainServices.slice(0, 3);
@@ -230,10 +235,10 @@ export default function PaymentServiceNavigation({ activeSlug }) {
             style={{ top: menuPosition.top, right: menuPosition.right }}
           >
             <div className="lg:hidden">
-              {mobileMoreServices.map(([slug, label, Icon, targetSlug]) => (
+              {mobileMoreServices.map(([slug, label, Icon, targetSlug, directHref]) => (
                 <Link
                   key={slug}
-                  href={`/service-payment/${targetSlug || slug}`}
+                  href={directHref || `/service-payment/${targetSlug || slug}`}
                   onClick={() => setMoreOpen(false)}
                   className="flex items-center gap-4 border-b border-[#d9edf2] px-4 py-3 text-sm font-medium transition last:border-0 hover:bg-[#e9f8fb] hover:text-[#026381]"
                 >
@@ -243,10 +248,10 @@ export default function PaymentServiceNavigation({ activeSlug }) {
               ))}
             </div>
             <div className="hidden lg:block">
-              {moreServices.map(([slug, label, Icon, targetSlug]) => (
+              {moreServices.map(([slug, label, Icon, targetSlug, directHref]) => (
                 <Link
                   key={slug}
-                  href={`/service-payment/${targetSlug || slug}`}
+                  href={directHref || `/service-payment/${targetSlug || slug}`}
                   onClick={() => setMoreOpen(false)}
                   className="flex items-center gap-4 border-b border-[#d9edf2] px-4 py-3 text-sm font-medium transition last:border-0 hover:bg-[#e9f8fb] hover:text-[#026381]"
                 >

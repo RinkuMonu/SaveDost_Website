@@ -38,6 +38,11 @@ const navigationLinks = [
     links: [
       ["Financial Payments", "/financial-payments"],
       ["Wallet", "/wallet"],
+      ["Contact Book", "/contact-book"],
+      ["Payouts", "/payouts"],
+      ["Money Transfer", "/money-transfer"],
+      ["AEPS Banking", "/aeps/portal"],
+      ["Collections", "/collections"],
       ["Bill Payments", "/service-payment/bill-payments"],
       ["DMT / Money Transfer", "/dmt"],
       ["AePS", "/aeps"],

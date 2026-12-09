@@ -56,6 +56,11 @@ const navGroups = [
     links: [
       { label: "Financial Payments", href: "/financial-payments" },
       { label: "Wallet", href: "/wallet" },
+      { label: "Contact Book", href: "/contact-book" },
+      { label: "Payouts", href: "/payouts" },
+      { label: "Money Transfer", href: "/money-transfer" },
+      { label: "AEPS Banking", href: "/aeps/portal" },
+      { label: "Collections", href: "/collections" },
       { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DMT / Money Transfer", href: "/dmt" },
       { label: "AePS", href: "/aeps" },
