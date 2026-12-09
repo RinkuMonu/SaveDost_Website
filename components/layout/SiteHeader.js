@@ -26,6 +26,7 @@ const navGroups = [
     label: "Recharge & Bills",
     links: [
       { label: "Mobile Recharge", href: "/service-payment/mobile" },
+      { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DTH Recharge", href: "/service-payment/dth" },
       { label: "FASTag Recharge", href: "/service-payment/fastag" },
       { label: "Electricity Bill", href: "/service-payment/electricity" },
@@ -54,6 +55,8 @@ const navGroups = [
     label: "Payment Services",
     links: [
       { label: "Financial Payments", href: "/financial-payments" },
+      { label: "Wallet", href: "/wallet" },
+      { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DMT / Money Transfer", href: "/dmt" },
       { label: "AePS", href: "/aeps" },
       { label: "mATM", href: "/matm" },

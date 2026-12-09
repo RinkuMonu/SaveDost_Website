@@ -16,6 +16,7 @@ const navigationLinks = [
     title: "Recharge & Bills",
     links: [
       ["Mobile Recharge", "/service-payment/mobile"],
+      ["Bill Payments", "/service-payment/bill-payments"],
       ["DTH Recharge", "/service-payment/dth"],
       ["FASTag Recharge", "/service-payment/fastag"],
       ["Electricity Bill", "/service-payment/electricity"],
@@ -36,6 +37,8 @@ const navigationLinks = [
     title: "Financial Services",
     links: [
       ["Financial Payments", "/financial-payments"],
+      ["Wallet", "/wallet"],
+      ["Bill Payments", "/service-payment/bill-payments"],
       ["DMT / Money Transfer", "/dmt"],
       ["AePS", "/aeps"],
       ["Identity & KYC", "/identity-kyc"],

@@ -2,516 +2,312 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
-import { CheckCircle2, CircleUserRound, Clock3, Loader2, LockKeyhole, X, XCircle } from "lucide-react";
-import { clearClientSession, getClientSession } from "../auth/sessionClient";
-import RechargeTypeTabs from "./RechargeTypeTabs";
-import RecentRecharges from "./RecentRecharges";
-import RechargeStatusScreen from "./RechargeStatusScreen";
-import FavoriteNumbers from "./FavoriteNumbers";
-import RechargeOffers from "./RechargeOffers";
-import { POLL_MAX_MS, apiFetch, formatDate, formatINR, genIdempotencyKey, getVerifyRef, normalizeList, setVerifyRef, sortOperatorsByGuide, statusTone, toErrorMessage } from "./rechargeShared";
+import { CircleUserRound, LockKeyhole, X } from "lucide-react";
+import { FaApple } from "react-icons/fa";
+import { getClientSession } from "../auth/sessionClient";
+import { DTH_OPERATOR_ORDER, genIdempotencyKey } from "./rechargeShared";
 
-export default function DthRechargeForm({ slug = "dth" }) {
-  const router = useRouter();
-  const [subscriberId, setSubscriberId] = useState("");
-  const [operator, setOperator] = useState("");
-  const [amount, setAmount] = useState("");
-  const [operators, setOperators] = useState([]);
-  const [opsLoading, setOpsLoading] = useState(false);
-  const [opsError, setOpsError] = useState("");
-  const [errors, setErrors] = useState({});
-  const [touched, setTouched] = useState({});
-  const [submitAttempted, setSubmitAttempted] = useState(false);
-  const [formError, setFormError] = useState("");
-  const [step, setStep] = useState("form");
-  const [submitting, setSubmitting] = useState(false);
-  const [validating, setValidating] = useState(false);
-  const [result, setResult] = useState(null);
-  const [pollTimedOut, setPollTimedOut] = useState(false);
-  const [checking, setChecking] = useState(false);
-  const [recent, setRecent] = useState([]);
-  const [recentLoading, setRecentLoading] = useState(false);
-  const [recentError, setRecentError] = useState("");
-  const [selectedOffer, setSelectedOffer] = useState(null);
-  const [paymentMethod, setPaymentMethod] = useState("wallet");
-  const [walletBalance, setWalletBalance] = useState(null);
-  const [walletBalanceLoading, setWalletBalanceLoading] = useState(false);
-  const [verifying, setVerifying] = useState(false);
+export default function DthRechargeForm({ slug }) {
+  const [showDownload, setShowDownload] = useState(false);
   const [showSignin, setShowSignin] = useState(false);
   const [session, setSession] = useState(null);
-  const idempotencyRef = useRef("");
-  const pollRef = useRef(null);
-  const pollStartRef = useRef(0);
-  const payInFlightRef = useRef(false);
-  const mountedRef = useRef(true);
-  useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
-  const operatorOptions = useMemo(() => (Array.isArray(operators)?operators:[]).map((o)=>({value:String(o.code||o.operatorCode||o.operator_code||o.id||o.name||"").trim(),label:String(o.name||o.operatorName||o.operator_name||o.code||o.operatorCode||"").trim(),raw:o})).filter((o)=>o.value && o.label), [operators]);
-  const selectedOperator = useMemo(() => operatorOptions.find((o)=>o.value===operator)||null, [operatorOptions,operator]);
-  const handleAuthError = useCallback(async (err) => { if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push(`/login?returnTo=/service-payment/${slug}`); return true; } return false; }, [router, slug]);
-  const loadOperators = useCallback(async () => { setOpsLoading(true); setOpsError(""); try { const data = await apiFetch("/api/recharge/operators?type=dth"); const list = normalizeList(data, ["data.operators","operators","data.data","data"]); const sorted = sortOperatorsByGuide(Array.isArray(list)?list:[], "dth"); if (mountedRef.current) setOperators(sorted); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setOperators([]); setOpsError(toErrorMessage(e?.data?.message || e?.message, "Unable to load operators. Retry")); } } finally { if(mountedRef.current) setOpsLoading(false);} }, [handleAuthError]);
-  const loadRecent = useCallback(async () => { setRecentLoading(true); setRecentError(""); try { const data = await apiFetch("/api/recharge/transactions?limit=3&page=1&type=dth"); const items = normalizeList(data, ["data.items","items","data.transactions","transactions","data.data","data"]); if (mountedRef.current) setRecent(Array.isArray(items)?items:[]); } catch(e){ if(await handleAuthError(e)) return; if(mountedRef.current){ setRecent([]); setRecentError(toErrorMessage(e?.data?.message || e?.message, "Unable to load recent recharges.")); } } finally { if(mountedRef.current) setRecentLoading(false);} }, [handleAuthError]);
-  const showError = useCallback((field) => Boolean(errors[field] && (submitAttempted || touched[field])), [errors, submitAttempted, touched]);
-  const touchField = useCallback((field) => setTouched((p) => (p[field] ? p : { ...p, [field]: true })), []);
-  useEffect(()=>{ getClientSession().then(setSession); },[]);
-  const loadWalletBalance = useCallback(async () => {
-    setWalletBalanceLoading(true);
-    try { const data = await apiFetch("/api/wallet/balance"); const d = data?.data || data || {}; const bal = d.balance ?? d.walletBalance ?? d.eWallet ?? d.amount ?? d.availableBalance; if (mountedRef.current) setWalletBalance(Number.isFinite(Number(bal)) ? Number(bal) : null); }
-    catch (e) { if (!(await handleAuthError(e)) && mountedRef.current) setWalletBalance(null); }
-    finally { if (mountedRef.current) setWalletBalanceLoading(false); }
-  }, [handleAuthError]);
-  useEffect(()=>{ loadOperators(); loadRecent(); loadWalletBalance(); },[loadOperators,loadRecent,loadWalletBalance]);
-  useEffect(()=>{
-    if (typeof window === "undefined") return;
-    const sp = new URLSearchParams(window.location.search);
-    const num = sp.get("number") || sp.get("subscriberId") || sp.get("customerId") || ""; const op = sp.get("operator") || sp.get("operatorCode") || ""; const am = sp.get("amount") || "";
-    if (num) setSubscriberId(num.replace(/\D/g,"").slice(0,15));
-    if (op) setOperator(op);
-    if (am) setAmount(String(am).replace(/\D/g,"").slice(0,6));
+  const [operator, setOperator] = useState(DTH_OPERATOR_ORDER[0] || "");
+  const [subscriberId, setSubscriberId] = useState("");
+  const [amount, setAmount] = useState("");
+
+  useEffect(() => {
+    getClientSession().then(setSession);
   }, []);
-  useEffect(()=>()=>{ if(pollRef.current) clearInterval(pollRef.current); },[]);
-  const validateSubscriberId = (v) => /^\d{6,15}$/.test(String(v || ""));
 
   const requireSignin = async () => {
-    let cur = session; if (!cur) { cur = await getClientSession(); setSession(cur); }
-    if (!cur?.authenticated) { setShowSignin(true); return false; }
-    return true;
-  };
-
-  const fieldError = (field, value) => {
-    if (field === "subscriberId") {
-      if (!value) return "Subscriber / Customer ID is required.";
-      if (!/^\d+$/.test(value)) return "Subscriber / Customer ID must contain digits only.";
-      if (!validateSubscriberId(value)) return "Enter a valid Subscriber / Customer ID.";
+    let currentSession = session;
+    if (!currentSession) {
+      currentSession = await getClientSession();
+      setSession(currentSession);
     }
-    if (field === "operator" && !value) return "Operator is required.";
-    if (field === "amount") {
-      if (!value) return "Amount is required.";
-      if (!/^\d+$/.test(value) || Number(value) <= 0) return "Enter a valid amount.";
-    }
-    return "";
-  };
-  const setFieldError = (field, value) => setErrors((p) => ({ ...p, [field]: fieldError(field, value) }));
-  const onSubscriberChange = (v) => {
-    const digits = v.replace(/\D/g, "").slice(0, 15);
-    setSubscriberId(digits);
-    if (touched.subscriberId || submitAttempted) setFieldError("subscriberId", digits);
-  };
-  const onSubscriberBlur = () => { touchField("subscriberId"); setFieldError("subscriberId", subscriberId); };
-  const onAmountChange = (v) => {
-    const digits = v.replace(/\D/g, "").slice(0, 6);
-    setAmount(digits);
-    if (touched.amount || submitAttempted) setFieldError("amount", digits);
-  };
-  const onAmountBlur = () => { touchField("amount"); setFieldError("amount", amount); };
-  const onOperatorChange = (v) => { setOperator(v); setErrors((p) => ({ ...p, operator: "" })); if (touched.operator || submitAttempted) setFieldError("operator", v); };
-  const onOperatorBlur = () => { touchField("operator"); setFieldError("operator", operator); };
 
-  const validateForm = () => {
-    const e = {
-      subscriberId: fieldError("subscriberId", subscriberId),
-      operator: fieldError("operator", operator),
-      amount: fieldError("amount", amount),
-    };
-    setErrors(e);
-    return !Object.values(e).some(Boolean);
+    if (!currentSession?.authenticated) setShowSignin(true);
   };
 
-  const doValidateAndReview = async (e) => {
-    e.preventDefault();
-    setFormError("");
-    setSubmitAttempted(true);
-    setTouched({ subscriberId: true, operator: true, amount: true });
-    if (!validateForm()) return;
-    if (!(await requireSignin())) return;
-    setValidating(true);
-    try {
-      const op = selectedOperator?.raw || {};
-      await apiFetch("/api/recharge/dth/validate", {
-        method: "POST",
-        body: { subscriberId, operator: op.code || op.name || operator, operatorCode: op.code || operator, amount: Number(amount), type: "dth" },
-      });
-      idempotencyRef.current = genIdempotencyKey();
-      setStep("review");
-    } catch (err) {
-      if (await handleAuthError(err)) return;
-      const msg = toErrorMessage(err?.data?.message || err?.data?.error || err?.message, "Validation failed.");
-      if (err?.status === 400 || err?.status === 422) {
-        const lower = String(msg).toLowerCase();
-        const fieldErr = {};
-        if (lower.includes("subscriber") || lower.includes("customer") || lower.includes("id")) fieldErr.subscriberId = msg;
-        else if (lower.includes("operator")) fieldErr.operator = msg;
-        else if (lower.includes("amount")) fieldErr.amount = msg;
-        else setFormError(msg);
-        if (Object.keys(fieldErr).length) setErrors((p) => ({ ...p, ...fieldErr }));
-      } else if (err?.status === 503) {
-        setFormError("Recharge service is temporarily unavailable. Please try again.");
-      } else {
-        setFormError(msg);
-      }
-    } finally { setValidating(false); }
-  };
-
-  const stopPolling = () => { if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; } };
-
-  const pollStatus = useCallback(async (referenceId) => {
-    if (!referenceId) return;
-    stopPolling();
-    pollStartRef.current = Date.now();
-    setPollTimedOut(false);
-    const tick = async () => {
-      if (Date.now() - pollStartRef.current > POLL_MAX_MS) { stopPolling(); setPollTimedOut(true); return; }
-      try {
-        const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/status`);
-        const tx = data?.data || data;
-        const st = String(tx?.status || "").toLowerCase();
-        if (st && st !== "pending" && st !== "initiated") {
-          stopPolling();
-          setVerifying(false);
-          setVerifyRef(slug, "");
-          setResult((prev) => ({ ...(prev || {}), ...tx, status: tx.status }));
-          loadRecent();
-          loadWalletBalance();
-        }
-      } catch (e) { if (await handleAuthError(e)) stopPolling(); }
-    };
-    await tick();
-    pollRef.current = setInterval(tick, 3000);
-  }, [handleAuthError, loadRecent]);
-
-  const pollGateway = useCallback(async (referenceId) => {
-    if (!referenceId) return;
-    stopPolling(); setVerifying(true); pollStartRef.current = Date.now(); setPollTimedOut(false);
-    let paymentConfirmed = false;
-    const tick = async () => {
-      if (Date.now() - pollStartRef.current > POLL_MAX_MS) { stopPolling(); setPollTimedOut(true); setVerifying(false); return; }
-      try {
-        if (!paymentConfirmed) {
-          const ps = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/payment-status`).catch(() => null);
-          const pay = ps?.data || ps || {};
-          const paymentStatusRaw = String(pay.paymentStatus || "").toLowerCase();
-          const paymentStatus = ["paid","pending","failed","expired"].includes(paymentStatusRaw) ? paymentStatusRaw : "pending";
-          const rechargeStatus = String(pay.rechargeStatus || "").toLowerCase();
-          setResult((prev) => ({ ...(prev || {}), ...pay, status: prev?.status || (rechargeStatus || "initiated"), paymentStatus }));
-          if (["failed","expired"].includes(paymentStatus)) { stopPolling(); setVerifying(false); setResult((prev)=>({ ...(prev||{}), status:"failed", paymentStatus, failureReason: pay.failureReason || prev?.failureReason || "Payment failed." })); setVerifyRef(slug, ""); loadRecent(); return; }
-          if (paymentStatus === "paid") {
-            paymentConfirmed = true;
-            if (rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((prev)=>({ ...(prev||{}), ...pay, status: rechargeStatus, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); return; }
-            setResult((prev)=>({ ...(prev||{}), paymentStatus: "paid", status: rechargeStatus && rechargeStatus !== "initiated" ? rechargeStatus : (prev?.status === "initiated" ? "pending" : prev?.status || "pending") }));
-          }
-        } else {
-          const st = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(referenceId)}/status`).catch(() => null);
-          const tx = st?.data || st || {};
-          const rechargeStatus = String(tx.status || "").toLowerCase();
-          if (rechargeStatus) setResult((prev)=>({ ...(prev||{}), ...tx, paymentStatus: "paid", status: tx.status || prev?.status }));
-          if (rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); loadRecent(); loadWalletBalance(); return; }
-        }
-      } catch (e) { if (await handleAuthError(e)) { stopPolling(); setVerifying(false); } }
-    };
-    await tick(); pollRef.current = setInterval(tick, 3000);
-  }, [handleAuthError, loadRecent, loadWalletBalance, slug]);
   useEffect(() => {
-    const ref = getVerifyRef(slug);
-    if (!ref) return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const [sRes, dRes, pRes] = await Promise.all([apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}`).catch(()=>null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/payment-status`).catch(()=>null)]);
-        const tx = { ...(dRes?.data || dRes || {}), ...(sRes?.data || sRes || {}), ...(pRes?.data || pRes || {}) };
-        if (cancelled) return;
-        const method = String(tx.paymentMethod || "wallet").toLowerCase();
-        const psRaw = String(tx.paymentStatus || "").toLowerCase();
-        const paymentStatus = ["paid","pending","failed","expired"].includes(psRaw) ? psRaw : (["upi","card","netbanking"].includes(method) ? "pending" : "paid");
-        setStep("result"); setResult((r) => ({ ...(r||{}), ...tx, referenceId: ref, paymentStatus }));
-        const st = String(tx.status || "").toLowerCase();
-        const done = (st && st !== "pending" && st !== "initiated") || ["failed","expired"].includes(paymentStatus);
-        if (done) { setVerifyRef(slug, ""); setVerifying(false); loadRecent(); }
-        else if (["upi","card","netbanking"].includes(method)) { pollGateway(ref); }
-        else { pollStatus(ref); }
-      } catch { if (!cancelled) { setStep("result"); setResult((r)=>r?.referenceId?r:{ referenceId: ref, status:"pending", paymentStatus: "pending", paymentMethod: "upi" }); pollGateway(ref); } }
-    })();
-    return () => { cancelled = true; };
-  }, [pollGateway, pollStatus, slug, loadRecent]);
+    if (!showDownload) return undefined;
+    const closeOnEscape = (event) => event.key === "Escape" && setShowDownload(false);
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = "";
+    };
+  }, [showDownload]);
 
-  const tiltMove = (e) => {
-    const el = e.currentTarget;
-    if (el.dataset.disabled === "true") return;
-    if (typeof window === "undefined" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--rx", `${(-y * 12).toFixed(2)}deg`);
-    el.style.setProperty("--ry", `${(x * 12).toFixed(2)}deg`);
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!subscriberId.trim() || !amount.trim()) return;
+    const idempotencyKey = genIdempotencyKey();
+    sessionStorage.setItem(`dth_recharge_${slug || "dth"}_idem`, idempotencyKey);
+    setShowDownload(true);
   };
-  const tiltLeave = (e) => { e.currentTarget.style.setProperty("--rx", "0deg"); e.currentTarget.style.setProperty("--ry", "0deg"); };
-
-  const doPay = async () => {
-    if (payInFlightRef.current) return;
-    if (!(await requireSignin())) return;
-    if (paymentMethod === "wallet" && walletBalance !== null && Number(walletBalance) < Number(amount)) { setFormError("INSUFFICIENT_BALANCE"); return; }
-    payInFlightRef.current = true;
-    setSubmitting(true);
-    setFormError("");
-    try {
-      const op = selectedOperator?.raw || {};
-      const data = await apiFetch("/api/recharge/dth/pay", {
-        method: "POST",
-        headers: { "Idempotency-Key": idempotencyRef.current || genIdempotencyKey() },
-        body: { subscriberId, operator: op.code || op.name || operator, operatorCode: op.code || operator, amount: Number(amount), type: "dth", idempotencyKey: idempotencyRef.current, offerCode: selectedOffer?.code || undefined, paymentMethod },
-      });
-      const tx = data?.data || data;
-      setResult(tx); setStep("result");
-      const st = String(tx?.status || "").toLowerCase();
-      const ps = String(tx?.paymentStatus || "").toLowerCase();
-      if (paymentMethod !== "wallet") {
-        const normalizedPs = ["paid", "pending", "failed", "expired"].includes(ps) ? ps : "pending";
-        const refId = String(tx?.referenceId || tx?.reference_id || "").trim();
-        setResult((prev) => ({ ...(prev || {}), ...tx, referenceId: refId || tx?.referenceId, paymentStatus: normalizedPs }));
-        if (refId) setVerifyRef(slug, refId);
-        const link = tx.paymentLink || tx.paymentUrl || tx.url || tx?.data?.paymentLink || tx?.data?.paymentUrl;
-        const isMock = process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock";
-        const isInternalMockLink = typeof link === "string" && link.startsWith("/mock-gateway/");
-        if (link && !isInternalMockLink && typeof window !== "undefined") { window.location.assign(String(link)); return; }
-        if (isMock && typeof window !== "undefined") {
-          if (!refId) { setFormError("Unable to start test payment. Please try again."); return; }
-          const returnTo = window.location.pathname + window.location.search;
-          router.push(`/payment/test-checkout?ref=${encodeURIComponent(refId)}&returnTo=${encodeURIComponent(returnTo)}`);
-          return;
-        }
-        if (refId) pollGateway(refId);
-        else setFormError("Unable to start payment. Please try again.");
-      } else if (["pending", "initiated"].includes(st)) { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); pollStatus(tx.referenceId); }
-      else { setResult((prev) => ({ ...(prev || {}), ...tx, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
-    } catch (err) {
-      if (await handleAuthError(err)) return;
-      const isNetwork = err instanceof TypeError || /failed to fetch|networkerror|network request failed|load failed|abort/i.test(String(err?.message || ""));
-      if (isNetwork) { setFormError("Check your internet connection and try again."); return; }
-      const msg = err?.data?.message || err?.data?.error;
-      const safeMsg = typeof msg === "string" && msg.trim() ? msg : "Something went wrong. Please try again.";
-      if (err?.status === 400 && String(safeMsg).toLowerCase().includes("insufficient")) setFormError("INSUFFICIENT_BALANCE");
-      else if (err?.status === 409 || String(safeMsg).toLowerCase().includes("duplicate")) { const tx = err?.data?.data || err?.data; if (tx?.referenceId) { setResult(tx); setStep("result"); loadRecent(); } else setFormError("This recharge request was already submitted. Please check recent recharges."); }
-      else setFormError(safeMsg);
-    } finally { payInFlightRef.current = false; setSubmitting(false); }
-  };
-
-  useEffect(() => { if (step !== "result") { stopPolling(); setVerifying(false); } }, [step]);
-  useEffect(() => { if (step === "result" && result?.status) { const s=String(result.status).toLowerCase(); if (s && s!=="pending" && s!=="initiated") setVerifyRef(slug, ""); } }, [step, result?.status, slug]);
-
-  const refillFromRecent = (tx) => {
-    const id = String(tx.subscriberId || tx.accountNumber || tx.customerId || "").replace(/\D/g, "").slice(0, 15);
-    if (id) setSubscriberId(id);
-    if (tx.operator) {
-      const match = operatorOptions.find((o) => o.label.toLowerCase() === String(tx.operator).toLowerCase() || o.value.toLowerCase() === String(tx.operator).toLowerCase() || String(tx.operatorCode||"").toLowerCase()===o.value.toLowerCase());
-      if (match) setOperator(match.value); else setOperator(tx.operatorCode || tx.operator);
-    }
-    if (tx.amount) setAmount(String(Math.round(Number(tx.amount))));
-    setStep("form"); setResult(null); setFormError(""); setErrors({});
-    document.getElementById("recharge-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const startFreshForm = () => { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setStep("form"); setResult(null); setFormError(""); setErrors({}); setTouched({}); setSubmitAttempted(false); setSubscriberId(""); setAmount(""); setOperator(""); setSelectedOffer(null); setPaymentMethod("wallet"); idempotencyRef.current=""; setPollTimedOut(false); loadRecent(); loadWalletBalance(); document.getElementById("recharge-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  const tryAgain = () => {
-    stopPolling();
-    setVerifying(false);
-    setPollTimedOut(false);
-    setChecking(false);
-    setVerifyRef(slug, "");
-    setResult(null);
-    setFormError("");
-    setSubmitAttempted(false);
-    idempotencyRef.current = genIdempotencyKey();
-    setStep("review");
-  };
-
-  const checkStatusNow = async () => {
-    const ref = result?.referenceId; if (!ref) return;
-    setChecking(true);
-    try {
-      const isGateway = ["upi","card","netbanking"].includes(String(result?.paymentMethod || "wallet").toLowerCase());
-      if (isGateway) {
-        const [ps, st] = await Promise.all([apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/payment-status`).catch(() => null), apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`).catch(() => null)]);
-        const pay = ps?.data || ps || {}; const tx = st?.data || st || {};
-        const rechargeStatus = String(tx.status || pay.rechargeStatus || "").toLowerCase();
-        const paymentStatus = ["paid","pending","failed","expired"].includes(String(pay.paymentStatus || tx.paymentStatus || "").toLowerCase()) ? String(pay.paymentStatus || tx.paymentStatus || "").toLowerCase() : "pending";
-        if (["failed","expired"].includes(paymentStatus)) { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, ...pay, status: rechargeStatus || "failed", paymentStatus })); loadRecent(); loadWalletBalance(); }
-        else if (paymentStatus === "paid" && rechargeStatus && rechargeStatus !== "pending" && rechargeStatus !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, ...pay, status: tx.status || rechargeStatus, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
-        else setResult((p)=>({ ...(p||{}), ...tx, ...pay, paymentStatus, status: tx.status || p?.status || (paymentStatus === "paid" ? "pending" : "initiated") }));
-      } else {
-        const data = await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/status`);
-        const tx = data?.data || data; const st = String(tx?.status || "").toLowerCase();
-        if (st && st !== "pending" && st !== "initiated") { stopPolling(); setVerifying(false); setVerifyRef(slug, ""); setResult((p)=>({ ...(p||{}), ...tx, status: tx.status, paymentStatus: "paid" })); loadRecent(); loadWalletBalance(); }
-        else setResult((p)=>({ ...(p||{}), ...tx, paymentStatus: "paid" }));
-      }
-    } catch (e) { await handleAuthError(e); }
-    finally { setChecking(false); }
-  };
-  const resetAll = startFreshForm;
-
-  const rawStatus = String(result?.status || "").toLowerCase();
-  const isPending = rawStatus === "pending" || rawStatus === "initiated";
-  const isSuccess = rawStatus === "success";
-  const isRefunded = rawStatus === "refunded";
-  const isFailed = !isPending && !isSuccess; // any unknown/old final treated as final failed/refunded by status
-  const status = rawStatus;
 
   return (
     <>
-      <div id="recharge-form-card" className="w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-6 lg:max-w-none lg:p-7">
+      <div className="w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-6 lg:max-w-none lg:p-7">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#026381]">SaveDost Payments</p>
-          <Image src="/image/bharat-logo.webp" alt="Bharat Connect" width={1280} height={512} className="h-auto w-20 shrink-0 object-contain sm:w-24" />
-        </div>
-        <h1 className="mt-2 text-xl font-extrabold tracking-tight text-[#0C3D4C]">
-          {step === "review" ? "Review Recharge" : step === "result" ? "Recharge Status" : "Recharge Your DTH"}
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">Recharge your phone and TV in a few taps.</p>
-        <RechargeTypeTabs active="dth" />
-
-        {step === "form" && (
-          <>
-            <form className="mt-5 space-y-4" onSubmit={doValidateAndReview}>
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-slate-500">Operator</span>
-                <div className="native-select-wrap">
-                  <select id="dth-operator" value={operator} onChange={(e) => onOperatorChange(e.target.value)} onBlur={onOperatorBlur} disabled={opsLoading}
-                    className={`h-12 w-full rounded-xl border px-[14px] text-sm text-slate-700 outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 ${showError("operator") ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100" : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"}`}>
-                    <option value="">{opsLoading ? "Loading..." : "Select operator"}</option>
-                    {operatorOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                  </select>
-                </div>
-                {showError("operator") ? <p className="mt-1 text-[11px] text-red-600">{errors.operator}</p> : null}
-                {!opsLoading && opsError ? (
-                  <div className="mt-1 flex items-center gap-2 text-[11px] text-red-600">
-                    <span>Unable to load operators. Retry</span>
-                    <button type="button" onClick={loadOperators} className="font-semibold text-[#026381] underline">Retry</button>
-                  </div>
-                ) : null}
-                {!opsLoading && !opsError && operatorOptions.length === 0 ? <p className="mt-1 text-[11px] text-slate-500">No operators available.</p> : null}
-              </label>
-
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-slate-500">Subscriber / Customer ID</span>
-                <FavoriteNumbers type="dth" number={subscriberId} operatorCode={selectedOperator?.raw?.code || selectedOperator?.value || operator} circleCode="" onAuthError={handleAuthError} onSelect={(f)=>{ const n=String(f.number||"").replace(/\D/g,"").slice(0,15); if(n){setSubscriberId(n); if(touched.subscriberId||submitAttempted) setFieldError("subscriberId",n);} if(f.operatorCode){ const m=operatorOptions.find((o)=>o.value.toLowerCase()===String(f.operatorCode).toLowerCase()||String(o.raw?.code||"").toLowerCase()===String(f.operatorCode).toLowerCase()); if(m) setOperator(m.value);} }} />
-                <input id="dth-subscriber-id" name="subscriberId" type="text" inputMode="numeric" maxLength={15} placeholder="Enter Subscriber / Customer ID" value={subscriberId} onChange={(e) => onSubscriberChange(e.target.value)} onBlur={onSubscriberBlur} onFocus={requireSignin}
-                  className={`h-12 w-full rounded-xl border px-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-2 ${showError("subscriberId") ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100" : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"}`} />
-                {showError("subscriberId") ? <p className="mt-1 text-[11px] text-red-600">{errors.subscriberId}</p> : null}
-              </label>
-
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-slate-500">Amount</span>
-                <div className="relative">
-                  <span aria-hidden="true" className="pointer-events-none absolute left-[14px] top-1/2 -translate-y-1/2 text-sm text-slate-500">₹</span>
-                  <input id="dth-amount" name="amount" type="text" inputMode="numeric" placeholder="Enter amount" value={amount} onChange={(e) => onAmountChange(e.target.value)} onBlur={onAmountBlur}
-                    className={`h-12 w-full rounded-xl border pl-9 pr-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-2 ${showError("amount") ? "border-red-400 bg-red-50/30 focus:border-red-400 focus:ring-red-100" : "border-[#cfe5eb] bg-[#f7fafb] focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"}`} />
-                </div>
-                {showError("amount") ? <p className="mt-1 text-[11px] text-red-600">{errors.amount}</p> : null}
-              </label>
-              <RechargeOffers type="dth" operatorCode={selectedOperator?.raw?.code || selectedOperator?.value || operator} amount={amount} selectedOffer={selectedOffer} onApply={setSelectedOffer} onRemove={()=>setSelectedOffer(null)} onAuthError={handleAuthError} />
-
-              {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
-              {formError === "INSUFFICIENT_BALANCE" ? (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                  Insufficient balance. <Link href="/service-payment/add-money" className="font-semibold text-[#026381] underline">Add money</Link> to your wallet and try again.
-                </div>
-              ) : null}
-
-              <button type="submit" disabled={validating} className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 hover:from-[#18b6ec] hover:to-[#0C3D4C] disabled:cursor-not-allowed disabled:opacity-70">
-                {validating ? <><Loader2 size={16} className="animate-spin" /> Validating...</> : "Proceed to Recharge"}
-              </button>
-            </form>
-          </>
-        )}
-
-        {step === "review" && (
-          <div className="mt-5 space-y-4">
-            <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fafb] p-4">
-              <dl className="space-y-3 text-sm">
-                <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Subscriber / Customer ID</dt><dd className="font-semibold text-[#0C3D4C]">{subscriberId}</dd></div>
-                <div className="flex items-center justify-between gap-4"><dt className="text-slate-500">Operator</dt><dd className="font-semibold text-[#0C3D4C]">{selectedOperator?.label || operator}</dd></div>
-                <div className="flex items-center justify-between gap-4 border-t border-[#d9edf2] pt-3"><dt className="text-slate-500">Total Amount</dt><dd className="text-base font-extrabold text-[#026381]">{formatINR(amount)}</dd></div>
-              </dl>
-              {selectedOffer ? <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><p className="font-semibold">{selectedOffer.title || "Offer applied"} ({selectedOffer.code})</p><p>{"You will get ₹"}{Number(selectedOffer.cashbackAmount || 0)} cashback in your wallet after a successful recharge</p></div> : null}
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-xs font-medium text-slate-500">Payment method</p>
-              {paymentMethods.map((pm) => {
-                const lowBalance = pm.id === "wallet" && walletBalance !== null && Number(walletBalance) < Number(amount);
-                const disabled = submitting || lowBalance;
-                const selected = paymentMethod === pm.id;
-                return (
-                  <label key={pm.id} data-disabled={disabled ? "true" : "false"} onMouseMove={tiltMove} onMouseLeave={tiltLeave} className={`pm-card relative flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-[transform,box-shadow,border-color,background-color,opacity] duration-300 ${selected ? "border-[#026381] bg-[#f3fbfd] shadow-[0_10px_24px_rgba(2,99,129,0.16)]" : "border-[#dceef2] bg-white shadow-none"} ${disabled ? "opacity-60" : ""} ${submitting ? "cursor-not-allowed" : ""}`} style={{ transformStyle: "preserve-3d", "--py": selected ? "-2px" : "0px" }}>
-                    <input type="radio" name="dth-pay-method" checked={selected} onChange={() => { if (!disabled) setPaymentMethod(pm.id); }} disabled={disabled} className="native-choice" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-semibold text-[#0C3D4C]">{pm.label}</p>
-                        {pm.id === "wallet" && lowBalance ? <span className="text-[11px] font-semibold text-amber-700">Low balance</span> : null}
-                      </div>
-                      <p className="text-[11px] text-slate-500">{pm.id === "wallet" ? (walletBalanceLoading ? "Checking balance..." : walletBalance === null ? "Balance unavailable" : `Balance: ${formatINR(walletBalance)}`) : pm.desc}</p>
-                      {pm.id === "wallet" && lowBalance ? <Link href="/service-payment/add-money" onClick={(e) => e.stopPropagation()} className="mt-1 inline-block text-[11px] font-semibold text-[#026381] underline">Add Money</Link> : null}
-                    </div>
-                    <span aria-hidden="true" className={`pointer-events-none absolute right-2 top-2 grid h-5 w-5 place-items-center rounded-full bg-[#026381] text-[11px] font-bold text-white transition-[transform,opacity] duration-300 ${selected ? "opacity-100" : "opacity-0"}`} style={{ transform: selected ? "scale(1)" : "scale(0.5)", transitionTimingFunction: selected ? "cubic-bezier(.34,1.56,.64,1)" : "ease" }}>✓</span>
-                  </label>
-                );
-              })}
-              <style>{`
-                .pm-card{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--py,0px));}
-                @media (hover:hover) and (pointer:fine){ .pm-card{transition:transform 180ms ease, box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease, opacity 280ms ease;} .pm-card:not([data-disabled="true"]):hover{transition:transform 90ms linear, box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease, opacity 280ms ease;} }
-                @media (hover:none), (pointer:coarse){ .pm-card{transform:none !important;} }
-                @media (prefers-reduced-motion: reduce){ .pm-card,.pm-card:hover{transition:none !important; transform:none !important;} .pm-card span{transition:none !important;} }
-              `}</style>
-            </div>
-            {formError && formError !== "INSUFFICIENT_BALANCE" ? <p className="text-sm text-red-600">{formError}</p> : null}
-            {formError === "INSUFFICIENT_BALANCE" ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                Insufficient balance. <Link href="/service-payment/add-money" className="font-semibold text-[#026381] underline">Add money</Link> to your wallet and try again.
-              </div>
-            ) : null}
-
-            <div className="grid grid-cols-2 gap-3">
-              <button type="button" disabled={submitting} onClick={() => { setStep("form"); setFormError(""); }} className="h-12 rounded-xl border border-[#cfe5eb] px-4 text-sm font-semibold text-[#0C3D4C] transition hover:bg-[#f7fafb] disabled:cursor-not-allowed disabled:opacity-60">Back</button>
-              <button type="button" disabled={submitting || (paymentMethod==="wallet" && walletBalance!==null && Number(walletBalance)<Number(amount))} onClick={doPay} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
-                {submitting ? <><Loader2 size={16} className="animate-spin" /> {paymentMethod==="wallet"?"Processing...":"Verifying..."}</> : paymentMethod==="wallet"?"Pay from Wallet":paymentMethod==="upi"?"Pay with UPI":paymentMethod==="card"?"Pay with Card":"Pay with Net Banking"}
-              </button>
-            </div>
-          </div>
-        )}
-
-        {step === "result" && result && (
-          <RechargeStatusScreen
-            result={result}
-            type="dth"
-            formNumber={subscriberId}
-            formAmount={amount}
-            verifying={verifying}
-            pollTimedOut={pollTimedOut}
-            checking={checking}
-            onCheckStatus={checkStatusNow}
-            onTryAgain={tryAgain}
-            onNewRecharge={startFreshForm}
-            canRetry={true}
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#026381]">
+            SaveDost Payments
+          </p>
+          <Image
+            src="/image/bharat-logo.webp"
+            alt="Bharat Connect"
+            width={1280}
+            height={512}
+            className="h-auto w-20 shrink-0 object-contain sm:w-24"
           />
-        )}
+        </div>
+        <h1 className="mt-2 text-xl font-extrabold tracking-tight text-[#0C3D4C]">Recharge Your DTH</h1>
 
-        <RecentRecharges type="dth" items={recent} loading={recentLoading} error={recentError} onRetry={loadRecent} onRepeat={refillFromRecent} />
+        <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-medium text-slate-500">Subscriber ID</span>
+            <input
+              id={`${slug || "dth"}-subscriber-id`}
+              name="subscriberId"
+              type="text"
+              placeholder="Enter subscriber ID"
+              aria-label="Subscriber ID"
+              value={subscriberId}
+              onChange={(event) => setSubscriberId(event.target.value)}
+              onFocus={() => subscriberId === "" && requireSignin()}
+              className="h-12 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] px-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"
+            />
+          </label>
+
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-medium text-slate-500">DTH Operator</span>
+            <select
+              id={`${slug || "dth"}-operator`}
+              name="operator"
+              aria-label="DTH Operator"
+              value={operator}
+              onChange={(event) => setOperator(event.target.value)}
+              onFocus={() => operator === "" && requireSignin()}
+              className="h-12 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] px-[14px] text-sm text-slate-700 outline-none transition focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"
+            >
+              {DTH_OPERATOR_ORDER.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-medium text-slate-500">Amount</span>
+            <div className="relative">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[14px] top-1/2 -translate-y-1/2 text-sm text-slate-500"
+              >
+                {"\u20B9"}
+              </span>
+              <input
+                id={`${slug || "dth"}-amount`}
+                name="amount"
+                type="text"
+                inputMode="numeric"
+                placeholder="Enter amount"
+                aria-label="Amount"
+                value={amount}
+                onChange={(event) => setAmount(event.target.value)}
+                onFocus={() => amount === "" && requireSignin()}
+                className="h-12 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-9 pr-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"
+              />
+            </div>
+          </label>
+
+          <button
+            type="submit"
+            disabled={!subscriberId.trim() || !amount.trim()}
+            className="mt-1 w-full rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition disabled:opacity-60 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:from-[#18b6ec] hover:to-[#0C3D4C]"
+          >
+            Proceed to Recharge
+          </button>
+        </form>
+
+        <p className="mt-4 text-center text-[11px] leading-4 text-slate-400">
+          Secure payments powered by FinUnique. Your details are protected.
+        </p>
       </div>
 
-      {showSignin && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-[#132238]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="signin-required-title" onMouseDown={(e)=>e.target===e.currentTarget&&setShowSignin(false)}>
-          <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-7 text-center shadow-[0_28px_80px_rgba(0,0,0,.35)] sm:p-9">
-            <button type="button" onClick={()=>setShowSignin(false)} aria-label="Close sign in popup" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-[#e4f5f8] hover:text-[#026381]"><X size={18} /></button>
-            <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-[linear-gradient(145deg,#e5f7fa,#ccecf3)] text-[#026381]"><CircleUserRound size={42} /></span>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[.17em] text-[#00a8e8]">Account required</p>
-            <h2 id="signin-required-title" className="mt-2 text-2xl font-extrabold text-[#0C3D4C]">Please sign in first</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600">Sign in with your registered mobile number before continuing with this payment service.</p>
-            <Link href={`/login?returnTo=/service-payment/${slug}`} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(90deg,#00a8e8,#026381)] px-5 py-3.5 text-sm font-bold text-white shadow-[0_9px_22px_rgba(2,99,129,.22)] transition hover:-translate-y-0.5 hover:shadow-xl"><LockKeyhole size={18} /> Sign In to Continue</Link>
-            <button type="button" onClick={()=>setShowSignin(false)} className="mt-3 text-sm font-semibold text-slate-500 hover:text-[#026381]">Cancel</button>
-          </div>
-        </div>, document.body
-      )}
+      {showSignin &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[1100] flex items-center justify-center bg-[#132238]/75 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="signin-required-title"
+            onMouseDown={(event) => event.target === event.currentTarget && setShowSignin(false)}
+          >
+            <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-7 text-center shadow-[0_28px_80px_rgba(0,0,0,.35)] sm:p-9">
+              <button
+                type="button"
+                onClick={() => setShowSignin(false)}
+                aria-label="Close sign in popup"
+                className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-[#e4f5f8] hover:text-[#026381]"
+              >
+                <X size={18} />
+              </button>
+              <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-[linear-gradient(145deg,#e5f7fa,#ccecf3)] text-[#026381]">
+                <CircleUserRound size={42} />
+              </span>
+              <p className="mt-5 text-xs font-bold uppercase tracking-[.17em] text-[#00a8e8]">
+                Account required
+              </p>
+              <h2
+                id="signin-required-title"
+                className="mt-2 text-2xl font-extrabold text-[#0C3D4C]"
+              >
+                Please sign in first
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                Sign in with your registered mobile number before continuing with this payment
+                service.
+              </p>
+              <Link
+                href={`/login?returnTo=/service-payment/${slug || "dth"}`}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(90deg,#00a8e8,#026381)] px-5 py-3.5 text-sm font-bold text-white shadow-[0_9px_22px_rgba(2,99,129,.22)] transition hover:-translate-y-0.5 hover:shadow-xl"
+              >
+                <LockKeyhole size={18} /> Sign In to Continue
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowSignin(false)}
+                className="mt-3 text-sm font-semibold text-slate-500 hover:text-[#026381]"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {showDownload &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-[#132238]/75 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="download-app-title"
+            onMouseDown={(event) => event.target === event.currentTarget && setShowDownload(false)}
+          >
+            <div className="relative my-auto w-full max-w-[760px] overflow-hidden rounded-2xl bg-white shadow-[0_26px_80px_rgba(0,0,0,0.35)]">
+              <button
+                type="button"
+                onClick={() => setShowDownload(false)}
+                aria-label="Close download app popup"
+                className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-[#101010] text-white transition hover:bg-[#026381] sm:right-6 sm:top-5"
+              >
+                <X size={20} strokeWidth={3} />
+              </button>
+
+              <div className="px-5 pb-6 pt-7 sm:px-8 sm:pb-8 sm:pt-8">
+                <h2
+                  id="download-app-title"
+                  className="pr-12 text-center text-xl font-extrabold text-[#0C3D4C] sm:pr-0 sm:text-2xl"
+                >
+                  Continue with the SaveDost App
+                </h2>
+
+                <div className="mt-7 grid items-center gap-6 rounded-2xl bg-[#f2f7fb] p-5 sm:grid-cols-[1fr_230px] sm:p-7">
+                  <div className="text-[#132238]">
+                    <h3 className="text-lg font-extrabold">Steps to scan QR Code</h3>
+                    <ol className="mt-5 space-y-4 text-sm leading-5 sm:text-base">
+                      <li className="flex gap-3">
+                        <span className="font-bold">1.</span>
+                        <span>Open your phone camera</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <span className="font-bold">2.</span>
+                        <span>Point the camera at the QR code</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <span className="font-bold">3.</span>
+                        <span>Open the link and download the SaveDost app</span>
+                      </li>
+                    </ol>
+                  </div>
+                  <div className="mx-auto rounded-xl bg-white p-3 shadow-[0_8px_24px_rgba(12,61,76,0.14)]">
+                    <Image
+                      src="/MainQR.jpeg"
+                      alt="QR code to download the SaveDost app"
+                      width={210}
+                      height={210}
+                      className="h-44 w-44 object-contain sm:h-52 sm:w-52"
+                    />
+                  </div>
+                </div>
+
+                <p className="mt-6 text-sm leading-6 text-slate-700 sm:text-base">
+                  By continuing, you agree to our{" "}
+                  <Link href="/privacy-policy" className="font-bold text-[#00a8e8] hover:underline">
+                    privacy policy
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/terms-of-use" className="font-bold text-[#00a8e8] hover:underline">
+                    terms of use
+                  </Link>
+                  .
+                </p>
+
+                <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-[225px] text-sm font-semibold leading-5 text-[#132238] sm:text-base">
+                    To complete your payment, download the SaveDost App
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      href="https://apps.apple.com/in/app/finunique/id6760808229"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-w-[142px] items-center justify-center gap-2 rounded-lg border border-slate-400 bg-white px-3 py-2 text-black transition hover:bg-slate-50"
+                    >
+                      <FaApple size={28} aria-hidden="true" />
+                      <span className="text-left">
+                        <span className="block text-[9px] leading-none">Download on the</span>
+                        <span className="mt-1 block text-base font-bold leading-none">
+                          App Store
+                        </span>
+                      </span>
+                    </Link>
+                    <Link
+                      href="https://play.google.com/store/apps/details?id=com.utility.finunique"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-w-[150px] items-center justify-center gap-2 rounded-lg border border-slate-400 bg-white px-3 py-2 text-black transition hover:bg-slate-50"
+                    >
+                      <Image
+                        src="/image/playstorelogo.png"
+                        alt="Google Play"
+                        width={28}
+                        height={28}
+                        className="h-7 w-7 object-contain"
+                      />
+                      <span className="text-left">
+                        <span className="block text-[9px] uppercase leading-none">Get it on</span>
+                        <span className="mt-1 block text-base font-bold leading-none">
+                          Google Play
+                        </span>
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </>
   );
 }

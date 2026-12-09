@@ -51,6 +51,7 @@ const mainServices = [
 ];
 
 const moreServices = [
+  ["bill-payments", "Bill Payments", ReceiptIndianRupee],
   ["mobile-prepaid", "Mobile Prepaid", Smartphone, "mobile"],
   ["mobile-postpaid", "Mobile Postpaid", Smartphone, "mobile"],
   ["broadband-postpaid", "Broadband Postpaid", Router, "broadband"],

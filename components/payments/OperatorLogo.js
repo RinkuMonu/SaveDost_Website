@@ -1,67 +1,56 @@
 "use client";
 
 import Image from "next/image";
-import { operatorInitials, operatorColor } from "./rechargeShared";
 
-const OPERATOR_LOGOS = {
-  airtel: "/recharge/r3.png",
-  bsnl: "/recharge/r6.png",
-  jio: "/recharge/r4.png",
-  vi: "/recharge/r2.png",
-  "vi prepaid": "/recharge/r2.png",
-  "vi postpaid": "/recharge/r2.png",
-  vodafone: "/recharge/r2.png",
-  "vodafone idea": "/recharge/r2.png",
+const OPERATOR_COLORS = {
+  airtel: "#d2232a",
+  jio: "#004aad",
+  bsnl: "#008a00",
+  vi: "#ed1f34",
+  "vodafone idea": "#ed1f34",
+  vodafone: "#ed1f34",
+  idea: "#ed1f34",
+  mtnl: "#0066cc",
+  tata: "#004aad",
+  loop: "#000000",
+  uninor: "#008000",
+  reliance: "#ff6600",
+  telenor: "#e60000",
+  videocon: "#008000",
+  aircel: "#ff0000",
 };
 
-function normalizeOperatorKey(value) {
-  return String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function sizeToPx(size) {
+  if (typeof size === "number") return size;
+  const s = String(size).toLowerCase();
+  if (s === "sm") return 32;
+  if (s === "md") return 48;
+  if (s === "lg") return 64;
+  if (s === "xl") return 80;
+  return 48;
 }
 
-export function getOperatorLogo(nameOrCode) {
-  const key = normalizeOperatorKey(nameOrCode);
-  if (!key) return "";
-  if (OPERATOR_LOGOS[key]) return OPERATOR_LOGOS[key];
-  if (key.includes("airtel")) return OPERATOR_LOGOS.airtel;
-  if (key.includes("bsnl")) return OPERATOR_LOGOS.bsnl;
-  if (key.includes("jio") || key.includes("reliance")) return OPERATOR_LOGOS.jio;
-  if (key === "vi" || key.includes("vodafone") || key.includes("idea")) return OPERATOR_LOGOS.vi;
-  return "";
-}
+export default function OperatorLogo({ name, code, size = "md", className }) {
+  const label = (code || name || "").toString().trim();
+  const key = label.toLowerCase().replace(/\s+/g, " ");
+  const color = OPERATOR_COLORS[key] || "#64748b";
+  const initial = (label.charAt(0) || "?").toUpperCase();
+  const px = sizeToPx(size);
 
-export default function OperatorLogo({ name = "", code = "", size = "md", className = "", animate = false }) {
-  const label = String(name || code || "Operator");
-  const logo = getOperatorLogo(code) || getOperatorLogo(name);
-  const px = typeof size === "number" ? size : size === "sm" ? 40 : size === "lg" ? 80 : 56;
-  const textSize = px <= 40 ? "text-[10px]" : px >= 72 ? "text-xl" : "text-sm";
-  const pad = px <= 40 ? "p-1.5" : px >= 72 ? "p-2" : "p-2";
   return (
     <span
-      className={`relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full border border-[#dceef2] bg-white shadow-[0_2px_8px_rgba(12,61,76,0.08)] transition-transform duration-200 ease-out ${className}`}
-      style={{ width: px, height: px }}
-      aria-label={logo ? label : undefined}
-      role={logo ? "img" : undefined}
-      title={label}
+      className={`flex shrink-0 items-center justify-center rounded-full overflow-hidden border bg-white text-white font-extrabold ${className || ""}`}
+      style={{
+        width: px,
+        height: px,
+        borderColor: color,
+        backgroundColor: color,
+        fontSize: Math.max(10, Math.round(px * 0.34)),
+        lineHeight: "1",
+      }}
+      aria-label={label || "Operator"}
     >
-      {logo ? (
-        <Image
-          src={logo}
-          alt={label}
-          width={px}
-          height={px}
-          loading="lazy" decoding="async"
-          className={`h-full w-full rounded-full bg-white object-contain ${pad}`}
-          style={animate ? { animation: "rhLogoIn .32s ease both" } : undefined}
-        />
-      ) : (
-        <span
-          className={`grid h-full w-full place-items-center rounded-full font-extrabold text-white ${textSize}`}
-          style={{ backgroundColor: operatorColor(label) }}
-          title={label}
-        >
-          {operatorInitials(label)}
-        </span>
-      )}
+      {initial}
     </span>
   );
 }
