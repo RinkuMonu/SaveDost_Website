@@ -35,8 +35,8 @@ export default function RechargeOffers({ type, operatorCode, amount, selectedOff
       const data = await apiFetch("/api/recharge/offers/validate", { method: "POST", body: { code: c, type, operator: operatorCode, operatorCode, amount: Number(amount) } });
       const d = data?.data || data;
       if (d?.valid) { onApply?.(d.offer || { code: d.code, cashbackAmount: d.cashbackAmount, title: d.offer?.title || "Offer applied" }); setCode(""); setCodeMsg(""); }
-      else setCodeMsg(d?.message || "Invalid offer code.");
-    } catch (e) { if (!(await onAuthError?.(e))) setCodeMsg(toErrorMessage(e?.data?.message || e?.message, "Unable to validate code.")); }
+      else setCodeMsg("This offer code could not be applied. Check the code and try again.");
+    } catch (e) { if (!(await onAuthError?.(e))) setCodeMsg(toErrorMessage(e?.message, "Unable to validate code.")); }
     finally { setCodeLoading(false); }
   };
 

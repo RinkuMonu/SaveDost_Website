@@ -54,7 +54,7 @@ export default function CollectionPayPage() {
         referenceId: response?.data?.externalRef || order?.externalRef,
         createdAt: new Date().toISOString(),
       });
-      setNotice("Test payment recorded. No payment was collected from the payer.");
+      setNotice("Simulated payment recorded. No payment was collected from the payer.");
       await loadOrder();
     } catch (requestError) {
       if (requestError.status === 402) {
@@ -64,7 +64,7 @@ export default function CollectionPayPage() {
           referenceId: order?.externalRef,
           createdAt: new Date().toISOString(),
         });
-        setNotice("The test payment did not complete.");
+        setNotice("The simulated payment did not complete.");
         await loadOrder();
       } else if (requestError.status === 410) {
         setOrder((current) => ({ ...current, status: "expired" }));
@@ -98,15 +98,15 @@ export default function CollectionPayPage() {
               <div><dt className="text-slate-500">Expires</dt><dd className="mt-1 font-semibold text-[#0C3D4C]">{formatPaymentDate(order.expiresAt)}</dd></div>
             </dl>
             <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm leading-6 text-sky-900">
-              This public page is a test flow. It does not collect money from the payer; a successful simulation may add test funds to the receiving wallet.
+              This public page uses the configured service mode. In simulation mode, no money is collected from the payer; a successful simulation may credit the receiving wallet.
             </div>
             {result ? (
               <div className="mt-4">
-                <PaymentStatusScreen order={result} title="Test collection receipt" onCheckStatus={checkStatus} checking={loading} />
+                <PaymentStatusScreen order={result} title="Collection receipt" onCheckStatus={checkStatus} checking={loading} />
               </div>
             ) : orderAvailable ? (
               <button type="button" onClick={simulatePayment} disabled={!mock || modeLoading || busy} className={`${buttonClass} mt-5 w-full`}>
-                {busy ? "Processing test…" : mock ? "Simulate test payment" : "Payment unavailable"}
+                {busy ? "Processing…" : mock ? "Simulate payment" : "Payment unavailable"}
               </button>
             ) : (
               <div className="mt-5"><EmptyState title="This request is not payable" description="It may have expired or already been processed. Refresh the page or contact the sender." /></div>

@@ -47,6 +47,20 @@ async function sendRequest(path, options) {
   return data;
 }
 
+async function sendFileRequest(path) {
+  const response = await fetch(`/api/backend/${path}`, {
+    credentials: "include",
+    cache: "no-store",
+    headers: { Accept: "application/pdf, text/csv, application/octet-stream" },
+  });
+  if (!response.ok) {
+    const error = new Error(mapPaymentError({ status: response.status }));
+    error.status = response.status;
+    throw error;
+  }
+  return response.blob();
+}
+
 export async function paymentApi(path, options = {}) {
   try {
     return await sendRequest(path, options);
@@ -66,6 +80,35 @@ export async function paymentApi(path, options = {}) {
     redirectToLogin();
     throw error;
   }
+}
+
+export async function downloadAuthenticatedFile(path, filename) {
+  let blob;
+  try {
+    blob = await sendFileRequest(path);
+  } catch (error) {
+    if (error.status !== 401) throw error;
+    const session = await getClientSession({ force: true });
+    if (session?.authenticated) {
+      try {
+        blob = await sendFileRequest(path);
+      } catch (retryError) {
+        if (retryError.status === 401) redirectToLogin();
+        throw retryError;
+      }
+    } else {
+      redirectToLogin();
+      throw error;
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export async function fetchAllPages(path, query = "") {

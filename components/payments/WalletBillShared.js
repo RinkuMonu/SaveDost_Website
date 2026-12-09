@@ -77,7 +77,7 @@ export function HistoryTable({ columns, rows, loading, emptyTitle, emptyDescript
   );
 }
 
-export function ConfirmDialog({ open, title, description, confirmLabel, busy, onCancel, onConfirm }) {
+export function ConfirmDialog({ open, title, description, children, confirmLabel, busy, onCancel, onConfirm }) {
   if (!open) return null;
   return (
     <div
@@ -95,6 +95,7 @@ export function ConfirmDialog({ open, title, description, confirmLabel, busy, on
           <div>
             <h2 id="confirm-dialog-title" className="text-lg font-bold text-[#0C3D4C]">{title}</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+            {children ? <div className="mt-4">{children}</div> : null}
           </div>
           <button type="button" onClick={onCancel} disabled={busy} aria-label="Close dialog" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50">
             <X size={18} />

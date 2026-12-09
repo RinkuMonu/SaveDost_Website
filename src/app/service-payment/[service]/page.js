@@ -11,6 +11,8 @@ import BusBookingFlow from "../../../../components/travel-bus/BusBookingFlow";
 import TrainBookingFlow from "../../../../components/travel-train/TrainBookingFlow";
 import FlightBookingFlow from "../../../../components/travel-flight/FlightBookingFlow";
 import HotelBookingFlow from "../../../../components/travel-hotel/HotelBookingFlow";
+import GiftCardsPage from "../../../../components/payments/GiftCardsPage";
+import TrainBookingPage from "../../../../components/payments/TrainBookingPage";
 import {
   BadgeIndianRupee,
   CarFront,
@@ -401,6 +403,9 @@ export function generateStaticParams() {
 export default async function ServicePaymentPage({ params }) {
   const { service } = await params;
   const activeService = services.find((item) => item.slug === service) || services[0];
+
+  if (service === "gift-card") return <GiftCardsPage />;
+  if (service === "train-booking") return <TrainBookingPage />;
 
   return (
     <main className="min-h-[610px] bg-[linear-gradient(180deg,#f1f8fa_0%,#f4f7fb_28%,#f4f7fb_100%)]">

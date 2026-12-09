@@ -105,7 +105,7 @@ export default function AepsPortalPage() {
     }
     await paymentApi("auth/send-otp", { method: "POST", body: { mobile: normalizedMobile, purpose: "VERIFY" } });
     setOtpSent(true);
-    setNotice("OTP sent. Complete verification to unlock today's mock AEPS session.");
+    setNotice("OTP sent. Complete verification to unlock today's AEPS session.");
   });
 
   const verifyDailySession = () => runAction("login", async () => {
@@ -128,7 +128,7 @@ export default function AepsPortalPage() {
       setSessionMasked(response?.data?.aadhaarMasked || "");
       setOtp("");
       setOtpSent(false);
-      setNotice("Daily test session unlocked. Aadhaar is masked and has been cleared from this form.");
+      setNotice("Daily AEPS session unlocked. Aadhaar is masked and has been cleared from this form.");
       await loadData();
     } finally {
       setLoginAadhaar("");
@@ -137,12 +137,12 @@ export default function AepsPortalPage() {
 
   const captureTestBiometric = () => {
     setCaptureReady(true);
-    setNotice("Test capture ready. No biometric data was collected or stored.");
+    setNotice("Biometric simulation is ready. No biometric data was collected or stored.");
   };
 
   const submitAeps = () => runAction("aeps", async () => {
     if (!sessionReady || !captureReady) {
-      setError("Complete the daily OTP step and test capture first.");
+      setError("Complete daily verification and biometric capture first.");
       return;
     }
     const amountRequired = ["withdraw", "aadhaar-pay"].includes(action);
@@ -169,7 +169,7 @@ export default function AepsPortalPage() {
         referenceId: data.externalRef || response?.externalRef,
         createdAt: data.createdAt || new Date().toISOString(),
       });
-      setNotice("Test AEPS request recorded. No funds were debited.");
+      setNotice("AEPS simulation recorded. No funds were debited.");
       setAmount("");
       await loadData();
     } finally {
@@ -200,7 +200,7 @@ export default function AepsPortalPage() {
   ];
 
   return (
-    <FeaturePage title="AEPS Banking" description="Complete daily OTP verification, choose a bank and review test AEPS activity. Aadhaar and biometric data are never saved in browser storage.">
+    <FeaturePage title="AEPS Banking" description="Complete daily OTP verification, choose a bank, and review AEPS activity. Aadhaar and biometric data are never saved in browser storage.">
       {!modeLoading && modeError ? <ErrorNotice>{modeError}</ErrorNotice> : null}
       {!modeLoading && mode ? <ServiceModeNotice
         mode={mode}
@@ -235,12 +235,12 @@ export default function AepsPortalPage() {
               )}
             </Card>
 
-            <Card title="Biometric capture" description="Mock mode provides a test capture control only. No fingerprint or biometric payload is stored.">
+            <Card title="Biometric capture" description="Simulation mode provides a capture control without collecting or storing fingerprint data.">
               {mock ? (
                 <div className="rounded-xl border border-dashed border-[#b8d5dd] bg-[#f7fbfc] p-5 text-center">
                   <Fingerprint size={32} className="mx-auto text-[#026381]" />
-                  <p className="mt-2 text-sm text-slate-600">{captureReady ? "Test capture is ready for one request." : "Capture is local-only and simulated in test mode."}</p>
-                  <button type="button" onClick={captureTestBiometric} disabled={!sessionReady || busy === "aeps"} className={`${buttonClass} mt-4`}><Fingerprint size={16} /> Test capture</button>
+                  <p className="mt-2 text-sm text-slate-600">{captureReady ? "Capture simulation is ready for one request." : "Capture is simulated locally and no biometric data is collected."}</p>
+                  <button type="button" onClick={captureTestBiometric} disabled={!sessionReady || busy === "aeps"} className={`${buttonClass} mt-4`}><Fingerprint size={16} /> Simulate capture</button>
                 </div>
               ) : (
                 <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
@@ -251,7 +251,7 @@ export default function AepsPortalPage() {
           </div>
 
           <div className="grid gap-5 lg:grid-cols-[minmax(300px,0.8fr)_minmax(0,1.2fr)]">
-            <Card title="AEPS service" description="Select the bank and action. Every action here is a mock test.">
+            <Card title="AEPS service" description="Select the bank and action. Available actions follow the configured service mode.">
               <div className="space-y-4">
                 <Field label="Bank">
                   <select value={bank} onChange={(event) => setBank(event.target.value)} className={inputClass} disabled={!mock}>
@@ -267,12 +267,12 @@ export default function AepsPortalPage() {
                   <input type="password" value={actionAadhaar} onChange={(event) => setActionAadhaar(event.target.value.replace(/\D/g, "").slice(0, 12))} className={inputClass} inputMode="numeric" autoComplete="off" maxLength={12} disabled={!mock} />
                 </Field>
                 {["withdraw", "aadhaar-pay"].includes(action) ? <Field label="Amount (INR)"><input type="number" min="1" max="100000" step="0.01" value={amount} onChange={(event) => setAmount(event.target.value)} className={inputClass} disabled={!mock} /></Field> : null}
-                {mock ? <Field label="Test result"><select value={testStatus} onChange={(event) => setTestStatus(event.target.value)} className={inputClass}><option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option></select></Field> : null}
+                {mock ? <Field label="Simulated result"><select value={testStatus} onChange={(event) => setTestStatus(event.target.value)} className={inputClass}><option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option></select></Field> : null}
                 {mock ? <button type="button" onClick={submitAeps} disabled={!sessionReady || !captureReady || busy === "aeps"} className={buttonClass}>{busy === "aeps" ? "Submitting…" : `Simulate ${actionLabels[action]}`}</button> : <p className="text-sm text-slate-600">Live AEPS actions are blocked until a supported device adapter is configured.</p>}
               </div>
             </Card>
             <div className="space-y-5">
-              {result ? <PaymentStatusScreen order={result} title={`${actionLabels[action]} test receipt`} onCheckStatus={checkStatus} checking={busy === "status"} /> : null}
+              {result ? <PaymentStatusScreen order={result} title={`${actionLabels[action]} receipt`} onCheckStatus={checkStatus} checking={busy === "status"} /> : null}
               <Card title="AEPS activity report" description="Review recent activity and export a CSV. Aadhaar values remain masked.">
                 <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <Field label="Duration"><select value={reportDuration} onChange={(event) => setReportDuration(event.target.value)} className={inputClass}><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></Field>
@@ -281,7 +281,7 @@ export default function AepsPortalPage() {
                   <Field label="Search"><input value={reportSearch} onChange={(event) => setReportSearch(event.target.value)} className={inputClass} placeholder="Reference or action" /></Field>
                   <div className="flex items-end"><button type="button" onClick={() => downloadCsv(visibleReport, "aeps-report.csv", ["externalRef", "type", "aadhaarMasked", "amount", "commission", "status", "createdAt"])} disabled={!visibleReport.length} className={secondaryButtonClass}><Download size={15} /> Export CSV</button></div>
                 </div>
-                <HistoryTable columns={reportColumns} rows={visibleReport} emptyTitle="No AEPS activity" emptyDescription="Test enquiries and transactions will appear here." />
+                <HistoryTable columns={reportColumns} rows={visibleReport} emptyTitle="No AEPS activity" emptyDescription="Enquiries and transactions will appear here." />
               </Card>
             </div>
           </div>

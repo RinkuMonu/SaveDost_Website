@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { FaApple } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { clearClientSession, getClientSession } from "../auth/sessionClient";
+import NotificationBell from "../payments/NotificationBell";
 import {
   ArrowRight,
   ChevronDown,
@@ -61,6 +62,11 @@ const navGroups = [
       { label: "Money Transfer", href: "/money-transfer" },
       { label: "AEPS Banking", href: "/aeps/portal" },
       { label: "Collections", href: "/collections" },
+      { label: "Expense Cards", href: "/expense-cards" },
+      { label: "Identity Checks", href: "/identity-checks" },
+      { label: "Rewards", href: "/rewards" },
+      { label: "Account", href: "/account" },
+      { label: "Notifications", href: "/notifications" },
       { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DMT / Money Transfer", href: "/dmt" },
       { label: "AePS", href: "/aeps" },
@@ -330,7 +336,9 @@ export default function SiteHeader() {
           />
         </Link>
 
-  
+        <div className="flex items-center gap-1 lg:hidden">
+          <NotificationBell enabled={Boolean(session?.authenticated)} refreshKey={pathname} />
+        </div>
 <nav
   ref={navRef}
   className="ml-auto hidden h-full min-w-0 flex-1 items-center justify-end gap-1 lg:flex xl:gap-3"
@@ -351,6 +359,7 @@ export default function SiteHeader() {
   </div>
 
   <div className="ml-1 flex shrink-0 items-center gap-2 border-l border-slate-200 pl-2 xl:ml-2 xl:gap-3 xl:pl-3">
+    <NotificationBell enabled={Boolean(session?.authenticated)} refreshKey={pathname} />
     <button
       type="button"
       onClick={() => setDownloadOpen(true)}
@@ -389,6 +398,29 @@ export default function SiteHeader() {
             >
               Dashboard
             </Link>
+            <Link
+              href="/account"
+              onClick={startNavigation}
+              className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
+            >
+              Account
+            </Link>
+            <Link
+              href="/notifications"
+              onClick={startNavigation}
+              className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
+            >
+              Notifications
+            </Link>
+            {String(session?.user?.role || "").toUpperCase() === "ADMIN" ? (
+              <Link
+                href="/admin"
+                onClick={startNavigation}
+                className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
+              >
+                Admin
+              </Link>
+            ) : null}
             <button
               type="button"
               onClick={logout}
@@ -462,7 +494,7 @@ export default function SiteHeader() {
 
                 {session?.authenticated ? (
                   <Link
-                    href="/profile"
+                    href="/account"
                     onClick={(event) => {
                       closeMobileMenu();
                       startNavigation(event);
@@ -674,11 +706,11 @@ export default function SiteHeader() {
                   Your account is protected by mobile OTP authentication.
                 </div>
                 <Link
-                  href="/profile"
+                  href="/account"
                   onClick={() => setProfileOpen(false)}
                   className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#026381] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#0C3D4C]"
                 >
-                  View Full Account
+                  View Account
                 </Link>
               </div>
 

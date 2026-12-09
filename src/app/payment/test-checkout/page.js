@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Banknote, ChevronDown, CheckCircle2, Clock3, Copy, CreditCard, Landmark, Loader2, Lock, Mail, Phone, RefreshCw, ShieldCheck, Smartphone, Timer, XCircle, X } from "lucide-react";
 import { apiFetch, formatDate } from "../../../../components/payments/rechargeShared";
+import { useServiceMode } from "../../../../components/payments/useServiceMode";
 
 function safeReturnTo(v) {
   const s = String(v || "").trim();
@@ -26,15 +27,17 @@ function friendlyError(e, fallback) {
   if (isNetwork) return { message: "Check your internet connection and try again.", kind: "transient" };
   const raw = String(e?.data?.message || e?.data?.error || e?.message || "").trim();
   const lower = raw.toLowerCase();
-  if (lower.includes("mock mode") || lower.includes("payment verification is only available") || lower.includes("test payment is currently unavailable")) {
+  if (lower.includes("mock mode") || lower.includes("payment verification is only available") || lower.includes("simulation payment is currently unavailable")) {
     return { message: "Payment verification is currently unavailable. Please try again later or return to the payment page.", kind: "unavailable" };
   }
   if (e?.status === 401) return { message: "Your session has expired. Please sign in again to continue.", kind: "auth" };
   if (e?.status === 403) return { message: "You do not have access to this payment request. Please return to the payment page.", kind: "forbidden" };
   if (e?.status === 404) return { message: "We could not find this payment request. It may be invalid or expired. Please return to the payment page.", kind: "missing" };
   if (lower.includes("expired")) return { message: "This payment session has expired. Please return to the payment page and try again.", kind: "expired" };
+  if (e?.status === 409) return { message: "This payment request is already being processed. Check its status before trying again.", kind: "invalid" };
+  if (e?.status === 422) return { message: "Please review the payment details and try again.", kind: "invalid" };
+  if (e?.status === 429) return { message: "Too many requests. Please wait a moment and try again.", kind: "transient" };
   if (e?.status >= 500) return { message: "Something went wrong on our side. Please try again in a moment.", kind: "transient" };
-  if (raw && !lower.includes("stack") && !lower.includes("exception") && raw.length < 160) return { message: raw, kind: e?.status >= 400 && e?.status < 500 ? "invalid" : "transient" };
   return { message: fallback || "Something went wrong. Please try again.", kind: "transient" };
 }
 
@@ -54,13 +57,39 @@ function StatusPill({ tone, children }) {
   return <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ring-1 ${tones[tone] || tones.slate}`}>{children}</span>;
 }
 
-function TestCheckoutInner() {
+function serviceKeyFromPath(value) {
+  const service = String(value || "").split("?")[0].split("/").filter(Boolean).pop();
+  return ({
+    mobile: "mobile_recharge",
+    dth: "dth",
+    postpaid: "postpaid",
+    fastag: "fastag",
+  })[service] || "mobile_recharge";
+}
+
+function serviceKeyFromTransaction(value, fallback) {
+  const service = String(value || "").toLowerCase();
+  return ({
+    mobile: "mobile_recharge",
+    mobile_recharge: "mobile_recharge",
+    dth: "dth",
+    postpaid: "postpaid",
+    fastag: "fastag",
+  })[service] || fallback;
+}
+
+function CheckoutConfirmationInner() {
   const router = useRouter();
   const sp = useSearchParams();
-  const isMock = process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock";
+  const { config, loading: modeLoading } = useServiceMode();
   const ref = String(sp.get("ref") || sp.get("referenceId") || sp.get("verifyRef") || "").trim();
   const returnTo = safeReturnTo(sp.get("returnTo"));
+  const serviceKey = serviceKeyFromPath(returnTo);
+  const serviceMode = config?.services?.[serviceKey];
+  const isMock = serviceMode?.mode === "mock" && serviceMode?.active === true;
   const [tx, setTx] = useState(null);
+  const transactionService = config?.services?.[serviceKeyFromTransaction(tx?.serviceType || tx?.type, serviceKey)];
+  const isMockForTransaction = transactionService?.mode === "mock" && transactionService?.active === true;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [errorKind, setErrorKind] = useState("");
@@ -78,10 +107,11 @@ function TestCheckoutInner() {
   const supportPhone = "8503886688";
 
   useEffect(() => {
-    if (!isMock) { router.replace("/"); }
-  }, [isMock, router]);
+    if (!modeLoading && !isMock) router.replace("/");
+  }, [isMock, modeLoading, router]);
 
-  const loadTx = async (cancelledRef) => {
+  const loadTx = useCallback(async (cancelledRef) => {
+    if (modeLoading) return;
     if (!isMock || !ref) { setLoading(false); if (!ref) { setError("Missing payment reference. Please return to the payment page."); setErrorKind("missing"); } return; }
     setLoading(true); setError(""); setErrorKind("");
     try {
@@ -112,13 +142,14 @@ function TestCheckoutInner() {
       if (info.kind === "unavailable" || isMockUnavailableError(e)) setMockUnavailable(true);
       setError(info.message); setErrorKind(info.kind);
     } finally { if (!cancelledRef?.current) setLoading(false); }
-  };
+  }, [isMock, modeLoading, ref, returnTo, router]);
 
   useEffect(() => {
+    if (modeLoading) return undefined;
     const cancelledRef = { current: false };
     loadTx(cancelledRef);
     return () => { cancelledRef.current = true; };
-  }, [isMock, ref]);
+  }, [loadTx, modeLoading]);
 
   useEffect(() => {
     if (!isMock || !tx || result || expired || mockUnavailable) return;
@@ -140,7 +171,7 @@ function TestCheckoutInner() {
   };
 
   const doVerify = async (status) => {
-    if (busyRef.current || !ref || expired || mockUnavailable) return;
+    if (busyRef.current || !ref || expired || mockUnavailable || !isMockForTransaction) return;
     busyRef.current = true;
     setBusy(status); setError(""); setErrorKind(""); setNotice("");
     try {
@@ -166,6 +197,9 @@ function TestCheckoutInner() {
     try { await navigator.clipboard.writeText(ref); setCopied(true); } catch { setCopied(false); }
   };
 
+  if (modeLoading) {
+    return <main className="min-h-[calc(100vh-80px)] bg-white px-4 py-10"><div className="mx-auto max-w-lg animate-pulse space-y-4"><div className="mx-auto h-12 w-40 rounded bg-slate-100" /><div className="h-80 rounded-2xl bg-slate-100" /></div></main>;
+  }
   if (!isMock) return null;
 
   const pm = methodMeta(tx?.paymentMethod);
@@ -173,7 +207,7 @@ function TestCheckoutInner() {
   const amount = tx?.amount ?? tx?.data?.amount;
   const number = tx?.mobileNumber || tx?.accountNumber || tx?.subscriberId || tx?.number || "";
   const requestInvalid = ["missing","notfound","invalid","forbidden","expired"].includes(errorKind);
-  const canAct = !!tx && !loading && !result && !expired && !mockUnavailable && !requestInvalid;
+  const canAct = !!tx && isMockForTransaction && !loading && !result && !expired && !mockUnavailable && !requestInvalid;
   const canRetryLoad = !!ref && !loading && !tx && ["transient"].includes(errorKind);
   const payStatus = result === "success" ? "Success" : result === "failed" ? "Failed" : expired ? "Expired" : mockUnavailable ? "Unavailable" : requestInvalid ? "Unavailable" : "Pending";
   const payTone = result === "success" ? "green" : result === "failed" ? "red" : (expired || requestInvalid) ? "red" : mockUnavailable ? "slate" : "amber";
@@ -323,23 +357,27 @@ function TestCheckoutInner() {
 
               {/* Action buttons */}
               <div className="space-y-3">
-                <button type="button" onClick={() => doVerify("success")} disabled={!canAct || !!busy} className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-bold text-white shadow-[0_8px_18px_rgba(5,150,105,0.22)] transition hover:bg-[#047857] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none`}>
-                  {busy === "success" ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
-                  {busy === "success" ? "Processing payment..." : `Pay \u20B9${Number(tx?.totalPayable || amount || 0).toLocaleString("en-IN")}`}
-                </button>
+                {isMockForTransaction ? (
+                  <button type="button" onClick={() => doVerify("success")} disabled={!canAct || !!busy} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-bold text-white shadow-[0_8px_18px_rgba(5,150,105,0.22)] transition hover:bg-[#047857] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none">
+                    {busy === "success" ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
+                    {busy === "success" ? "Processing payment..." : `Simulate payment · \u20B9${Number(tx?.totalPayable || amount || 0).toLocaleString("en-IN")}`}
+                  </button>
+                ) : (
+                  <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-center text-sm text-amber-800">Payment confirmation is unavailable for this service.</p>
+                )}
                 <button type="button" onClick={goBack} disabled={!!busy || !!result} className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-[#cbd5e1] px-4 text-sm font-semibold text-slate-600 transition hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-55">
                   Cancel
                 </button>
               </div>
 
-              {/* Test options (mock mode only) */}
-              {isMock && (
+              {/* Simulation options are shown only for services in mock mode. */}
+              {isMockForTransaction && (
                 <div className="mt-6 rounded-xl border border-[#f1f5f9] bg-[#f8fafc] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Test options</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Simulation options</p>
                   <div className="mt-3 space-y-2">
                     <button type="button" onClick={() => doVerify("failed")} disabled={!canAct || !!busy} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-red-300 bg-white px-3 text-sm font-bold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-55">
                       {busy === "failed" ? <Loader2 size={14} className="animate-spin" /> : <XCircle size={14} />}
-                      Fail
+                      Simulate failure
                     </button>
                     <button type="button" onClick={() => { setError(""); setErrorKind(""); setNotice("You can try the action again."); }} disabled={!canAct || !!busy} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#cbd5e1] bg-white px-3 text-sm font-semibold text-slate-600 transition hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-55">
                       <RefreshCw size={14} /> Retry
@@ -365,7 +403,7 @@ function TestCheckoutInner() {
                 </div>
               )}
 
-              <p className="mt-5 text-center text-[11px] text-slate-500">Demo mode: no real money will be charged.</p>
+              <p className="mt-5 text-center text-[11px] text-slate-500">Simulation mode: no money will be charged.</p>
             </>
           )}
         </div>
@@ -408,8 +446,10 @@ function TestCheckoutInner() {
   );
 }
 
-export default function TestCheckoutPage() {
+export default function CheckoutConfirmationPage() {
   return (
-    <TestCheckoutInner />
+    <Suspense fallback={<main className="min-h-[calc(100vh-80px)] bg-white px-4 py-10"><div className="mx-auto max-w-lg animate-pulse space-y-4"><div className="mx-auto h-12 w-40 rounded bg-slate-100" /><div className="h-80 rounded-2xl bg-slate-100" /></div></main>}>
+      <CheckoutConfirmationInner />
+    </Suspense>
   );
 }

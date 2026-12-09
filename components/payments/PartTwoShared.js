@@ -39,7 +39,7 @@ export function ServiceModeNotice({ mode, active, unavailableMessage }) {
           {unavailable
             ? "Service currently unavailable"
             : mode === "mock"
-              ? "Test mode"
+              ? "Simulation mode"
               : "Live service"}
         </p>
         <p className="mt-1 leading-5">
@@ -116,7 +116,7 @@ export const secondaryButtonClass =
 
 export function StatusBadge({ status }) {
   const normalized = String(status || "pending").toLowerCase();
-  const tone = ["success", "paid", "completed", "verified"].includes(normalized)
+  const tone = ["success", "paid", "completed", "verified", "confirmed"].includes(normalized)
     ? "bg-emerald-100 text-emerald-800"
     : ["failed", "expired", "refunded", "cancelled"].includes(normalized)
       ? "bg-rose-100 text-rose-800"

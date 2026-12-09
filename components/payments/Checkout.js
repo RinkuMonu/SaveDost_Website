@@ -220,7 +220,7 @@ export default function Checkout({
           {(kind === "wallet_topup" && gatewayActive) || (kind === "bill_payment" && !checkoutUnavailable) ? (
             <p className="text-xs leading-5 text-slate-500">
               {paymentMethod === "wallet" && canSimulate
-                ? "Test mode: this option is simulated and does not use a live wallet payment."
+                ? "Simulation mode: this option does not use a live wallet payment."
                 : paymentMethod === "wallet"
                   ? "Payment will use your wallet balance."
                   : "UPI, cards and net banking are available on the secure payment screen."}
@@ -241,7 +241,7 @@ export default function Checkout({
           />
           {canSimulate && status === "pending" ? (
             <div className="rounded-xl border border-violet-200 bg-violet-50 p-4">
-              <p className="text-sm font-bold text-violet-900">Test mode</p>
+              <p className="text-sm font-bold text-violet-900">Simulation mode</p>
               <p className="mt-1 text-xs leading-5 text-violet-800">Choose a simulated result. No external payment screen will open.</p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 <button type="button" onClick={() => simulate("success")} disabled={busy} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-bold text-white disabled:opacity-50">

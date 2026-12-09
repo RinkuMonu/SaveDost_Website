@@ -155,7 +155,7 @@ export default function MoneyTransferPage() {
 
   const verifyBeneficiary = (item) => runAction(`verify-${item._id}`, async () => {
     await paymentApi(`money-transfer/beneficiaries/${encodeURIComponent(item._id)}/verify`, { method: "POST" });
-    setVerifyResult((current) => ({ ...current, [item._id]: "Test verification complete." }));
+    setVerifyResult((current) => ({ ...current, [item._id]: "Verification simulated." }));
     await loadData();
   });
 
@@ -204,7 +204,7 @@ export default function MoneyTransferPage() {
       country,
     });
     setConfirmTransfer(false);
-    setNotice("Test transfer recorded. No funds were sent or deducted.");
+    setNotice("Transfer simulation recorded. No funds were sent or deducted.");
     await loadData();
   });
 
@@ -300,7 +300,7 @@ export default function MoneyTransferPage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <StatusBadge status={item.verified ? "verified" : "pending"} />
-                        {!item.verified && mock ? <button type="button" onClick={() => verifyBeneficiary(item)} disabled={busy === `verify-${item._id}`} className={secondaryButtonClass}><UserRoundCheck size={14} /> Test verify</button> : null}
+                        {!item.verified && mock ? <button type="button" onClick={() => verifyBeneficiary(item)} disabled={busy === `verify-${item._id}`} className={secondaryButtonClass}><UserRoundCheck size={14} /> Simulate verification</button> : null}
                         {!item.verified && !mock ? <span className="text-xs text-slate-500">Verification unavailable</span> : null}
                         <button type="button" onClick={() => setDeleteTarget(item)} className={secondaryButtonClass} aria-label={`Remove ${item.name}`}><Trash2 size={14} /></button>
                       </div>
@@ -328,7 +328,7 @@ export default function MoneyTransferPage() {
           </div>
 
           <div className="space-y-5">
-            <Card title={country === "NP" ? "Nepal transfer preview" : "Domestic transfer"} description={country === "NP" ? "The displayed exchange rate and fee are indicative test values." : "Create a test transfer after verifying the remitter and beneficiary."}>
+            <Card title={country === "NP" ? "Nepal transfer preview" : "Domestic transfer"} description={country === "NP" ? "The displayed exchange rate and fee are indicative simulation values." : "Review the transfer after verifying the remitter and beneficiary."}>
               {country === "NP" ? (
                 <div className="mb-4 rounded-xl bg-[#f3f9fa] p-4 text-sm">
                   <p className="font-bold text-[#0C3D4C]">Indicative rate: 1 INR = {Number(rate.rate || 1.6).toFixed(2)} NPR</p>
@@ -345,23 +345,23 @@ export default function MoneyTransferPage() {
                 {country === "IN" ? <Field label="Transfer method"><select value={transferForm.method} onChange={(event) => setTransferForm((current) => ({ ...current, method: event.target.value }))} className={inputClass}><option value="IMPS">IMPS</option><option value="NEFT">NEFT</option><option value="UPI">UPI</option></select></Field> : null}
                 <Field label="Amount (INR)"><input type="number" min="1" max="500000" step="0.01" value={transferForm.amount} onChange={(event) => setTransferForm((current) => ({ ...current, amount: event.target.value }))} className={inputClass} required /></Field>
                 {country === "IN" ? <Field label="Purpose (optional)"><input value={transferForm.purpose} onChange={(event) => setTransferForm((current) => ({ ...current, purpose: event.target.value }))} className={inputClass} maxLength={100} /></Field> : null}
-                {mock ? <Field label="Test result"><select value={transferForm.testStatus} onChange={(event) => setTransferForm((current) => ({ ...current, testStatus: event.target.value }))} className={inputClass}><option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option></select></Field> : null}
+                {mock ? <Field label="Simulated result"><select value={transferForm.testStatus} onChange={(event) => setTransferForm((current) => ({ ...current, testStatus: event.target.value }))} className={inputClass}><option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option></select></Field> : null}
                 <div className="rounded-xl bg-[#f3f9fa] p-4 text-sm">
                   <div className="flex justify-between gap-3"><span>Transfer amount</span><strong>{formatMoney(transferAmount)}</strong></div>
                   <div className="mt-2 flex justify-between gap-3"><span>Fee</span><strong>{formatMoney(transferCharge)}</strong></div>
                   {country === "NP" ? <div className="mt-2 flex justify-between gap-3"><span>Estimated recipient amount</span><strong>{(transferAmount * Number(rate.rate || 1.6)).toFixed(2)} NPR</strong></div> : null}
                 </div>
-                <button type="submit" disabled={!mock || busy === "transfer" || !remitters[country]} className={buttonClass}>{mock ? "Review test transfer" : "Transfer unavailable"}</button>
+                <button type="submit" disabled={!mock || busy === "transfer" || !remitters[country]} className={buttonClass}>{mock ? "Review transfer" : "Transfer unavailable"}</button>
               </form>
             </Card>
-            {transferResult ? <PaymentStatusScreen order={transferResult} title="Money transfer test receipt" onCheckStatus={checkTransfer} checking={busy === "transfer-status"} /> : null}
+            {transferResult ? <PaymentStatusScreen order={transferResult} title="Money transfer receipt" onCheckStatus={checkTransfer} checking={busy === "transfer-status"} /> : null}
           </div>
         </div>
       )}
 
       <ConfirmDialog
         open={confirmTransfer}
-        title="Confirm test transfer"
+        title="Confirm transfer simulation"
         description={confirmText}
         confirmLabel="Simulate transfer"
         busy={busy === "transfer"}

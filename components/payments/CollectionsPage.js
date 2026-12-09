@@ -80,9 +80,9 @@ export default function CollectionsPage() {
     });
     setAmount("");
     setConfirmAction(null);
-    setNotice("Test collection order created. No payment has been received.");
+    setNotice("Simulated collection order created. No payment has been received.");
     await loadData();
-    if (response?.data?.paymentToken) setNotice(`Test order created. Share /pay/${response.data.paymentToken} to open its public page.`);
+    if (response?.data?.paymentToken) setNotice(`Simulated order created. Share /pay/${response.data.paymentToken} to open its public page.`);
   });
 
   const checkOrder = (order) => runAction(`order-${order._id}`, async () => {
@@ -126,7 +126,7 @@ export default function CollectionsPage() {
 
   const verifyBank = (account) => runAction(`bank-verify-${account._id}`, async () => {
     await paymentApi(`collections/bank-accounts/${encodeURIComponent(account._id)}/verify`, { method: "POST" });
-    setNotice("Test account verification completed.");
+    setNotice("Account verification simulated.");
     await loadData();
   });
 
@@ -183,16 +183,16 @@ export default function CollectionsPage() {
           <button type="button" onClick={() => copyPayLink(order.paymentToken)} className={secondaryButtonClass}><Clipboard size={14} /> Copy link</button>
           <button type="button" onClick={() => sharePayLink(order.paymentToken)} className={secondaryButtonClass}><Link2 size={14} /> Share</button>
           <button type="button" onClick={() => checkOrder(order)} disabled={busy === `order-${order._id}`} className={secondaryButtonClass}>Refresh</button>
-          {order.status === "paid" && mock ? <button type="button" onClick={() => setRefundTarget(order)} className={secondaryButtonClass}>Refund test</button> : null}
+          {order.status === "paid" && mock ? <button type="button" onClick={() => setRefundTarget(order)} className={secondaryButtonClass}>Reverse simulation</button> : null}
         </div>
       ),
     },
   ];
 
   return (
-    <FeaturePage title="Collections" description="Show a static QR, create shareable payment requests, track test orders and manage settlement accounts.">
+    <FeaturePage title="Collections" description="Show a static QR, create shareable payment requests, review order status, and manage settlement accounts.">
       {!modeLoading && modeError ? <ErrorNotice>{modeError}</ErrorNotice> : null}
-      {!modeLoading && mode ? <ServiceModeNotice mode={mode} active={active} unavailableMessage={mode === "live" ? "Live collection checkout is not configured. Test payment actions are disabled." : undefined} /> : null}
+      {!modeLoading && mode ? <ServiceModeNotice mode={mode} active={active} unavailableMessage={mode === "live" ? "Live collection checkout is not configured. Payment actions are unavailable." : undefined} /> : null}
       {notice ? <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{notice}</p> : null}
       <ErrorNotice onRetry={loadData}>{error}</ErrorNotice>
       <Card><Tabs items={pageTabs} value={tab} onChange={(value) => { setTab(value); setError(""); setNotice(""); }} /></Card>
@@ -224,10 +224,10 @@ export default function CollectionsPage() {
 
           {tab === "orders" ? (
             <div className="space-y-5">
-              <Card title="Create a collect order" description="Mock collection payments are simulated on the public page and may credit the account wallet with test funds.">
+              <Card title="Create a collect order" description="When simulation mode is active, payments on the public page are simulated and may credit the account wallet.">
                 <form onSubmit={(event) => { event.preventDefault(); setConfirmAction({ kind: "order" }); }} className="grid gap-3 sm:grid-cols-[minmax(180px,1fr)_auto] sm:items-end">
                   <Field label="Amount (INR)"><input type="number" min="1" max="500000" step="0.01" value={amount} onChange={(event) => setAmount(event.target.value)} className={inputClass} required /></Field>
-                  {mock ? <button type="submit" disabled={busy === "order-create"} className={buttonClass}><Plus size={16} /> Review test order</button> : <p className="text-sm text-slate-600">Order creation is unavailable for this service mode.</p>}
+                  {mock ? <button type="submit" disabled={busy === "order-create"} className={buttonClass}><Plus size={16} /> Review order</button> : <p className="text-sm text-slate-600">Order creation is unavailable for this service mode.</p>}
                 </form>
               </Card>
               <Card title="Collect orders" description="Filter, refresh, share and export your recent order records.">
@@ -238,7 +238,7 @@ export default function CollectionsPage() {
                   <div className="flex items-end"><button type="button" onClick={() => downloadCsv(visibleOrders, "collection-orders.csv", ["externalRef", "amount", "status", "paymentToken", "createdAt"])} disabled={!visibleOrders.length} className={secondaryButtonClass}><Download size={15} /> Export CSV</button></div>
                 </div>
                 <div className="hidden sm:block">
-                  <HistoryTable columns={orderColumns} rows={visibleOrders} emptyTitle="No collection orders" emptyDescription="Create a test order to generate a public payment page." />
+                  <HistoryTable columns={orderColumns} rows={visibleOrders} emptyTitle="No collection orders" emptyDescription="Create an order to generate a public payment page." />
                 </div>
                 {visibleOrders.length ? (
                   <div className="mt-4 space-y-3 sm:hidden">
@@ -250,7 +250,7 @@ export default function CollectionsPage() {
                           <button type="button" onClick={() => copyPayLink(order.paymentToken)} className={secondaryButtonClass}><Clipboard size={14} /> Copy link</button>
                           <button type="button" onClick={() => sharePayLink(order.paymentToken)} className={secondaryButtonClass}><Link2 size={14} /> Share</button>
                           <button type="button" onClick={() => checkOrder(order)} className={secondaryButtonClass}>Refresh</button>
-                          {order.status === "paid" && mock ? <button type="button" onClick={() => setRefundTarget(order)} className={secondaryButtonClass}>Refund test</button> : null}
+                          {order.status === "paid" && mock ? <button type="button" onClick={() => setRefundTarget(order)} className={secondaryButtonClass}>Reverse simulation</button> : null}
                         </div>
                       </article>
                     ))}
@@ -271,7 +271,7 @@ export default function CollectionsPage() {
                   <button type="submit" disabled={busy === "bank-add"} className={buttonClass}><Plus size={16} /> Add account</button>
                 </form>
               </Card>
-              <Card title="Bank accounts" description="Set a default account, run test verification or remove an account.">
+              <Card title="Bank accounts" description="Set a default account, verify account details or remove an account.">
                 {banks.length ? (
                   <div className="space-y-3">
                     {banks.map((account) => (
@@ -285,7 +285,7 @@ export default function CollectionsPage() {
                         </div>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {!account.isDefault ? <button type="button" onClick={() => setDefault(account)} disabled={busy === `bank-default-${account._id}`} className={secondaryButtonClass}>Set default</button> : null}
-                          {!account.verified && mock ? <button type="button" onClick={() => verifyBank(account)} disabled={busy === `bank-verify-${account._id}`} className={secondaryButtonClass}><Check size={14} /> Test verify</button> : null}
+                          {!account.verified && mock ? <button type="button" onClick={() => verifyBank(account)} disabled={busy === `bank-verify-${account._id}`} className={secondaryButtonClass}><Check size={14} /> Simulate verification</button> : null}
                           {!account.verified && !mock ? <span className="self-center text-xs text-slate-500">Verification unavailable</span> : null}
                           <button type="button" onClick={() => setDeleteTarget(account)} className={secondaryButtonClass}><Trash2 size={14} /> Remove</button>
                         </div>
@@ -301,11 +301,11 @@ export default function CollectionsPage() {
 
       <ConfirmDialog
         open={Boolean(confirmAction)}
-        title={confirmAction?.kind === "disable-qr" ? "Hide static QR?" : "Create test collect order?"}
+        title={confirmAction?.kind === "disable-qr" ? "Hide static QR?" : "Create collection order?"}
         description={confirmAction?.kind === "disable-qr"
           ? "This hides the QR only inside SaveDost. Previously downloaded copies may still work."
-          : `Create a ${formatMoney(amount)} test order? Its public test payment may credit the account wallet with simulated funds.`}
-        confirmLabel={confirmAction?.kind === "disable-qr" ? "Hide QR" : "Create test order"}
+          : `Create a ${formatMoney(amount)} collection order? Payments on its public page follow the current service mode.`}
+        confirmLabel={confirmAction?.kind === "disable-qr" ? "Hide QR" : "Create order"}
         busy={Boolean(busy)}
         onCancel={() => !busy && setConfirmAction(null)}
         onConfirm={confirmAction?.kind === "disable-qr" ? hideQr : createOrder}
@@ -314,7 +314,7 @@ export default function CollectionsPage() {
         open={Boolean(refundTarget)}
         title="Refund this collection?"
         description={`Reverse the simulated ${formatMoney(refundTarget?.amount)} wallet credit? This does not send money to an external payer.`}
-        confirmLabel="Refund test collection"
+        confirmLabel="Reverse simulated credit"
         busy={busy === "refund"}
         onCancel={() => !busy && setRefundTarget(null)}
         onConfirm={refundOrder}

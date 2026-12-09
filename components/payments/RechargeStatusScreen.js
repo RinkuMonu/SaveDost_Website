@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Clock3, Copy, Loader2, XCircle } from "lucide-react";
-import { apiFetch, formatDate, formatINR, formatRechargeNumber, toErrorMessage } from "./rechargeShared";
+import { Copy, Loader2 } from "lucide-react";
+import { apiFetch, formatDate, formatINR, formatRechargeNumber } from "./rechargeShared";
+import { useServiceMode } from "./useServiceMode";
 
 function Step({ label, state }) {
   const active = state === "active";
@@ -48,7 +49,8 @@ function StatusIcon({ kind }) {
   );
 }
 
-export default function RechargeStatusScreen({ result, type = "mobile", formNumber, formAmount, verifying, pollTimedOut, checking, onCheckStatus, onTryAgain, onNewRecharge, canRetry }) {
+export default function RechargeStatusScreen({ result, type = "mobile", formNumber, formAmount, pollTimedOut, checking, onCheckStatus, onTryAgain, onNewRecharge, canRetry }) {
+  const { config } = useServiceMode();
   const [copied, setCopied] = useState(false);
   const [mockBusy, setMockBusy] = useState("");
   const [mockError, setMockError] = useState("");
@@ -66,7 +68,8 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
   const isPending = !paymentFailed && (paymentPending || rawStatus === "pending" || rawStatus === "initiated");
   const isFailed = paymentFailed || (!isPending && !isSuccess);
   const verifyingPayment = paymentPending;
-  const isMockMode = process.env.NEXT_PUBLIC_PAYMENT_MODE === "mock";
+  const serviceKey = ({ mobile: "mobile_recharge", dth: "dth", postpaid: "postpaid", fastag: "fastag" })[type] || type;
+  const isMockMode = config?.services?.[serviceKey]?.mode === "mock" && config?.services?.[serviceKey]?.active === true;
 
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
 
@@ -85,7 +88,7 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
       ? "Complete the payment to continue. We will start your recharge as soon as the payment is confirmed."
       : isPending
         ? (pollTimedOut ? "This is taking longer than usual. You do not need to wait here. We will update the status in your recharge history." : "We are sending your recharge to the operator. This usually takes less than a minute.")
-        : toErrorMessage(result?.failureReason || result?.message, "The recharge could not be completed.");
+        : "The recharge could not be completed. Any amount deducted will be handled according to the payment status.";
 
   const step1 = isSuccess ? "done" : verifyingPayment ? "active" : isPending ? "done" : isFailed ? "done" : "done";
   const step2 = isSuccess ? "done" : verifyingPayment ? "todo" : isPending ? "active" : "todo";
@@ -113,8 +116,7 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
       await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/verify-payment`, { method: "POST", body: { status } });
       await onCheckStatus?.();
     } catch (e) {
-      const msg = e?.data?.message || e?.data?.error;
-      setMockError(typeof msg === "string" && msg.trim() ? msg : "Something went wrong. Please try again.");
+      setMockError("We could not update the payment status. Please try again.");
     } finally {
       setMockBusy("");
     }
@@ -143,7 +145,7 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
 
         {isPending && isGateway && isMockMode && verifyingPayment ? (
           <div className="mt-3 rounded-xl border border-violet-200 bg-violet-50 p-3 text-left text-sm text-violet-900">
-            <p className="font-semibold">Test mode</p>
+            <p className="font-semibold">Simulation mode</p>
             <p className="mt-1 text-[12px] text-violet-800">Use these buttons to simulate the payment result for this reference.</p>
             <div className="mt-3 flex flex-col gap-2 sm:flex-row">
               <button type="button" onClick={() => runMockVerify("success")} disabled={!!mockBusy || !ref} className="inline-flex h-10 min-h-[44px] items-center justify-center rounded-lg bg-emerald-600 px-3 text-sm font-semibold text-white disabled:opacity-60">{mockBusy === "success" ? "Processing..." : "Simulate success"}</button>

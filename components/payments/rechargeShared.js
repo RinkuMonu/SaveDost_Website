@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import { getClientSession } from "../auth/sessionClient";
+
 export const POLL_INTERVAL_MS = 5000;
 export const POLL_MAX_MS = 120000;
 
@@ -91,16 +93,39 @@ export async function apiFetch(path, options = {}) {
   const { body, headers: optHeaders, ...rest } = options;
   const hasBody = body !== undefined;
   const isPlainObject = hasBody && typeof body === "object" && body !== null && !Array.isArray(body) && !(body instanceof FormData) && !(body instanceof Blob) && !(body instanceof ArrayBuffer) && !(body instanceof URLSearchParams);
-  const res = await fetch(path, {
+  const send = () => fetch(path, {
     credentials: "include",
     cache: "no-store",
     ...rest,
     headers: { Accept: "application/json", ...(isPlainObject ? { "Content-Type": "application/json" } : {}), ...(optHeaders || {}) },
     ...(hasBody ? { body: isPlainObject ? JSON.stringify(body) : body } : {}),
   });
+  let res = await send();
+  if (res.status === 401) {
+    const session = await getClientSession({ force: true });
+    if (session?.authenticated) res = await send();
+    if (res.status === 401 || !session?.authenticated) {
+      if (typeof window !== "undefined") {
+        const returnTo = `${window.location.pathname}${window.location.search}`;
+        window.location.assign(`/login?returnTo=${encodeURIComponent(returnTo)}`);
+      }
+    }
+  }
   const text = await res.text();
-  let data; try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text || "Request failed" }; }
-  if (!res.ok) { const err = new Error(toErrorMessage(data?.message || data?.error || data, "Request failed")); err.status = res.status; err.data = data; throw err; }
+  let data; try { data = text ? JSON.parse(text) : {}; } catch { data = {}; }
+  if (!res.ok) {
+    const messages = {
+      401: "Your session has expired. Please sign in again.",
+      403: "This service is not available for your account right now.",
+      404: "We could not find that information. Please refresh and try again.",
+      409: "This request is already being processed. Please check the status.",
+      422: "Please check the information you entered and try again.",
+      429: "Too many requests. Please wait a moment and try again.",
+    };
+    const err = new Error(res.status >= 500 ? "The service is temporarily unavailable. Please try again shortly." : messages[res.status] || "We could not complete this request. Please try again.");
+    err.status = res.status;
+    throw err;
+  }
   return data;
 }
 
@@ -148,3 +173,4 @@ export function setVerifyRef(type, ref) {
   if (ref) sessionStorage.setItem(`recharge_verify_${type}`, ref);
   else sessionStorage.removeItem(`recharge_verify_${type}`);
 }
+
