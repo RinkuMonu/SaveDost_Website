@@ -267,8 +267,7 @@ export default function SiteFooter() {
       <div className="border-t border-[#c7e3ea] bg-white/45">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-5 text-center text-[11px] text-[#456b76] sm:px-6 lg:flex-row lg:text-left">
           <p>
-            &copy; {new Date().getFullYear()} SaveDost. Powered by Finunique Small Private Limited.
-            All rights reserved.
+            &copy; {new Date().getFullYear()} SaveDost. All rights reserved.
           </p>
           <nav className="flex flex-wrap justify-center gap-x-3 gap-y-2">
             {legalLinks.map(([label, href], index) => (

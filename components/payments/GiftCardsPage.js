@@ -140,11 +140,7 @@ export default function GiftCardsPage() {
     }
   };
 
-  const revealVoucher = (order) => {
-    setRevealed((current) => ({ ...current, [order._id]: !current[order._id] }));
-  };
-
-  const resendVoucher = async (order) => {
+  const retrieveVoucher = async (order, reveal = false) => {
     if (actionLock.current) return;
     actionLock.current = true;
     setBusy(order._id);
@@ -155,6 +151,7 @@ export default function GiftCardsPage() {
       setHistory((current) => current.map((item) => item._id === order._id
         ? { ...item, voucherCode: returned.voucherCode, pin: returned.pin }
         : item));
+      if (reveal) setRevealed((current) => ({ ...current, [order._id]: true }));
       setNotice("Voucher details are ready.");
     } catch (requestError) {
       setError(mapPaymentError(requestError));
@@ -163,6 +160,16 @@ export default function GiftCardsPage() {
       setBusy("");
     }
   };
+
+  const revealVoucher = (order) => {
+    if (revealed[order._id]) {
+      setRevealed((current) => ({ ...current, [order._id]: false }));
+      return;
+    }
+    return retrieveVoucher(order, true);
+  };
+
+  const resendVoucher = (order) => retrieveVoucher(order, true);
 
   const columns = [
     { label: "Card", render: (row) => <span className="font-semibold">{row.brand}</span> },
@@ -181,7 +188,7 @@ export default function GiftCardsPage() {
             </div>
           ) : <span className="text-slate-500">Hidden</span>}
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={secondaryButtonClass} onClick={() => revealVoucher(row)}>
+            <button type="button" className={secondaryButtonClass} onClick={() => revealVoucher(row)} disabled={busy === row._id}>
               {revealed[row._id] ? "Hide details" : "Reveal"}
             </button>
             <button type="button" className={secondaryButtonClass} onClick={() => resendVoucher(row)} disabled={busy === row._id}>

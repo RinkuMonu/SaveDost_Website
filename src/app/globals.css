@@ -726,7 +726,6 @@ input[type="number"] {
   background: #0c3d4c;
 }
 
-/* Finunique-themed scrollbar for the account profile drawer. */
 .profile-drawer-scrollbar {
   scrollbar-color: #0289ad #edf7f8;
   scrollbar-width: thin;

@@ -115,7 +115,6 @@ export default function Reprintguideline() {
           <br />
           Income Tax PAN Services Unit
           <ul className="list-disc list-outside text-gray-700 leading-relaxed space-y-2 marker:text-[#0077b6]">
-            <li>Finunique Small Private Limited</li>
             <li>
               {" "}
               Website:{" "}
@@ -137,9 +136,9 @@ export default function Reprintguideline() {
           <br />
           Superscribe the envelope with: ‘APPLICATION FOR PAN – N-[15 digit Acknowledgement Number]’
           (e.g., APPLICATION FOR PAN – N-881010200000097). Your acknowledgement and proofs should
-          reach Finunique Small Private Limited within 15 days from the date of online application.
-          Applications shall be processed upon receipt of relevant documents (acknowledgment and
-          proofs).
+          reach the address listed on the application acknowledgement within 15 days from the date
+          of online application. Applications shall be processed upon receipt of relevant documents
+          (acknowledgment and proofs).
         </>
       ),
     },
@@ -149,7 +148,6 @@ export default function Reprintguideline() {
       answer: (
         <>
           <ul className="list-disc list-outside text-gray-700 leading-relaxed space-y-2 marker:text-[#0077b6]">
-            <li>Finunique Small Private Limited</li>
             <li>
               Website:
               <Link

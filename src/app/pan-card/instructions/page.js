@@ -52,11 +52,11 @@ export default function InstructionsIndianCitizens() {
     },
     {
       title: "Full Name – Company",
-      desc: "Name: Finunique Small Private Limited\nLast Name/Surname: F I N U N I Q U E S M A L L P R I V A T E L I M I T E D\nFirst Name: P R I V A T E\nMiddle Name: L I M I T E D\nAvoid abbreviations like Pvt Ltd or P. Ltd. Do not use titles like Shri, Smt., or Dr.",
+      desc: "Name: Enter the company's complete registered legal name\nLast Name/Surname: Enter the complete legal name\nFirst Name: Enter the appropriate name field\nMiddle Name: Enter the appropriate name field\nAvoid abbreviations like Pvt Ltd or P. Ltd. Do not use titles like Shri, Smt., or Dr.",
     },
     {
       title: "Name on PAN Card",
-      desc: "Individuals: V I V E K K U M A R S I N G H, V. K. S I N G H, or V I V E K K. S I N G H\nCompany: F I N U N I Q U E S M A L L P R I V A T E L I M I T E D",
+      desc: "Individuals: Enter your full name as it appears on supporting documents\nCompany: Enter the complete registered legal name",
     },
     {
       title: "Previous Names",
@@ -104,7 +104,7 @@ export default function InstructionsIndianCitizens() {
     },
     {
       title: "Source of Income",
-      desc: "Select one or more sources. Business or profession applicants must provide the relevant code (e.g., 12 – Information Technology for Finunique Small Private Limited).",
+      desc: "Select one or more sources. Business or profession applicants must provide the relevant code for their source of income.",
     },
     {
       title: "Representative Assessee",

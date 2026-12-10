@@ -8,7 +8,7 @@ export default function PancardAllotment2() {
     { label: "Read Guidelines", link: "/pan-card/guideline-foreign" },
     { label: "Read Instructions", link: "/pan-card/instruction-foreign" },
     { label: "Documents Required", link: "/pan-card/documents-foreign" },
-    { label: "Do’s & Don’ts", link: "/pan-card/do's" },
+    { label: "Do’s & Don’ts", link: "/pan-card/dos-and-donts" },
   ];
 
   return (

@@ -118,8 +118,7 @@ export default function ExpenseCardsPage() {
       if (action === "load" || action === "unload") {
         await paymentApi(`expense-cards/${encodeURIComponent(card._id)}/${action}`, {
           method: "POST",
-          ...(action === "load" ? { headers: { "Idempotency-Key": makeIdempotencyKey() } } : {}),
-          body: { amount: Number(amount) },
+          body: { amount: Number(amount), idempotencyKey: makeIdempotencyKey() },
         });
       } else {
         await paymentApi(`expense-cards/${encodeURIComponent(card._id)}/${action}`, { method: "POST" });
