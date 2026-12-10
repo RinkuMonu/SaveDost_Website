@@ -74,6 +74,7 @@ export default function MultiStepAuthForm({ mode }) {
   const [verifyingPan, setVerifyingPan] = useState(false);
   const [aadhaarOtpSent, setAadhaarOtpSent] = useState(false);
   const [aadhaarClientId, setAadhaarClientId] = useState("");
+  const [aadhaarError, setAadhaarError] = useState("");
   const [signupUserId, setSignupUserId] = useState("");
   const [signupData, setSignupData] = useState({
     mobile: "",
@@ -145,6 +146,7 @@ export default function MultiStepAuthForm({ mode }) {
     if (field === "aadharNumber") {
       setAadhaarOtpSent(false);
       setAadhaarClientId("");
+      setAadhaarError("");
       setSignupData((current) => ({ ...current, aadharOtp: "" }));
     }
     if (field === "email") setEmailVerified(false);
@@ -430,16 +432,19 @@ export default function MultiStepAuthForm({ mode }) {
   const verifyAadhaar = async () => {
     setVerifyingAadhaar(true);
     setMessage("");
+    setAadhaarError("");
 
     try {
+      const aadharNumber = String(signupData.aadharNumber || "").replace(/[\s-]/g, "");
       const response = await fetch("/api/kyc/aadhar-verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ aadharNumber: signupData.aadharNumber }),
+        body: JSON.stringify({ aadharNumber }),
       });
       const data = await response.json();
 
       if (!response.ok || data?.success === false) {
+        setAadhaarError(data?.message || "Aadhaar verification could not be completed.");
         throw new Error(data?.message || "Aadhaar verification could not be completed.");
       }
 
@@ -453,9 +458,11 @@ export default function MultiStepAuthForm({ mode }) {
         signupUserId;
 
       if (!clientId) {
+        setAadhaarError("The Aadhaar API did not return a client_id.");
         throw new Error("The Aadhaar API did not return a client_id.");
       }
 
+      setSignupData((prev) => ({ ...prev, aadharNumber }));
       setAadhaarClientId(String(clientId));
       setSignupUserId(returnedUserId ? String(returnedUserId) : "");
       setAadhaarOtpSent(true);
@@ -1194,6 +1201,9 @@ function SignupStepFields({
             className="auth-reference-input disabled:cursor-not-allowed disabled:opacity-60"
           />
         </Field>
+        {aadhaarError && (
+          <p className="mt-1 text-[10px] leading-4 text-[#b91c1c]">{aadhaarError}</p>
+        )}
         {aadhaarOtpSent && (
           <Field icon={ShieldCheck} label="Aadhaar OTP">
             <input
