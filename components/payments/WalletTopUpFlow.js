@@ -155,8 +155,17 @@ export default function WalletTopUpFlow({ config, loading, error, onRetry, onSuc
     try {
       const response = await paymentApi(
         `wallet/topups/${encodeURIComponent(order.orderId)}/simulate`,
-        { method: "POST", body: { status } }
+        {
+          method: "POST",
+          body: {
+            status,
+            idempotencyKey: makeIdempotencyKey(`wallet-topup-simulate:${order.orderId}`),
+          },
+        }
       );
+      if (isTerminalPaymentStatus(response?.data?.status)) {
+        clearIdempotencyKey(`wallet-topup-simulate:${order.orderId}`);
+      }
       handleUpdate(response?.data);
     } catch (requestErrorValue) {
       setRequestError(mapPaymentError(requestErrorValue));

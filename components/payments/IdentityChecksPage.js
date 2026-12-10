@@ -99,6 +99,10 @@ export default function IdentityChecksPage() {
   };
 
   const sendAadhaarOtp = async () => {
+    if (idNumber.replace(/\D/g, "").length !== 12) {
+      setError("Enter a valid 12-digit Aadhaar number");
+      return;
+    }
     if (actionLock.current) return;
     actionLock.current = true;
     setBusy("otp");
@@ -144,6 +148,10 @@ export default function IdentityChecksPage() {
 
   const submitCheck = async () => {
     if (actionLock.current) return;
+    if (selectedType === "AADHAAR" && idNumber.replace(/\D/g, "").length !== 12) {
+      setError("Enter a valid 12-digit Aadhaar number");
+      return;
+    }
     if (selectedType === "AADHAAR" && !otpVerified) {
       setError("Complete the Aadhaar OTP step before continuing.");
       return;
@@ -243,7 +251,7 @@ export default function IdentityChecksPage() {
               ) : null}
               {selectedType === "AADHAAR" && !otpVerified ? (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <button type="button" className={buttonClass} onClick={sendAadhaarOtp} disabled={modeLoading || busy === "otp" || idNumber.length !== 12}>
+                  <button type="button" className={buttonClass} onClick={sendAadhaarOtp} disabled={modeLoading || busy === "otp"}>
                     {busy === "otp" ? "Requesting…" : otpReference ? "Send another code" : "Request OTP"}
                   </button>
                   {otpReference ? (

@@ -9,10 +9,32 @@ import { EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./Wallet
 import { fetchAllPages, formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
 
+function getCreditMode(row) {
+  const mode = String(row?.walletMode ?? row?.creditMode ?? row?.sourceMode ?? row?.mode ?? "").toLowerCase();
+  return mode === "mock" || mode === "live" ? mode : "";
+}
+
+function getModeBalances(summary) {
+  const mock = summary?.mockBalance ?? summary?.mockCredits ?? summary?.balances?.mock?.balance ?? summary?.balances?.mock ?? summary?.mock?.balance ?? (typeof summary?.mock === "number" ? summary.mock : undefined);
+  const live = summary?.liveBalance ?? summary?.liveCredits ?? summary?.balances?.live?.balance ?? summary?.balances?.live ?? summary?.live?.balance ?? (typeof summary?.live === "number" ? summary.live : undefined);
+  return mock === undefined && live === undefined ? null : { mock: Number(mock || 0), live: Number(live || 0) };
+}
+
 const columns = [
   { key: "createdAt", label: "Date", render: (row) => formatPaymentDate(row.createdAt) },
   { key: "description", label: "Description", render: (row) => row.description || "Wallet activity" },
   { key: "transaction_type", label: "Type", render: (row) => String(row.transaction_type || "—").toUpperCase() },
+  {
+    key: "walletMode",
+    label: "Credit mode",
+    render: (row) => {
+      const mode = getCreditMode(row);
+      const type = String(row.transaction_type || row.type || row.direction || "").toLowerCase();
+      const isCredit = type.includes("credit") || type.includes("topup") || type === "in";
+      if (!isCredit || !mode) return "—";
+      return <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${mode === "mock" ? "bg-violet-50 text-violet-700" : "bg-sky-50 text-sky-700"}`}>{mode === "mock" ? "Mock credit" : "Live credit"}</span>;
+    },
+  },
   { key: "amount", label: "Amount", render: (row) => formatMoney(row.amount) },
   {
     key: "status",
@@ -41,6 +63,7 @@ function getFromDate(days) {
 export default function WalletPage() {
   const { config: serviceConfig, loading: modeLoading, error: modeError, refresh: refreshMode } = useServiceMode();
   const [balance, setBalance] = useState(null);
+  const [balanceBreakdown, setBalanceBreakdown] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [summaryLoading, setSummaryLoading] = useState(true);
   const [historyLoading, setHistoryLoading] = useState(true);
@@ -72,6 +95,7 @@ export default function WalletPage() {
     try {
       const response = await paymentApi("wallet/summary");
       setBalance(Number(response?.data?.balance || 0));
+      setBalanceBreakdown(getModeBalances(response?.data));
     } catch (requestError) {
       setError(mapPaymentError(requestError));
     } finally {
@@ -123,6 +147,7 @@ export default function WalletPage() {
         { key: "transaction_reference_id", label: "Reference" },
         { key: "description", label: "Description" },
         { key: "transaction_type", label: "Type" },
+        { key: "walletMode", label: "Credit mode", value: (row) => getCreditMode(row) || "" },
         { key: "amount", label: "Amount" },
         { key: "status", label: "Status" },
       ]);
@@ -177,7 +202,15 @@ export default function WalletPage() {
                 {summaryLoading ? (
                   <div className="mt-4 h-10 w-44 animate-pulse rounded-lg bg-white/15" />
                 ) : (
-                  <p className="mt-2 text-3xl font-extrabold sm:text-4xl">{formatMoney(balance)}</p>
+                  <>
+                    <p className="mt-2 text-3xl font-extrabold sm:text-4xl">{balance === null ? "—" : formatMoney(balance)}</p>
+                    {balanceBreakdown ? (
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-white/80">
+                        <span>Mock credits: {formatMoney(balanceBreakdown.mock)}</span>
+                        <span>Live credits: {formatMoney(balanceBreakdown.live)}</span>
+                      </div>
+                    ) : null}
+                  </>
                 )}
               </div>
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10">
