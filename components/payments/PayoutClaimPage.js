@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { ConfirmDialog, EmptyState, ErrorNotice, LoadingSkeleton } from "./WalletBillShared";
-import { formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { Card, Field, FeaturePage, inputClass, buttonClass, ServiceModeNotice, StatusBadge } from "./PartTwoShared";
 
 export default function PayoutClaimPage() {
@@ -47,8 +47,9 @@ export default function PayoutClaimPage() {
     try {
       const response = await paymentApi(`payout-links/${encodeURIComponent(token)}/claim-public`, {
         method: "POST",
-        body: { account: account.trim() },
+        body: { account: account.trim(), idempotencyKey: makeIdempotencyKey(`payout-link-claim:${token}`) },
       });
+      clearIdempotencyKey(`payout-link-claim:${token}`);
       setClaimed(response?.data || { amount: link?.amount });
       setConfirmOpen(false);
       setAccount("");

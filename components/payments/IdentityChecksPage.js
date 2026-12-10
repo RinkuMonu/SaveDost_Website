@@ -11,7 +11,7 @@ import {
   Tabs,
 } from "./PartTwoShared";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
-import { formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
 
 const checkTabs = [
@@ -159,12 +159,14 @@ export default function IdentityChecksPage() {
     try {
       const response = await paymentApi("identity-checks", {
         method: "POST",
-        headers: { "Idempotency-Key": makeIdempotencyKey() },
         body: {
           type: selectedType,
           idNumber: idNumber.trim(),
+          idempotencyKey: makeIdempotencyKey(`identity-check:${selectedType}`),
         },
       });
+      const checkStatus = response?.status || response?.data?.status;
+      if (isTerminalPaymentStatus(checkStatus)) clearIdempotencyKey(`identity-check:${selectedType}`);
       setResult({
         type: selectedType,
         status: response?.status || response?.data?.status || "pending",

@@ -14,7 +14,7 @@ import {
   Tabs,
 } from "./PartTwoShared";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
-import { formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
 
 const cardCategories = [
@@ -109,7 +109,10 @@ export default function GiftCardsPage() {
     if (actionLock.current) return;
     pendingPurchaseCheckout.current = checkoutOrder;
     if (purchaseIdempotency.current.referenceId !== checkoutOrder.referenceId) {
-      purchaseIdempotency.current = { referenceId: checkoutOrder.referenceId, key: makeIdempotencyKey() };
+      purchaseIdempotency.current = {
+        referenceId: checkoutOrder.referenceId,
+        key: makeIdempotencyKey(`gift-card-purchase:${checkoutOrder.referenceId}`),
+      };
     }
     actionLock.current = true;
     setBusy("purchase");
@@ -117,14 +120,17 @@ export default function GiftCardsPage() {
     try {
       const response = await paymentApi("gift-cards/orders", {
         method: "POST",
-        headers: { "Idempotency-Key": purchaseIdempotency.current.key },
         body: {
           brand: checkoutDraft.name,
           amount: checkoutDraft.amount,
           quantity: checkoutDraft.quantity,
           cardType: checkoutDraft.type,
+          idempotencyKey: purchaseIdempotency.current.key,
         },
       });
+      if (isTerminalPaymentStatus(response?.status || response?.data?.status)) {
+        clearIdempotencyKey(`gift-card-purchase:${checkoutOrder.referenceId}`);
+      }
       setNotice(response?.status === "pending"
         ? "The order is pending. Check your voucher history for updates."
         : "Your voucher order is complete.");

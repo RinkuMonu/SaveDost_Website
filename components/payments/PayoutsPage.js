@@ -5,7 +5,7 @@ import { Check, Clipboard, Download, Link2, Pause, Play, Plus, RefreshCw, Share2
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { downloadCsv } from "./paymentDownloads";
-import { formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { Card, Field, FeaturePage, inputClass, buttonClass, secondaryButtonClass, ServiceModeNotice, StatusBadge, Tabs, rowsInRange } from "./PartTwoShared";
 import { useServiceMode } from "./useServiceMode";
 
@@ -193,10 +193,11 @@ export default function PayoutsPage() {
         ...singleForm,
         amount: singleAmount,
         status: testStatus,
-        idempotencyKey: makeIdempotencyKey(),
+        idempotencyKey: makeIdempotencyKey("payout-single"),
       },
     });
     const data = response?.data || {};
+    if (isTerminalPaymentStatus(response?.status || data.status)) clearIdempotencyKey("payout-single");
     setSingleResult({
       status: response?.status || data.status || "pending",
       amount: Number(data.amount || singleAmount),
@@ -215,7 +216,10 @@ export default function PayoutsPage() {
     const updatedHistory = Array.isArray(response?.data) ? response.data : [];
     setHistory(updatedHistory);
     const current = updatedHistory.find((item) => item.externalRef === singleResult?.referenceId);
-    if (current) setSingleResult((result) => ({ ...result, status: current.status }));
+    if (current) {
+      setSingleResult((result) => ({ ...result, status: current.status }));
+      if (isTerminalPaymentStatus(current.status)) clearIdempotencyKey("payout-single");
+    }
   });
 
   const readCsvFile = (file) => {
@@ -247,7 +251,7 @@ export default function PayoutsPage() {
   };
 
   const simulateBulk = () => runAction("bulk", async () => {
-    const batchId = makeIdempotencyKey();
+    const batchId = makeIdempotencyKey("payout-bulk");
     const validRows = bulkRows.filter((row) => !row.issue);
     if (!validRows.length) {
       setPageError("Fix the row errors before submitting this batch.");
@@ -258,10 +262,12 @@ export default function PayoutsPage() {
       method: "POST",
       body: {
         batchId,
+        idempotencyKey: batchId,
         status: bulkTestStatus,
         rows: validRows.map(({ row, method, account, amount, ifsc, beneficiaryName }) => ({ row, method, account, amount, ifsc, beneficiaryName })),
       },
     });
+    clearIdempotencyKey("payout-bulk");
     const results = (Array.isArray(response?.data?.results) ? response.data.results : []).map((result) => ({
       ...bulkRows.find((row) => Number(row.row) === Number(result.row)),
       ...result,
@@ -281,8 +287,9 @@ export default function PayoutsPage() {
   const retryBulk = () => runAction("retry", async () => {
     const response = await paymentApi(`payouts/bulk/${encodeURIComponent(bulkId)}/retry-simulated`, {
       method: "POST",
-      body: { status: "success" },
+      body: { status: "success", idempotencyKey: makeIdempotencyKey(`payout-bulk-retry:${bulkId}`) },
     });
+    clearIdempotencyKey(`payout-bulk-retry:${bulkId}`);
     const retried = Array.isArray(response?.data) ? response.data : [];
     setBulkResults((current) => current.map((row) => retried.find((updated) => Number(updated.row) === Number(row.row)) || row));
     setNotice(`${retried.length} failed simulated row(s) retried.`);
@@ -295,7 +302,7 @@ export default function PayoutsPage() {
       body: {
         schedule: scheduledForm.schedule,
         nextRunAt: new Date(scheduledForm.nextRunAt).toISOString(),
-        idempotencyKey: makeIdempotencyKey(),
+        idempotencyKey: makeIdempotencyKey("payout-scheduled-create"),
         payout: {
           method: scheduledForm.method,
           account: scheduledForm.account.trim(),
@@ -305,12 +312,18 @@ export default function PayoutsPage() {
         },
       },
     });
+    clearIdempotencyKey("payout-scheduled-create");
     setNotice("Schedule created. It will not move money.");
     await loadData();
   });
 
   const scheduleAction = (item, action) => runAction(`schedule-${item._id}`, async () => {
-    await paymentApi(`payouts/scheduled/${encodeURIComponent(item._id)}/${action}`, { method: "POST" });
+    const scope = `payout-schedule:${item._id}:${action}`;
+    await paymentApi(`payouts/scheduled/${encodeURIComponent(item._id)}/${action}`, {
+      method: "POST",
+      body: { idempotencyKey: makeIdempotencyKey(scope) },
+    });
+    clearIdempotencyKey(scope);
     setActionTarget(null);
     setNotice(`Schedule ${action === "pause" ? "paused" : action === "resume" ? "resumed" : "cancelled"}.`);
     await loadData();
@@ -322,16 +335,22 @@ export default function PayoutsPage() {
       body: {
         amount: Number(linkAmount),
         expiresAt: new Date(Date.now() + Number(linkExpiryHours) * 3600000).toISOString(),
-        idempotencyKey: makeIdempotencyKey(),
+        idempotencyKey: makeIdempotencyKey("payout-link-create"),
       },
     });
+    clearIdempotencyKey("payout-link-create");
     setLinkAmount("");
     setNotice("Payout link created. No funds were reserved.");
     await loadData();
   });
 
   const cancelLink = () => runAction("link-cancel", async () => {
-    await paymentApi(`payout-links/${encodeURIComponent(cancelTarget.id)}/cancel`, { method: "POST" });
+    const scope = `payout-link-cancel:${cancelTarget.id}`;
+    await paymentApi(`payout-links/${encodeURIComponent(cancelTarget.id)}/cancel`, {
+      method: "POST",
+      body: { idempotencyKey: makeIdempotencyKey(scope) },
+    });
+    clearIdempotencyKey(scope);
     setCancelTarget(null);
     setNotice("Payout link cancelled.");
     await loadData();

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { ErrorNotice } from "./WalletBillShared";
-import { makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 
 const PRESETS = [100, 500, 1000, 2000];
 const POLL_DELAY_MS = 5000;
@@ -68,6 +68,7 @@ export default function WalletTopUpFlow({ config, loading, error, onRetry, onSuc
   const handleUpdate = useCallback((updated) => {
     if (!updated) return;
     setOrder(updated);
+    if (isTerminalPaymentStatus(updated.status)) clearIdempotencyKey("wallet-topup");
     if (updated.status === "success" && completedOrder.current !== updated.orderId) {
       completedOrder.current = updated.orderId;
       onSuccess?.(updated);
@@ -128,7 +129,7 @@ export default function WalletTopUpFlow({ config, loading, error, onRetry, onSuc
     try {
       const response = await paymentApi("wallet/topups", {
         method: "POST",
-        body: { amount: amountValue, idempotencyKey: makeIdempotencyKey() },
+        body: { amount: amountValue, idempotencyKey: makeIdempotencyKey("wallet-topup") },
       });
       const created = response?.data;
       if (!created?.orderId) throw new Error("Wallet top-up could not be started.");

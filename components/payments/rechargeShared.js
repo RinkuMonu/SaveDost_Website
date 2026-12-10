@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { getClientSession } from "../auth/sessionClient";
+import { isIdempotencyKeyError } from "./walletBillApi";
 
 export const POLL_INTERVAL_MS = 5000;
 export const POLL_MAX_MS = 120000;
@@ -71,11 +72,6 @@ export async function copyText(text) {
   }
 }
 
-export function genIdempotencyKey() {
-  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
-  return "idem-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
-}
-
 export function toErrorMessage(value, fallback = "Request failed") {
   if (typeof value === "string" && value.trim()) return value;
   if (value && typeof value === "object") {
@@ -114,6 +110,12 @@ export async function apiFetch(path, options = {}) {
   const text = await res.text();
   let data; try { data = text ? JSON.parse(text) : {}; } catch { data = {}; }
   if (!res.ok) {
+    if (isIdempotencyKeyError(data)) {
+      const error = new Error("We couldn't securely confirm this request. Please try again.");
+      error.status = res.status;
+      error.code = "IDEMPOTENCY_KEY";
+      throw error;
+    }
     const messages = {
       401: "Your session has expired. Please sign in again.",
       403: "This service is not available for your account right now.",

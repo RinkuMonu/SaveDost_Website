@@ -15,8 +15,10 @@ import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton }
 import { downloadCsv } from "./paymentDownloads";
 import {
   downloadAuthenticatedFile,
+  clearIdempotencyKey,
   formatMoney,
   formatPaymentDate,
+  makeIdempotencyKey,
   mapPaymentError,
   paymentApi,
 } from "./walletBillApi";
@@ -147,26 +149,35 @@ export default function AdminPage() {
   const confirmRefund = () => {
     if (!confirmation) return;
     if (confirmation.kind === "transaction-refund") {
+      const scope = `admin-refund:${confirmation.transaction._id}`;
       return withAction(
         confirmation.transaction._id,
-        () => paymentApi(`admin/refunds/${encodeURIComponent(confirmation.transaction._id)}`, {
-          method: "POST",
-        }),
+        async () => {
+          await paymentApi(`admin/refunds/${encodeURIComponent(confirmation.transaction._id)}`, {
+            method: "POST",
+            body: { idempotencyKey: makeIdempotencyKey(scope) },
+          });
+          clearIdempotencyKey(scope);
+        },
         "Refund processed."
       );
     }
     const dispute = confirmation.dispute;
     const draft = disputeDrafts[dispute._id] || {};
+    const refundScope = `admin-dispute-refund:${dispute._id}`;
     return withAction(
       dispute._id,
-      () => paymentApi(`admin/disputes/${encodeURIComponent(dispute._id)}`, {
-        method: "PATCH",
-        body: {
-          status: draft.status || dispute.status,
-          ...(draft.refund ? { refund: {} } : {}),
-          ...(draft.text?.trim() ? { text: draft.text.trim() } : {}),
-        },
-      }),
+      async () => {
+        await paymentApi(`admin/disputes/${encodeURIComponent(dispute._id)}`, {
+          method: "PATCH",
+          body: {
+            status: draft.status || dispute.status,
+            ...(draft.refund ? { refund: {}, idempotencyKey: makeIdempotencyKey(refundScope) } : {}),
+            ...(draft.text?.trim() ? { text: draft.text.trim() } : {}),
+          },
+        });
+        if (draft.refund) clearIdempotencyKey(refundScope);
+      },
       "Dispute updated and refund submitted."
     );
   };

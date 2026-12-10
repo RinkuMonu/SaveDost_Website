@@ -7,7 +7,8 @@ import { createPortal } from "react-dom";
 import { CircleUserRound, LockKeyhole, X } from "lucide-react";
 import { FaApple } from "react-icons/fa";
 import { getClientSession } from "../auth/sessionClient";
-import { DTH_OPERATOR_ORDER, genIdempotencyKey } from "./rechargeShared";
+import { DTH_OPERATOR_ORDER } from "./rechargeShared";
+import { makeIdempotencyKey } from "./walletBillApi";
 
 export default function DthRechargeForm({ slug }) {
   const [showDownload, setShowDownload] = useState(false);
@@ -45,7 +46,7 @@ export default function DthRechargeForm({ slug }) {
   const handleSubmit = (event) => {
     event.preventDefault();
     if (!subscriberId.trim() || !amount.trim()) return;
-    const idempotencyKey = genIdempotencyKey();
+    const idempotencyKey = makeIdempotencyKey(`dth-recharge:${slug || "dth"}`);
     sessionStorage.setItem(`dth_recharge_${slug || "dth"}_idem`, idempotencyKey);
     setShowDownload(true);
   };

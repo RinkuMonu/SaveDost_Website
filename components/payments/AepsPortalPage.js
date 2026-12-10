@@ -5,7 +5,7 @@ import { Download, Fingerprint, ShieldCheck } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { downloadCsv } from "./paymentDownloads";
-import { formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { Card, Field, FeaturePage, inputClass, buttonClass, secondaryButtonClass, ServiceModeNotice, StatusBadge, rowsInRange } from "./PartTwoShared";
 import { useServiceMode } from "./useServiceMode";
 
@@ -158,11 +158,12 @@ export default function AepsPortalPage() {
           aadhaar: actionAadhaar,
           amount: Number(amount || 0),
           status: testStatus,
-          idempotencyKey: makeIdempotencyKey(),
+          idempotencyKey: makeIdempotencyKey(`aeps:${actionName}`),
           bank,
         },
       });
       const data = response?.data || {};
+      if (isTerminalPaymentStatus(response?.status || data.status)) clearIdempotencyKey(`aeps:${actionName}`);
       setResult({
         status: response?.status || data.status || "pending",
         amount: Number(data.amount || amount || 0),

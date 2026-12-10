@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { EmptyState, ErrorNotice, LoadingSkeleton } from "./WalletBillShared";
-import { formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { Card, FeaturePage, buttonClass, ServiceModeNotice, StatusBadge } from "./PartTwoShared";
 import { useServiceMode } from "./useServiceMode";
 
@@ -47,7 +47,13 @@ export default function CollectionPayPage() {
     setError("");
     setNotice("");
     try {
-      const response = await paymentApi(`collections/pay/${encodeURIComponent(token)}`, { method: "POST" });
+      const response = await paymentApi(`collections/pay/${encodeURIComponent(token)}`, {
+        method: "POST",
+        body: { idempotencyKey: makeIdempotencyKey(`collection-pay:${token}`) },
+      });
+      if (isTerminalPaymentStatus(response?.status || response?.data?.status)) {
+        clearIdempotencyKey(`collection-pay:${token}`);
+      }
       setResult({
         status: response?.status === "paid" ? "success" : response?.status || "pending",
         amount: Number(response?.data?.amount || order?.amount || 0),

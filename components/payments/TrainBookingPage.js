@@ -14,8 +14,7 @@ import {
   Tabs,
 } from "./PartTwoShared";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
-import { downloadAuthenticatedFile } from "./walletBillApi";
-import { formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, downloadAuthenticatedFile, formatMoney, formatPaymentDate, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
 
 const pageTabs = [
@@ -175,7 +174,10 @@ export default function TrainBookingPage() {
     if (actionLock.current) return;
     pendingBookingCheckout.current = checkoutOrder;
     if (bookingIdempotency.current.referenceId !== checkoutOrder.referenceId) {
-      bookingIdempotency.current = { referenceId: checkoutOrder.referenceId, key: makeIdempotencyKey() };
+      bookingIdempotency.current = {
+        referenceId: checkoutOrder.referenceId,
+        key: makeIdempotencyKey(`train-booking:${checkoutOrder.referenceId}`),
+      };
     }
     bookedCheckout.current = checkoutOrder.referenceId;
     actionLock.current = true;
@@ -184,7 +186,6 @@ export default function TrainBookingPage() {
     try {
       const response = await paymentApi("trains/book-selected", {
         method: "POST",
-        headers: { "Idempotency-Key": bookingIdempotency.current.key },
         body: {
           trainNumber: checkoutDraft.train.number,
           from: checkoutDraft.train.from,
@@ -192,8 +193,12 @@ export default function TrainBookingPage() {
           journeyDate: new Date(`${checkoutDraft.journeyDate}T23:59:59`).toISOString(),
           travelClass: checkoutDraft.travelClass,
           passengers: checkoutDraft.passengers,
+          idempotencyKey: bookingIdempotency.current.key,
         },
       });
+      if (isTerminalPaymentStatus(response?.status || response?.data?.status)) {
+        clearIdempotencyKey(`train-booking:${checkoutOrder.referenceId}`);
+      }
       setBookingResult(response?.data ? { ...response.data, status: response.status || response.data.status } : null);
       setNotice(response?.status === "pending" ? "Booking confirmation is pending." : "Your booking is confirmed.");
       setTab("bookings");
@@ -232,7 +237,12 @@ export default function TrainBookingPage() {
     setBusy("cancel");
     setError("");
     try {
-      const response = await paymentApi(`trains/cancel/${encodeURIComponent(cancelTarget.pnr || cancelTarget.externalRef)}`, { method: "POST" });
+      const scope = `train-cancel:${cancelTarget.pnr || cancelTarget.externalRef}`;
+      const response = await paymentApi(`trains/cancel/${encodeURIComponent(cancelTarget.pnr || cancelTarget.externalRef)}`, {
+        method: "POST",
+        body: { idempotencyKey: makeIdempotencyKey(scope) },
+      });
+      if (isTerminalPaymentStatus(response?.status || response?.data?.status)) clearIdempotencyKey(scope);
       setNotice(response?.data?.refund !== undefined ? `Booking cancelled. Refund credited: ${formatMoney(response.data.refund)}.` : "Booking cancellation was processed.");
       setCancelTarget(null);
       await loadData();

@@ -12,7 +12,7 @@ import {
   Tabs,
 } from "./PartTwoShared";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
-import { formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 
 export default function RewardsPage() {
   const [loading, setLoading] = useState(true);
@@ -68,7 +68,12 @@ export default function RewardsPage() {
     setError("");
     setNotice("");
     try {
-      const response = await paymentApi(`rewards/offers/${encodeURIComponent(redeemTarget._id)}/redeem`, { method: "POST" });
+      const scope = `reward-redemption:${redeemTarget._id}`;
+      const response = await paymentApi(`rewards/offers/${encodeURIComponent(redeemTarget._id)}/redeem`, {
+        method: "POST",
+        body: { idempotencyKey: makeIdempotencyKey(scope) },
+      });
+      clearIdempotencyKey(scope);
       setRedeemResult({ offer: redeemTarget, data: response?.data || {} });
       setRedeemTarget(null);
       setNotice("Reward redeemed.");

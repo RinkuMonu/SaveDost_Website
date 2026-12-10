@@ -7,7 +7,8 @@ import { createPortal } from "react-dom";
 import { CircleUserRound, LockKeyhole, X } from "lucide-react";
 import { FaApple } from "react-icons/fa";
 import { getClientSession } from "../auth/sessionClient";
-import { MOBILE_OPERATOR_ORDER, genIdempotencyKey } from "./rechargeShared";
+import { MOBILE_OPERATOR_ORDER } from "./rechargeShared";
+import { makeIdempotencyKey } from "./walletBillApi";
 
 export default function MobileRechargeForm({ slug }) {
   const [showDownload, setShowDownload] = useState(false);
@@ -46,7 +47,7 @@ export default function MobileRechargeForm({ slug }) {
   const handleSubmit = (event) => {
     event.preventDefault();
     if (!mobile.trim() || !amount.trim()) return;
-    const idempotencyKey = genIdempotencyKey();
+    const idempotencyKey = makeIdempotencyKey(`mobile-recharge:${slug || "mobile"}`);
     sessionStorage.setItem(`mobile_recharge_${slug || "mobile"}_idem`, idempotencyKey);
     setShowDownload(true);
   };

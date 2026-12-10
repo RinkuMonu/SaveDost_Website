@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Copy, Loader2 } from "lucide-react";
 import { apiFetch, formatDate, formatINR, formatRechargeNumber } from "./rechargeShared";
+import { clearIdempotencyKey, makeIdempotencyKey } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
 
 function Step({ label, state }) {
@@ -113,7 +114,12 @@ export default function RechargeStatusScreen({ result, type = "mobile", formNumb
     setMockBusy(status);
     setMockError("");
     try {
-      await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/verify-payment`, { method: "POST", body: { status } });
+      const scope = `recharge-payment:${ref}`;
+      await apiFetch(`/api/recharge/transactions/${encodeURIComponent(ref)}/verify-payment`, {
+        method: "POST",
+        body: { status, idempotencyKey: makeIdempotencyKey(scope) },
+      });
+      clearIdempotencyKey(scope);
       await onCheckStatus?.();
     } catch (e) {
       setMockError("We could not update the payment status. Please try again.");

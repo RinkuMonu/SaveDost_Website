@@ -2,7 +2,78 @@
 
 import { getClientSession } from "../auth/sessionClient";
 
+const IDEMPOTENCY_STORAGE_PREFIX = "savedost:idempotency:";
+const IDEMPOTENCY_ERROR_MESSAGE = "We couldn't securely confirm this request. Please try again.";
+const fallbackIdempotencyKeys = new Map();
+
+function createIdempotencyValue() {
+  const cryptoApi = globalThis.crypto;
+  if (typeof cryptoApi?.randomUUID === "function") return cryptoApi.randomUUID();
+
+  const bytes = new Uint8Array(16);
+  try {
+    if (typeof cryptoApi?.getRandomValues === "function") cryptoApi.getRandomValues(bytes);
+    else for (let index = 0; index < bytes.length; index += 1) bytes[index] = Math.floor(Math.random() * 256);
+  } catch {
+    for (let index = 0; index < bytes.length; index += 1) bytes[index] = Math.floor(Math.random() * 256);
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+function idempotencyStorageKey(scope) {
+  return `${IDEMPOTENCY_STORAGE_PREFIX}${encodeURIComponent(String(scope || "default"))}`;
+}
+
+export function makeIdempotencyKey(scope = "default") {
+  const keyName = idempotencyStorageKey(scope);
+  if (typeof window === "undefined") return createIdempotencyValue();
+  try {
+    const existing = window.sessionStorage.getItem(keyName);
+    if (existing) return existing;
+    const key = createIdempotencyValue();
+    window.sessionStorage.setItem(keyName, key);
+    return key;
+  } catch {
+    if (!fallbackIdempotencyKeys.has(keyName)) fallbackIdempotencyKeys.set(keyName, createIdempotencyValue());
+    return fallbackIdempotencyKeys.get(keyName);
+  }
+}
+
+export function clearIdempotencyKey(scope = "default") {
+  const keyName = idempotencyStorageKey(scope);
+  fallbackIdempotencyKeys.delete(keyName);
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(keyName);
+  } catch {
+    return;
+  }
+}
+
+export function isTerminalPaymentStatus(status) {
+  return ["success", "failed", "refunded", "expired", "cancelled", "canceled", "complete", "completed", "paid", "declined"]
+    .includes(String(status || "").toLowerCase());
+}
+
+export function isIdempotencyKeyError(data) {
+  if (typeof data === "string") return /idempotency[\s_-]*key/i.test(data);
+  const messageParts = [
+    data?.message,
+    typeof data?.error === "string" ? data.error : data?.error?.message,
+    data?.code,
+    data?.errorCode,
+    ...(Array.isArray(data?.errors) ? data.errors.flatMap((item) => (
+      typeof item === "string" ? [item] : [item?.message, item?.code]
+    )) : []),
+  ];
+  return messageParts.some((message) => typeof message === "string" && /idempotency[\s_-]*key/i.test(message));
+}
+
 export function mapPaymentError(error) {
+  if (error?.code === "IDEMPOTENCY_KEY") return IDEMPOTENCY_ERROR_MESSAGE;
   const status = Number(error?.status || error?.response?.status);
   if (status === 401) return "Your session has expired. Please sign in again.";
   if (status === 403) return "This service is not available for your account right now.";
@@ -40,8 +111,10 @@ async function sendRequest(path, options) {
     data = {};
   }
   if (!response.ok) {
-    const error = new Error(mapPaymentError({ status: response.status }));
+    const keyError = isIdempotencyKeyError(data);
+    const error = new Error(keyError ? IDEMPOTENCY_ERROR_MESSAGE : mapPaymentError({ status: response.status }));
     error.status = response.status;
+    if (keyError) error.code = "IDEMPOTENCY_KEY";
     throw error;
   }
   return data;
@@ -129,11 +202,6 @@ export async function fetchAllPages(path, query = "") {
   } while (page <= pages);
 
   return rows;
-}
-
-export function makeIdempotencyKey() {
-  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
-  return `sd-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
 export function formatMoney(value) {

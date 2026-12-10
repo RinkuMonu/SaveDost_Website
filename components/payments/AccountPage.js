@@ -15,8 +15,10 @@ import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton }
 import { downloadCsv } from "./paymentDownloads";
 import {
   downloadAuthenticatedFile,
+  clearIdempotencyKey,
   formatMoney,
   formatPaymentDate,
+  makeIdempotencyKey,
   mapPaymentError,
   paymentApi,
 } from "./walletBillApi";
@@ -176,8 +178,13 @@ export default function AccountPage() {
     try {
       await paymentApi("account/settlements", {
         method: "POST",
-        body: { amount: Number(settlementAmount), ...(settlementDate ? { settlementDate: new Date(`${settlementDate}T12:00:00`).toISOString() } : {}) },
+        body: {
+          amount: Number(settlementAmount),
+          ...(settlementDate ? { settlementDate: new Date(`${settlementDate}T12:00:00`).toISOString() } : {}),
+          idempotencyKey: makeIdempotencyKey("account-settlement"),
+        },
       });
+      clearIdempotencyKey("account-settlement");
       setSettlementAmount("");
       setSettlementDate("");
       setConfirmRequest("");

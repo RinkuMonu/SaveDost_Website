@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Clipboard, Download, Link2, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { downloadCsv } from "./paymentDownloads";
-import { formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { Card, Field, FeaturePage, inputClass, buttonClass, secondaryButtonClass, ServiceModeNotice, StatusBadge, Tabs, rowsInRange } from "./PartTwoShared";
 import { useServiceMode } from "./useServiceMode";
 
@@ -76,8 +76,9 @@ export default function CollectionsPage() {
   const createOrder = () => runAction("order-create", async () => {
     const response = await paymentApi("collections/orders", {
       method: "POST",
-      body: { amount: Number(amount), idempotencyKey: makeIdempotencyKey() },
+      body: { amount: Number(amount), idempotencyKey: makeIdempotencyKey("collection-order-create") },
     });
+    clearIdempotencyKey("collection-order-create");
     setAmount("");
     setConfirmAction(null);
     setNotice("Simulated collection order created. No payment has been received.");
@@ -93,7 +94,12 @@ export default function CollectionsPage() {
   });
 
   const refundOrder = () => runAction("refund", async () => {
-    await paymentApi(`collections/orders/${encodeURIComponent(refundTarget._id)}/refund`, { method: "POST" });
+    const scope = `collection-refund:${refundTarget._id}`;
+    await paymentApi(`collections/orders/${encodeURIComponent(refundTarget._id)}/refund`, {
+      method: "POST",
+      body: { idempotencyKey: makeIdempotencyKey(scope) },
+    });
+    clearIdempotencyKey(scope);
     setRefundTarget(null);
     setNotice("Refund recorded.");
     await loadData();

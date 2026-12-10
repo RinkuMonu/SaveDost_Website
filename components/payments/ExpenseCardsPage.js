@@ -13,7 +13,7 @@ import {
 } from "./PartTwoShared";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { downloadCsv } from "./paymentDownloads";
-import { formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
 
 const categories = ["Travel", "Meals", "Fuel", "Subscriptions", "Office", "Shopping", "Other"];
@@ -116,10 +116,12 @@ export default function ExpenseCardsPage() {
     setNotice("");
     try {
       if (action === "load" || action === "unload") {
+        const idempotencyScope = `expense-card:${card._id}:${action}`;
         await paymentApi(`expense-cards/${encodeURIComponent(card._id)}/${action}`, {
           method: "POST",
-          body: { amount: Number(amount), idempotencyKey: makeIdempotencyKey() },
+          body: { amount: Number(amount), idempotencyKey: makeIdempotencyKey(idempotencyScope) },
         });
+        clearIdempotencyKey(idempotencyScope);
       } else {
         await paymentApi(`expense-cards/${encodeURIComponent(card._id)}/${action}`, { method: "POST" });
       }

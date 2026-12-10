@@ -5,7 +5,7 @@ import { Check, Plus, Trash2, UserRoundCheck } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { downloadCsv } from "./paymentDownloads";
-import { formatMoney, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, formatPaymentDate, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { Card, Field, FeaturePage, inputClass, buttonClass, secondaryButtonClass, ServiceModeNotice, StatusBadge, Tabs, maskValue, rowsInRange } from "./PartTwoShared";
 import { useServiceMode } from "./useServiceMode";
 
@@ -192,10 +192,11 @@ export default function MoneyTransferPage() {
         country,
         status: transferForm.testStatus,
         remitter: remitters[country],
-        idempotencyKey: makeIdempotencyKey(),
+        idempotencyKey: makeIdempotencyKey(`money-transfer:${country}`),
       },
     });
     const data = response?.data || {};
+    if (isTerminalPaymentStatus(response?.status || data.status)) clearIdempotencyKey(`money-transfer:${country}`);
     setTransferResult({
       status: response?.status || data.status || "pending",
       amount,
@@ -212,7 +213,10 @@ export default function MoneyTransferPage() {
     if (!transferResult?.referenceId) return;
     const response = await paymentApi(`money-transfer/status/${encodeURIComponent(transferResult.referenceId)}`);
     const data = response?.data;
-    if (data) setTransferResult((current) => ({ ...current, status: data.status }));
+    if (data) {
+      setTransferResult((current) => ({ ...current, status: data.status }));
+      if (isTerminalPaymentStatus(data.status)) clearIdempotencyKey(`money-transfer:${transferResult.country}`);
+    }
     await loadData();
   });
 

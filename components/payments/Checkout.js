@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LoaderCircle, LockKeyhole } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { ErrorNotice, LoadingSkeleton } from "./WalletBillShared";
-import { makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
 
 const POLL_DELAY_MS = 4000;
@@ -65,13 +65,14 @@ export default function Checkout({
     const updated = result?.data;
     if (updated) {
       setOrder(updated);
+      if (isTerminalPaymentStatus(updated.status)) clearIdempotencyKey(`checkout:${kind}`);
       if (["success", "failed"].includes(String(updated.status).toLowerCase()) && handledReference.current !== referenceId) {
         handledReference.current = referenceId;
         onComplete?.(updated);
       }
     }
     return updated;
-  }, [onComplete]);
+  }, [kind, onComplete]);
 
   useEffect(() => {
     if (!resumeReference) return undefined;
@@ -119,13 +120,14 @@ export default function Checkout({
       kind,
       amount: Number(amount),
       paymentMethod,
-      idempotencyKey: makeIdempotencyKey(),
+      idempotencyKey: makeIdempotencyKey(`checkout:${kind}`),
       ...(kind === "bill_payment" ? billDetails : {}),
     };
     try {
       const response = await paymentApi("gateway-checkout/orders", { method: "POST", body: payload });
       const created = response?.data;
       if (!created?.referenceId) throw new Error("Checkout could not be started.");
+      if (isTerminalPaymentStatus(created.status)) clearIdempotencyKey(`checkout:${kind}`);
       setOrder(created);
       if (paymentMethod !== "wallet" && !gatewayMock) {
         await openGateway(created.gatewaySessionId, created.checkoutEnvironment);

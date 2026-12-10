@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, WalletCards } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { ErrorNotice, LoadingSkeleton } from "./WalletBillShared";
-import { formatMoney, mapPaymentError, paymentApi } from "./walletBillApi";
+import { clearIdempotencyKey, formatMoney, isTerminalPaymentStatus, mapPaymentError, paymentApi } from "./walletBillApi";
 
 const POLL_DELAY_MS = 5000;
 
@@ -42,6 +42,7 @@ export default function WalletTopUpResult() {
       const updated = response?.data;
       if (updated?.orderId === orderId) {
         setOrder(updated);
+        if (isTerminalPaymentStatus(updated.status)) clearIdempotencyKey("wallet-topup");
         if (updated.status === "success" && balanceLoadedForOrder.current !== orderId) {
           balanceLoadedForOrder.current = orderId;
           try {
