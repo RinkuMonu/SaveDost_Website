@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, RefreshCw, WalletCards } from "lucide-react";
-import Checkout from "./Checkout";
+import WalletTopUpFlow from "./WalletTopUpFlow";
 import { downloadCsv, downloadReceiptPdf } from "./paymentDownloads";
 import { EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { fetchAllPages, formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
+import { useServiceMode } from "./useServiceMode";
 
-const presets = [500, 1000, 2000, 5000];
 const columns = [
   { key: "createdAt", label: "Date", render: (row) => formatPaymentDate(row.createdAt) },
   { key: "description", label: "Description", render: (row) => row.description || "Wallet activity" },
@@ -39,6 +39,7 @@ function getFromDate(days) {
 }
 
 export default function WalletPage() {
+  const { config: serviceConfig, loading: modeLoading, error: modeError, refresh: refreshMode } = useServiceMode();
   const [balance, setBalance] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [summaryLoading, setSummaryLoading] = useState(true);
@@ -47,14 +48,12 @@ export default function WalletPage() {
   const [historyError, setHistoryError] = useState("");
   const [exporting, setExporting] = useState(false);
   const [showAddMoney, setShowAddMoney] = useState(false);
-  const [amount, setAmount] = useState("");
   const [duration, setDuration] = useState("30");
   const [status, setStatus] = useState("");
   const [type, setType] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({ pages: 1, total: 0 });
-  const [resumeReference, setResumeReference] = useState("");
   const [refreshVersion, setRefreshVersion] = useState(0);
 
   const query = useMemo(() => {
@@ -102,16 +101,6 @@ export default function WalletPage() {
   useEffect(() => {
     loadHistory();
   }, [loadHistory, refreshVersion]);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const reference = params.get("order_id");
-    if (reference) {
-      setResumeReference(reference);
-      setShowAddMoney(true);
-    }
-  }, []);
 
   const handleComplete = (order) => {
     if (order.status === "success") setRefreshVersion((value) => value + 1);
@@ -211,24 +200,13 @@ export default function WalletPage() {
               </button>
             </div>
             {showAddMoney ? (
-              <div className="mt-4 space-y-4">
-                <div className="flex flex-wrap gap-2">
-                  {presets.map((preset) => (
-                    <button key={preset} type="button" onClick={() => setAmount(String(preset))} className={`min-h-10 rounded-xl border px-3 text-sm font-semibold ${Number(amount) === preset ? "border-[#008bb5] bg-[#edf9fb] text-[#026381]" : "border-[#d9edf2] text-slate-700 hover:bg-[#f6fafb]"}`}>
-                      ₹{preset.toLocaleString("en-IN")}
-                    </button>
-                  ))}
-                </div>
-                <label className="block text-sm font-medium text-slate-600">
-                  Amount
-                  <input value={amount} onChange={(event) => setAmount(event.target.value)} type="number" min="1" max="500000" step="0.01" inputMode="decimal" placeholder="Enter amount" className="mt-1.5 h-12 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] px-4 text-sm text-slate-900 outline-none focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15" />
-                </label>
-                {Number(amount) >= 1 && Number(amount) <= 500000 || resumeReference ? (
-                  <Checkout kind="wallet_topup" amount={amount} resumeReference={resumeReference} onComplete={handleComplete} />
-                ) : (
-                  <p className="text-xs text-slate-500">Enter an amount between ₹1 and ₹5,00,000.</p>
-                )}
-              </div>
+              <WalletTopUpFlow
+                config={serviceConfig}
+                loading={modeLoading}
+                error={modeError}
+                onRetry={refreshMode}
+                onSuccess={handleComplete}
+              />
             ) : (
               <div className="mt-5 rounded-xl bg-[#f5fafb] p-4 text-sm text-slate-600">
                 Add money when you need it. We’ll show the payment result and update your balance after confirmation.

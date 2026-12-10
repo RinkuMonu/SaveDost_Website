@@ -86,10 +86,11 @@ function CheckoutConfirmationInner() {
   const returnTo = safeReturnTo(sp.get("returnTo"));
   const serviceKey = serviceKeyFromPath(returnTo);
   const serviceMode = config?.services?.[serviceKey];
-  const isMock = serviceMode?.mode === "mock" && serviceMode?.active === true;
+  const gatewayMock = config?.paymentGateway?.mode === "mock" && config?.paymentGateway?.active === true;
+  const isMock = gatewayMock && serviceMode?.mode === "mock" && serviceMode?.active === true;
   const [tx, setTx] = useState(null);
   const transactionService = config?.services?.[serviceKeyFromTransaction(tx?.serviceType || tx?.type, serviceKey)];
-  const isMockForTransaction = transactionService?.mode === "mock" && transactionService?.active === true;
+  const isMockForTransaction = gatewayMock && transactionService?.mode === "mock" && transactionService?.active === true;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [errorKind, setErrorKind] = useState("");
