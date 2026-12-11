@@ -3,7 +3,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 
-export default function PageHeader({ title, subtitle, breadcrumbs, actions, showBack = true }) {
+export function PageHeader({ title, subtitle, breadcrumbs, actions, showBack = true }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -40,3 +40,5 @@ export default function PageHeader({ title, subtitle, breadcrumbs, actions, show
     </div>
   );
 }
+
+export default PageHeader;

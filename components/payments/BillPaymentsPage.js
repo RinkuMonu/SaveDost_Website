@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Search } from "lucide.react";
+import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { Button, Card, EmptyState, Input, PageHeader, Skeleton } from "../ui";
-import { paymentApi } from "../lib/api";
+import { paymentApi } from "./walletBillApi";
 
 const POPULAR = ["Electricity", "Mobile Postpaid", "DTH", "Broadband", "FASTag", "Gas", "Water", "Credit Card", "Loan EMI"];
 

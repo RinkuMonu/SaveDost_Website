@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search } from "lucide.react";
 import { Button, Card, EmptyState, Input, PageHeader, Skeleton, StatusPill } from "../ui";
-import { downloadAuthenticatedFile, formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "../lib/api";
+import { downloadAuthenticatedFile, formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
 
 export default function BillHistory() {
   const [rows, setRows] = useState([]);

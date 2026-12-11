@@ -1,6 +1,6 @@
 "use client";
 
-import { RefreshCw } from "lucide.react";
+import { RefreshCw } from "lucide-react";
 
 export function Button({
   children,

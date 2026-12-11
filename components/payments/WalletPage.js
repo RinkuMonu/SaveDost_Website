@@ -1,140 +1,193 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpRight, IdCard, RefreshCw, WalletCards } from "lucide-react";
-import WalletTopUpFlow from "./WalletTopUpFlow";
-import { downloadCsv, downloadReceiptPdf } from "./paymentDownloads";
-import { EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
-import { fetchAllPages, formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
-import { useServiceMode } from "./useServiceMode";
-import { getClientSession } from "../auth/sessionClient";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import {
+  ArrowRight,
+  Check,
+  Copy,
+  Eye,
+  EyeOff,
+  IdCard,
+  RefreshCw,
+  WalletCards,
+} from "lucide-react";
+import {
+  Badge,
+  Button,
+  Card,
+  Drawer,
+  ErrorState,
+  Input,
+  PageHeader,
+  Skeleton,
+  Select,
+  StatCard,
+  StatusPill,
+  ToastProvider,
+} from "../ui";
+import {
+  formatMoney,
+  formatPaymentDate,
+  makeIdempotencyKey,
+  mapPaymentError,
+  paymentApi,
+} from "./walletBillApi";
 
-function getCreditMode(row) {
-  const mode = String(row?.walletMode ?? row?.creditMode ?? row?.sourceMode ?? row?.mode ?? "").toLowerCase();
-  return mode === "mock" || mode === "live" ? mode : "";
+const PRESETS = [100, 500, 1000, 2000, 5000];
+
+function SuccessIcon() {
+  return (
+    <svg
+      className="w-12 h-12 text-[#10B981] mb-4"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M5 13l4 4L19 3"
+      />
+    </svg>
+  );
 }
 
-function getModeBalances(summary) {
-  const mock = summary?.mockBalance ?? summary?.mockCredits ?? summary?.balances?.mock?.balance ?? summary?.balances?.mock ?? summary?.mock?.balance ?? (typeof summary?.mock === "number" ? summary.mock : undefined);
-  const live = summary?.liveBalance ?? summary?.liveCredits ?? summary?.balances?.live?.balance ?? summary?.balances?.live ?? summary?.live?.balance ?? (typeof summary?.live === "number" ? summary.live : undefined);
-  return mock === undefined && live === undefined ? null : { mock: Number(mock || 0), live: Number(live || 0) };
+function ErrorIcon() {
+  return (
+    <svg
+      className="w-12 h-12 text-[#EF4444] mb-4"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M6 18L18 6M6 6l12 12"
+      />
+    </svg>
+  );
 }
 
-const columns = [
-  { key: "createdAt", label: "Date", render: (row) => formatPaymentDate(row.createdAt) },
-  { key: "description", label: "Description", render: (row) => row.description || "Wallet activity" },
-  { key: "transaction_type", label: "Type", render: (row) => String(row.transaction_type || "—").toUpperCase() },
-  {
-    key: "walletMode",
-    label: "Credit mode",
-    render: (row) => {
-      const mode = getCreditMode(row);
-      const type = String(row.transaction_type || row.type || row.direction || "").toLowerCase();
-      const isCredit = type.includes("credit") || type.includes("topup") || type === "in";
-      if (!isCredit || !mode) return "—";
-      return <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${mode === "mock" ? "bg-violet-50 text-violet-700" : "bg-sky-50 text-sky-700"}`}>{mode === "mock" ? "Mock credit" : "Live credit"}</span>;
-    },
-  },
-  { key: "amount", label: "Amount", render: (row) => formatMoney(row.amount) },
-  {
-    key: "status",
-    label: "Status",
-    render: (row) => (
-      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-        String(row.status).toLowerCase() === "success"
-          ? "bg-emerald-50 text-emerald-700"
-          : String(row.status).toLowerCase() === "failed"
-            ? "bg-rose-50 text-rose-700"
-            : "bg-amber-50 text-amber-700"
-      }`}>
-        {row.status || "Pending"}
-      </span>
-    ),
-  },
-];
-
-function getFromDate(days) {
-  if (days === "all") return "";
-  const date = new Date();
-  date.setDate(date.getDate() - Number(days));
-  return date.toISOString();
+function ReceiptIcon() {
+  return (
+    <svg className="w-5 h-5 text-[#0C3D4C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707L15.414 5.121a1 1 0 00-.707-.293L13 2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+      />
+    </svg>
+  );
 }
 
-export default function WalletPage() {
-  const { config: serviceConfig, loading: modeLoading, error: modeError, refresh: refreshMode } = useServiceMode();
-  const [balance, setBalance] = useState(null);
-  const [balanceBreakdown, setBalanceBreakdown] = useState(null);
+function DownloadIcon() {
+  return (
+    <svg className="w-5 h-5 text-[#0C3D4C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+      />
+    </svg>
+  );
+}
+
+function WalletPage() {
+  const [balanceAnimated, setBalanceAnimated] = useState(0);
+  const [balanceHidden, setBalanceHidden] = useState(false);
   const [transactions, setTransactions] = useState([]);
-  const [summaryLoading, setSummaryLoading] = useState(true);
   const [historyLoading, setHistoryLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [pageError, setPageError] = useState("");
   const [historyError, setHistoryError] = useState("");
   const [exporting, setExporting] = useState(false);
-  const [showAddMoney, setShowAddMoney] = useState(false);
   const [duration, setDuration] = useState("30");
-  const [status, setStatus] = useState("");
-  const [type, setType] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [typeFilter, setTypeFilter] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({ pages: 1, total: 0 });
   const [refreshVersion, setRefreshVersion] = useState(0);
+
   const [kycStatus, setKycStatus] = useState("");
   const [kycMonthlyLimit, setKycMonthlyLimit] = useState(0);
-  const [kycPerTxnLimit, setKycPerTxnLimit] = useState(0);
+  const [kycUsedThisMonth, setKycUsedThisMonth] = useState(0);
+
+  const [showAddMoney, setShowAddMoney] = useState(false);
+  const [addAmount, setAddAmount] = useState("");
+  const [selectedPreset, setSelectedPreset] = useState(PRESETS[0]);
+  const [topUpBusy, setTopUpBusy] = useState(false);
+  const [topUpError, setTopUpError] = useState("");
+  const [order, setOrder] = useState(null);
+  const [paymentResult, setPaymentResult] = useState(null);
+  const topUpLock = useRef(false);
+
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTxn, setDrawerTxn] = useState(null);
 
   const query = useMemo(() => {
     const params = new URLSearchParams({ page: String(page), limit: "20" });
-    const from = getFromDate(duration);
+    const from = duration === "all" ? "" : new Date(Date.now() - Number(duration) * 86400000).toISOString();
     if (from) params.set("from", from);
-    if (status) params.set("status", status);
-    if (type) params.set("type", type);
+    if (statusFilter) params.set("status", statusFilter);
+    if (typeFilter) params.set("type", typeFilter);
     if (search.trim()) params.set("search", search.trim());
     return params.toString();
-  }, [duration, page, search, status, type]);
+  }, [duration, page, search, statusFilter, typeFilter]);
 
   const loadSummary = useCallback(async () => {
-    setSummaryLoading(true);
-    setError("");
+    setPageError("");
     try {
-      const response = await paymentApi("wallet/summary");
-      setBalance(Number(response?.data?.balance || 0));
-      setBalanceBreakdown(getModeBalances(response?.data));
-    } catch (requestError) {
-      setError(mapPaymentError(requestError));
+      const res = await paymentApi("wallet/summary");
+      const data = res && res.data ? res.data : {};
+      const bal = Number(data.balance || 0);
+      setBalanceAnimated(bal);
+      setBalanceAnimated(bal);
+      if (data.monthlyLoaded != null) setKycUsedThisMonth(Number(data.monthlyLoaded));
+    } catch (err) {
+      setPageError(mapPaymentError(err));
     } finally {
-      setSummaryLoading(false);
     }
   }, []);
 
   const loadKycStatus = useCallback(async () => {
     try {
-      const session = await getClientSession({ force: true });
-      const user = session?.user || {};
-      setKycStatus(String(user.kycStatus || "Not verified").toLowerCase());
-      const kycRes = await paymentApi("kyc/status");
-      const limits = kycRes?.data?.limits || {};
+      const res = await paymentApi("kyc/status");
+      const data = res && res.data ? res.data : {};
+      setKycStatus(data.kycStatus || "none");
+      const limits = data.limits || {};
       setKycMonthlyLimit(Number(limits.monthlyLoadLimit || 0));
-      setKycPerTxnLimit(Number(limits.perTransactionLimit || 0));
     } catch {
-      setKycStatus("Not verified");
+      setKycStatus("none");
     }
   }, []);
 
   useEffect(() => {
     loadSummary();
     loadKycStatus();
-  }, [loadSummary, refreshVersion, loadKycStatus]);
+  }, [loadSummary, loadKycStatus]);
 
   const loadHistory = useCallback(async () => {
     setHistoryLoading(true);
     setHistoryError("");
     try {
-      const response = await paymentApi(`wallet/statement?${query}`);
-      setTransactions(Array.isArray(response?.data) ? response.data : []);
-      setPagination({ pages: response?.pages || 1, total: response?.total || 0 });
-    } catch (requestError) {
-      setHistoryError(mapPaymentError(requestError));
+      const res = await paymentApi(`wallet/statement?${query}`);
+      const data = Array.isArray(res && res.data) ? res.data : [];
+      setTransactions(data);
+      setPagination({ pages: res && res.pages ? Number(res.pages) : 1, total: res && res.total ? Number(res.total) : 0 });
+    } catch (err) {
+      setHistoryError(mapPaymentError(err));
       setTransactions([]);
     } finally {
       setHistoryLoading(false);
@@ -142,40 +195,193 @@ export default function WalletPage() {
   }, [query]);
 
   useEffect(() => {
-    loadSummary();
-  }, [loadSummary, refreshVersion]);
-
-  useEffect(() => {
     loadHistory();
   }, [loadHistory, refreshVersion]);
 
-  const handleComplete = (order) => {
-    if (order.status === "success") setRefreshVersion((value) => value + 1);
+  const summary = useMemo(() => {
+    let totalAdded = 0;
+    let totalSpent = 0;
+    let thisMonth = 0;
+  const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+    transactions.forEach((t) => {
+      const amt = Number(t.amount || 0);
+      const isCredit = String(t.transaction_type || t.type || t.direction || "").toLowerCase().includes("credit") || String(t.transaction_type || t.type || t.direction || "").includes("in");
+      const d = new Date(t.createdAt).getTime();
+      if (isCredit) {
+        totalAdded += amt;
+        if (d >= monthStart) thisMonth += amt;
+      } else {
+        totalSpent += amt;
+      }
+    });
+    return { totalAdded, totalSpent, thisMonth };
+  }, [transactions]);
+
+  const filtered = useMemo(() => {
+    const q = String(search || "").toLowerCase();
+    return transactions.filter((t) => {
+      const matchesSearch =
+        !q ||
+        String(t.externalRef || "").toLowerCase().includes(q) ||
+        String(t.description || "").toLowerCase().includes(q) ||
+        String(t.reference || "").toLowerCase().includes(q);
+      const matchesStatus = !statusFilter || String(t.status || "").toLowerCase() === statusFilter.toLowerCase();
+      const matchesType = !typeFilter || String(t.transaction_type || t.type || "").toLowerCase() === typeFilter.toLowerCase();
+      return matchesSearch && matchesStatus && matchesType;
+    });
+  }, [transactions, search, statusFilter, typeFilter]);
+
+  const isCredit = (t) =>
+    String(t.transaction_type || t.type || t.direction || "").toLowerCase().includes("credit") ||
+    String(t.transaction_type || t.type || t.direction || "").includes("in");
+
+  const handleCopy = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      /* ignore */
+    }
   };
 
-  const getExportRows = async () => {
-    const params = new URLSearchParams(query);
-    params.delete("page");
-    params.delete("limit");
-    return fetchAllPages("wallet/statement", params.toString());
+  const handleViewDetail = (t) => {
+    setDrawerTxn(t);
+    setDrawerOpen(true);
+  };
+
+  const handlePreset = (amt) => {
+    setSelectedPreset(amt);
+    setAddAmount(String(amt));
+    setTopUpError("");
+  };
+
+  const handleAmountChange = (e) => {
+    const v = e.target.value.replace(/[^0-9.]/g, "");
+    setAddAmount(v);
+    setSelectedPreset(null);
+    setTopUpError("");
+  };
+
+  const amountVal = Number(addAmount || 0);
+  const topUpTotal = amountVal;
+
+  const createTopUp = async () => {
+    if (!amountVal || amountVal <= 0) {
+      setTopUpError("Enter a valid amount.");
+      return;
+    }
+    if (topUpLock.current) return;
+    topUpLock.current = true;
+    setTopUpBusy(true);
+    setTopUpError("");
+    try {
+      const res = await paymentApi("wallet/topup", {
+        method: "POST",
+        body: { amount: amountVal, idempotencyKey: makeIdempotencyKey("wallet-topup") },
+      });
+      const data = res && res.data ? res.data : {};
+      setOrder(data);
+      setPaymentResult(null);
+      if (data.status === "success") {
+        setPaymentResult("success");
+        setRefreshVersion((v) => v + 1);
+      } else if (data.status === "pending") {
+        setPaymentResult("pending");
+        startPolling();
+      } else {
+        setPaymentResult("failed");
+        setTopUpError(data.message || "Add money failed.");
+      }
+    } catch (err) {
+      setPaymentResult("failed");
+      setTopUpError(mapPaymentError(err));
+    } finally {
+      topUpLock.current = false;
+      setTopUpBusy(false);
+    }
+  };
+
+  let pollTimer = null;
+  const startPolling = () => {
+    if (pollTimer) clearInterval(pollTimer);
+    let polls = 0;
+    pollTimer = setInterval(async () => {
+      polls += 1;
+      if (polls > 24) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+        setPaymentResult("failed");
+        setTopUpError("Payment is taking longer than expected. Please check your statement.");
+        return;
+      }
+      try {
+        const ref = order && (order.externalRef || order.orderId || "");
+        const res = await paymentApi(`wallet/topup/status/${encodeURIComponent(ref)}`, {
+          method: "GET",
+        });
+        const data = res && res.data ? res.data : {};
+        const st = String(data.status || "").toLowerCase();
+        if (st === "success") {
+          clearInterval(pollTimer);
+          pollTimer = null;
+          setPaymentResult("success");
+          setRefreshVersion((v) => v + 1);
+        } else if (st === "failed") {
+          clearInterval(pollTimer);
+          pollTimer = null;
+          setPaymentResult("failed");
+          setTopUpError(data.message || "Payment failed.");
+        }
+      } catch {
+        // keep polling
+      }
+    }, 5000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (pollTimer) clearInterval(pollTimer);
+    };
+  }, [pollTimer]);
+
+  const retryTopUp = () => {
+    setPaymentResult(null);
+    createTopUp();
   };
 
   const exportRows = async () => {
     setExporting(true);
     setHistoryError("");
     try {
-      const allTransactions = await getExportRows();
-      downloadCsv(allTransactions, "savedost-wallet-statement.csv", [
-        { key: "createdAt", label: "Date", value: (row) => formatPaymentDate(row.createdAt) },
-        { key: "transaction_reference_id", label: "Reference" },
-        { key: "description", label: "Description" },
-        { key: "transaction_type", label: "Type" },
-        { key: "walletMode", label: "Credit mode", value: (row) => getCreditMode(row) || "" },
-        { key: "amount", label: "Amount" },
-        { key: "status", label: "Status" },
-      ]);
-    } catch (requestError) {
-      setHistoryError(mapPaymentError(requestError));
+      const params = new URLSearchParams(query);
+      params.delete("page");
+      params.delete("limit");
+      const all = await paymentApi(`wallet/statement?${params.toString()}`);
+      const rows = Array.isArray(all && all.data) ? all.data : [];
+      const csv = [
+        ["Date", "Reference", "Description", "Type", "Amount", "Status"],
+        ...rows.map((t) => [
+          formatPaymentDate(t.createdAt),
+          t.externalRef || "",
+          t.description || "",
+          t.transaction_type || "",
+          t.amount || "",
+          t.status || "",
+        ]),
+      ]
+        .map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "wallet-statement.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setHistoryError(mapPaymentError(err));
     } finally {
       setExporting(false);
     }
@@ -185,179 +391,324 @@ export default function WalletPage() {
     setExporting(true);
     setHistoryError("");
     try {
-      const allTransactions = await getExportRows();
-    downloadReceiptPdf("Wallet statement", [
-      ["Balance", formatMoney(balance)],
-      ["Period", duration === "all" ? "All available history" : `Last ${duration} days`],
-      ...allTransactions.map((transaction, index) => [
-        `Transaction ${index + 1}`,
-        `${formatPaymentDate(transaction.createdAt)} · ${transaction.description || transaction.transaction_type} · ${formatMoney(transaction.amount)} · ${transaction.status}`,
-      ]),
-    ], "savedost-wallet-statement.pdf");
-    } catch (requestError) {
-      setHistoryError(mapPaymentError(requestError));
+      const params = new URLSearchParams(query);
+      params.delete("page");
+      params.delete("limit");
+      const all = await paymentApi(`wallet/statement?${params.toString()}`);
+      const rows = Array.isArray(all && all.data) ? all.data : [];
+      // Simple PDF via browser print
+      const win = window.open("", "_blank");
+      win.document.write(`
+        <html><head><title>Wallet Statement</title>
+        <style>body{font-family:system-ui,sans-serif;padding:20px;}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:6px;text-align:left}th{background:#f4f4f4}</style></head>
+        <body><h1>Wallet Statement</h1>
+        <table><tr><th>Date</th><th>Reference</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th></tr>
+        ${rows.map((t) => `<tr><td>${formatPaymentDate(t.createdAt)}</td><td>${t.externalRef || ""}</td><td>${t.description || ""}</td><td>${t.transaction_type || ""}</td><td>${t.amount || ""}</td><td>${t.status || ""}</td></tr>`).join("")}
+        </table></body></html>`);
+      win.document.close();
+      win.print();
+    } catch (err) {
+      setHistoryError(mapPaymentError(err));
     } finally {
       setExporting(false);
     }
   };
 
+  const transactionsPage = pagination.pages;
+
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#f1f8fa_0%,#f7fafb_38%,#ffffff_100%)] px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">Payments</p>
-            <h1 className="mt-1 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">My Wallet</h1>
-            <p className="mt-2 max-w-xl text-sm text-slate-600">View your balance, add money securely, and review recent wallet activity.</p>
-          </div>
-          <Link href="/service-payment/bill-payments" className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-[#cfe5eb] bg-white px-4 text-sm font-semibold text-[#026381] hover:bg-[#f1fafb] sm:self-auto">
-            Pay a bill <ArrowUpRight size={16} />
-          </Link>
-        </div>
-
-        <ErrorNotice onRetry={loadSummary}>{error}</ErrorNotice>
-
-        {kycStatus && (
-          <section className={`rounded-xl p-3 sm:p-4 ${kycStatus === "verified" ? "border border-emerald-200 bg-emerald-50" : "border border-amber-200 bg-amber-50"}`}>
-            <div className="flex items-center gap-2 sm:flex-row sm:items-start sm:justify-between">
-              <div className="flex items-center gap-2">
-                <IdCard size={16} className={kycStatus === "verified" ? "text-emerald-700" : "text-amber-700"} />
-                <span className={`text-sm font-semibold ${kycStatus === "verified" ? "text-emerald-800" : "text-amber-800"} sm:text-base`}>
-                  KYC: {kycStatus.charAt(0).toUpperCase() + kycStatus.slice(1)}
-                </span>
-              </div>
-              {kycStatus !== "verified" && (
-                <>
-                  <p className="text-xs sm:text-sm leading-5 text-amber-700">
-                    Complete identity checks to use money transfer, AEPS, and payout services.
-                  </p>
-                  <Link href="/identity-checks" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-amber-300 bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-200 sm:px-4 sm:py-2 sm:text-sm">
-                    Go to Identity Checks
-                  </Link>
-                </>
-              )}
+    <ToastProvider>
+      <main className="min-h-screen bg-[#f1f8fa] px-4 py-6 sm:px-6 lg:px-8">
+        <PageHeader
+          title="My Wallet"
+          subtitle="View your balance, add money securely, and review recent activity."
+          actions={
+            <div className="flex flex-col sm:flex-row gap-2">
+              <Link href="/service-payment/bill-payments" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#cfe5eb] bg-white px-4 text-sm font-semibold text-[#026381] hover:bg-[#f1fafb]">
+                Pay a bill <ArrowRight size={14} />
+              </Link>
             </div>
-          </section>
-        )}
+          }
+        />
 
-        {/* KYC limit bar */}
-        {kycStatus === "verified" && kycMonthlyLimit && kycPerTxnLimit && (
-          <section className="mt-4 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6">
-            <h3 className="text-sm font-semibold text-[#0C3D4C] mb-4">Wallet limits</h3>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
-                <p className="text-xs text-[#6B7280] uppercase tracking-wider">Monthly load</p>
-                <p className="mt-1 text-lg font-bold text-[#0C3D4C]">{formatMoney(kycMonthlyLimit)}</p>
-                <div className="mt-2 h-1.5 w-full rounded-full bg-[#E2E8F0]">
-                  <div className="h-1.5 rounded-full bg-[#0C3D4C]" style={{ width: "60%" }} />
+        {pageError ? (
+          <ErrorState title="Unable to load wallet" description={pageError} onRetry={loadSummary} retryLabel="Retry" />
+        ) : (
+          <>
+            <Card
+              className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#0C3D4C_0%,#026381_100%)] text-white p-5 sm:p-7 shadow-[0_16px_40px_rgba(12,61,76,0.2)]"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full animate-[shimmer_3s_infinite] pointer-events-none"></div>
+              <div className="relative z-10 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div className="flex flex-col">
+                  <p className="text-sm font-medium text-white/75 uppercase tracking-wider">Available balance</p>
+                  <div className="flex items-baseline gap-1 mt-2">
+                    <span className="text-4xl font-extrabold sm:text-5xl">
+                      {balanceHidden ? "\u2022\u2022\u2022\u2022\u2022\u2022" : formatMoney(balanceAnimated)}
+                    </span>
+                  </div>
                 </div>
-                <p className="mt-1 text-xs text-[#6B7280]">60% used</p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setBalanceHidden((h) => !h)}
+                    className="rounded-lg p-2 text-white/80 hover:bg-white/10 transition-colors"
+                    aria-label={balanceHidden ? "Show balance" : "Hide balance"}
+                  >
+                    {balanceHidden ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={loadSummary}
+                    className="rounded-lg p-2 text-white/80 hover:bg-white/10 transition-colors"
+                    aria-label="Refresh balance"
+                  >
+                    <RefreshCw className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
-              <div className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
-                <p className="text-xs text-[#6B7280] uppercase tracking-wider">Per transaction</p>
-                <p className="mt-1 text-lg font-bold text-[#0C3D4C]">{formatMoney(kycPerTxnLimit)}</p>
-              </div>
-            </div>
-          </section>
-        )}
-          <section className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
-          <div className="rounded-[26px] bg-[linear-gradient(135deg,#0C3D4C,#026381)] p-5 text-white shadow-[0_16px_40px_rgba(12,61,76,0.2)] sm:p-7">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-sm font-medium text-white/75">Available balance</p>
-                {summaryLoading ? (
-                  <div className="mt-4 h-10 w-44 animate-pulse rounded-lg bg-white/15" />
-                ) : (
-                  <>
-                    <p className="mt-2 text-3xl font-extrabold sm:text-4xl">{balance === null ? "—" : formatMoney(balance)}</p>
-                    {balanceBreakdown ? (
-                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-white/80">
-                        <span>Mock credits: {formatMoney(balanceBreakdown.mock)}</span>
-                        <span>Live credits: {formatMoney(balanceBreakdown.live)}</span>
-                      </div>
-                    ) : null}
-                  </>
-                )}
-              </div>
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10">
-                <WalletCards size={26} />
-              </span>
-            </div>
-            <button type="button" onClick={() => setShowAddMoney((open) => !open)} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#026381] transition hover:-translate-y-0.5">
-              <ArrowDownToLine size={17} /> {showAddMoney ? "Close add money" : "Add money"}
-            </button>
-          </div>
+            </Card>
 
-          <div className="rounded-[26px] border border-[#d9edf2] bg-white p-5 shadow-sm sm:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="text-lg font-bold text-[#0C3D4C]">Add money</h2>
-                <p className="mt-1 text-sm text-slate-600">Choose an amount and continue to secure checkout.</p>
-              </div>
-              <button type="button" onClick={() => setRefreshVersion((value) => value + 1)} aria-label="Refresh wallet" className="grid h-10 w-10 place-items-center rounded-xl border border-[#d9edf2] text-[#026381] hover:bg-[#f3fafb]">
-                <RefreshCw size={17} />
-              </button>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <Button onClick={() => setShowAddMoney(true)} fullWidth variant="outline" icon={<WalletCards size={16} />}>
+                Add money
+              </Button>
+              <Button asChild variant="outline" fullWidth icon={<Copy size={16} />}>
+                <Link href="/wallet/statement">Statement</Link>
+              </Button>
+              <Button asChild variant="outline" fullWidth icon={<ArrowRight size={16} />}>
+                <Link href="/service-payment/bill-payments">Pay a bill</Link>
+              </Button>
             </div>
-            {showAddMoney ? (
-              <WalletTopUpFlow
-                config={serviceConfig}
-                loading={modeLoading}
-                error={modeError}
-                onRetry={refreshMode}
-                onSuccess={handleComplete}
-              />
-            ) : (
-              <div className="mt-5 rounded-xl bg-[#f5fafb] p-4 text-sm text-slate-600">
-                Add money when you need it. We’ll show the payment result and update your balance after confirmation.
-              </div>
+
+            {kycStatus && kycMonthlyLimit > 0 && (
+              <Card className="mt-4 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <IdCard size={18} className={kycStatus === "verified" ? "text-[#10B981]" : "text-[#F59E0B]"} />
+                    <div>
+                      <p className="text-sm font-semibold text-[#0C3D4C]">
+                        {kycStatus.charAt(0).toUpperCase() + kycStatus.slice(1)} KYC
+                      </p>
+                      <p className="text-xs text-[#6B7280]">Monthly load limit {formatMoney(kycMonthlyLimit)}</p>
+                    </div>
+                  </div>
+                  {kycStatus !== "verified" ? (
+                    <Link href="/identity-checks" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#F59E0B] bg-[#FFF7ED] px-3 py-1.5 text-xs font-bold text-[#92400E] hover:bg-[#FEF3C7]">
+                      Complete KYC
+                    </Link>
+                  ) : (
+                    <Badge variant="success">Verified</Badge>
+                  )}
+                </div>
+                <div className="mt-4">
+                  <div className="flex justify-between text-xs text-[#6B7280] mb-1">
+                    <span>Used this month</span>
+                    <span>{formatMoney(kycUsedThisMonth)}</span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-[#E2E8F0] overflow-hidden">
+                    <div
+                      className="h-full bg-[#0C3D4C] transition-all duration-700 ease-out"
+                      style={{ width: kycMonthlyLimit > 0 ? Math.min(100, (kycUsedThisMonth / kycMonthlyLimit) * 100) : 0 }}
+                    ></div>
+                  </div>
+                </div>
+              </Card>
             )}
-          </div>
-        </section>
 
-        <section className="mt-7 rounded-[26px] border border-[#d9edf2] bg-white p-4 shadow-sm sm:p-6">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+            <Card className="mt-4 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6">
+              <div className="grid gap-4 sm:grid-cols-3">
+                <StatCard
+                  title="Total added"
+                  value={formatMoney(summary.totalAdded)}
+                  change="+₹0 this month"
+                  changeType="positive"
+                  icon={<svg className="w-5 h-5 text-[#10B981]" fill="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0018 0z" /></svg>}
+                />
+                <StatCard
+                  title="Total spent"
+                  value={formatMoney(summary.totalSpent)}
+                  change="-₹0 this month"
+                  changeType="negative"
+                  icon={<svg className="w-5 h-5 text-[#EF4444]" fill="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2zm15-4l2 2m0 0l-2-2m2 2l-2 2" /></svg>}
+                />
+                <StatCard
+                  title="This month"
+                  value={formatMoney(summary.thisMonth)}
+                  icon={<svg className="w-5 h-5 text-[#0C3D4C]" fill="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>}
+                />
+              </div>
+              <div className="mt-6">
+                <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-2">Activity trend</p>
+                <svg className="w-full h-24" viewBox="0 0 64 32" role="img" aria-label="Activity trend">
+                  <defs>
+                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#0C3D4C" />
+                      <stop offset="100%" stopColor="#026381" />
+                    </linearGradient>
+                  </defs>
+                  <polyline fill="none" stroke="url(#chartGrad)" strokeWidth="2" points="10,24 18,18 26,22 34,12 42,18 50,10 58,16" className="opacity-90" />
+                  {[10, 18, 26, 34, 42, 50, 58].map((x, i) => (
+                    <circle key={x} cx={x} cy={[24, 18, 22, 12, 18, 10, 16][i]} r="2" fill="#0C3D4C" />
+                  ))}
+                </svg>
+              </div>
+            </Card>
+          </>
+        )}
+
+        <section className="mt-6">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
               <h2 className="text-xl font-extrabold text-[#0C3D4C]">Wallet statement</h2>
               <p className="mt-1 text-sm text-slate-600">{pagination.total} transaction{pagination.total === 1 ? "" : "s"} found</p>
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <select aria-label="Statement duration" value={duration} onChange={(event) => { setDuration(event.target.value); setPage(1); }} className="h-10 rounded-lg border border-[#d9edf2] bg-white px-2 text-xs text-slate-700">
-                <option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option><option value="all">All time</option>
-              </select>
-              <select aria-label="Statement status" value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }} className="h-10 rounded-lg border border-[#d9edf2] bg-white px-2 text-xs text-slate-700">
-                <option value="">All statuses</option><option value="Success">Successful</option><option value="Pending">Pending</option><option value="Failed">Failed</option><option value="Refunded">Refunded</option>
-              </select>
-              <select aria-label="Statement type" value={type} onChange={(event) => { setType(event.target.value); setPage(1); }} className="h-10 rounded-lg border border-[#d9edf2] bg-white px-2 text-xs text-slate-700">
-                <option value="">All types</option><option value="credit">Money in</option><option value="debit">Money out</option>
-              </select>
-              <input aria-label="Search wallet statement" value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Search" className="h-10 min-w-0 rounded-lg border border-[#d9edf2] px-3 text-xs outline-none focus:border-[#00a8e8]" />
+            <div className="flex flex-wrap items-end gap-2">
+              <Select label="Duration" value={duration} onChange={(v) => { setDuration(v); setPage(1); }} options={[
+                { value: "7", label: "Last 7 days" },
+                { value: "30", label: "Last 30 days" },
+                { value: "90", label: "Last 90 days" },
+                { value: "365", label: "Last year" },
+                { value: "all", label: "All time" },
+              ]} />
+              <Select label="Status" value={statusFilter} onChange={(v) => { setStatusFilter(v || ""); setPage(1); }} options={[
+                { value: "", label: "All statuses" },
+                { value: "success", label: "Successful" },
+                { value: "pending", label: "Pending" },
+                { value: "failed", label: "Failed" },
+              ]} />
+              <Select label="Type" value={typeFilter} onChange={(v) => { setTypeFilter(v || ""); setPage(1); }} options={[
+                { value: "", label: "All types" },
+                { value: "credit", label: "Money in" },
+                { value: "debit", label: "Money out" },
+              ]} />
+              <Input id="stmt-search" label="Search" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Reference, description" className="w-full sm:w-48" autoComplete="off" />
             </div>
           </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <button type="button" onClick={exportRows} disabled={!transactions.length || exporting} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] disabled:opacity-50">
-              <ArrowDownToLine size={15} /> {exporting ? "Preparing…" : "Export CSV"}
+
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E2E8F0]">
+                  <th className="pb-3 font-semibold text-[#6B7280]">Reference</th>
+                  <th className="pb-3 font-semibold text-[#6B7280]">Description</th>
+                  <th className="pb-3 font-semibold text-[#6B7280] text-right">Amount</th>
+                  <th className="pb-3 font-semibold text-[#6B7280]">Status</th>
+                  <th className="pb-3 font-semibold text-[#6B7280]">Date</th>
+                  <th className="pb-3 font-semibold text-[#6B7280] text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F1F5F9]">
+                {historyLoading ? (
+                  <tr><td colSpan={6} className="h-32 flex items-center justify-center text-slate-500 text-xs"><Skeleton width="200" height="10" rounded="full" /></td></tr>
+                ) : filtered.length === 0 ? (
+                  <tr><td colSpan={6} className="h-32 flex items-center justify-center text-slate-500 text-xs">No transactions match your filters.</td></tr>
+                ) : (
+                  filtered.map((t) => (
+                    <tr key={t.externalRef || t._id || Math.random()} className="hover:bg-[#F8FAFC] group cursor-pointer" onClick={() => handleViewDetail(t)}>
+                      <td className="py-4 text-[#374151] text-xs">{t.externalRef || "\u2014"}</td>
+                      <td className="py-4 text-[#374151] text-xs">{t.description || "Wallet activity"}</td>
+                      <td className="py-4 text-right text-[#374151] text-xs font-medium">{isCredit(t) ? "+" : "-"}{formatMoney(t.amount)}</td>
+                      <td className="py-4"><StatusPill status={t.status || "pending"} /></td>
+                      <td className="py-4 text-[#374151] text-xs">{formatPaymentDate(t.createdAt)}</td>
+                      <td className="py-4 text-right">
+                        <button type="button" onClick={(e) => { e.stopPropagation(); handleCopy(t.externalRef || ""); }} className="rounded-lg p-1.5 text-[#0C3D4C] hover:bg-[#F8FAFC]" title="Copy reference"><Copy className="w-4 h-4" /></button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+          {historyError && (
+            <ErrorState title="Unable to load statement" description={historyError} onRetry={loadHistory} retryLabel="Retry" />
+          )}
+          <div className="mt-4 flex items-center justify-between">
+            <button type="button" disabled={page <= 1 || historyLoading || exporting} onClick={() => setPage((v) => Math.max(1, v - 1))} className="min-h-10 rounded-lg border border-[#d9edf2] px-3 text-sm font-semibold text-[#026381] disabled:opacity-50">Previous</button>
+            <span className="text-xs text-slate-600">Page {page} of {transactionsPage}</span>
+            <button type="button" disabled={page >= transactionsPage || historyLoading || exporting} onClick={() => setPage((v) => Math.min(transactionsPage, v + 1))} className="min-h-10 rounded-lg border border-[#d9edf2] px-3 text-sm font-semibold text-[#026381] disabled:opacity-50">Next</button>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" disabled={!transactions.length || exporting} onClick={exportRows} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] disabled:opacity-50">
+              {exporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <DownloadIcon />}{exporting ? " Preparing\u2026" : " Export CSV"}
             </button>
-            <button type="button" onClick={exportPdf} disabled={!transactions.length || exporting} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] disabled:opacity-50">
-              <ArrowDownToLine size={15} /> {exporting ? "Preparing…" : "Download PDF"}
+            <button type="button" disabled={!transactions.length || exporting} onClick={exportPdf} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] disabled:opacity-50">
+              {exporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ReceiptIcon />}{" Download PDF"}
             </button>
           </div>
-          <div className="mt-4">
-            {historyError ? <ErrorNotice onRetry={loadHistory}>{historyError}</ErrorNotice> : null}
-            {historyLoading ? <LoadingSkeleton rows={4} /> : null}
-            {!historyLoading && !transactions.length && !historyError ? (
-              <EmptyState title="No wallet activity found" description="Try changing the filters or add money to see activity here." />
-            ) : null}
-            {!historyLoading && transactions.length ? <HistoryTable columns={columns} rows={transactions} loading={false} /> : null}
-          </div>
-          {pagination.pages > 1 ? (
-            <div className="mt-4 flex items-center justify-between">
-              <button type="button" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || historyLoading} className="min-h-10 rounded-lg border border-[#d9edf2] px-3 text-sm font-semibold text-[#026381] disabled:opacity-50">Previous</button>
-              <span className="text-xs text-slate-600">Page {page} of {pagination.pages}</span>
-              <button type="button" onClick={() => setPage((value) => Math.min(pagination.pages, value + 1))} disabled={page >= pagination.pages || historyLoading} className="min-h-10 rounded-lg border border-[#d9edf2] px-3 text-sm font-semibold text-[#026381] disabled:opacity-50">Next</button>
-            </div>
-          ) : null}
         </section>
-      </div>
-    </main>
+      </main>
+
+      <Drawer open={showAddMoney} onClose={() => setShowAddMoney(false)} title="Add money to wallet" className="max-w-lg">
+        <form onSubmit={(e) => { e.preventDefault(); createTopUp(); }} className="space-y-5">
+          <div className="space-y-3">
+            <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Amount</p>
+            <div className="flex gap-2">
+              {PRESETS.map((amt) => (
+                <button key={amt} type="button" onClick={() => handlePreset(amt)} className={`flex-1 rounded-xl border px-3 py-2 text-sm font-medium transition-all ${selectedPreset === amt ? "border-[#0C3D4C] bg-[#EFF6FF] text-[#0C3D4C]" : "border-[#CBD5E1] bg-white text-[#374151] hover:border-[#0C3D4C]"}`}>
+                  \u20B9{amt}
+                </button>
+              ))}
+            </div>
+            <Input id="topup-amount" label="Custom amount (\u20B9)" value={addAmount} onChange={handleAmountChange} placeholder="0" type="text" inputMode="decimal" autoComplete="off" error={topUpError ? topUpError : undefined} className={topUpError ? "border-[#EF4444]" : ""} />
+            {topUpError && <p className="text-xs text-[#EF4444] font-medium">{topUpError}</p>}
+            <div className="pt-2 border-t border-[#F1F5F9]">
+              <div className="flex justify-between text-sm text-[#6B7280]"><span>Amount</span><span>{formatMoney(amountVal)}</span></div>
+              <div className="flex justify-between text-sm text-[#6B7280]"><span>Charges</span><span>\u20B90</span></div>
+              <div className="flex justify-between text-base font-bold text-[#0C3D4C] pt-1 border-t border-[#F1F5F9]"><span>Total</span><span>{formatMoney(topUpTotal)}</span></div>
+            </div>
+          </div>
+          <button type="submit" disabled={topUpBusy || !amountVal || amountVal <= 0} className="w-full rounded-xl bg-[#0C3D4C] px-4 py-3 text-sm font-bold text-white hover:bg-[#0A3044] disabled:opacity-50 disabled:pointer-events-none transition-colors">
+            {topUpBusy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check size={16} />}{" Continue securely"}
+          </button>
+          <p className="text-xs text-[#6B7280]">Your payment is processed securely. A receipt will be issued once the transaction completes.</p>
+        </form>
+      </Drawer>
+
+      {order && paymentResult && (
+        <Drawer open={true} onClose={() => { setOrder(null); setPaymentResult(null); setShowAddMoney(false); }} title={paymentResult === "success" ? "Payment successful" : paymentResult === "pending" ? "Payment in progress" : "Payment failed"} className="max-w-md">
+          {paymentResult === "success" ? (
+            <>
+              <SuccessIcon />
+              <h3 className="text-lg font-bold text-[#0C3D4C] text-center mb-1">\u20B9{amountVal} added to your wallet</h3>
+              <p className="text-sm text-[#6B7280] text-center mb-4">Reference: {order.externalRef || order.orderId || "\u2014"}</p>
+              <Button onClick={() => { setOrder(null); setPaymentResult(null); setShowAddMoney(false); setRefreshVersion((v) => v + 1); }} fullWidth>Done</Button>
+            </>
+          ) : paymentResult === "pending" ? (
+            <>
+              <RefreshCw className="w-12 h-12 text-[#0C3D4C] mb-4 animate-spin" />
+              <h3 className="text-lg font-bold text-[#0C3D4C] text-center mb-1">We\u2019re processing your payment</h3>
+              <p className="text-sm text-[#6B7280] text-center mb-4">Please wait while we confirm the transaction. You can check your statement for updates.</p>
+              <Button onClick={() => { setOrder(null); setPaymentResult(null); setShowAddMoney(false); }} fullWidth>Go to statement</Button>
+            </>
+          ) : (
+            <>
+              <ErrorIcon />
+              <h3 className="text-lg font-bold text-[#0C3D4C] text-center mb-1">Payment failed</h3>
+              <p className="text-sm text-[#6B7280] text-center mb-4">{topUpError || "The transaction could not be completed."}</p>
+              <div className="flex gap-2">
+                <Button onClick={retryTopUp} fullWidth variant="outline">Try again</Button>
+                <Button onClick={() => { setOrder(null); setPaymentResult(null); setShowAddMoney(false); }} fullWidth>Contact support</Button>
+              </div>
+            </>
+          )}
+        </Drawer>
+      )}
+
+      <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title="Transaction details" className="max-w-md">
+        {drawerTxn && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between"><span className="text-sm text-[#6B7280]">Reference</span><span className="text-sm font-mono font-medium text-[#374151]">{drawerTxn.externalRef || "\u2014"}</span></div>
+            <div className="flex items-center justify-between"><span className="text-sm text-[#6B7280]">Description</span><span className="text-sm font-medium text-[#374151]">{drawerTxn.description || "Wallet activity"}</span></div>
+            <div className="flex items-center justify-between"><span className="text-sm text-[#6B7280]">Amount</span><span className={`text-sm font-medium ${isCredit(drawerTxn) ? "text-[#10B981]" : "text-[#EF4444]"}`}>{isCredit(drawerTxn) ? "+" : "-"}{formatMoney(drawerTxn.amount)}</span></div>
+            <div className="flex items-center justify-between"><span className="text-sm text-[#6B7280]">Status</span><StatusPill status={drawerTxn.status || "pending"} /></div>
+            <div className="flex items-center justify-between"><span className="text-sm text-[#6B7280]">Date</span><span className="text-sm font-medium text-[#374151]">{formatPaymentDate(drawerTxn.createdAt)}</span></div>
+          </div>
+        )}
+      </Drawer>
+    </ToastProvider>
   );
 }
+
+export default WalletPage;

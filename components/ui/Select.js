@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide.react";
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 export function Select({ id, label, value, onChange, options, placeholder = "Select an option", required = false, error, disabled = false, className }) {
