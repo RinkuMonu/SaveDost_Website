@@ -116,12 +116,10 @@ export default function PayoutsPage() {
   const [cancelTarget, setCancelTarget] = useState(null);
   const [actionTarget, setActionTarget] = useState(null);
   const [singleResult, setSingleResult] = useState(null);
-  const [testStatus, setTestStatus] = useState("success");
   const [singleForm, setSingleForm] = useState({ contactId: "", method: "IMPS", account: "", ifsc: "", beneficiaryName: "", amount: "" });
   const [bulkRows, setBulkRows] = useState([]);
   const [bulkResults, setBulkResults] = useState([]);
   const [bulkId, setBulkId] = useState("");
-  const [bulkTestStatus, setBulkTestStatus] = useState("success");
   const [scheduledForm, setScheduledForm] = useState({ schedule: "once", nextRunAt: "", method: "IMPS", account: "", ifsc: "", beneficiaryName: "", amount: "" });
   const [linkAmount, setLinkAmount] = useState("");
   const [linkExpiryHours, setLinkExpiryHours] = useState("24");
@@ -207,15 +205,16 @@ export default function PayoutsPage() {
   const singleCharge = Number(methods[singleForm.method]?.charge || 0);
   const singleAmount = Number(singleForm.amount || 0);
 
-  const simulateSingle = () => runAction("single", async () => {
-    const response = await paymentApi("payouts/simulate", {
+  const sendSingle = () => runAction("single", async () => {
+    const body = {
+      ...singleForm,
+      amount: singleAmount,
+      idempotencyKey: makeIdempotencyKey("payout-single"),
+    };
+    if (!singleForm.contactId) delete body.contactId;
+    const response = await paymentApi("payouts/single", {
       method: "POST",
-      body: {
-        ...singleForm,
-        amount: singleAmount,
-        status: testStatus,
-        idempotencyKey: makeIdempotencyKey("payout-single"),
-      },
+      body,
     });
     const data = response?.data || {};
     if (isTerminalPaymentStatus(response?.status || data.status)) clearIdempotencyKey("payout-single");
@@ -225,10 +224,9 @@ export default function PayoutsPage() {
       commission: Number(data.charge || singleCharge),
       referenceId: data.externalRef || response?.externalRef,
       createdAt: data.createdAt || new Date().toISOString(),
-      testOnly: true,
     });
     setConfirmAction(null);
-    setNotice("Payout simulation recorded. No funds were sent or deducted.");
+    setNotice("Payout sent.");
     await loadData();
   });
 
@@ -271,7 +269,7 @@ export default function PayoutsPage() {
     reader.readAsText(file);
   };
 
-  const simulateBulk = () => runAction("bulk", async () => {
+  const sendBulk = () => runAction("bulk", async () => {
     const batchId = makeIdempotencyKey("payout-bulk");
     const validRows = bulkRows.filter((row) => !row.issue);
     if (!validRows.length) {
@@ -279,12 +277,11 @@ export default function PayoutsPage() {
       return;
     }
     setBulkId(batchId);
-    const response = await paymentApi("payouts/bulk/simulate", {
+    const response = await paymentApi("payouts/bulk", {
       method: "POST",
       body: {
         batchId,
         idempotencyKey: batchId,
-        status: bulkTestStatus,
         rows: validRows.map(({ row, method, account, amount, ifsc, beneficiaryName }) => ({ row, method, account, amount, ifsc, beneficiaryName })),
       },
     });
@@ -301,24 +298,24 @@ export default function PayoutsPage() {
       amount: row.amount,
     }));
     setBulkResults([...results, ...invalidRows].sort((a, b) => Number(a.row) - Number(b.row)));
-    setNotice(`Payout simulation complete: ${results.length} valid row(s) processed.`);
+    setNotice(`Payout batch processed: ${results.length} valid row(s) processed.`);
     await loadData();
   });
 
   const retryBulk = () => runAction("retry", async () => {
-    const response = await paymentApi(`payouts/bulk/${encodeURIComponent(bulkId)}/retry-simulated`, {
+    const response = await paymentApi(`payouts/bulk/${encodeURIComponent(bulkId)}/retry`, {
       method: "POST",
-      body: { status: "success", idempotencyKey: makeIdempotencyKey(`payout-bulk-retry:${bulkId}`) },
+      body: { idempotencyKey: makeIdempotencyKey(`payout-bulk-retry:${bulkId}`) },
     });
     clearIdempotencyKey(`payout-bulk-retry:${bulkId}`);
     const retried = Array.isArray(response?.data) ? response.data : [];
     setBulkResults((current) => current.map((row) => retried.find((updated) => Number(updated.row) === Number(row.row)) || row));
-    setNotice(`${retried.length} failed simulated row(s) retried.`);
+    setNotice(`${retried.length} failed row(s) retried.`);
     await loadData();
   });
 
   const createScheduled = () => runAction("scheduled-create", async () => {
-    const response = await paymentApi("payouts/scheduled/simulate", {
+    const response = await paymentApi("payouts/scheduled", {
       method: "POST",
       body: {
         schedule: scheduledForm.schedule,
@@ -334,7 +331,7 @@ export default function PayoutsPage() {
       },
     });
     clearIdempotencyKey("payout-scheduled-create");
-    setNotice("Schedule created. It will not move money.");
+    setNotice("Schedule created.");
     await loadData();
   });
 
@@ -351,7 +348,7 @@ export default function PayoutsPage() {
   });
 
   const createLink = () => runAction("link-create", async () => {
-    const response = await paymentApi("payout-links/simulate", {
+    const response = await paymentApi("payout-links", {
       method: "POST",
       body: {
         amount: Number(linkAmount),
@@ -361,7 +358,7 @@ export default function PayoutsPage() {
     });
     clearIdempotencyKey("payout-link-create");
     setLinkAmount("");
-    setNotice("Payout link created. No funds were reserved.");
+    setNotice("Payout link created.");
     await loadData();
   });
 
@@ -415,16 +412,16 @@ export default function PayoutsPage() {
   ];
 
   const confirmDescription = confirmAction?.kind === "single"
-    ? `Simulate ${formatMoney(singleAmount)} by ${singleForm.method}, with a ${formatMoney(singleCharge)} service charge. No money will be sent or deducted.`
+    ? `Send ${formatMoney(singleAmount)} by ${singleForm.method}, with a ${formatMoney(singleCharge)} service charge. The total will be deducted from your wallet.`
     : confirmAction?.kind === "bulk"
-      ? `Simulate ${bulkRows.filter((row) => !row.issue).length} valid row(s). Invalid rows will remain in the downloadable result. No funds will be sent or deducted.`
+      ? `Send ${bulkRows.filter((row) => !row.issue).length} valid row(s). Invalid rows will remain in the downloadable result.`
       : confirmAction?.kind === "scheduled"
-        ? "Create this schedule. Its future runs will be recorded without moving money."
-        : "Create a payout link. This will not reserve or send funds.";
+        ? "Create this schedule. Future runs will be processed automatically."
+        : "Create a payout link to share a public claim page.";
 
   const confirm = () => {
-    if (confirmAction?.kind === "single") return simulateSingle();
-    if (confirmAction?.kind === "bulk") return simulateBulk();
+    if (confirmAction?.kind === "single") return sendSingle();
+    if (confirmAction?.kind === "bulk") return sendBulk();
     if (confirmAction?.kind === "scheduled") return createScheduled();
     if (confirmAction?.kind === "link") return createLink();
   };
@@ -441,7 +438,7 @@ export default function PayoutsPage() {
   return (
     <FeaturePage title="Payouts" description="Create payouts, review scheduled items, share payout links and export payout history.">
       {!modeLoading && modeError ? <ErrorNotice onRetry={refreshMode}>{modeError}</ErrorNotice> : null}
-      {!modeLoading && mode ? <ServiceModeNotice mode={mode} active={active} unavailableMessage={mode === "live" ? "A live payout integration is not configured. Payout actions are disabled." : undefined} /> : null}
+      {!modeLoading && mode ? <ServiceModeNotice mode={mode} active={active} /> : null}
       {!modeLoading && tab === "scheduled" && scheduledMode ? <ServiceModeNotice mode={scheduledMode} active={scheduledActive} /> : null}
       {!modeLoading && tab === "links" && linkMode ? <ServiceModeNotice mode={linkMode} active={linkActive} /> : null}
       {kycRequired ? (
@@ -460,6 +457,7 @@ export default function PayoutsPage() {
         </section>
       ) : null}
       {notice ? <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{notice}</p> : null}
+      {mock && <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-800">Test mode — payouts are simulated and no real funds are moved.</p>}
       <ErrorNotice onRetry={loadData}>{pageError}</ErrorNotice>
 
       <Card>
@@ -470,7 +468,7 @@ export default function PayoutsPage() {
         <>
           {tab === "single" ? (
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.75fr)]">
-              <Card title="Single payout" description="Choose a saved recipient or enter bank details. Simulated actions do not move funds.">
+              <Card title="Single payout" description="Choose a saved recipient or enter bank details.">
                 <form onSubmit={(event) => { event.preventDefault(); setConfirmAction({ kind: "single" }); }} className="grid gap-4 sm:grid-cols-2">
                   <Field label="Saved contact (optional)" className="sm:col-span-2">
                     <select value={singleForm.contactId} onChange={(event) => chooseContact(event.target.value)} className={inputClass}>
@@ -493,28 +491,19 @@ export default function PayoutsPage() {
                     <input value={singleForm.account} onChange={(event) => setSingleForm((current) => ({ ...current, account: event.target.value }))} className={inputClass} autoComplete="off" maxLength={80} required />
                   </Field>
                   {singleForm.method !== "UPI" ? <Field label="IFSC"><input value={singleForm.ifsc} onChange={(event) => setSingleForm((current) => ({ ...current, ifsc: event.target.value.toUpperCase() }))} className={inputClass} maxLength={20} /></Field> : null}
-                  {mock ? (
-                    <Field label="Simulated outcome">
-                      <select value={testStatus} onChange={(event) => setTestStatus(event.target.value)} className={inputClass}>
-                        <option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option>
-                      </select>
-                    </Field>
-                  ) : null}
                   <div className="rounded-xl bg-[#f3f9fa] p-4 text-sm sm:col-span-2">
                     <div className="flex justify-between gap-4"><span className="text-slate-600">Payout amount</span><strong>{formatMoney(singleAmount)}</strong></div>
                     <div className="mt-2 flex justify-between gap-4"><span className="text-slate-600">Service charge</span><strong>{formatMoney(singleCharge)}</strong></div>
-                    <div className="mt-3 flex justify-between gap-4 border-t border-[#d9edf2] pt-3 text-[#0C3D4C]"><span className="font-bold">Preview total</span><strong>{formatMoney(singleAmount + singleCharge)}</strong></div>
+                    <div className="mt-3 flex justify-between gap-4 border-t border-[#d9edf2] pt-3 text-[#0C3D4C]"><span className="font-bold">Total to deduct</span><strong>{formatMoney(singleAmount + singleCharge)}</strong></div>
                   </div>
-                  {mock ? (
-                    <button type="submit" disabled={busy === "single" || !singleForm.amount || !singleForm.account} className={`${buttonClass} sm:col-span-2`}>
-                      <Check size={16} /> Review payout
-                    </button>
-                  ) : <p className="text-sm text-slate-600 sm:col-span-2">Payout actions are unavailable for this service mode.</p>}
+                  <button type="submit" disabled={busy === "single" || !singleForm.amount || !singleForm.account} className={`${buttonClass} sm:col-span-2`}>
+                    <Check size={16} /> Send payout
+                  </button>
                 </form>
               </Card>
               <div className="space-y-4">
                 {singleResult ? <PaymentStatusScreen order={singleResult} title="Payout receipt" onCheckStatus={checkSingleStatus} checking={busy === "status"} /> : null}
-                {!singleResult ? <Card title="Before you continue"><p className="text-sm leading-6 text-slate-600">The preview shows the method charge before confirmation. Simulated actions only create a record; no funds are sent or deducted.</p></Card> : null}
+                {!singleResult ? <Card title="Before you continue"><p className="text-sm leading-6 text-slate-600">The preview shows the method charge and total that will be deducted from your wallet on confirmation.</p></Card> : null}
               </div>
             </div>
           ) : null}
@@ -526,11 +515,6 @@ export default function PayoutsPage() {
                   <Field label="CSV file">
                     <input type="file" accept=".csv,text/csv" onChange={(event) => readCsvFile(event.target.files?.[0])} className={`${inputClass} file:mr-3 file:rounded-lg file:border-0 file:bg-[#e8f6fa] file:px-3 file:py-2 file:text-xs file:font-bold`} />
                   </Field>
-                  {mock ? <Field label="Simulated result">
-                    <select value={bulkTestStatus} onChange={(event) => setBulkTestStatus(event.target.value)} className={inputClass}>
-                      <option value="success">Success</option><option value="pending">Pending</option><option value="failed">Failed</option>
-                    </select>
-                  </Field> : null}
                 </div>
                 {bulkRows.length ? (
                   <>
@@ -539,9 +523,9 @@ export default function PayoutsPage() {
                     </div>
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                       <p className="text-sm text-slate-600">{bulkRows.filter((row) => !row.issue).length} valid · {bulkRows.filter((row) => row.issue).length} row error(s)</p>
-                      {mock ? <button type="button" onClick={() => setConfirmAction({ kind: "bulk" })} disabled={busy === "bulk" || !bulkRows.some((row) => !row.issue)} className={buttonClass}>
-                        {busy === "bulk" ? <RefreshCw size={16} className="animate-spin" /> : <Check size={16} />} Review batch
-                      </button> : <p className="text-sm text-slate-600">Batch processing is unavailable for this service mode.</p>}
+                      <button type="button" onClick={() => setConfirmAction({ kind: "bulk" })} disabled={busy === "bulk" || !bulkRows.some((row) => !row.issue)} className={buttonClass}>
+                        {busy === "bulk" ? <RefreshCw size={16} className="animate-spin" /> : <Check size={16} />} Send payouts
+                      </button>
                     </div>
                     {busy === "bulk" ? <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#e8f1f3]"><div className="h-full w-1/3 animate-pulse rounded-full bg-[#00a8e8]" /></div> : null}
                   </>
@@ -551,7 +535,7 @@ export default function PayoutsPage() {
                 <Card title="Batch result" description={bulkId ? `Batch ${bulkId}` : "Payout results"}>
                   <div className="mb-4 flex flex-wrap justify-end gap-2">
                     <button type="button" onClick={() => downloadCsv(bulkResults, "payout-results.csv", ["row", "status", "externalRef", "message", "amount"])} className={secondaryButtonClass}><Download size={15} /> Download result CSV</button>
-                    {mock ? <button type="button" onClick={retryBulk} disabled={busy === "retry" || !bulkResults.some((row) => row.status === "failed" && row.externalRef)} className={buttonClass}><RefreshCw size={15} /> Retry failed rows</button> : null}
+                    <button type="button" onClick={retryBulk} disabled={busy === "retry" || !bulkResults.some((row) => row.status === "failed" && row.externalRef)} className={buttonClass}><RefreshCw size={15} /> Retry failed rows</button>
                   </div>
                   <HistoryTable columns={columnsForBulk} rows={bulkResults} rowKey={(row) => `${row.row}-${row.externalRef || row.message || "local"}`} />
                 </Card>
@@ -561,7 +545,7 @@ export default function PayoutsPage() {
 
           {tab === "scheduled" ? (
             <div className="grid gap-5 lg:grid-cols-[minmax(300px,0.8fr)_minmax(0,1.2fr)]">
-              <Card title="Create a schedule" description="Scheduled simulation runs are recorded without sending money.">
+              <Card title="Create a schedule" description="Scheduled payouts are processed at the configured interval.">
                 <form onSubmit={(event) => { event.preventDefault(); setConfirmAction({ kind: "scheduled" }); }} className="space-y-4">
                   <Field label="Repeat">
                     <select value={scheduledForm.schedule} onChange={(event) => setScheduledForm((current) => ({ ...current, schedule: event.target.value }))} className={inputClass}>
@@ -580,7 +564,7 @@ export default function PayoutsPage() {
                   {scheduledForm.method !== "UPI" ? <Field label="IFSC"><input value={scheduledForm.ifsc} onChange={(event) => setScheduledForm((current) => ({ ...current, ifsc: event.target.value.toUpperCase() }))} className={inputClass} maxLength={20} /></Field> : null}
                   <Field label="Recipient name"><input value={scheduledForm.beneficiaryName} onChange={(event) => setScheduledForm((current) => ({ ...current, beneficiaryName: event.target.value }))} className={inputClass} maxLength={100} /></Field>
                   <Field label="Amount (INR)"><input type="number" min={methods[scheduledForm.method]?.minAmount || 1} max={methods[scheduledForm.method]?.maxAmount || 5000000} step="0.01" value={scheduledForm.amount} onChange={(event) => setScheduledForm((current) => ({ ...current, amount: event.target.value }))} className={inputClass} required /></Field>
-                  {scheduledMock ? <button type="submit" disabled={busy === "scheduled-create"} className={buttonClass}><Plus size={16} /> Create schedule</button> : <p className="text-sm text-slate-600">Scheduling is unavailable for this service mode.</p>}
+                  <button type="submit" disabled={busy === "scheduled-create"} className={buttonClass}><Plus size={16} /> Create schedule</button>
                 </form>
               </Card>
               <Card title="Scheduled payouts">
@@ -593,7 +577,7 @@ export default function PayoutsPage() {
                             <p className="font-bold text-[#0C3D4C]">{item.payload?.method || "Payout"} · {formatMoney(item.payload?.amount)}</p>
                             <p className="mt-1 text-xs capitalize text-slate-500">{item.schedule} · next run {formatPaymentDate(item.nextRunAt)}</p>
                           </div>
-                          <div className="flex flex-wrap items-center gap-2"><StatusBadge status={item.status} />{item.testOnly ? <StatusBadge status="simulated" /> : null}</div>
+                          <div className="flex flex-wrap items-center gap-2"><StatusBadge status={item.status} /></div>
                         </div>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {item.status === "active" ? <button type="button" onClick={() => scheduleAction(item, "pause")} className={secondaryButtonClass}><Pause size={15} /> Pause</button> : null}
@@ -610,7 +594,7 @@ export default function PayoutsPage() {
 
           {tab === "links" ? (
             <div className="grid gap-5 lg:grid-cols-[minmax(280px,0.7fr)_minmax(0,1.3fr)]">
-              <Card title="Create payout link" description="Simulated links do not reserve or send funds.">
+              <Card title="Create payout link" description="Share a public claim page for a payout amount.">
                 <form onSubmit={(event) => { event.preventDefault(); setConfirmAction({ kind: "link" }); }} className="space-y-4">
                   <Field label="Amount (INR)"><input type="number" min="1" max="500000" step="0.01" value={linkAmount} onChange={(event) => setLinkAmount(event.target.value)} className={inputClass} required /></Field>
                   <Field label="Link expires in">
@@ -618,7 +602,7 @@ export default function PayoutsPage() {
                       <option value="1">1 hour</option><option value="24">24 hours</option><option value="72">3 days</option>
                     </select>
                   </Field>
-                  {linkMock ? <button type="submit" disabled={busy === "link-create"} className={buttonClass}><Link2 size={16} /> Review link</button> : <p className="text-sm text-slate-600">Payout links are unavailable for this service mode.</p>}
+                  <button type="submit" disabled={busy === "link-create"} className={buttonClass}><Link2 size={16} /> Create link</button>
                 </form>
               </Card>
               <Card title="Payout links">
@@ -629,7 +613,7 @@ export default function PayoutsPage() {
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <p className="font-bold text-[#0C3D4C]">{formatMoney(link.amount)} <span className="ml-1 text-xs font-normal text-slate-500">· {formatPaymentDate(link.createdAt)}</span></p>
-                            <p className="mt-1 text-xs text-slate-500">Expires {formatPaymentDate(link.expiresAt)} · {link.testOnly ? "Simulated link, no funds reserved" : "Funds held"}</p>
+                            <p className="mt-1 text-xs text-slate-500">Expires {formatPaymentDate(link.expiresAt)} · Funds held</p>
                           </div>
                           <StatusBadge status={link.status} />
                         </div>
@@ -662,9 +646,9 @@ export default function PayoutsPage() {
 
       <ConfirmDialog
         open={Boolean(confirmAction)}
-        title={confirmAction?.kind === "single" ? "Confirm payout simulation" : confirmAction?.kind === "bulk" ? "Confirm batch simulation" : confirmAction?.kind === "scheduled" ? "Create schedule" : "Create payout link"}
+        title={confirmAction?.kind === "single" ? "Confirm payout" : confirmAction?.kind === "bulk" ? "Confirm batch payout" : confirmAction?.kind === "scheduled" ? "Create schedule" : "Create payout link"}
         description={confirmDescription}
-        confirmLabel={confirmAction?.kind === "single" ? "Simulate payout" : confirmAction?.kind === "bulk" ? "Simulate batch" : confirmAction?.kind === "scheduled" ? "Create schedule" : "Create link"}
+        confirmLabel={confirmAction?.kind === "single" ? "Send payout" : confirmAction?.kind === "bulk" ? "Send payouts" : confirmAction?.kind === "scheduled" ? "Create schedule" : "Create link"}
         busy={Boolean(busy)}
         onCancel={() => !busy && setConfirmAction(null)}
         onConfirm={confirm}
@@ -672,7 +656,7 @@ export default function PayoutsPage() {
       <ConfirmDialog
         open={Boolean(cancelTarget)}
         title="Cancel payout link?"
-        description={`Cancel the ${formatMoney(cancelTarget?.amount)} payout link? Simulated links have no reserved funds; any live link will return held funds to your wallet.`}
+        description={`Cancel the ${formatMoney(cancelTarget?.amount)} payout link? Any held funds will return to your wallet.`}
         confirmLabel="Cancel link"
         busy={busy === "link-cancel"}
         onCancel={() => !busy && setCancelTarget(null)}
