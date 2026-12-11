@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server";
 
-const VERIFY_EMAIL_URL = "https://server.finuniques.in/api/kyc/verify-email";
+const API_BASE = process.env.KYC_API_BASE_URL?.replace(/\/+$/, "");
+const VERIFY_EMAIL_URL = API_BASE ? `${API_BASE}/api/kyc/verify-email` : null;
 
 export async function POST(request) {
+  if (process.env.KYC_TEST_ENABLED !== "true" || !API_BASE) {
+    return NextResponse.json(
+      { success: false, message: "KYC testing is not configured." },
+      { status: 503 }
+    );
+  }
   try {
     const body = await request.json();
     const email = String(body?.email || "")

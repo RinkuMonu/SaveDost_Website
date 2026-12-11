@@ -54,6 +54,7 @@ export default function MultiStepAuthForm({ mode }) {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [signupStep, setSignupStep] = useState(1);
+  const [signupCompleted, setSignupCompleted] = useState(false);
   const [sendingOtp, setSendingOtp] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [mobileVerified, setMobileVerified] = useState(false);
@@ -112,10 +113,10 @@ export default function MultiStepAuthForm({ mode }) {
       if (saved) {
         // Resume from Account Details at most because passwords and KYC identifiers
         // are deliberately never stored in browser storage.
-        setSignupStep(Math.min(Math.max(Number(saved.step) || 1, 1), 2));
-        setMobileVerified(Boolean(saved.mobileVerified));
-        setEmailVerified(Boolean(saved.emailVerified));
-        setSignupUserId(saved.userId || "");
+        setSignupStep(1);
+        setMobileVerified(false);
+        setEmailVerified(false);
+        setSignupUserId("");
         setSignupData((current) => ({
           ...current,
           mobile: saved.mobile || "",
@@ -164,7 +165,11 @@ export default function MultiStepAuthForm({ mode }) {
       const response = await fetch("/api/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mobileNumber: signupData.mobile }),
+        // body: JSON.stringify({ mobileNumber: signupData.mobile }),
+        body: JSON.stringify({
+  mobileNumber: signupData.mobile,
+  purpose: "verification",
+}),
       });
       const data = await response.json();
 
@@ -183,40 +188,43 @@ export default function MultiStepAuthForm({ mode }) {
   };
 
   const ensureSignupUser = async () => {
-    if (signupUserId) return signupUserId;
+    if (!mobileVerified) {
+      throw new Error("Verify your mobile number first.");
+    }
 
     setRegisteringUser(true);
+
     try {
       const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mobileNumber: signupData.mobile }),
+        body: JSON.stringify({
+          mobileNumber: signupData.mobile,
+          name: signupData.fullName,
+          email: signupData.email,
+          password: signupData.password,
+          confirmPassword: signupData.confirmPassword,
+          dateOfBirth: signupData.dob,
+          gender: signupData.gender,
+          occupation: signupData.occupation,
+          pinCode: signupData.pincode,
+          address: {
+            fullAddress: signupData.address,
+            city: signupData.city,
+            state: signupData.state,
+            country: signupData.country
+          }
+        })
       });
+
       const data = await response.json();
 
-      if (!response.ok || data?.success === false) {
-        throw new Error(data?.message || "Unable to create the user account.");
+      if (!response.ok || data.success !== true || !data.userId) {
+        throw new Error(data.message || "Account details could not be saved.");
       }
 
-      const userId =
-        data?.userId ||
-        data?.id ||
-        data?._id ||
-        data?.data?.userId ||
-        data?.data?.id ||
-        data?.data?._id ||
-        data?.data?.user?.id ||
-        data?.data?.user?._id ||
-        data?.user?.id ||
-        data?.user?._id ||
-        "";
-
-      if (!userId) {
-        throw new Error("Registration succeeded but the API did not return a userId.");
-      }
-
-      setSignupUserId(String(userId));
-      return String(userId);
+      setSignupUserId(String(data.userId));
+      return String(data.userId);
     } finally {
       setRegisteringUser(false);
     }
@@ -233,63 +241,38 @@ export default function MultiStepAuthForm({ mode }) {
         body: JSON.stringify({
           mobileNumber: signupData.mobile,
           otp: signupData.mobileOtp,
-        }),
+          purpose: "verification"
+        })
       });
+
       const data = await response.json();
 
-      if (!response.ok || data?.success === false) {
-        throw new Error(data?.message || "The OTP is invalid or expired.");
+      if (!response.ok || data.success !== true) {
+        throw new Error(data.message || "OTP verification failed.");
       }
 
-      let verifiedUserId =
-        data?.userId ||
-        data?.data?.userId ||
-        data?.data?.user?.id ||
-        data?.user?.id ||
-        data?.data?._id ||
-        data?.user?._id ||
-        "";
-
-      if (!verifiedUserId) {
-        setRegisteringUser(true);
-        const registerResponse = await fetch("/api/auth/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mobileNumber: signupData.mobile }),
-        });
-        const registerData = await registerResponse.json();
-
-        if (!registerResponse.ok || registerData?.success === false) {
-          throw new Error(registerData?.message || "Unable to create the user account.");
-        }
-
-        verifiedUserId =
-          registerData?.userId ||
-          registerData?.id ||
-          registerData?._id ||
-          registerData?.data?.userId ||
-          registerData?.data?.id ||
-          registerData?.data?._id ||
-          registerData?.data?.user?.id ||
-          registerData?.data?.user?._id ||
-          registerData?.user?.id ||
-          registerData?.user?._id ||
-          "";
+      if (data.resumeSignup === true && data.userId) {
+        setSignupUserId(data.userId);
+        setSignupData((previous) => ({
+          ...previous,
+          fullName: data.fullName || "",
+          email: data.email || "",
+          mobileOtp: "",
+          password: "",
+          confirmPassword: ""
+        }));
+        setMobileVerified(true);
+        setSignupStep(3);
+        return;
       }
 
-      if (!verifiedUserId) {
-        throw new Error("Registration succeeded but the API did not return a userId.");
-      }
-
-      setSignupUserId(String(verifiedUserId));
-      setMessage("");
+      setSignupUserId("");
       setMobileVerified(true);
       setSignupStep(2);
     } catch (error) {
-      setMessage(error.message || "Unable to verify OTP. Please try again.");
+      setMessage(error.message);
     } finally {
       setVerifyingOtp(false);
-      setRegisteringUser(false);
     }
   };
 
@@ -308,7 +291,11 @@ export default function MultiStepAuthForm({ mode }) {
       const response = await fetch("/api/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mobileNumber: loginMobile }),
+        // body: JSON.stringify({ mobileNumber: loginMobile }),
+        body: JSON.stringify({
+  mobileNumber: loginMobile,
+  purpose: "login",
+}),
       });
       const data = await response.json();
 
@@ -414,8 +401,8 @@ export default function MultiStepAuthForm({ mode }) {
       });
       const data = await response.json();
 
-      if (!response.ok || data?.success === false) {
-        throw new Error(data?.message || "This email address could not be verified.");
+      if (!response.ok || data?.emailvalid !== true) {
+        throw new Error(data?.message || "Email validation failed.");
       }
 
       setEmailVerified(true);
@@ -428,6 +415,9 @@ export default function MultiStepAuthForm({ mode }) {
   };
 
   const verifyAadhaar = async () => {
+    if (!window.confirm(
+      "Do you consent to Aadhaar identity verification and OTP processing?"
+    )) return;
     setVerifyingAadhaar(true);
     setMessage("");
 
@@ -435,7 +425,10 @@ export default function MultiStepAuthForm({ mode }) {
       const response = await fetch("/api/kyc/aadhar-verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ aadharNumber: signupData.aadharNumber }),
+        body: JSON.stringify({
+          aadharNumber: signupData.aadharNumber,
+          consent: true
+        }),
       });
       const data = await response.json();
 
@@ -498,6 +491,9 @@ export default function MultiStepAuthForm({ mode }) {
   };
 
   const verifyPan = async () => {
+    if (!window.confirm(
+      "Do you consent to PAN verification for your account?"
+    )) return;
     setVerifyingPan(true);
     setMessage("");
 
@@ -507,6 +503,7 @@ export default function MultiStepAuthForm({ mode }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id_number: signupData.pan,
+          consent: true,
           userId: signupUserId,
         }),
       });
@@ -527,6 +524,7 @@ export default function MultiStepAuthForm({ mode }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (signupCompleted) return;
     if (!isSignup) {
       await verifyLoginOtp();
       return;
@@ -570,9 +568,45 @@ export default function MultiStepAuthForm({ mode }) {
       setMessage("");
       return;
     }
-    setMessage(
-      "The account interface is ready. Connect an authentication backend to activate account access."
-    );
+    const formData = new FormData(event.currentTarget);
+
+    if (
+      !formData.has("termsConsent") ||
+      !formData.has("verificationConsent")
+    ) {
+      setMessage("Please accept both consent declarations.");
+      return;
+    }
+
+    setRegisteringUser(true);
+
+    try {
+      const response = await fetch("/api/kyc/complete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          termsAccepted: true,
+          verificationConsent: true
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || data.success !== true) {
+        throw new Error(data.message || "Account submission failed.");
+      }
+
+      sessionStorage.removeItem("finunique_signup_progress");
+      setSignupCompleted(true);
+      setMessage(
+        "Account submitted successfully. Your verification is under review."
+      );
+
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setRegisteringUser(false);
+    }
   };
 
   return (
@@ -676,7 +710,7 @@ export default function MultiStepAuthForm({ mode }) {
               )}
 
               <div className="flex gap-2 pt-1">
-                {isSignup && signupStep > 1 && (
+                {isSignup && signupStep > 1 && !signupUserId && !signupCompleted && (
                   <button
                     type="button"
                     onClick={() => setSignupStep((current) => current - 1)}
@@ -688,6 +722,7 @@ export default function MultiStepAuthForm({ mode }) {
                 <button
                   type="submit"
                   disabled={
+                    signupCompleted ||
                     verifyingOtp ||
                     registeringUser ||
                     verifyingLoginOtp ||
@@ -734,7 +769,7 @@ export default function MultiStepAuthForm({ mode }) {
               </div>
 
               {/* DEV ONLY - remove before production */}
-              {!isSignup && process.env.NODE_ENV === "development" && (
+              {!isSignup && process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_DEV_BYPASS === "true" && (
                 <button
                   type="button"
                   onClick={() => router.push("/dashboard")}
@@ -962,7 +997,7 @@ function SignupStepFields({
           >
             {emailVerified ? (
               <>
-                <Check size={14} /> Email Verified
+                <Check size={14} /> Email Validated
               </>
             ) : verifyingEmail ? (
               "Verifying..."

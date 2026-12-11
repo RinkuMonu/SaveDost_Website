@@ -1,55 +1,42 @@
-import { NextResponse } from "next/server";
 
-const VERIFY_PAN_URL = "https://server.finuniques.in/api/kyc/verifyPAN";
+import { NextResponse } from "next/server";
 
 export async function POST(request) {
   try {
+    const token = request.cookies.get("signup_session")?.value;
+    const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "");
+
+    if (!token || !base) {
+      return NextResponse.json(
+        { success: false, message: "Signup session required." },
+        { status: 401 }
+      );
+    }
+
     const body = await request.json();
-    const panNumber = String(body?.id_number || "")
-      .trim()
-      .toUpperCase();
-    const userId = String(body?.userId || "").trim();
 
-    if (!/^[A-Z]{5}\d{4}[A-Z]$/.test(panNumber)) {
-      return NextResponse.json(
-        { success: false, message: "Enter a valid PAN number." },
-        { status: 400 }
-      );
-    }
+    delete body.userId;
 
-    if (!userId) {
-      return NextResponse.json(
-        { success: false, message: "User ID is missing from the verification flow." },
-        { status: 400 }
-      );
-    }
+    const response = await fetch(
+      base + "/api/kyc/web/pan",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body),
+        cache: "no-store",
+        redirect: "error"
+      }
+    );
 
-    const response = await fetch(VERIFY_PAN_URL, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        id_number: panNumber,
-        userId,
-      }),
-      cache: "no-store",
-    });
-
-    const responseText = await response.text();
-    let data;
-
-    try {
-      data = responseText ? JSON.parse(responseText) : {};
-    } catch {
-      data = { message: responseText || "The PAN provider returned an invalid response." };
-    }
+    const data = await response.json();
 
     return NextResponse.json(data, { status: response.status });
   } catch {
     return NextResponse.json(
-      { success: false, message: "Unable to verify PAN. Please try again." },
+      { success: false, message: "Verification service unavailable." },
       { status: 502 }
     );
   }
