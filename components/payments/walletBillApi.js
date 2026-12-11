@@ -114,6 +114,7 @@ async function sendRequest(path, options) {
     const keyError = isIdempotencyKeyError(data);
     const error = new Error(keyError ? IDEMPOTENCY_ERROR_MESSAGE : mapPaymentError({ status: response.status }));
     error.status = response.status;
+    error.data = data;
     if (keyError) error.code = "IDEMPOTENCY_KEY";
     throw error;
   }

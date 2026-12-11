@@ -148,6 +148,7 @@ export default function ProfilePage() {
 
   const { user } = session;
   const initial = user.name?.trim()?.charAt(0)?.toUpperCase() || "F";
+  const kycStatus = String(user?.kycStatus || "Not verified").toLowerCase();
 
   return (
     <main className="min-h-screen bg-[#f2f7f9] pb-10 sm:pb-16">
@@ -234,6 +235,31 @@ export default function ProfilePage() {
                 value="Mobile OTP authentication"
                 status="Active"
               />
+              <div className="rounded-xl border border-[#dcebee] p-4 sm:rounded-2xl sm:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                    <IdCard size={16} /> KYC status
+                  </p>
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide ${
+                      kycStatus === "verified"
+                        ? "bg-[#eaf7ed] text-emerald-700"
+                        : kycStatus === "pending"
+                          ? "bg-[#fdf3e2] text-amber-700"
+                          : "bg-[#f1f5f9] text-slate-600"
+                    }`}
+                  >
+                    {kycStatus.charAt(0).toUpperCase() + kycStatus.slice(1)}
+                  </span>
+                </div>
+                <p className="mt-2.5 break-words text-sm font-extrabold text-[#0C3D4C] sm:mt-3 sm:text-base">
+                  {kycStatus === "verified"
+                    ? "Your identity is verified."
+                    : kycStatus === "pending"
+                      ? "Your KYC verification is being processed."
+                      : "Complete identity checks to unlock all services."}
+                </p>
+              </div>
             </div>
             <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#cce9ef] bg-[#eff9fb] p-3 text-xs leading-5 text-[#315a67] sm:mt-5 sm:rounded-2xl sm:p-4 sm:text-sm sm:leading-6">
               <LockKeyhole size={18} className="mt-0.5 shrink-0 text-[#026381]" />

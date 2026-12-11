@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpRight, RefreshCw, WalletCards } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, IdCard, RefreshCw, WalletCards } from "lucide-react";
 import WalletTopUpFlow from "./WalletTopUpFlow";
 import { downloadCsv, downloadReceiptPdf } from "./paymentDownloads";
 import { EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { fetchAllPages, formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
+import { getClientSession } from "../auth/sessionClient";
 
 function getCreditMode(row) {
   const mode = String(row?.walletMode ?? row?.creditMode ?? row?.sourceMode ?? row?.mode ?? "").toLowerCase();
@@ -78,6 +79,7 @@ export default function WalletPage() {
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({ pages: 1, total: 0 });
   const [refreshVersion, setRefreshVersion] = useState(0);
+  const [kycStatus, setKycStatus] = useState("");
 
   const query = useMemo(() => {
     const params = new URLSearchParams({ page: String(page), limit: "20" });
@@ -102,6 +104,21 @@ export default function WalletPage() {
       setSummaryLoading(false);
     }
   }, []);
+
+  const loadKycStatus = useCallback(async () => {
+    try {
+      const session = await getClientSession({ force: true });
+      const user = session?.user || {};
+      setKycStatus(String(user.kycStatus || "Not verified").toLowerCase());
+    } catch {
+      setKycStatus("Not verified");
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSummary();
+    loadKycStatus();
+  }, [loadSummary, refreshVersion, loadKycStatus]);
 
   const loadHistory = useCallback(async () => {
     setHistoryLoading(true);
@@ -193,6 +210,29 @@ export default function WalletPage() {
         </div>
 
         <ErrorNotice onRetry={loadSummary}>{error}</ErrorNotice>
+
+        {kycStatus && (
+          <section className={`rounded-xl p-3 sm:p-4 ${kycStatus === "verified" ? "border border-emerald-200 bg-emerald-50" : "border border-amber-200 bg-amber-50"}`}>
+            <div className="flex items-center gap-2 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex items-center gap-2">
+                <IdCard size={16} className={kycStatus === "verified" ? "text-emerald-700" : "text-amber-700"} />
+                <span className={`text-sm font-semibold ${kycStatus === "verified" ? "text-emerald-800" : "text-amber-800"} sm:text-base`}>
+                  KYC: {kycStatus.charAt(0).toUpperCase() + kycStatus.slice(1)}
+                </span>
+              </div>
+              {kycStatus !== "verified" && (
+                <>
+                  <p className="text-xs sm:text-sm leading-5 text-amber-700">
+                    Complete identity checks to use money transfer, AEPS, and payout services.
+                  </p>
+                  <Link href="/identity-checks" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-amber-300 bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-200 sm:px-4 sm:py-2 sm:text-sm">
+                    Go to Identity Checks
+                  </Link>
+                </>
+              )}
+            </div>
+          </section>
+        )}
 
         <section className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
           <div className="rounded-[26px] bg-[linear-gradient(135deg,#0C3D4C,#026381)] p-5 text-white shadow-[0_16px_40px_rgba(12,61,76,0.2)] sm:p-7">

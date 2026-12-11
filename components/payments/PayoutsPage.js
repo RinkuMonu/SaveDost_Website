@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Clipboard, Download, Link2, Pause, Play, Plus, RefreshCw, Share2, XCircle } from "lucide-react";
+import Link from "next/link";
+import { Check, Clipboard, Download, IdCard, Link2, Pause, Play, Plus, RefreshCw, Share2, XCircle } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { ConfirmDialog, EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { downloadCsv } from "./paymentDownloads";
@@ -16,6 +17,13 @@ const tabs = [
   { value: "links", label: "Payout links" },
   { value: "history", label: "History" },
 ];
+
+function isKycRequired(error) {
+  const data = error?.data || {};
+  const code = String(data?.code || "").toUpperCase();
+  const message = String(data?.message || error?.message || "").toUpperCase();
+  return code === "KYC_REQUIRED" || message.includes("KYC_REQUIRED") || message.includes("kyc required");
+}
 
 function csvRows(text) {
   const rows = [];
@@ -121,6 +129,7 @@ export default function PayoutsPage() {
   const [historyDuration, setHistoryDuration] = useState("all");
   const [historySearch, setHistorySearch] = useState("");
   const actionLock = useRef(false);
+  const [kycRequired, setKycRequired] = useState(false);
 
   const loadData = useCallback(async () => {
     setPageError("");
@@ -147,7 +156,13 @@ export default function PayoutsPage() {
         method: availableMethods[current.method] ? current.method : Object.keys(availableMethods)[0] || "IMPS",
       }));
     } catch (requestError) {
-      setPageError(mapPaymentError(requestError));
+      if (isKycRequired(requestError)) {
+        setKycRequired(true);
+        setPageError("Complete KYC to use this service");
+      } else {
+        setKycRequired(false);
+        setPageError(mapPaymentError(requestError));
+      }
     } finally {
       setInitialLoading(false);
     }
@@ -164,7 +179,13 @@ export default function PayoutsPage() {
     try {
       await action();
     } catch (requestError) {
-      setPageError(mapPaymentError(requestError));
+      if (isKycRequired(requestError)) {
+        setKycRequired(true);
+        setPageError("Complete KYC to use this service");
+      } else {
+        setKycRequired(false);
+        setPageError(mapPaymentError(requestError));
+      }
     } finally {
       actionLock.current = false;
       setBusy("");
@@ -423,6 +444,21 @@ export default function PayoutsPage() {
       {!modeLoading && mode ? <ServiceModeNotice mode={mode} active={active} unavailableMessage={mode === "live" ? "A live payout integration is not configured. Payout actions are disabled." : undefined} /> : null}
       {!modeLoading && tab === "scheduled" && scheduledMode ? <ServiceModeNotice mode={scheduledMode} active={scheduledActive} /> : null}
       {!modeLoading && tab === "links" && linkMode ? <ServiceModeNotice mode={linkMode} active={linkActive} /> : null}
+      {kycRequired ? (
+        <section className="rounded-xl border border-amber-200 bg-amber-50 p-3 sm:p-4">
+          <div className="flex items-center gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex items-center gap-2">
+              <IdCard size={16} className="text-amber-700" />
+              <span className="text-sm font-semibold text-amber-800 sm:text-base">
+                Complete KYC to use this service
+              </span>
+            </div>
+            <Link href="/identity-checks" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-amber-300 bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-200 sm:px-4 sm:py-2 sm:text-sm">
+              Go to Identity Checks
+            </Link>
+          </div>
+        </section>
+      ) : null}
       {notice ? <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{notice}</p> : null}
       <ErrorNotice onRetry={loadData}>{pageError}</ErrorNotice>
 

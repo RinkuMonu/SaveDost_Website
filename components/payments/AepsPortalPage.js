@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Download, Fingerprint, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { Download, Fingerprint, IdCard, ShieldCheck } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
 import { EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { downloadCsv } from "./paymentDownloads";
@@ -15,6 +16,13 @@ const actionLabels = {
   "mini-statement": "Mini statement",
   "aadhaar-pay": "Aadhaar Pay",
 };
+
+function isKycRequired(error) {
+  const data = error?.data || {};
+  const code = String(data?.code || "").toUpperCase();
+  const message = String(data?.message || error?.message || "").toUpperCase();
+  return code === "KYC_REQUIRED" || message.includes("KYC_REQUIRED") || message.includes("kyc required");
+}
 
 function isToday(value) {
   const date = new Date(value);
@@ -54,6 +62,7 @@ export default function AepsPortalPage() {
   const [reportDuration, setReportDuration] = useState("all");
   const [reportSearch, setReportSearch] = useState("");
   const actionLock = useRef(false);
+  const [kycRequired, setKycRequired] = useState(false);
 
   const loadData = useCallback(async () => {
     setError("");
@@ -73,7 +82,13 @@ export default function AepsPortalPage() {
         setSessionMasked(todayLogin.aadhaarMasked || "");
       }
     } catch (requestError) {
-      setError(mapPaymentError(requestError));
+      if (isKycRequired(requestError)) {
+        setKycRequired(true);
+        setError("Complete KYC to use this service");
+      } else {
+        setKycRequired(false);
+        setError(mapPaymentError(requestError));
+      }
     } finally {
       setLoading(false);
     }
@@ -90,7 +105,13 @@ export default function AepsPortalPage() {
     try {
       await actionFn();
     } catch (requestError) {
-      setError(mapPaymentError(requestError));
+      if (isKycRequired(requestError)) {
+        setKycRequired(true);
+        setError("Complete KYC to use this service");
+      } else {
+        setKycRequired(false);
+        setError(mapPaymentError(requestError));
+      }
     } finally {
       actionLock.current = false;
       setBusy("");
@@ -210,6 +231,21 @@ export default function AepsPortalPage() {
           ? "Live AEPS is disabled until a supported local biometric-device adapter is supplied."
           : undefined}
       /> : null}
+      {kycRequired ? (
+        <section className="rounded-xl border border-amber-200 bg-amber-50 p-3 sm:p-4">
+          <div className="flex items-center gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex items-center gap-2">
+              <IdCard size={16} className="text-amber-700" />
+              <span className="text-sm font-semibold text-amber-800 sm:text-base">
+                Complete KYC to use this service
+              </span>
+            </div>
+            <Link href="/identity-checks" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-amber-300 bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-200 sm:px-4 sm:py-2 sm:text-sm">
+              Go to Identity Checks
+            </Link>
+          </div>
+        </section>
+      ) : null}
       {notice ? <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{notice}</p> : null}
       <ErrorNotice onRetry={loadData}>{error}</ErrorNotice>
 
