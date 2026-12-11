@@ -16,7 +16,7 @@ export function Card({ children, className, header, footer, padded = true }) {
   );
 }
 
-export function StatCard({ title, value, change, changeType = "positive", icon, subtitle }) {
+export function StatCard({ title, value, change, changeType = "positive", icon, subtitle, color = "text-[#0C3D4C]" }) {
   const changeColor = changeType === "positive" ? "text-[#10B981]" : changeType === "negative" ? "text-[#EF4444]" : "text-[#6B7280]";
   return (
     <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-sm">
@@ -26,7 +26,7 @@ export function StatCard({ title, value, change, changeType = "positive", icon, 
           <p className="mt-1 text-2xl font-bold text-[#0C3D4C]">{value}</p>
           {subtitle && <p className="text-xs text-[#6B7280]">{subtitle}</p>}
         </div>
-        {icon && <div className="p-2 rounded-lg bg-[#F1F5F9] text-[#0C3D4C]">{icon}</div>}
+        {icon && <div className={`p-2 rounded-lg bg-[#F1F5F9] ${color}`}>{icon}</div>}
       </div>
       {change && (
         <p className={`mt-2 text-xs font-medium flex items-center gap-1 ${changeColor}`}>

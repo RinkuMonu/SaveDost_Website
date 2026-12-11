@@ -9,7 +9,10 @@ import {
   useState,
 } from "react";
 import {
+  ArrowDownLeft,
   ArrowRight,
+  ArrowUpRight,
+  CalendarDays,
   Check,
   Copy,
   Eye,
@@ -42,67 +45,64 @@ import {
 
 const PRESETS = [100, 500, 1000, 2000, 5000];
 
-function SuccessIcon() {
-  return (
-    <svg
-      className="w-12 h-12 text-[#10B981] mb-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-        d="M5 13l4 4L19 3"
-      />
-    </svg>
-  );
-}
+const RUPEE = "₹";
 
-function ErrorIcon() {
-  return (
-    <svg
-      className="w-12 h-12 text-[#EF4444] mb-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-        d="M6 18L18 6M6 6l12 12"
-      />
-    </svg>
-  );
-}
+const formatINR = (amount) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(amount) || 0);
 
-function ReceiptIcon() {
-  return (
-    <svg className="w-5 h-5 text-[#0C3D4C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707L15.414 5.121a1 1 0 00-.707-.293L13 2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
-      />
-    </svg>
-  );
-}
+const SVG_SUCCESS = () => (
+  <svg
+    className="w-12 h-12 text-[#10B981] mb-4"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      d="M5 13l4 4L19 3"
+    />
+  </svg>
+);
 
-function DownloadIcon() {
-  return (
-    <svg className="w-5 h-5 text-[#0C3D4C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-      />
-    </svg>
-  );
-}
+const SVG_ERROR = () => (
+  <svg
+    className="w-12 h-12 text-[#EF4444] mb-4"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      d="M6 18L18 6M6 6l12 12"
+    />
+  </svg>
+);
+
+const SVG_RECEIPT = () => (
+  <svg className="w-5 h-5 text-[#0C3D4C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707L15.414 5.121a1 1 0 00-.707-.293L13 2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+    />
+  </svg>
+);
+
+const SVG_DOWNLOAD = () => (
+  <svg className="w-5 h-5 text-[#0C3D4C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+    />
+  </svg>
+);
 
 function WalletPage() {
   const [balanceAnimated, setBalanceAnimated] = useState(0);
@@ -135,6 +135,7 @@ function WalletPage() {
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTxn, setDrawerTxn] = useState(null);
+  const [hoverIdx, setHoverIdx] = useState(null);
 
   const query = useMemo(() => {
     const params = new URLSearchParams({ page: String(page), limit: "20" });
@@ -202,12 +203,13 @@ function WalletPage() {
     let totalAdded = 0;
     let totalSpent = 0;
     let thisMonth = 0;
-  const now = new Date();
+    const now = new Date();
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
     transactions.forEach((t) => {
       const amt = Number(t.amount || 0);
       const isCredit = String(t.transaction_type || t.type || t.direction || "").toLowerCase().includes("credit") || String(t.transaction_type || t.type || t.direction || "").includes("in");
       const d = new Date(t.createdAt).getTime();
+      if (Number.isNaN(d)) return;
       if (isCredit) {
         totalAdded += amt;
         if (d >= monthStart) thisMonth += amt;
@@ -217,6 +219,51 @@ function WalletPage() {
     });
     return { totalAdded, totalSpent, thisMonth };
   }, [transactions]);
+
+  const trend = useMemo(() => {
+    const days = duration === "all" ? 30 : Number(duration);
+    const base = new Date();
+    base.setHours(0, 0, 0, 0);
+    const points = [];
+    for (let i = days - 1; i >= 0; i--) {
+      const day = new Date(base);
+      day.setDate(base.getDate() - i);
+      const start = day.getTime();
+      const end = new Date(day).setDate(day.getDate() + 1);
+      let total = 0;
+      transactions.forEach((t) => {
+        const dt = new Date(t.createdAt).getTime();
+        if (Number.isNaN(dt) || dt < start || dt >= end) return;
+        const amt = Number(t.amount || 0);
+        const type = String(t.transaction_type || t.type || t.direction || "").toLowerCase();
+        const isCredit = type.includes("credit") || type.includes("in");
+        total += isCredit ? amt : -amt;
+      });
+      points.push({ label: day.toLocaleDateString(undefined, { month: "short", day: "numeric" }), total });
+    }
+    return points;
+  }, [transactions, duration]);
+
+  const chart = useMemo(() => {
+    const values = trend.map((p) => p.total);
+    const minV = Math.min(...values);
+    const maxV = Math.max(...values);
+    const range = maxV - minV || 1;
+    const n = trend.length;
+    const topY = 10, bottomY = 86, leftX = 10, rightX = 94;
+    const plot = trend.map((p, i) => ({
+      x: leftX + (n > 1 ? (i / (n - 1)) * (rightX - leftX) : leftX),
+      y: bottomY - ((p.total - minV) / range) * (bottomY - topY),
+      label: p.label,
+    }));
+    const linePoints = plot.map((p) => `${p.x},${p.y}`).join(" ");
+    let area = `M${plot[0].x},${bottomY} `;
+    plot.forEach((p) => {
+      area += `L${p.x},${p.y} `;
+    });
+    area += `L${plot[plot.length - 1].x},${bottomY} Z`;
+    return { plot, linePoints, area };
+  }, [trend]);
 
   const filtered = useMemo(() => {
     const q = String(search || "").toLowerCase();
@@ -418,7 +465,7 @@ function WalletPage() {
 
   return (
     <ToastProvider>
-      <main className="min-h-screen bg-[#f1f8fa] px-4 py-6 sm:px-6 lg:px-8">
+      <div className="walletPage bg-[#f1f8fa] px-4 pt-16 pb-24 sm:px-6 lg:px-8">
         <PageHeader
           title="My Wallet"
           subtitle="View your balance, add money securely, and review recent activity."
@@ -523,67 +570,84 @@ function WalletPage() {
                   value={formatMoney(summary.totalAdded)}
                   change="+₹0 this month"
                   changeType="positive"
-                  icon={<svg className="w-5 h-5 text-[#10B981]" fill="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0018 0z" /></svg>}
+                  icon={<ArrowUpRight size={20} />}
+                  color="text-[#10B981]"
                 />
                 <StatCard
                   title="Total spent"
                   value={formatMoney(summary.totalSpent)}
                   change="-₹0 this month"
                   changeType="negative"
-                  icon={<svg className="w-5 h-5 text-[#EF4444]" fill="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2zm15-4l2 2m0 0l-2-2m2 2l-2 2" /></svg>}
+                  icon={<ArrowDownLeft size={20} />}
+                  color="text-[#EF4444]"
                 />
                 <StatCard
                   title="This month"
                   value={formatMoney(summary.thisMonth)}
-                  icon={<svg className="w-5 h-5 text-[#0C3D4C]" fill="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>}
+                  icon={<CalendarDays size={20} />}
+                  color="text-[#0C3D4C]"
                 />
               </div>
               <div className="mt-6">
                 <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-2">Activity trend</p>
-                <svg className="w-full h-24" viewBox="0 0 64 32" role="img" aria-label="Activity trend">
-                  <defs>
-                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#0C3D4C" />
-                      <stop offset="100%" stopColor="#026381" />
-                    </linearGradient>
-                  </defs>
-                  <polyline fill="none" stroke="url(#chartGrad)" strokeWidth="2" points="10,24 18,18 26,22 34,12 42,18 50,10 58,16" className="opacity-90" />
-                  {[10, 18, 26, 34, 42, 50, 58].map((x, i) => (
-                    <circle key={x} cx={x} cy={[24, 18, 22, 12, 18, 10, 16][i]} r="2" fill="#0C3D4C" />
-                  ))}
-                </svg>
+                {trend.every((p) => p.total === 0) ? (
+                  <p className="text-xs text-slate-500">No activity yet</p>
+                ) : (
+                  <div className="relative w-full h-[160px]">
+                    <svg width="100%" height="100%" viewBox="0 0 104 100" preserveAspectRatio="none" onMouseLeave={() => setHoverIdx(null)}>
+                      <defs>
+                        <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#0C3D4C" stopOpacity="0.4" />
+                          <stop offset="100%" stopColor="#0C3D4C" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path d={chart.area} fill="url(#trendGrad)" />
+                      <polyline fill="none" stroke="#0C3D4C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" points={chart.linePoints} />
+                      {chart.plot.map((p, i) => (
+                        <g key={i} onMouseEnter={() => setHoverIdx(i)} onMouseLeave={() => setHoverIdx(null)} style={{ cursor: "pointer" }}>
+                          <circle cx={p.x} cy={p.y} r={hoverIdx === i ? 3 : 0} fill="#0C3D4C" />
+                        </g>
+                      ))}
+                    </svg>
+                    <div className="flex justify-between text-[10px] text-slate-400 mt-2 px-1">
+                      {chart.plot.map((p) => (
+                        <span key={p.label} style={{ minWidth: "24px", textAlign: "center" }}>{p.label}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </Card>
           </>
         )}
 
         <section className="mt-6">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
             <div>
               <h2 className="text-xl font-extrabold text-[#0C3D4C]">Wallet statement</h2>
               <p className="mt-1 text-sm text-slate-600">{pagination.total} transaction{pagination.total === 1 ? "" : "s"} found</p>
             </div>
-            <div className="flex flex-wrap items-end gap-2">
-              <Select label="Duration" value={duration} onChange={(v) => { setDuration(v); setPage(1); }} options={[
-                { value: "7", label: "Last 7 days" },
-                { value: "30", label: "Last 30 days" },
-                { value: "90", label: "Last 90 days" },
-                { value: "365", label: "Last year" },
-                { value: "all", label: "All time" },
-              ]} />
-              <Select label="Status" value={statusFilter} onChange={(v) => { setStatusFilter(v || ""); setPage(1); }} options={[
-                { value: "", label: "All statuses" },
-                { value: "success", label: "Successful" },
-                { value: "pending", label: "Pending" },
-                { value: "failed", label: "Failed" },
-              ]} />
-              <Select label="Type" value={typeFilter} onChange={(v) => { setTypeFilter(v || ""); setPage(1); }} options={[
-                { value: "", label: "All types" },
-                { value: "credit", label: "Money in" },
-                { value: "debit", label: "Money out" },
-              ]} />
-              <Input id="stmt-search" label="Search" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Reference, description" className="w-full sm:w-48" autoComplete="off" />
-            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <Select label="Duration" value={duration} onChange={(v) => { setDuration(v); setPage(1); }} placeholder="All" options={[
+              { value: "7", label: "Last 7 days" },
+              { value: "30", label: "Last 30 days" },
+              { value: "90", label: "Last 90 days" },
+              { value: "365", label: "Last year" },
+              { value: "all", label: "All time" },
+            ]} />
+            <Select label="Status" value={statusFilter} onChange={(v) => { setStatusFilter(v || ""); setPage(1); }} placeholder="All" options={[
+              { value: "", label: "All statuses" },
+              { value: "success", label: "Successful" },
+              { value: "pending", label: "Pending" },
+              { value: "failed", label: "Failed" },
+            ]} />
+            <Select label="Type" value={typeFilter} onChange={(v) => { setTypeFilter(v || ""); setPage(1); }} placeholder="All" options={[
+              { value: "", label: "All types" },
+              { value: "credit", label: "Money in" },
+              { value: "debit", label: "Money out" },
+            ]} />
+            <Input id="stmt-search" label="Search" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Reference, description" className="w-full" autoComplete="off" />
           </div>
 
           <div className="mt-4 overflow-x-auto">
@@ -631,31 +695,31 @@ function WalletPage() {
 
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" disabled={!transactions.length || exporting} onClick={exportRows} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] disabled:opacity-50">
-              {exporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <DownloadIcon />}{exporting ? " Preparing\u2026" : " Export CSV"}
+              {exporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <SVG_DOWNLOAD />}{exporting ? " Preparing\u2026" : " Export CSV"}
             </button>
             <button type="button" disabled={!transactions.length || exporting} onClick={exportPdf} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#cfe5eb] px-3 text-xs font-semibold text-[#026381] disabled:opacity-50">
-              {exporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ReceiptIcon />}{" Download PDF"}
+              {exporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <SVG_RECEIPT />}{" Download PDF"}
             </button>
           </div>
         </section>
-      </main>
+      </div>
 
       <Drawer open={showAddMoney} onClose={() => setShowAddMoney(false)} title="Add money to wallet" className="max-w-lg">
         <form onSubmit={(e) => { e.preventDefault(); createTopUp(); }} className="space-y-5">
           <div className="space-y-3">
             <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">Amount</p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {PRESETS.map((amt) => (
-                <button key={amt} type="button" onClick={() => handlePreset(amt)} className={`flex-1 rounded-xl border px-3 py-2 text-sm font-medium transition-all ${selectedPreset === amt ? "border-[#0C3D4C] bg-[#EFF6FF] text-[#0C3D4C]" : "border-[#CBD5E1] bg-white text-[#374151] hover:border-[#0C3D4C]"}`}>
-                  \u20B9{amt}
+                <button key={amt} type="button" onClick={() => handlePreset(amt)} className={`flex-1 min-w-[72px] rounded-xl border px-3 py-2 text-sm font-medium text-center transition-all ${selectedPreset === amt ? "border-[#0C3D4C] bg-[#EFF6FF] text-[#0C3D4C]" : "border-[#CBD5E1] bg-white text-[#374151] hover:border-[#0C3D4C]"}`}>
+                  {RUPEE}{amt}
                 </button>
               ))}
             </div>
-            <Input id="topup-amount" label="Custom amount (\u20B9)" value={addAmount} onChange={handleAmountChange} placeholder="0" type="text" inputMode="decimal" autoComplete="off" error={topUpError ? topUpError : undefined} className={topUpError ? "border-[#EF4444]" : ""} />
+            <Input id="topup-amount" label="Custom amount (₹)" value={addAmount} onChange={handleAmountChange} placeholder="0" type="text" inputMode="decimal" autoComplete="off" error={topUpError ? topUpError : undefined} className={topUpError ? "border-[#EF4444]" : ""} />
             {topUpError && <p className="text-xs text-[#EF4444] font-medium">{topUpError}</p>}
             <div className="pt-2 border-t border-[#F1F5F9]">
               <div className="flex justify-between text-sm text-[#6B7280]"><span>Amount</span><span>{formatMoney(amountVal)}</span></div>
-              <div className="flex justify-between text-sm text-[#6B7280]"><span>Charges</span><span>\u20B90</span></div>
+              <div className="flex justify-between text-sm text-[#6B7280]"><span>Charges</span><span>{RUPEE}0</span></div>
               <div className="flex justify-between text-base font-bold text-[#0C3D4C] pt-1 border-t border-[#F1F5F9]"><span>Total</span><span>{formatMoney(topUpTotal)}</span></div>
             </div>
           </div>
@@ -670,8 +734,8 @@ function WalletPage() {
         <Drawer open={true} onClose={() => { setOrder(null); setPaymentResult(null); setShowAddMoney(false); }} title={paymentResult === "success" ? "Payment successful" : paymentResult === "pending" ? "Payment in progress" : "Payment failed"} className="max-w-md">
           {paymentResult === "success" ? (
             <>
-              <SuccessIcon />
-              <h3 className="text-lg font-bold text-[#0C3D4C] text-center mb-1">\u20B9{amountVal} added to your wallet</h3>
+              <SVG_SUCCESS />
+              <h3 className="text-lg font-bold text-[#0C3D4C] text-center mb-1">{RUPEE}{amountVal} added to your wallet</h3>
               <p className="text-sm text-[#6B7280] text-center mb-4">Reference: {order.externalRef || order.orderId || "\u2014"}</p>
               <Button onClick={() => { setOrder(null); setPaymentResult(null); setShowAddMoney(false); setRefreshVersion((v) => v + 1); }} fullWidth>Done</Button>
             </>
@@ -684,7 +748,7 @@ function WalletPage() {
             </>
           ) : (
             <>
-              <ErrorIcon />
+              <SVG_ERROR />
               <h3 className="text-lg font-bold text-[#0C3D4C] text-center mb-1">Payment failed</h3>
               <p className="text-sm text-[#6B7280] text-center mb-4">{topUpError || "The transaction could not be completed."}</p>
               <div className="flex gap-2">

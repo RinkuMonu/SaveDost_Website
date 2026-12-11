@@ -4,7 +4,7 @@ import { AlertTriangle, ShieldCheck } from "lucide-react";
 
 export function FeaturePage({ title, description, children }) {
   return (
-    <main className="min-h-[65vh] bg-[#f4fafb] px-4 py-8 sm:px-6 sm:py-10">
+    <div className="featurePage min-h-[65vh] bg-[#f4fafb] px-4 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-7xl">
         <header className="mb-6">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0284a8]">
@@ -15,7 +15,7 @@ export function FeaturePage({ title, description, children }) {
         </header>
         <div className="space-y-5">{children}</div>
       </div>
-    </main>
+    </div>
   );
 }
 
