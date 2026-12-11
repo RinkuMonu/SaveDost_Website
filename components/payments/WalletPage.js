@@ -80,6 +80,8 @@ export default function WalletPage() {
   const [pagination, setPagination] = useState({ pages: 1, total: 0 });
   const [refreshVersion, setRefreshVersion] = useState(0);
   const [kycStatus, setKycStatus] = useState("");
+  const [kycMonthlyLimit, setKycMonthlyLimit] = useState(0);
+  const [kycPerTxnLimit, setKycPerTxnLimit] = useState(0);
 
   const query = useMemo(() => {
     const params = new URLSearchParams({ page: String(page), limit: "20" });
@@ -110,6 +112,10 @@ export default function WalletPage() {
       const session = await getClientSession({ force: true });
       const user = session?.user || {};
       setKycStatus(String(user.kycStatus || "Not verified").toLowerCase());
+      const kycRes = await paymentApi("kyc/status");
+      const limits = kycRes?.data?.limits || {};
+      setKycMonthlyLimit(Number(limits.monthlyLoadLimit || 0));
+      setKycPerTxnLimit(Number(limits.perTransactionLimit || 0));
     } catch {
       setKycStatus("Not verified");
     }
@@ -234,7 +240,27 @@ export default function WalletPage() {
           </section>
         )}
 
-        <section className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
+        {/* KYC limit bar */}
+        {kycStatus === "verified" && kycMonthlyLimit && kycPerTxnLimit && (
+          <section className="mt-4 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6">
+            <h3 className="text-sm font-semibold text-[#0C3D4C] mb-4">Wallet limits</h3>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
+                <p className="text-xs text-[#6B7280] uppercase tracking-wider">Monthly load</p>
+                <p className="mt-1 text-lg font-bold text-[#0C3D4C]">{formatMoney(kycMonthlyLimit)}</p>
+                <div className="mt-2 h-1.5 w-full rounded-full bg-[#E2E8F0]">
+                  <div className="h-1.5 rounded-full bg-[#0C3D4C]" style={{ width: "60%" }} />
+                </div>
+                <p className="mt-1 text-xs text-[#6B7280]">60% used</p>
+              </div>
+              <div className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
+                <p className="text-xs text-[#6B7280] uppercase tracking-wider">Per transaction</p>
+                <p className="mt-1 text-lg font-bold text-[#0C3D4C]">{formatMoney(kycPerTxnLimit)}</p>
+              </div>
+            </div>
+          </section>
+        )}
+          <section className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
           <div className="rounded-[26px] bg-[linear-gradient(135deg,#0C3D4C,#026381)] p-5 text-white shadow-[0_16px_40px_rgba(12,61,76,0.2)] sm:p-7">
             <div className="flex items-start justify-between gap-4">
               <div>
