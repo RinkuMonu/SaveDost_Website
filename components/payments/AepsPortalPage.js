@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Download, Fingerprint, IdCard, ShieldCheck } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
-import { EmptyState, ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
+import { ErrorNotice, HistoryTable, LoadingSkeleton } from "./WalletBillShared";
 import { downloadCsv } from "./paymentDownloads";
 import { clearIdempotencyKey, formatMoney, formatPaymentDate, isTerminalPaymentStatus, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 import { Card, Field, FeaturePage, inputClass, buttonClass, secondaryButtonClass, ServiceModeNotice, StatusBadge, rowsInRange } from "./PartTwoShared";

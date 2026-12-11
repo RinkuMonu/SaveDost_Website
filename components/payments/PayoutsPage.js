@@ -98,10 +98,8 @@ export default function PayoutsPage() {
   const mock = mode === "mock" && active !== false;
   const scheduledMode = config?.services?.scheduled_payout?.mode;
   const scheduledActive = config?.services?.scheduled_payout?.active;
-  const scheduledMock = scheduledMode === "mock" && scheduledActive !== false;
   const linkMode = config?.services?.payout_link?.mode;
   const linkActive = config?.services?.payout_link?.active;
-  const linkMock = linkMode === "mock" && linkActive !== false;
   const [tab, setTab] = useState("single");
   const [initialLoading, setInitialLoading] = useState(true);
   const [pageError, setPageError] = useState("");
@@ -315,7 +313,7 @@ export default function PayoutsPage() {
   });
 
   const createScheduled = () => runAction("scheduled-create", async () => {
-    const response = await paymentApi("payouts/scheduled", {
+    await paymentApi("payouts/scheduled", {
       method: "POST",
       body: {
         schedule: scheduledForm.schedule,
@@ -348,7 +346,7 @@ export default function PayoutsPage() {
   });
 
   const createLink = () => runAction("link-create", async () => {
-    const response = await paymentApi("payout-links", {
+    await paymentApi("payout-links", {
       method: "POST",
       body: {
         amount: Number(linkAmount),
