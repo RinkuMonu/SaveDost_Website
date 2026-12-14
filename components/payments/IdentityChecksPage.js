@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight, BadgeCheck, Banknote, Car, Check, ChevronDown, CircleAlert, Clock3,
-  Cloud, Copy, CreditCard, ExternalLink, FileCheck2, FileText, Fingerprint, LockKeyhole,
+  Cloud, CreditCard, FileCheck2, FileText, Fingerprint, LockKeyhole,
   RefreshCw, ShieldCheck, Send, Ticket, WalletCards, X,
 } from "lucide-react";
 import {
@@ -787,7 +787,7 @@ function IdentityChecksPage() {
 
           {activeService && (
             <div className="border-t border-slate-100 p-5 sm:p-7 hidden sm:block">
-              <VerificationForm service={activeService} />
+              <VerificationForm service={activeService} data={{ profile, dlResult, rcResult, challanResult, gstResult, bankResult, digilockerResult, dlLoading, rcLoading, challanLoading, gstLoading, bankLoading, digilockerLoading, digilockerClientId, digilockerStatus, digilockerDocuments, digilockerPollSeconds, bankAccount, bankIfsc, gstin, dlNumber, dlDob, rcNumber, challanNumber, setDlNumber, setDlDob, setRcNumber, setChallanNumber, setGstin, setBankAccount, setBankIfsc, verifyError, handleDrivingLicence, handleVehicleRc, handleChallan, handleGst, handleBankAccount, handleDigilockerInitiate, clearVerifyError, verifyAnother, handleDigilockerCancel, retryActionRef, requestLock }} />
             </div>
           )}
         </details>
@@ -799,7 +799,7 @@ function IdentityChecksPage() {
         >
           {activeService && (
             <div className="sm:hidden">
-              <VerificationForm service={activeService} />
+              <VerificationForm service={activeService} data={{ profile, dlResult, rcResult, challanResult, gstResult, bankResult, digilockerResult, dlLoading, rcLoading, challanLoading, gstLoading, bankLoading, digilockerLoading, digilockerClientId, digilockerStatus, digilockerDocuments, digilockerPollSeconds, bankAccount, bankIfsc, gstin, dlNumber, dlDob, rcNumber, challanNumber, setDlNumber, setDlDob, setRcNumber, setChallanNumber, setGstin, setBankAccount, setBankIfsc, verifyError, handleDrivingLicence, handleVehicleRc, handleChallan, handleGst, handleBankAccount, handleDigilockerInitiate, clearVerifyError, verifyAnother, handleDigilockerCancel, retryActionRef, requestLock }} />
             </div>
           )}
         </Drawer>
@@ -817,7 +817,19 @@ function LimitRow({ label, value }) {
   return <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-slate-600">{label}</span><strong>{value}</strong></div>;
 }
 
-function VerificationForm({ service }) {
+function VerificationForm({ service, data }) {
+  const {
+    profile,
+    dlResult, rcResult, challanResult, gstResult, bankResult, digilockerResult,
+    dlLoading, rcLoading, challanLoading, gstLoading, bankLoading, digilockerLoading,
+    digilockerClientId, digilockerStatus, digilockerDocuments, digilockerPollSeconds,
+    bankAccount, bankIfsc, gstin, dlNumber, dlDob, rcNumber, challanNumber,
+    setDlNumber, setDlDob, setRcNumber, setChallanNumber, setGstin, setBankAccount, setBankIfsc,
+    verifyError,
+    handleDrivingLicence, handleVehicleRc, handleChallan, handleGst, handleBankAccount, handleDigilockerInitiate,
+    clearVerifyError, verifyAnother, handleDigilockerCancel,
+    retryActionRef, requestLock,
+  } = data;
   const bankUnlocked = profile?.steps?.aadhaar === "verified" && profile?.steps?.pan === "verified";
   const result =
     service === "driving-licence" ? dlResult :
