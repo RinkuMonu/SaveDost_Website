@@ -121,6 +121,26 @@ export default function ProfilePage() {
     };
   }, [router]);
 
+  useEffect(() => {
+    const refreshKycStatus = async () => {
+      try {
+        const response = await fetch("/api/backend/kyc/status", { credentials: "include", cache: "no-store" });
+        if (!response.ok) return;
+        const result = await response.json();
+        const data = result?.data;
+        if (!data) return;
+        const status = ["min", "full"].includes(String(data.level || "").toLowerCase()) || data.status === "verified"
+          ? "verified"
+          : data.status === "pending_review" ? "pending" : data.status;
+        setSession((current) => current?.user ? { ...current, user: { ...current.user, kycStatus: status, kycLevel: data.level } } : current);
+      } catch {
+        return;
+      }
+    };
+    window.addEventListener("savedost:kyc-status-updated", refreshKycStatus);
+    return () => window.removeEventListener("savedost:kyc-status-updated", refreshKycStatus);
+  }, []);
+
   const logout = async () => {
     setLoggingOut(true);
     try {

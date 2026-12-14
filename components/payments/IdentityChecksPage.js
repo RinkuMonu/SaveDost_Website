@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight, BadgeCheck, Banknote, Check, ChevronDown, CircleAlert, Clock3,
-  FileCheck2, LockKeyhole, RefreshCw, ShieldCheck,
+  CreditCard, FileCheck2, Fingerprint, LockKeyhole, RefreshCw, ShieldCheck,
+  Send, WalletCards,
 } from "lucide-react";
 import { paymentApi } from "./walletBillApi";
 
@@ -12,12 +14,25 @@ const CONSENT_VERSION = "identity-checks-v1";
 const HISTORY_LIMIT = 10;
 const KYC_STEPS = ["Aadhaar", "PAN", "Completed"];
 const SERVICES = [
-  { name: "Money Transfer", href: "/money-transfer" },
-  { name: "AEPS", href: "/aeps" },
-  { name: "Payouts", href: "/payouts" },
-  { name: "Expense Cards", href: "/expense-cards" },
+  { name: "Money Transfer", href: "/money-transfer", icon: Send, key: "money-transfer" },
+  { name: "AEPS", href: "/aeps", icon: Fingerprint, key: "aeps" },
+  { name: "Payouts", href: "/payouts", icon: Banknote, key: "payouts" },
+  { name: "Expense Cards", href: "/expense-cards", icon: CreditCard, key: "expense-cards" },
+  { name: "Bill Payments", href: "/bill-payments", icon: WalletCards, key: "bill-payments" },
 ];
 const OTHER_CHECKS = ["Driving licence", "Vehicle RC", "Challan", "GST", "Bank account", "DigiLocker"];
+const STEP_ICONS = [Fingerprint, CreditCard, BadgeCheck];
+function AadhaarIcon() {
+  const [imageFailed, setImageFailed] = useState(false);
+  if (imageFailed) {
+    return <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-400 via-pink-500 to-purple-600 text-white shadow-sm sm:h-12 sm:w-12"><Fingerprint size={22} aria-hidden="true" /></span>;
+  }
+  return <Image src="/kyc/aadhar.jpg" alt="Aadhaar" width={48} height={48} onError={() => setImageFailed(true)} className="h-10 w-10 shrink-0 rounded-2xl object-contain sm:h-12 sm:w-12" />;
+}
+
+function PanIcon() {
+  return <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-blue-500 to-teal-500 text-white shadow-sm sm:h-12 sm:w-12"><svg viewBox="0 0 48 48" className="h-6 w-6 sm:h-7 sm:w-7" fill="none" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="5" stroke="currentColor" strokeWidth="2.4" /><rect x="11" y="16" width="10" height="12" rx="2" stroke="currentColor" strokeWidth="2" /><path d="M26 18h7m-7 5h10m-22 9h19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></span>;
+}
 
 const VERHOEFF_D = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,4,3,2,1,5,6,7,8,0]];
 const VERHOEFF_P = [[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
@@ -50,7 +65,8 @@ function dateText(value) {
 }
 
 function apiCode(error) {
-  return String(error?.data?.code || error?.code || "").toUpperCase();
+  const code = String(error?.data?.code || error?.code || "").trim();
+  return code.toLowerCase() === "undefined" ? "" : code.toUpperCase();
 }
 
 function apiMessage(error) {
@@ -85,10 +101,11 @@ function errorHint(code, error) {
   return hints[code] || "Review the details and try again. Contact support if the issue continues.";
 }
 
-function ErrorNotice({ error, onDismiss }) {
+function ErrorNotice({ error, onDismiss, onRetry }) {
   if (!error) return null;
   const code = apiCode(error);
-  const requestId = error?.data?.requestId || error?.requestId;
+  const rawRequestId = error?.data?.requestId || error?.requestId;
+  const requestId = String(rawRequestId || "").trim().toLowerCase() === "undefined" ? "" : rawRequestId;
   const fieldErrors = Array.isArray(error?.data?.errors) ? error.data.errors : [];
   return (
     <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-950" role="alert">
@@ -100,9 +117,10 @@ function ErrorNotice({ error, onDismiss }) {
           {(code || requestId) && <p className="mt-2 break-all text-xs text-rose-700">{code ? `Code: ${code}` : ""}{code && requestId ? " · " : ""}{requestId ? `Request ID: ${requestId}` : ""}</p>}
           {fieldErrors.map((item, index) => {
             const detail = typeof item === "string" ? item : item?.message;
-            return detail ? <p key={`${index}-${detail}`} className="mt-1 text-xs text-rose-800">{detail}</p> : null;
+            return detail && String(detail).trim().toLowerCase() !== "undefined" ? <p key={`${index}-${detail}`} className="mt-1 text-xs text-rose-800">{detail}</p> : null;
           })}
         </div>
+        {onRetry && <button type="button" onClick={onRetry} className="min-h-11 shrink-0 rounded-lg px-3 font-bold text-rose-800 underline underline-offset-2">Retry</button>}
         {onDismiss && <button type="button" onClick={onDismiss} className="min-h-11 min-w-11 rounded-lg font-semibold text-rose-800 hover:bg-rose-100" aria-label="Dismiss error">×</button>}
       </div>
     </div>
@@ -150,13 +168,18 @@ function IdentityChecksPage() {
   const [pan, setPan] = useState("");
   const [panName, setPanName] = useState("");
   const [panResult, setPanResult] = useState(null);
+  const [panMismatch, setPanMismatch] = useState(null);
   const [bankAccount, setBankAccount] = useState("");
   const [bankIfsc, setBankIfsc] = useState("");
   const [bankResult, setBankResult] = useState(null);
+  const [panHighlight, setPanHighlight] = useState(false);
   const [idleWarning, setIdleWarning] = useState(false);
   const [lockedSeconds, setLockedSeconds] = useState(0);
   const otpRefs = useRef([]);
+  const aadhaarInputRef = useRef(null);
+  const panNameInputRef = useRef(null);
   const requestLock = useRef(false);
+  const retryActionRef = useRef(null);
   const idleResetRef = useRef(null);
   const idleLogoutRef = useRef(null);
   const idleWarningRef = useRef(null);
@@ -184,6 +207,7 @@ function IdentityChecksPage() {
       await Promise.all([loadStatus(), loadHistory(historyMonths, historyPage)]);
     } catch (requestError) {
       setError(requestError);
+      retryActionRef.current = refresh;
     } finally {
       setPageLoading(false);
     }
@@ -191,6 +215,12 @@ function IdentityChecksPage() {
 
   useEffect(() => { refresh(); }, [refresh]);
   useEffect(() => { if (otpRequested) otpRefs.current[0]?.focus(); }, [otpRequested]);
+  useEffect(() => {
+    if (profile?.steps?.aadhaar !== "verified") return undefined;
+    setPanHighlight(true);
+    const timer = window.setTimeout(() => setPanHighlight(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, [profile?.steps?.aadhaar]);
   useEffect(() => {
     if (otpSeconds <= 0) return undefined;
     const timer = window.setTimeout(() => setOtpSeconds((value) => Math.max(0, value - 1)), 1000);
@@ -235,12 +265,18 @@ function IdentityChecksPage() {
   const activeLimits = profile?.limits?.[profile?.level || "none"];
   const monthlyLimit = activeLimits?.monthlyLoadLimit;
   const transactionLimit = activeLimits?.perTransactionLimit;
-  const rejectionReason = profile?.rejectionReason;
+  const rejectionReason = profile?.rejectionReason || profile?.reason;
+  const reviewWaitText = profile?.expectedWaitText || profile?.expectedWait || profile?.expectedReviewTime;
   const services = Array.isArray(profile?.unlockedServices) ? profile.unlockedServices : [];
   const historyPages = Math.max(1, Math.ceil(historyTotal / HISTORY_LIMIT));
 
   async function submitConsent() {
     await paymentApi("kyc/consent", { method: "POST", body: { given: true, version: CONSENT_VERSION } });
+  }
+
+  function startKyc() {
+    document.getElementById("verification-steps")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => aadhaarInputRef.current?.focus(), 250);
   }
 
   async function requestOtp() {
@@ -258,7 +294,8 @@ function IdentityChecksPage() {
       setAttemptsLeft(Number(sent.attemptsLeft || 3));
       setOtpRequested(true); setOtp(""); setOtpSeconds(Number(sent.resendAfterSeconds || 30));
       await loadStatus();
-    } catch (requestError) { setError(requestError); }
+      retryActionRef.current = null;
+    } catch (requestError) { setError(requestError); retryActionRef.current = requestOtp; }
     finally { requestLock.current = false; setBusy(""); }
   }
 
@@ -275,6 +312,7 @@ function IdentityChecksPage() {
       await Promise.all([loadStatus(), loadHistory(historyMonths, 1)]);
       setHistoryPage(1);
       window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      retryActionRef.current = null;
     } catch (requestError) {
       const code = apiCode(requestError);
       const remaining = requestError?.data?.errors?.[0]?.attemptsLeft;
@@ -284,6 +322,7 @@ function IdentityChecksPage() {
         try { await loadStatus(); } catch { /* Preserve the original verification error. */ }
       }
       setError(requestError);
+      retryActionRef.current = verifyOtp;
     } finally { requestLock.current = false; setBusy(""); }
   }
 
@@ -296,7 +335,7 @@ function IdentityChecksPage() {
     if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(normalizedPan)) { setError({ data: { code: "PAN_INVALID", message: "Enter a valid PAN number." }, status: 400 }); return; }
     if (panName.trim().length < 2) { setError({ data: { code: "VALIDATION_ERROR", message: "Enter the name as shown on PAN." }, status: 400 }); return; }
     if (requestLock.current) return;
-    requestLock.current = true; setBusy("pan"); setError(null); setPanResult(null);
+    requestLock.current = true; setBusy("pan"); setError(null); setPanResult(null); setPanMismatch(null);
     try {
       const response = await paymentApi("kyc/pan/verify", { method: "POST", body: { pan: normalizedPan, name: panName.trim(), idempotencyKey: idempotencyKey() } });
       const result = response?.data || {};
@@ -304,9 +343,14 @@ function IdentityChecksPage() {
       await Promise.all([loadStatus(), loadHistory(historyMonths, 1)]);
       setHistoryPage(1);
       if (result.status === "verified") window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      retryActionRef.current = null;
     } catch (requestError) {
       setError(requestError);
-      if (apiCode(requestError) === "PAN_NAME_MISMATCH") setPanResult(null);
+      retryActionRef.current = verifyPan;
+      if (apiCode(requestError) === "PAN_NAME_MISMATCH") {
+        const details = requestError?.data?.errors?.[0] || {};
+        setPanMismatch({ aadhaarName: details.aadhaarName || aadhaarName || "Verified name unavailable", panName: details.panName || panName });
+      }
     } finally { requestLock.current = false; setBusy(""); }
   }
 
@@ -315,10 +359,10 @@ function IdentityChecksPage() {
     requestLock.current = true; setBusy("reset"); setError(null);
     try {
       await paymentApi("kyc/reset", { method: "POST", body: {} });
-      setConsent(false); setAadhaar(""); setAadhaarLast4(""); setAadhaarName(""); setOtp(""); setOtpRequested(false); setPan(""); setPanName(""); setPanResult(null); setBankAccount(""); setBankIfsc(""); setBankResult(null);
+      setConsent(false); setAadhaar(""); setAadhaarLast4(""); setAadhaarName(""); setOtp(""); setOtpRequested(false); setPan(""); setPanName(""); setPanResult(null); setPanMismatch(null); setBankAccount(""); setBankIfsc(""); setBankResult(null);
       await refresh();
       window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
-    } catch (requestError) { setError(requestError); }
+    } catch (requestError) { setError(requestError); retryActionRef.current = resetRejectedKyc; }
     finally { requestLock.current = false; setBusy(""); }
   }
 
@@ -334,7 +378,8 @@ function IdentityChecksPage() {
       setBankResult(response?.data || null); setBankAccount("");
       await Promise.all([loadStatus(), loadHistory(historyMonths, 1)]);
       setHistoryPage(1); window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
-    } catch (requestError) { setError(requestError); }
+      retryActionRef.current = null;
+    } catch (requestError) { setError(requestError); retryActionRef.current = verifyBank; }
     finally { requestLock.current = false; setBusy(""); }
   }
 
@@ -355,7 +400,7 @@ function IdentityChecksPage() {
     otpRefs.current[Math.min(pasted.length, 5)]?.focus();
   }
 
-  const stepValues = [profile?.steps?.aadhaar, profile?.steps?.pan, completed ? "verified" : profile?.status === "pending_review" ? "pending_review" : "locked"];
+  const stepValues = [profile?.steps?.aadhaar, aadhaarDone ? profile?.steps?.pan : "locked", completed ? "verified" : profile?.status === "pending_review" ? "pending_review" : "locked"];
 
   return (
     <main className="min-h-screen bg-[#f4f9fa] px-4 py-8 text-[#123b49] sm:px-6 lg:px-8 lg:py-12">
@@ -369,7 +414,7 @@ function IdentityChecksPage() {
           <button type="button" onClick={refresh} disabled={pageLoading} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-sky-200 bg-white px-4 font-semibold text-[#087c98] disabled:opacity-50 sm:self-auto"><RefreshCw size={17} className={pageLoading ? "animate-spin" : ""} />Refresh status</button>
         </header>
 
-        {error && <ErrorNotice error={error} onDismiss={() => setError(null)} />}
+        {error && <ErrorNotice error={error} onDismiss={() => setError(null)} onRetry={["KYC_PROVIDER_UNAVAILABLE", "SERVICE_NOT_CONFIGURED"].includes(apiCode(error)) ? () => { const retry = retryActionRef.current || refresh; setError(null); retry(); } : null} />}
         {pageLoading && !profile ? <div className="h-28 animate-pulse rounded-3xl bg-slate-200" aria-label="Loading verification status" /> : null}
 
         {profile && <>
@@ -390,7 +435,7 @@ function IdentityChecksPage() {
                 <LimitTile label="Monthly Load Limit" value={money(monthlyLimit)} />
                 <LimitTile label="Per Transaction Limit" value={money(transactionLimit)} />
               </div>
-              {completed ? <span className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-100 px-5 font-bold text-emerald-800"><Check size={18} />KYC Verified</span> : <a href="#verification-steps" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-5 font-bold text-white hover:bg-[#07576d]">Start KYC <ArrowRight size={18} /></a>}
+              {completed ? <span className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-100 px-5 font-bold text-emerald-800"><Check size={18} />KYC Verified</span> : <button type="button" onClick={startKyc} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-5 font-bold text-white hover:bg-[#07576d]">Start KYC <ArrowRight size={18} /></button>}
             </div>
           </section>
 
@@ -399,14 +444,17 @@ function IdentityChecksPage() {
               {KYC_STEPS.map((name, index) => {
                 const status = stepValues[index] || (index > currentStep ? "locked" : "not_started");
                 const passed = status === "verified";
+                const StepIcon = STEP_ICONS[index];
                 return <div key={name} className="relative flex items-center gap-3 md:flex-col md:items-start">
                   {index < KYC_STEPS.length - 1 && <span className="absolute left-5 top-11 h-[calc(100%+1rem)] w-px bg-slate-200 md:left-10 md:top-5 md:h-px md:w-[calc(100%-1rem)]" aria-hidden="true" />}
-                  <span className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 font-bold ${passed ? "border-emerald-500 bg-emerald-500 text-white" : index === currentStep ? "border-[#087c98] bg-sky-50 text-[#087c98]" : "border-slate-200 bg-white text-slate-500"}`}>{passed ? <Check size={18} /> : index + 1}</span>
+                  <span className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 ${passed ? "border-emerald-500 bg-emerald-500 text-white" : index === currentStep ? "border-[#087c98] bg-sky-50 text-[#087c98]" : "border-slate-200 bg-white text-slate-500"}`}><StepIcon size={17} aria-hidden="true" /></span>
                   <span className="relative z-10 min-w-0 bg-white pr-2 md:bg-transparent"><span className="block font-bold">{name}</span><span className={`mt-1 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${stepClass(status)}`}>{statusLabel(status)}</span></span>
                 </div>;
               })}
             </div>
           </section>
+
+          {lockedSeconds > 0 && <section className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4" role="status"><LockKeyhole className="mt-0.5 shrink-0 text-amber-700" /><div><h2 className="font-bold text-amber-950">Verification temporarily locked</h2><p className="mt-1 text-sm text-amber-900">You can try again in {Math.floor(lockedSeconds / 60)}:{String(lockedSeconds % 60).padStart(2, "0")}.</p></div></section>}
 
           {completed ? <section className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -416,24 +464,25 @@ function IdentityChecksPage() {
             <div className="mt-6 grid gap-3 sm:grid-cols-2"><div className="rounded-2xl border border-emerald-100 p-4"><p className="text-xs font-semibold text-slate-500">Aadhaar</p><p className="mt-1 font-semibold">{aadhaarName || "Verified"}</p><p className="mt-1 text-sm text-slate-600">Ending ••••{aadhaarLast4 || "••••"}</p></div><div className="rounded-2xl border border-emerald-100 p-4"><p className="text-xs font-semibold text-slate-500">PAN</p><p className="mt-1 font-semibold">{panResult?.nameOnPan || "Verified"}</p><p className="mt-1 font-mono text-sm text-slate-600">{panResult?.panMasked || "••••••••••"}</p></div></div>
             <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1.3fr]">
               <div className="rounded-2xl bg-[#f5fafb] p-5"><h3 className="font-bold">Updated limits</h3><div className="mt-3 space-y-3 text-sm"><LimitRow label="Monthly Load Limit" value={money(monthlyLimit)} /><LimitRow label="Per Transaction Limit" value={money(transactionLimit)} /></div></div>
-              <div className="rounded-2xl bg-[#f5fafb] p-5"><h3 className="font-bold">Unlocked services</h3><div className="mt-3 grid gap-2 sm:grid-cols-2">{SERVICES.filter((service) => services.includes(service.name.toLowerCase().replaceAll(" ", "-")) || services.includes(service.name)).map((service) => <Link key={service.name} href={service.href} className="inline-flex min-h-11 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold hover:border-sky-300">{service.name}<ArrowRight size={16} /></Link>)}</div></div>
+              <div className="rounded-2xl bg-[#f5fafb] p-5"><h3 className="font-bold">Unlocked services</h3><div className="mt-3 grid gap-2 sm:grid-cols-2">{SERVICES.filter((service) => service.key === "bill-payments" || services.includes(service.key)).map(({ name, href, icon: ServiceIcon }) => <Link key={name} href={href} className="inline-flex min-h-11 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold hover:border-sky-300"><span className="flex items-center gap-2"><ServiceIcon size={17} aria-hidden="true" />{name}</span><ArrowRight size={16} /></Link>)}</div></div>
             </div>
-          </section> : profile.status === "pending_review" ? <section className="rounded-3xl border border-amber-200 bg-amber-50 p-6" role="status"><div className="flex gap-3"><Clock3 className="mt-0.5 shrink-0 text-amber-700" /><div><h2 className="font-bold text-amber-950">Your KYC is under review</h2><p className="mt-1 text-sm text-amber-900">We’ll update your verification status when the review is complete.</p></div></div></section> : profile.status === "rejected" ? <section className="rounded-3xl border border-rose-200 bg-rose-50 p-6"><h2 className="font-bold text-rose-950">Your KYC was not approved</h2><p className="mt-1 text-sm text-rose-900">{rejectionReason || "Please contact support for the review reason before starting again."}</p><button type="button" onClick={resetRejectedKyc} disabled={busy === "reset"} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0b3d4b] px-5 font-bold text-white disabled:opacity-50">{busy === "reset" ? "Starting…" : "Start again"}</button></section> : null}
+          </section> : profile.status === "pending_review" ? <section className="rounded-3xl border border-amber-200 bg-amber-50 p-6" role="status"><div className="flex gap-3"><Clock3 className="mt-0.5 shrink-0 text-amber-700" /><div><h2 className="font-bold text-amber-950">Your KYC is under review</h2><p className="mt-1 text-sm text-amber-900">{reviewWaitText ? `Expected review time: ${reviewWaitText}` : "The service has not provided an expected review time yet."}</p></div></div></section> : profile.status === "rejected" ? <section className="rounded-3xl border border-rose-200 bg-rose-50 p-6"><h2 className="font-bold text-rose-950">Your KYC was not approved</h2><p className="mt-1 text-sm text-rose-900">{rejectionReason || "The API did not include a review reason. Contact support before starting again."}</p><button type="button" onClick={resetRejectedKyc} disabled={busy === "reset"} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0b3d4b] px-5 font-bold text-white disabled:opacity-50">{busy === "reset" ? "Starting…" : "Start again"}</button></section> : null}
 
           {!completed && profile.status !== "pending_review" && profile.status !== "rejected" && <section className="grid min-w-0 gap-5 lg:grid-cols-2">
             <article className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0787a4]">Step 1</p><h2 className="mt-1 text-xl font-extrabold">Aadhaar verification</h2></div><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-50 text-[#087c98]"><FileCheck2 size={21} /></span></div>
+              <div className="flex items-center gap-3"><AadhaarIcon /><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0787a4]">Step 1</p><h2 className="mt-1 text-xl font-extrabold">Aadhaar verification</h2></div></div>
               <p className="mt-2 text-sm leading-6 text-slate-600">Verify the Aadhaar registered to you with a one-time password.</p>
               {aadhaarDone ? <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><p className="flex items-center gap-2 font-bold text-emerald-900"><BadgeCheck size={18} />Aadhaar verified</p><p className="mt-2 text-sm text-emerald-900">{aadhaarName || "Verified name"}</p><p className="mt-1 text-sm text-emerald-800">Aadhaar ending ••••{aadhaarLast4 || "••••"}</p></div> : <>
                 {!otpRequested ? <div className="mt-5 space-y-4">
                   <label className="block text-sm font-semibold" htmlFor="aadhaar-number">Aadhaar number</label>
-                  <input id="aadhaar-number" type="password" inputMode="numeric" autoComplete="off" maxLength={12} value={aadhaar} onChange={(event) => setAadhaar(event.target.value.replace(/\D/g, "").slice(0, 12))} placeholder="•••• •••• ••••" disabled={busy === "otp"} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 font-mono tracking-[0.18em] outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:bg-slate-50" aria-describedby="aadhaar-secure-note" />
+                  <input ref={aadhaarInputRef} id="aadhaar-number" type="password" inputMode="numeric" autoComplete="off" maxLength={12} value={aadhaar} onChange={(event) => setAadhaar(event.target.value.replace(/\D/g, "").slice(0, 12))} placeholder="•••• •••• ••••" disabled={busy === "otp"} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 font-mono tracking-[0.18em] outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:bg-slate-50" aria-describedby="aadhaar-secure-note" />
+                  {error && ["AADHAAR_INVALID", "KYC_CONSENT_REQUIRED"].includes(apiCode(error)) && <p className="text-sm text-rose-700">{apiMessage(error)}</p>}
                   <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-slate-50 p-3 text-sm leading-5"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 h-4 w-4 accent-[#087c98]" /><span><strong>I agree to share my Aadhaar details for KYC verification.</strong><span className="mt-1 block text-slate-600">I consent to a secure, purpose-limited identity check.</span></span></label>
                   <button type="button" onClick={requestOtp} disabled={busy === "otp" || !consent || !validAadhaar(aadhaar)} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy === "otp" ? <RefreshCw size={17} className="animate-spin" /> : null}{busy === "otp" ? "Requesting OTP…" : "Request OTP"}</button>
                 </div> : <div className="mt-5 space-y-4">
                   <p className="text-sm text-slate-600">Enter the six-digit OTP sent to your registered mobile. Aadhaar ending ••••{aadhaarLast4}.</p>
                   <div className="flex justify-between gap-1.5 sm:gap-2" onPaste={pasteOtp}>
-                    {Array.from({ length: 6 }, (_, index) => <input key={index} ref={(element) => { otpRefs.current[index] = element; }} aria-label={`OTP digit ${index + 1}`} type="text" inputMode="numeric" autoComplete={index === 0 ? "one-time-code" : "off"} maxLength={1} value={otp[index] || ""} onChange={(event) => setOtpDigit(index, event.target.value)} onKeyDown={(event) => { if (event.key === "Backspace" && !otp[index] && index > 0) otpRefs.current[index - 1]?.focus(); }} disabled={busy === "aadhaar"} className="h-12 w-10 min-w-0 rounded-xl border border-slate-300 text-center text-lg font-bold outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 sm:h-14 sm:w-12" />)}
+                    {Array.from({ length: 6 }, (_, index) => <input key={index} ref={(element) => { otpRefs.current[index] = element; }} aria-label={`OTP digit ${index + 1}`} type="text" inputMode="numeric" autoComplete="off" maxLength={1} value={otp[index] || ""} onChange={(event) => setOtpDigit(index, event.target.value)} onKeyDown={(event) => { if (event.key === "Backspace" && index > 0) { event.preventDefault(); setOtp((previous) => { const next = previous.padEnd(6, " ").split(""); next[index] = " "; next[index - 1] = " "; return next.join("").replace(/\s+$/, ""); }); otpRefs.current[index - 1]?.focus(); } }} disabled={busy === "aadhaar"} className="h-12 w-10 min-w-0 rounded-xl border border-slate-300 text-center text-lg font-bold outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 sm:h-14 sm:w-12" />)}
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm"><span className="text-slate-600">{otpSeconds ? `Resend available in ${otpSeconds}s` : "Didn't receive the OTP?"}</span>{otpSeconds === 0 && <button type="button" onClick={requestOtp} disabled={busy === "otp"} className="min-h-11 font-bold text-[#087c98] underline underline-offset-2">Resend OTP</button>}</div>
                   <p className="text-xs text-slate-500">Attempts left: {attemptsLeft}{lockedSeconds > 0 && <span className="ml-2 font-semibold text-rose-700">Locked for {Math.floor(lockedSeconds / 60)}:{String(lockedSeconds % 60).padStart(2, "0")}</span>}</p>
@@ -444,14 +493,16 @@ function IdentityChecksPage() {
               </>}
             </article>
 
-            <article className={`min-w-0 rounded-3xl border p-5 shadow-sm sm:p-6 ${panLocked ? "border-slate-200 bg-slate-50" : "border-slate-200 bg-white"}`}>
-              <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0787a4]">Step 2</p><h2 className="mt-1 text-xl font-extrabold">PAN verification</h2></div><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#087c98]">{panLocked ? <LockKeyhole size={20} /> : <Banknote size={21} />}</span></div>
+            <article className={`min-w-0 rounded-3xl border p-5 shadow-sm transition-colors sm:p-6 ${panLocked ? "border-slate-200 bg-slate-50" : `border-sky-300 bg-white ${panHighlight ? "animate-pulse" : ""}`}`}>
+              <div className="flex items-center gap-3"><PanIcon /><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0787a4]">Step 2</p><h2 className="mt-1 text-xl font-extrabold">PAN verification</h2></div><span className="ml-auto rounded-full bg-white p-2 text-[#087c98]">{panLocked ? <LockKeyhole size={18} /> : <Check size={18} />}</span></div>
               <p className="mt-2 text-sm leading-6 text-slate-600">Enter PAN details as they appear on your card. Your name will be checked against your Aadhaar record.</p>
+              {panMismatch && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4" role="alert"><p className="font-bold text-amber-950">The PAN name did not match. Check the name and try again.</p><dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2"><div><dt className="text-xs text-amber-800">Aadhaar verified name</dt><dd className="mt-1 font-semibold text-amber-950">{panMismatch.aadhaarName}</dd></div><div><dt className="text-xs text-amber-800">Name entered for PAN</dt><dd className="mt-1 font-semibold text-amber-950">{panMismatch.panName}</dd></div></dl><button type="button" onClick={() => { setError(null); panNameInputRef.current?.focus(); }} className="mt-3 min-h-11 rounded-lg px-2 font-bold text-amber-900 underline underline-offset-2">Correct name and retry</button></div>}
               {panDone ? <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><p className="flex items-center gap-2 font-bold text-emerald-900"><BadgeCheck size={18} />PAN verified</p><p className="mt-2 text-sm text-emerald-900">{panResult?.nameOnPan || panName || "Verified name"}</p><p className="mt-1 font-mono text-sm text-emerald-800">{panResult?.panMasked || "••••••••••"}</p></div> : <div className="mt-5 space-y-4">
                 <label className="block text-sm font-semibold" htmlFor="pan-number">PAN number</label>
                 <input id="pan-number" type="password" autoComplete="off" maxLength={10} value={pan} onChange={(event) => setPan(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10))} placeholder="Enter PAN" disabled={panLocked || busy === "pan"} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 font-mono uppercase outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:cursor-not-allowed disabled:bg-slate-100" />
+                {error && ["PAN_INVALID", "PAN_NAME_MISMATCH", "PAN_INACTIVE"].includes(apiCode(error)) && <p className="text-sm text-rose-700">{apiMessage(error)}</p>}
                 <label className="block text-sm font-semibold" htmlFor="pan-name">Name as per PAN</label>
-                <input id="pan-name" type="text" autoComplete="off" maxLength={120} value={panName} onChange={(event) => setPanName(event.target.value)} placeholder="Enter name as on PAN" disabled={panLocked || busy === "pan"} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:cursor-not-allowed disabled:bg-slate-100" />
+                <input ref={panNameInputRef} id="pan-name" type="text" autoComplete="off" maxLength={120} value={panName} onChange={(event) => setPanName(event.target.value)} placeholder="Enter name as on PAN" disabled={panLocked || busy === "pan"} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:cursor-not-allowed disabled:bg-slate-100" />
                 <button type="button" onClick={verifyPan} disabled={panLocked || busy === "pan" || !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan) || panName.trim().length < 2} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy === "pan" ? <RefreshCw size={17} className="animate-spin" /> : null}{busy === "pan" ? "Verifying…" : "Verify PAN"}</button>
                 {panLocked && <p className="text-sm text-slate-500">Complete Aadhaar verification to unlock this step.</p>}
               </div>}
@@ -474,7 +525,7 @@ function IdentityChecksPage() {
           <div id="bank-verification" className="border-t border-slate-100 p-5 sm:p-7">
             <div className="flex items-start gap-3"><Banknote className="mt-0.5 text-[#087c98]" /><div><h3 className="font-bold">Bank account verification</h3><p className="mt-1 text-sm text-slate-600">Verify an account to enable the full KYC level. Account number is masked in results.</p></div></div>
             {bankResult?.status === "verified" ? <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><p className="font-bold text-emerald-900">Bank account verified</p><p className="mt-1 text-sm text-emerald-900">{bankResult.verifiedName || "Verified account holder"}</p><p className="mt-1 font-mono text-sm text-emerald-800">{bankResult.accountMasked || "••••"}</p></div> : <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <label className="text-sm font-semibold" htmlFor="bank-account-number">Account number<input id="bank-account-number" type="password" inputMode="numeric" autoComplete="off" maxLength={18} value={bankAccount} onChange={(event) => setBankAccount(event.target.value.replace(/\D/g, "").slice(0, 18))} disabled={busy === "bank" || !aadhaarDone || !panDone} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 font-mono disabled:bg-slate-100" /></label>
+              <label className="text-sm font-semibold" htmlFor="bank-account-number">Account number<input id="bank-account-number" type="password" inputMode="numeric" autoComplete="off" maxLength={18} value={bankAccount} onChange={(event) => setBankAccount(event.target.value.replace(/\D/g, "").slice(0, 18))} disabled={busy === "bank" || !aadhaarDone || !panDone} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 font-mono disabled:bg-slate-100" />{error && apiCode(error) === "BANK_ACCOUNT_INVALID" && <span className="mt-1 block text-sm text-rose-700">{apiMessage(error)}</span>}</label>
               <label className="text-sm font-semibold" htmlFor="bank-ifsc">IFSC<input id="bank-ifsc" type="text" autoComplete="off" maxLength={11} value={bankIfsc} onChange={(event) => setBankIfsc(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 11))} disabled={busy === "bank" || !aadhaarDone || !panDone} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 font-mono uppercase disabled:bg-slate-100" /></label>
               <button type="button" onClick={verifyBank} disabled={busy === "bank" || !aadhaarDone || !panDone || bankAccount.length < 9 || !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(bankIfsc)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white disabled:opacity-50 sm:col-span-2">{busy === "bank" ? "Verifying…" : "Verify bank account"}</button>
               {(!aadhaarDone || !panDone) && <p className="text-sm text-slate-500 sm:col-span-2">Complete Aadhaar and PAN verification to unlock bank verification.</p>}

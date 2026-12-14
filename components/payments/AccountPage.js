@@ -102,6 +102,10 @@ export default function AccountPage() {
   }, []);
 
   useEffect(() => { loadData(); }, [loadData]);
+  useEffect(() => {
+    window.addEventListener("savedost:kyc-status-updated", loadData);
+    return () => window.removeEventListener("savedost:kyc-status-updated", loadData);
+  }, [loadData]);
 
   const visibleStatement = useMemo(() => statement.filter((row) => {
     const date = new Date(row.createdAt).getTime();
