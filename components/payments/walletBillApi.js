@@ -74,7 +74,21 @@ export function isIdempotencyKeyError(data) {
 
 export function mapPaymentError(error) {
   if (error?.code === "IDEMPOTENCY_KEY") return IDEMPOTENCY_ERROR_MESSAGE;
+  const data = error?.data || error?.response?.data || {};
+  const code = String(data?.code || error?.code || "").toUpperCase();
+  if (code === "SERVICE_NOT_CONFIGURED") return "Add money is being set up. Please try again later";
+  if (code === "KYC_REQUIRED") return data?.message || "Complete identity verification to use this service.";
+  if (code === "INSUFFICIENT_BALANCE") return data?.message || "Your wallet balance is not enough for this transaction.";
+  if (code === "BENEFICIARY_NOT_VERIFIED") return data?.message || "Verify this beneficiary before continuing.";
+  const validationMessage = Array.isArray(data?.errors)
+    ? data.errors.map((item) => typeof item === "string" ? item : item?.message).filter(Boolean).join(" ")
+    : "";
+  if (validationMessage) return validationMessage;
+  if (typeof data?.message === "string" && data.message.trim()) return data.message.trim();
   const status = Number(error?.status || error?.response?.status);
+  if (!status && (error?.name === "TypeError" || /failed to fetch|networkerror|network request failed/i.test(String(error?.message || "")))) {
+    return "We could not reach the service. Check your connection and try again.";
+  }
   if (status === 401) return "Your session has expired. Please sign in again.";
   if (status === 403) return "This service is not available for your account right now.";
   if (status === 404) return "We could not find that information. Please refresh and try again.";

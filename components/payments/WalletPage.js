@@ -10,7 +10,7 @@ import {
 import { Button, Drawer, ErrorState, Input, Skeleton, StatusPill, ToastProvider } from "../ui";
 import { fetchAllPages, formatPaymentDate, makeIdempotencyKey, mapPaymentError, paymentApi } from "./walletBillApi";
 
-const PRESETS = [100, 500, 1000, 2000, 5000];
+const PRESETS = [100, 500, 1000, 2000];
 const formatINR = (amount) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(amount) || 0);
 const creditTxn = (txn) => String(txn.transaction_type || txn.type || txn.direction || "").toLowerCase().includes("credit");
 const refOf = (txn) => txn.transaction_reference_id || txn.externalRef || txn.reference || txn._id || "—";
@@ -33,10 +33,13 @@ function WalletPage() {
   const [selectedPreset, setSelectedPreset] = useState(PRESETS[0]);
   const [topUpBusy, setTopUpBusy] = useState(false);
   const [topUpError, setTopUpError] = useState("");
+  const [topUpApiError, setTopUpApiError] = useState(null);
+  const [topUpConfig, setTopUpConfig] = useState(null);
   const [paymentResult, setPaymentResult] = useState(null);
   const [order, setOrder] = useState(null);
   const [exporting, setExporting] = useState(false);
   const pollRef = useRef(null);
+  const createLockRef = useRef(false);
 
   const loadWallet = useCallback(async (isRefresh = false) => {
     setPageError("");
@@ -51,6 +54,12 @@ function WalletPage() {
       setBalance(Number(summary?.data?.balance || 0));
       setTransactions(Array.isArray(rows) ? rows : []);
       setKyc(kycResponse?.data || null);
+      try {
+        const configResponse = await paymentApi("config/public");
+        setTopUpConfig(configResponse?.data?.walletTopUp || null);
+      } catch {
+        setTopUpConfig(null);
+      }
     } catch (error) {
       setPageError(mapPaymentError(error));
     } finally {
@@ -60,6 +69,11 @@ function WalletPage() {
   }, []);
 
   useEffect(() => { loadWallet(); }, [loadWallet]);
+  useEffect(() => {
+    const refreshKyc = () => { loadWallet(true); };
+    window.addEventListener("savedost:kyc-status-updated", refreshKyc);
+    return () => window.removeEventListener("savedost:kyc-status-updated", refreshKyc);
+  }, [loadWallet]);
   useEffect(() => () => { if (pollRef.current) clearInterval(pollRef.current); }, []);
 
   const filtered = useMemo(() => {
@@ -89,9 +103,10 @@ function WalletPage() {
     }, { added: 0, spent: 0, monthAdded: 0, monthSpent: 0, monthActivity: 0 });
   }, [transactions]);
 
-  const monthlyLimit = Number(kyc?.limits?.monthlyLoadLimit || 0);
+  const currentKycLimits = kyc?.limits?.[kyc?.level || "none"];
+  const monthlyLimit = Number(currentKycLimits?.monthlyLoadLimit || 0);
   const usedThisMonth = totals.monthAdded;
-  const verified = Boolean(kyc?.isKycVerified) || String(kyc?.kycStatus || "").toLowerCase() === "verified";
+  const verified = ["min", "full"].includes(String(kyc?.level || "").toLowerCase()) || String(kyc?.status || kyc?.kycStatus || "").toLowerCase() === "verified";
   const pageSize = 10;
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const visibleRows = filtered.slice((page - 1) * pageSize, page * pageSize);
@@ -100,36 +115,74 @@ function WalletPage() {
   const createTopUp = async (event) => {
     event?.preventDefault();
     const numericAmount = Number(amount);
-    if (!Number.isFinite(numericAmount) || numericAmount <= 0) { setTopUpError("Enter a valid amount."); return; }
-    setTopUpBusy(true); setTopUpError("");
+    const minimumAmount = Number(topUpConfig?.minimumAmount || 10);
+    const maximumAmount = Number(topUpConfig?.maximumAmount || 2000);
+    if (!Number.isSafeInteger(numericAmount) || numericAmount < minimumAmount || numericAmount > maximumAmount) { setTopUpError(`Enter a whole-rupee amount between ${formatINR(minimumAmount)} and ${formatINR(maximumAmount)}.`); return; }
+    if (createLockRef.current) return;
+    createLockRef.current = true;
+    setTopUpBusy(true); setTopUpError(""); setTopUpApiError(null);
     try {
-      const response = await paymentApi("wallet/topup", { method: "POST", body: { amount: numericAmount, idempotencyKey: makeIdempotencyKey("wallet-topup") } });
+      const response = await paymentApi("wallet/topups", { method: "POST", body: { amount: numericAmount, idempotencyKey: makeIdempotencyKey("wallet-topup") } });
       const data = response?.data || {};
       setOrder(data);
       const status = String(data.status || "").toLowerCase();
       if (status === "success") { setPaymentResult("success"); await loadWallet(true); }
+      else if (status === "failed") { setPaymentResult("failed"); setTopUpError(data.failureReason || data.message || "Payment failed."); }
       else if (status === "pending") {
+        if (data.mode === "live" && data.checkoutAction && data.checkoutFields) {
+          const action = new URL(data.checkoutAction);
+          if (action.protocol !== "https:") throw new Error("Secure payment checkout is unavailable.");
+          const checkoutForm = document.createElement("form");
+          checkoutForm.method = "POST";
+          checkoutForm.action = action.toString();
+          Object.entries(data.checkoutFields).forEach(([name, value]) => {
+            if (typeof value !== "string" && typeof value !== "number") return;
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = name;
+            input.value = String(value);
+            checkoutForm.appendChild(input);
+          });
+          document.body.appendChild(checkoutForm);
+          checkoutForm.submit();
+          return;
+        }
         setPaymentResult("pending");
         if (pollRef.current) clearInterval(pollRef.current);
         let attempts = 0;
         pollRef.current = setInterval(async () => {
           attempts += 1;
-          if (attempts > 24) { clearInterval(pollRef.current); setPaymentResult("failed"); setTopUpError("Payment is taking longer than expected. Check your statement."); return; }
+          if (attempts > 24) { clearInterval(pollRef.current); setTopUpError("Payment is still pending. Refresh status or check your statement."); return; }
           try {
-            const ref = data.externalRef || data.orderId || data.order?.orderId;
-            const result = await paymentApi(`wallet/topup/status/${encodeURIComponent(ref || "")}`);
+            const ref = data.orderId;
+            const result = await paymentApi(`wallet/topups/${encodeURIComponent(ref || "")}`);
+            setTopUpApiError(null);
             const state = String(result?.data?.status || "").toLowerCase();
             if (["success", "failed"].includes(state)) {
               clearInterval(pollRef.current);
               setPaymentResult(state);
               if (state === "success") await loadWallet(true);
-              else setTopUpError(result?.data?.message || "Payment failed.");
+              else setTopUpError(result?.data?.failureReason || result?.data?.message || "Payment failed.");
             }
-          } catch { /* retry status lookup */ }
+          } catch (statusError) { setTopUpApiError(statusError); }
         }, 5000);
-      } else { setPaymentResult("failed"); setTopUpError(data.message || "Add money failed."); }
-    } catch (error) { setPaymentResult("failed"); setTopUpError(mapPaymentError(error)); }
-    finally { setTopUpBusy(false); }
+      } else { setPaymentResult("pending"); }
+    } catch (error) { setTopUpApiError(error); }
+    finally { setTopUpBusy(false); createLockRef.current = false; }
+  };
+
+  const retryTopUpStatus = async () => {
+    if (!order?.orderId) return;
+    setTopUpApiError(null);
+    try {
+      const response = await paymentApi(`wallet/topups/${encodeURIComponent(order.orderId)}`);
+      const updated = response?.data || {};
+      setOrder(updated);
+      const status = String(updated.status || "").toLowerCase();
+      if (status === "success") { setPaymentResult("success"); setTopUpError(""); await loadWallet(true); }
+      else if (status === "failed") { setPaymentResult("failed"); setTopUpError(updated.failureReason || updated.message || "Payment failed."); }
+      else { setPaymentResult("pending"); setTopUpError("Payment is still pending. Check again shortly."); }
+    } catch (error) { setTopUpApiError(error); }
   };
 
   const exportCsv = () => {
@@ -144,7 +197,7 @@ function WalletPage() {
 
   const exportPdf = () => window.print();
   const amountNumber = Number(amount || 0);
-  const kycLabel = String(kyc?.kycStatus || "unverified");
+  const kycLabel = String(kyc?.status || kyc?.kycStatus || "unverified");
   const trendRows = transactions.filter((txn) => String(txn.status || "").toLowerCase() === "success");
   const chartDays = Array.from({ length: 14 }, (_, index) => {
     const day = new Date(); day.setDate(day.getDate() - (13 - index)); day.setHours(0, 0, 0, 0);
@@ -200,9 +253,11 @@ function WalletPage() {
       </main>
 
       <Drawer open={showAddMoney} onClose={() => setShowAddMoney(false)} title="Add money to wallet" className="max-w-lg">
-        <form onSubmit={createTopUp} className="space-y-5"><div><p className="mb-3 text-sm font-semibold text-slate-700">Amount</p><div className="flex flex-wrap gap-2">{PRESETS.map((preset) => <button key={preset} type="button" onClick={() => { setSelectedPreset(preset); setAmount(String(preset)); setTopUpError(""); }} className={`min-h-11 flex-1 basis-[30%] rounded-xl border px-3 text-sm font-semibold ${selectedPreset === preset ? "border-[#087695] bg-sky-50 text-[#075b78]" : "border-slate-200 text-slate-700"}`}>{formatINR(preset)}</button>)}</div><Input id="topup-amount" label="Custom amount" value={amount} onChange={(event) => { setAmount(event.target.value.replace(/[^0-9.]/g, "")); setSelectedPreset(null); setTopUpError(""); }} placeholder="0" inputMode="decimal" className="mt-4" />{topUpError && <p className="mt-2 text-sm text-rose-600">{topUpError}</p>}</div><div className="flex justify-between border-t pt-4 font-bold"><span>Total</span><span>{formatINR(amountNumber)}</span></div><Button type="submit" disabled={topUpBusy || amountNumber <= 0} fullWidth>{topUpBusy ? <RefreshCw size={17} className="animate-spin" /> : <Check size={17} />} Continue securely</Button></form>
+        {topUpApiError ? <div className="mb-4"><ErrorState title={topUpApiError?.data?.code === "SERVICE_NOT_CONFIGURED" ? "Add money is being set up. Please try again later" : "Could not start add money"} description={topUpApiError?.data?.message || topUpApiError?.message || mapPaymentError(topUpApiError)} error={[topUpApiError?.data?.code, topUpApiError?.data?.requestId].filter(Boolean).join(" · ")} onRetry={() => createTopUp()} retryLabel="Try again" /><button type="button" onClick={() => setTopUpApiError(null)} className="mt-2 w-full text-sm font-semibold text-slate-600">Dismiss</button></div> : null}
+        {topUpConfig?.active === false ? <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{topUpConfig.reason || "Add money is being set up. Please try again later"}</p> : null}
+        <form onSubmit={createTopUp} className="space-y-5"><div><p className="mb-3 text-sm font-semibold text-slate-700">Amount</p><div className="flex flex-wrap gap-2">{PRESETS.filter((preset) => preset >= Number(topUpConfig?.minimumAmount || 10) && preset <= Number(topUpConfig?.maximumAmount || 2000)).map((preset) => <button key={preset} type="button" onClick={() => { setSelectedPreset(preset); setAmount(String(preset)); setTopUpError(""); setTopUpApiError(null); }} className={`min-h-11 flex-1 basis-[30%] rounded-xl border px-3 text-sm font-semibold ${selectedPreset === preset ? "border-[#087695] bg-sky-50 text-[#075b78]" : "border-slate-200 text-slate-700"}`}>{formatINR(preset)}</button>)}</div><Input id="topup-amount" label="Custom amount" value={amount} onChange={(event) => { setAmount(event.target.value.replace(/[^0-9.]/g, "")); setSelectedPreset(null); setTopUpError(""); setTopUpApiError(null); }} placeholder="0" inputMode="decimal" className="mt-4" />{topUpError && <p className="mt-2 text-sm text-rose-600">{topUpError}</p>}</div><div className="flex justify-between border-t pt-4 font-bold"><span>Total</span><span>{formatINR(amountNumber)}</span></div><Button type="submit" disabled={topUpBusy || amountNumber <= 0 || topUpConfig?.active === false} fullWidth>{topUpBusy ? <RefreshCw size={17} className="animate-spin" /> : <Check size={17} />} Continue securely</Button></form>
       </Drawer>
-      {paymentResult && <Drawer open onClose={() => { setPaymentResult(null); setOrder(null); }} title={paymentResult === "success" ? "Payment successful" : paymentResult === "pending" ? "Payment in progress" : "Payment failed"} className="max-w-md"><div className="space-y-4 text-center"><p className="text-slate-700">{paymentResult === "success" ? `${formatINR(amountNumber)} added to your wallet.` : paymentResult === "pending" ? "We are confirming your payment. Check your statement for updates." : topUpError || "The transaction could not be completed."}</p>{order && <p className="break-all text-xs text-slate-500">Reference: {order.externalRef || order.orderId || "—"}</p>}<Button fullWidth onClick={() => { setPaymentResult(null); setOrder(null); setShowAddMoney(false); }}>Done</Button></div></Drawer>}
+      {paymentResult && <Drawer open onClose={() => { setPaymentResult(null); setOrder(null); setTopUpError(""); setTopUpApiError(null); }} title={paymentResult === "success" ? "Payment successful" : paymentResult === "pending" ? "Payment in progress" : "Payment failed"} className="max-w-md"><div className="space-y-4 text-center">{topUpApiError ? <ErrorState title={topUpApiError?.data?.code === "SERVICE_NOT_CONFIGURED" ? "Add money is being set up. Please try again later" : "Payment status unavailable"} description={topUpApiError?.data?.message || topUpApiError?.message || mapPaymentError(topUpApiError)} error={[topUpApiError?.data?.code, topUpApiError?.data?.requestId].filter(Boolean).join(" · ")} onRetry={retryTopUpStatus} /> : null}<p className="text-slate-700">{paymentResult === "success" ? `${formatINR(amountNumber)} added to your wallet.` : paymentResult === "pending" ? topUpError || "We are confirming your payment. Check your statement for updates." : topUpError || "Payment failed."}</p>{order && <p className="break-all text-xs text-slate-500">Reference: {order.externalRef || order.orderId || "—"}</p>}<Button fullWidth onClick={() => { setPaymentResult(null); setOrder(null); setShowAddMoney(false); setTopUpError(""); setTopUpApiError(null); }}>Done</Button></div></Drawer>}
       <style jsx global>{`@keyframes walletFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } .wallet-shell { animation: walletFade .35s ease-out both; } @media (prefers-reduced-motion: reduce) { .wallet-shell, .wallet-card { animation: none !important; transition: none !important; } } @media print { .wallet-shell header, .wallet-shell button { display: none !important; } }`}</style>
     </ToastProvider>
   );

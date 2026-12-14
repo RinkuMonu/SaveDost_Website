@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Card,
   Field,
@@ -36,6 +37,7 @@ export default function ExpenseCardsPage() {
   const [actionRequest, setActionRequest] = useState(null);
   const [amount, setAmount] = useState("");
   const [error, setError] = useState("");
+  const [kycRequired, setKycRequired] = useState(null);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
   const [selectedCard, setSelectedCard] = useState("all");
@@ -44,6 +46,7 @@ export default function ExpenseCardsPage() {
   const loadData = useCallback(async () => {
     setLoading(true);
     setError("");
+    setKycRequired(null);
     try {
       const [cardsResponse, transactionResponse] = await Promise.all([
         paymentApi("expense-cards"),
@@ -53,6 +56,7 @@ export default function ExpenseCardsPage() {
       setTransactions(Array.isArray(transactionResponse?.data) ? transactionResponse.data : []);
     } catch (requestError) {
       setError(mapPaymentError(requestError));
+      setKycRequired(requestError?.data?.code === "KYC_REQUIRED" ? requestError : null);
       setCards([]);
       setTransactions([]);
     } finally {
@@ -97,6 +101,7 @@ export default function ExpenseCardsPage() {
       await loadData();
     } catch (requestError) {
       setError(mapPaymentError(requestError));
+      setKycRequired(requestError?.data?.code === "KYC_REQUIRED" ? requestError : null);
     } finally {
       actionLock.current = false;
       setBusy("");
@@ -131,6 +136,7 @@ export default function ExpenseCardsPage() {
       await loadData();
     } catch (requestError) {
       setError(mapPaymentError(requestError));
+      setKycRequired(requestError?.data?.code === "KYC_REQUIRED" ? requestError : null);
     } finally {
       actionLock.current = false;
       setBusy("");
@@ -160,6 +166,7 @@ export default function ExpenseCardsPage() {
         />
       ) : null}
       {error ? <ErrorNotice onRetry={loadData}>{error}</ErrorNotice> : null}
+      {kycRequired ? <section className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center sm:justify-between" role="status"><p className="font-semibold text-amber-950">Complete KYC to continue.</p><Link href="/identity-checks" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#0b3d4b] px-4 font-bold text-white">Complete KYC</Link></section> : null}
       {notice ? <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{notice}</p> : null}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)]">

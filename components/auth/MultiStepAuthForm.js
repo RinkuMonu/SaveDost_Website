@@ -666,6 +666,7 @@ export default function MultiStepAuthForm({ mode }) {
                   verifyingEmail={verifyingEmail}
                   emailVerified={emailVerified}
                   aadhaarOtpSent={aadhaarOtpSent}
+                  aadhaarError={aadhaarError}
                 />
               ) : (
                 <>
@@ -912,6 +913,7 @@ function SignupStepFields({
   verifyingEmail,
   emailVerified,
   aadhaarOtpSent,
+  aadhaarError,
 }) {
   if (step === 1) {
     return (
