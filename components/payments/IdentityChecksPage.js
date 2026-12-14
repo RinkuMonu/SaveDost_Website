@@ -4,11 +4,22 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, BadgeCheck, Banknote, Check, ChevronDown, CircleAlert, Clock3,
-  CreditCard, FileCheck2, Fingerprint, LockKeyhole, RefreshCw, ShieldCheck,
-  Send, WalletCards,
+  ArrowRight, BadgeCheck, Banknote, Car, Check, ChevronDown, CircleAlert, Clock3,
+  Cloud, Copy, CreditCard, ExternalLink, FileCheck2, FileText, Fingerprint, LockKeyhole,
+  RefreshCw, ShieldCheck, Send, Ticket, WalletCards, X,
 } from "lucide-react";
-import { paymentApi } from "./walletBillApi";
+import {
+  paymentApi,
+  verifyDrivingLicence,
+  verifyVehicleRc,
+  checkChallan,
+  verifyGst,
+  verifyBankAccount,
+  initiateDigilocker,
+  getDigilockerStatus,
+  getDigilockerDocuments,
+} from "./walletBillApi";
+import Drawer from "../ui/Drawer";
 
 const CONSENT_VERSION = "identity-checks-v1";
 const HISTORY_LIMIT = 10;
@@ -96,6 +107,14 @@ function errorHint(code, error) {
     BANK_ACCOUNT_INVALID: "Check the bank account number and IFSC.",
     KYC_PROVIDER_UNAVAILABLE: "Verification is temporarily unavailable. Please try again later.",
     SERVICE_NOT_CONFIGURED: "Verification is temporarily unavailable. Please try again later.",
+    DL_INVALID: "Enter a valid driving licence number.",
+    DOB_INVALID: "Enter a valid date of birth in DD-MM-YYYY format. You must be 18 or older.",
+    RC_INVALID: "Enter a valid vehicle registration number.",
+    GSTIN_INVALID: "Enter a valid 15-character GSTIN.",
+    IFSC_INVALID: "Enter a valid IFSC code.",
+    KYC_REQUIRED: "Complete identity verification before using this service.",
+    KYC_STEP_LOCKED: "Complete Aadhaar and PAN verification first.",
+    KYC_RATE_LIMITED: "Too many verification requests. Please wait and try again.",
     VALIDATION_ERROR: "Review the highlighted fields and correct the information.",
   };
   return hints[code] || "Review the details and try again. Contact support if the issue continues.";
@@ -148,6 +167,15 @@ function stepClass(value) {
         : "border-slate-200 bg-slate-50 text-slate-600";
 }
 
+const VERIFICATION_SERVICES = [
+  { key: "driving-licence", name: "Driving licence", icon: FileText, hash: "#driving-licence" },
+  { key: "vehicle-rc", name: "Vehicle RC", icon: Car, hash: "#vehicle-rc" },
+  { key: "challan", name: "Challan", icon: Ticket, hash: "#challan" },
+  { key: "gst", name: "GST", icon: FileText, hash: "#gst" },
+  { key: "bank-account", name: "Bank account", icon: Banknote, hash: "#bank-account" },
+  { key: "digilocker", name: "DigiLocker", icon: Cloud, hash: "#digilocker" },
+];
+
 function IdentityChecksPage() {
   const [profile, setProfile] = useState(null);
   const [pageLoading, setPageLoading] = useState(true);
@@ -183,6 +211,38 @@ function IdentityChecksPage() {
   const idleResetRef = useRef(null);
   const idleLogoutRef = useRef(null);
   const idleWarningRef = useRef(null);
+
+  const [activeService, setActiveService] = useState(null);
+
+  const [verifyError, setVerifyError] = useState(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const digilockerPollRef = useRef(null);
+
+  const [dlNumber, setDlNumber] = useState("");
+  const [dlDob, setDlDob] = useState("");
+  const [dlLoading, setDlLoading] = useState(false);
+  const [dlResult, setDlResult] = useState(null);
+
+  const [rcNumber, setRcNumber] = useState("");
+  const [rcLoading, setRcLoading] = useState(false);
+  const [rcResult, setRcResult] = useState(null);
+
+  const [challanNumber, setChallanNumber] = useState("");
+  const [challanLoading, setChallanLoading] = useState(false);
+  const [challanResult, setChallanResult] = useState(null);
+
+  const [gstin, setGstin] = useState("");
+  const [gstLoading, setGstLoading] = useState(false);
+  const [gstResult, setGstResult] = useState(null);
+
+  const [bankLoading, setBankLoading] = useState(false);
+
+  const [digilockerLoading, setDigilockerLoading] = useState(false);
+  const [digilockerResult, setDigilockerResult] = useState(null);
+  const [digilockerClientId, setDigilockerClientId] = useState("");
+  const [digilockerStatus, setDigilockerStatus] = useState("pending");
+  const [digilockerDocuments, setDigilockerDocuments] = useState([]);
+  const [digilockerPollSeconds, setDigilockerPollSeconds] = useState(0);
 
   const loadHistory = useCallback(async (months = historyMonths, page = historyPage) => {
     const response = await paymentApi(`kyc/history?months=${months}&page=${page}&limit=${HISTORY_LIMIT}`);
@@ -254,6 +314,26 @@ function IdentityChecksPage() {
       window.clearTimeout(idleWarningRef.current);
       window.clearTimeout(idleLogoutRef.current);
       idleResetRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const service = VERIFICATION_SERVICES.find((s) => s.hash === hash);
+    if (service) {
+      setActiveService(service.key);
+      const detailsEl = document.querySelector("details");
+      if (detailsEl) detailsEl.setAttribute("open", "");
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (digilockerPollRef.current) {
+        window.clearInterval(digilockerPollRef.current);
+        digilockerPollRef.current = null;
+      }
     };
   }, []);
 
@@ -381,6 +461,172 @@ function IdentityChecksPage() {
       retryActionRef.current = null;
     } catch (requestError) { setError(requestError); retryActionRef.current = verifyBank; }
     finally { requestLock.current = false; setBusy(""); }
+  }
+
+  function clearVerifyError() { setVerifyError(null); }
+
+  async function handleDrivingLicence() {
+    const num = dlNumber.trim().toUpperCase();
+    const dob = dlDob.trim();
+    if (!/^[A-Z]{2}[- ]?\d{2}[- ]?\d{4,11}$/.test(num)) { setVerifyError({ data: { code: "DL_INVALID", message: "Enter a valid driving licence number." }, status: 400 }); return; }
+    if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) { setVerifyError({ data: { code: "DOB_INVALID", message: "Enter a valid date of birth in DD-MM-YYYY format. You must be 18 or older." }, status: 400 }); return; }
+    const dobDate = new Date(`${dob.split("-")[2]}-${dob.split("-")[1]}-${dob.split("-")[0]}T00:00:00Z`);
+    if (Number.isNaN(dobDate.getTime()) || dobDate > new Date()) { setVerifyError({ data: { code: "DOB_INVALID", message: "Enter a valid date of birth in DD-MM-YYYY format. You must be 18 or older." }, status: 400 }); return; }
+    const now = new Date(); let age = now.getFullYear() - dobDate.getFullYear(); if (now.getMonth() < dobDate.getMonth() || (now.getMonth() === dobDate.getMonth() && now.getDate() < dobDate.getDate())) age -= 1; if (age < 18) { setVerifyError({ data: { code: "DOB_INVALID", message: "You must be 18 or older." }, status: 400 }); return; }
+    if (requestLock.current) return;
+    requestLock.current = true; setDlLoading(true); setVerifyError(null);
+    try {
+      const response = await verifyDrivingLicence({ dlNumber: num, dob });
+      setDlResult(response?.data || null); setDlNumber(""); setDlDob("");
+      await loadHistory(historyMonths, 1); setHistoryPage(1);
+      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      retryActionRef.current = null;
+    } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleDrivingLicence; }
+    finally { setDlLoading(false); requestLock.current = false; }
+  }
+
+  async function handleVehicleRc() {
+    const num = rcNumber.trim().replace(/[\s-]/g, "").toUpperCase();
+    if (!/^[A-Z]{2}\d{1,2}[A-Z]{1,3}\d{1,4}$/.test(num)) { setVerifyError({ data: { code: "RC_INVALID", message: "Enter a valid vehicle registration number." }, status: 400 }); return; }
+    if (requestLock.current) return;
+    requestLock.current = true; setRcLoading(true); setVerifyError(null);
+    try {
+      const response = await verifyVehicleRc({ rcNumber: num });
+      setRcResult(response?.data || null); setRcNumber("");
+      await loadHistory(historyMonths, 1); setHistoryPage(1);
+      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      retryActionRef.current = null;
+    } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleVehicleRc; }
+    finally { setRcLoading(false); requestLock.current = false; }
+  }
+
+  async function handleChallan() {
+    const num = challanNumber.trim().replace(/[\s-]/g, "").toUpperCase();
+    if (!/^[A-Z]{2}\d{1,2}[A-Z]{1,3}\d{1,4}$/.test(num)) { setVerifyError({ data: { code: "RC_INVALID", message: "Enter a valid vehicle registration number." }, status: 400 }); return; }
+    if (requestLock.current) return;
+    requestLock.current = true; setChallanLoading(true); setVerifyError(null);
+    try {
+      const response = await checkChallan({ vehicleNumber: num });
+      setChallanResult(response?.data || null); setChallanNumber("");
+      await loadHistory(historyMonths, 1); setHistoryPage(1);
+      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      retryActionRef.current = null;
+    } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleChallan; }
+    finally { setChallanLoading(false); requestLock.current = false; }
+  }
+
+  async function handleGst() {
+    const num = gstin.trim().toUpperCase();
+    if (!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(num)) { setVerifyError({ data: { code: "GSTIN_INVALID", message: "Enter a valid 15-character GSTIN." }, status: 400 }); return; }
+    if (requestLock.current) return;
+    requestLock.current = true; setGstLoading(true); setVerifyError(null);
+    try {
+      const response = await verifyGst({ gstin: num });
+      setGstResult(response?.data || null); setGstin("");
+      await loadHistory(historyMonths, 1); setHistoryPage(1);
+      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      retryActionRef.current = null;
+    } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleGst; }
+    finally { setGstLoading(false); requestLock.current = false; }
+  }
+
+  async function handleBankAccount() {
+    const accountNumber = bankAccount.replace(/\D/g, "");
+    const ifsc = bankIfsc.trim().toUpperCase();
+    if (!/^\d{9,18}$/.test(accountNumber)) { setVerifyError({ data: { code: "BANK_ACCOUNT_INVALID", message: "Enter a valid 9 to 18 digit bank account number." }, status: 400 }); return; }
+    if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)) { setVerifyError({ data: { code: "IFSC_INVALID", message: "Enter a valid IFSC code." }, status: 400 }); return; }
+    if (requestLock.current) return;
+    requestLock.current = true; setBankLoading(true); setVerifyError(null);
+    try {
+      const response = await verifyBankAccount({ accountNumber, ifsc });
+      setBankResult(response?.data || null); setBankAccount(""); setBankIfsc("");
+      await loadHistory(historyMonths, 1); setHistoryPage(1);
+      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      retryActionRef.current = null;
+    } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleBankAccount; }
+    finally { setBankLoading(false); requestLock.current = false; }
+  }
+
+  async function handleDigilockerInitiate() {
+    if (requestLock.current) return;
+    requestLock.current = true; setDigilockerLoading(true); setVerifyError(null);
+    try {
+      const response = await initiateDigilocker();
+      const data = response?.data || {};
+      const clientId = String(data.client_id || data.clientId || "").trim();
+      const url = String(data.url || data.redirect_url || data.authorization_url || "").trim();
+      if (!clientId || !/^https:\/\//i.test(url)) throw new Error("Incomplete DigiLocker response.");
+      setDigilockerClientId(clientId); setDigilockerStatus("pending"); setDigilockerDocuments([]); setDigilockerPollSeconds(0);
+      window.open(url, "_blank");
+      startDigilockerPolling();
+      retryActionRef.current = null;
+    } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleDigilockerInitiate; }
+    finally { setDigilockerLoading(false); requestLock.current = false; }
+  }
+
+  function startDigilockerPolling() {
+    let seconds = 0;
+    const maxSeconds = 120;
+    digilockerPollRef.current = window.setInterval(async () => {
+      seconds += 5;
+      if (seconds >= maxSeconds) { stopDigilockerPolling(); setDigilockerPollSeconds(0); return; }
+      setDigilockerPollSeconds(seconds);
+      try {
+        const response = await getDigilockerStatus({ clientId: digilockerClientId });
+        const data = response?.data || {};
+        const status = String(data.status || "pending").toLowerCase();
+        setDigilockerStatus(status);
+        if (status === "completed" || status === "verified" || status === "success") {
+          stopDigilockerPolling(); setDigilockerPollSeconds(0);
+          try {
+            const docsResponse = await getDigilockerDocuments({ clientId: digilockerClientId });
+            const docsData = docsResponse?.data || {};
+            const docs = Array.isArray(docsData.documents) ? docsData.documents : [];
+            setDigilockerDocuments(docs);
+            setDigilockerResult({ status, documents: docs });
+          } catch { setDigilockerResult({ status }); }
+          await loadHistory(historyMonths, 1); setHistoryPage(1);
+        } else if (status === "failed" || status === "cancelled" || status === "expired") {
+          stopDigilockerPolling(); setDigilockerPollSeconds(0);
+        }
+      } catch {
+        stopDigilockerPolling(); setDigilockerPollSeconds(0);
+      }
+    }, 5000);
+  }
+
+  function stopDigilockerPolling() {
+    if (digilockerPollRef.current) {
+      window.clearInterval(digilockerPollRef.current);
+      digilockerPollRef.current = null;
+    }
+  }
+
+  function handleDigilockerCancel() {
+    stopDigilockerPolling();
+    setDigilockerStatus("cancelled"); setDigilockerPollSeconds(0);
+  }
+
+  function openService(key) {
+    setVerifyError(null);
+    setActiveService(key);
+    if (typeof window !== "undefined") window.location.hash = VERIFICATION_SERVICES.find((s) => s.key === key)?.hash || "";
+    setDrawerOpen(true);
+  }
+
+  function closeService() {
+    setActiveService(null); setDrawerOpen(false);
+    stopDigilockerPolling();
+    setDigilockerStatus("pending"); setDigilockerPollSeconds(0); setDigilockerDocuments([]); setDigilockerResult(null);
+  }
+
+  function verifyAnother(key) {
+    if (key === "driving-licence") { setDlResult(null); setDlNumber(""); setDlDob(""); }
+    else if (key === "vehicle-rc") { setRcResult(null); setRcNumber(""); }
+    else if (key === "challan") { setChallanResult(null); setChallanNumber(""); }
+    else if (key === "gst") { setGstResult(null); setGstin(""); }
+    else if (key === "bank-account") { setBankResult(null); setBankAccount(""); setBankIfsc(""); }
+    else if (key === "digilocker") { setDigilockerResult(null); setDigilockerDocuments([]); setDigilockerStatus("pending"); setDigilockerClientId(""); setDigilockerPollSeconds(0); stopDigilockerPolling(); }
   }
 
   function setOtpDigit(index, value) {
@@ -521,17 +767,42 @@ function IdentityChecksPage() {
 
         <details className="group rounded-3xl border border-slate-200 bg-white shadow-sm">
           <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-extrabold sm:px-7"><span>More verifications</span><ChevronDown className="transition-transform group-open:rotate-180" /></summary>
-          <div className="grid gap-3 border-t border-slate-100 p-5 sm:grid-cols-2 lg:grid-cols-3 sm:p-7">{OTHER_CHECKS.map((item) => <Link key={item} href={item === "Bank account" ? "#bank-verification" : "/identity-kyc#verification-services"} onClick={(event) => { if (item === "Bank account") event.currentTarget.closest("details")?.setAttribute("open", ""); }} className="flex min-h-12 items-center justify-between rounded-xl border border-slate-200 px-4 text-sm font-semibold hover:border-sky-300 hover:bg-sky-50">{item}<ArrowRight size={16} /></Link>)}</div>
-          <div id="bank-verification" className="border-t border-slate-100 p-5 sm:p-7">
-            <div className="flex items-start gap-3"><Banknote className="mt-0.5 text-[#087c98]" /><div><h3 className="font-bold">Bank account verification</h3><p className="mt-1 text-sm text-slate-600">Verify an account to enable the full KYC level. Account number is masked in results.</p></div></div>
-            {bankResult?.status === "verified" ? <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><p className="font-bold text-emerald-900">Bank account verified</p><p className="mt-1 text-sm text-emerald-900">{bankResult.verifiedName || "Verified account holder"}</p><p className="mt-1 font-mono text-sm text-emerald-800">{bankResult.accountMasked || "••••"}</p></div> : <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <label className="text-sm font-semibold" htmlFor="bank-account-number">Account number<input id="bank-account-number" type="password" inputMode="numeric" autoComplete="off" maxLength={18} value={bankAccount} onChange={(event) => setBankAccount(event.target.value.replace(/\D/g, "").slice(0, 18))} disabled={busy === "bank" || !aadhaarDone || !panDone} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 font-mono disabled:bg-slate-100" />{error && apiCode(error) === "BANK_ACCOUNT_INVALID" && <span className="mt-1 block text-sm text-rose-700">{apiMessage(error)}</span>}</label>
-              <label className="text-sm font-semibold" htmlFor="bank-ifsc">IFSC<input id="bank-ifsc" type="text" autoComplete="off" maxLength={11} value={bankIfsc} onChange={(event) => setBankIfsc(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 11))} disabled={busy === "bank" || !aadhaarDone || !panDone} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 font-mono uppercase disabled:bg-slate-100" /></label>
-              <button type="button" onClick={verifyBank} disabled={busy === "bank" || !aadhaarDone || !panDone || bankAccount.length < 9 || !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(bankIfsc)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white disabled:opacity-50 sm:col-span-2">{busy === "bank" ? "Verifying…" : "Verify bank account"}</button>
-              {(!aadhaarDone || !panDone) && <p className="text-sm text-slate-500 sm:col-span-2">Complete Aadhaar and PAN verification to unlock bank verification.</p>}
-            </div>}
+          <div className="grid gap-3 border-t border-slate-100 p-5 sm:grid-cols-2 lg:grid-cols-3 sm:p-7">
+            {VERIFICATION_SERVICES.map((service) => {
+              const ServiceIcon = service.icon;
+              const isActive = activeService === service.key;
+              return (
+                <button
+                  key={service.key}
+                  type="button"
+                  onClick={() => openService(service.key)}
+                  className={`flex min-h-14 items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${isActive ? "border-[#008aaa] bg-[#e8f7fa]" : "border-slate-200 hover:border-sky-300 hover:bg-sky-50"}`}
+                >
+                  <div className="flex items-center gap-3"><ServiceIcon size={18} aria-hidden="true" /><span>{service.name}</span></div>
+                  <ArrowRight size={14} className={isActive ? "text-[#008aaa]" : "text-slate-400"} />
+                </button>
+              );
+            })}
           </div>
+
+          {activeService && (
+            <div className="border-t border-slate-100 p-5 sm:p-7 hidden sm:block">
+              <VerificationForm service={activeService} />
+            </div>
+          )}
         </details>
+
+        <Drawer
+          open={drawerOpen && activeService !== null}
+          onClose={closeService}
+          title={VERIFICATION_SERVICES.find((s) => s.key === activeService)?.name || "Verification"}
+        >
+          {activeService && (
+            <div className="sm:hidden">
+              <VerificationForm service={activeService} />
+            </div>
+          )}
+        </Drawer>
       </div>
       {idleWarning && <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="idle-title"><div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl"><div className="flex gap-3"><Clock3 className="mt-1 text-amber-600" /><div><h2 id="idle-title" className="text-lg font-extrabold">You’ll be signed out soon</h2><p className="mt-2 text-sm leading-6 text-slate-600">Your session will end due to inactivity. Continue using the site to stay signed in.</p></div></div><div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={async () => { setIdleWarning(false); window.clearTimeout(idleWarningRef.current); window.clearTimeout(idleLogoutRef.current); try { await fetch("/api/auth/logout", { method: "POST", credentials: "include" }); } finally { window.location.assign("/login"); } }} className="min-h-11 rounded-xl border border-slate-300 px-4 font-semibold">Sign out</button><button type="button" onClick={() => idleResetRef.current?.()} className="min-h-11 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white">Stay signed in</button></div></div></div>}
     </main>
@@ -544,6 +815,342 @@ function LimitTile({ label, value }) {
 
 function LimitRow({ label, value }) {
   return <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-slate-600">{label}</span><strong>{value}</strong></div>;
+}
+
+function VerificationForm({ service }) {
+  const bankUnlocked = profile?.steps?.aadhaar === "verified" && profile?.steps?.pan === "verified";
+  const result =
+    service === "driving-licence" ? dlResult :
+    service === "vehicle-rc" ? rcResult :
+    service === "challan" ? challanResult :
+    service === "gst" ? gstResult :
+    service === "bank-account" ? bankResult :
+    service === "digilocker" ? digilockerResult : null;
+
+  const shortMask = (value) => {
+    if (!value) return "—";
+    const s = String(value);
+    return s.length > 4 ? `••••${s.slice(-4)}` : `••••${s}`;
+  };
+
+  const gstMask = (value) => {
+    if (!value) return "—";
+    const s = String(value);
+    return s.length > 5 ? `${s.slice(0, 2)}••••••••••${s.slice(-3)}` : `••••••••••`;
+  };
+
+  const handleSubmit = () => {
+    if (service === "driving-licence") handleDrivingLicence();
+    else if (service === "vehicle-rc") handleVehicleRc();
+    else if (service === "challan") handleChallan();
+    else if (service === "gst") handleGst();
+    else if (service === "bank-account") handleBankAccount();
+    else if (service === "digilocker") handleDigilockerInitiate();
+  };
+
+  const isBusy =
+    service === "driving-licence" ? dlLoading :
+    service === "vehicle-rc" ? rcLoading :
+    service === "challan" ? challanLoading :
+    service === "gst" ? gstLoading :
+    service === "bank-account" ? bankLoading :
+    service === "digilocker" ? digilockerLoading : false;
+
+  const submitText = () => {
+    if (service === "driving-licence") return dlLoading ? "Verifying…" : "Verify driving licence";
+    if (service === "vehicle-rc") return rcLoading ? "Verifying…" : "Verify vehicle RC";
+    if (service === "challan") return challanLoading ? "Checking…" : "Check challans";
+    if (service === "gst") return gstLoading ? "Verifying…" : "Verify GSTIN";
+    if (service === "bank-account") return bankLoading ? "Verifying…" : "Verify bank account";
+    if (service === "digilocker") return digilockerLoading ? "Connecting…" : "Connect DigiLocker";
+    return "Verify";
+  };
+
+  const successCard = () => {
+    if (!result) return null;
+    if (service === "digilocker") {
+      const documents = Array.isArray(result.documents) ? result.documents : [];
+      const status = String(result.status || "").toLowerCase();
+      const done = status === "completed" || status === "verified" || status === "success";
+      return (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+          <p className="flex items-center gap-2 font-bold text-emerald-900">
+            <BadgeCheck size={18} aria-hidden="true" /> DigiLocker connected
+          </p>
+          {done && (
+            <>
+              {documents.length > 0 ? (
+                <>
+                  <p className="mt-2 text-sm font-semibold text-emerald-800">Documents fetched</p>
+                  <ul className="mt-1 space-y-1 text-sm text-emerald-800">
+                    {documents.slice(0, 10).map((doc, index) => (
+                      <li key={`${index}-${String(doc.type || doc.document_type || doc.name || "")}`} className="flex items-center gap-2 rounded bg-emerald-100 px-3 py-1">
+                        <FileText size={14} className="shrink-0" aria-hidden="true" />
+                        <span className="truncate text-sm">{String(doc.type || doc.document_type || doc.name || "Document").slice(0, 60)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="mt-2 text-sm text-emerald-800">No documents found.</p>
+              )}
+              <button
+                type="button"
+                onClick={() => verifyAnother("digilocker")}
+                className="mt-3 inline-flex items-center gap-1 text-xs text-[#008aaa] underline underline-offset-2 hover:text-[#0787a4]"
+              >
+                <ArrowRight size={14} className="shrink-0" aria-hidden="true" /> Verify another
+              </button>
+            </>
+          )}
+        </div>
+      );
+    }
+    const label =
+      service === "driving-licence" ? "Driving licence" :
+      service === "vehicle-rc" ? "Vehicle RC" :
+      service === "challan" ? "Vehicle number" :
+      service === "gst" ? "GSTIN" :
+      service === "bank-account" ? "Account" : "Reference";
+    const maskedValue =
+      service === "gst" ? (result.maskedNumber || gstMask(gstin)) :
+      service === "bank-account" ? (result.accountMasked || shortMask(bankAccount)) :
+      (result.maskedNumber || shortMask(result.referenceId || ""));
+    return (
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+        <p className="flex items-center gap-2 font-bold text-emerald-900">
+          <BadgeCheck size={18} aria-hidden="true" /> Verified
+        </p>
+        <p className="mt-1 text-sm text-emerald-800">{label}: <span className="font-mono">{maskedValue}</span></p>
+        {result.name && <p className="mt-1 text-sm text-emerald-800">Name: {result.name}</p>}
+        {result.validity && <p className="mt-1 text-sm text-emerald-800">Validity: {result.validity}</p>}
+        <button
+          type="button"
+          onClick={() => verifyAnother(service)}
+          className="mt-3 inline-flex items-center gap-1 text-xs text-[#008aaa] underline underline-offset-2 hover:text-[#0787a4]"
+        >
+          <ArrowRight size={14} className="shrink-0" aria-hidden="true" /> Verify another
+        </button>
+      </div>
+    );
+  };
+
+  return (
+    <section className="space-y-3">
+      {verifyError && (
+        <ErrorNotice
+          error={verifyError}
+          onDismiss={clearVerifyError}
+          onRetry={retryActionRef.current ? () => { const retry = retryActionRef.current; retry(); } : undefined}
+        />
+      )}
+      {service === "driving-licence" && (
+        <>
+          <label className="block text-sm font-semibold">Driving licence number</label>
+          <input
+            type="text"
+            autoComplete="off"
+            maxLength={20}
+            value={dlNumber}
+            onChange={(event) => setDlNumber(event.target.value.trim().toUpperCase())}
+            placeholder="DL14 20110012345"
+            className="min-h-12 w-full rounded-xl border border-slate-300 px-4 outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100"
+          />
+          <label className="block text-sm font-semibold mt-2">Date of birth</label>
+          <input
+            type="text"
+            autoComplete="off"
+            maxLength={10}
+            value={dlDob}
+            onChange={(event) => setDlDob(event.target.value.trim())}
+            placeholder="DD-MM-YYYY"
+            className="min-h-12 w-full rounded-xl border border-slate-300 px-4 outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100"
+          />
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={isBusy || requestLock.current}
+            className="min-h-12 w-full rounded-xl border border-transparent bg-[#0b3d4b] px-5 font-bold text-white disabled:opacity-50"
+          >
+            {submitText()}
+          </button>
+          {successCard()}
+        </>
+      )}
+      {service === "vehicle-rc" && (
+        <>
+          <label className="block text-sm font-semibold">Vehicle registration number</label>
+          <input
+            type="text"
+            autoComplete="off"
+            maxLength={15}
+            value={rcNumber}
+            onChange={(event) => setRcNumber(event.target.value.trim().toUpperCase())}
+            placeholder="DL1CA2345"
+            className="min-h-12 w-full rounded-xl border border-slate-300 px-4 outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100"
+          />
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={isBusy || requestLock.current}
+            className="min-h-12 w-full rounded-xl border border-transparent bg-[#0b3d4b] px-5 font-bold text-white disabled:opacity-50"
+          >
+            {submitText()}
+          </button>
+          {successCard()}
+        </>
+      )}
+      {service === "challan" && (
+        <>
+          <label className="block text-sm font-semibold">Vehicle registration number</label>
+          <input
+            type="text"
+            autoComplete="off"
+            maxLength={15}
+            value={challanNumber}
+            onChange={(event) => setChallanNumber(event.target.value.trim().toUpperCase())}
+            placeholder="DL1CA2345"
+            className="min-h-12 w-full rounded-xl border border-slate-300 px-4 outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100"
+          />
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={isBusy || requestLock.current}
+            className="min-h-12 w-full rounded-xl border border-transparent bg-[#0b3d4b] px-5 font-bold text-white disabled:opacity-50"
+          >
+            {submitText()}
+          </button>
+          {successCard()}
+        </>
+      )}
+      {service === "gst" && (
+        <>
+          <label className="block text-sm font-semibold">GSTIN</label>
+          <input
+            type="text"
+            autoComplete="off"
+            maxLength={15}
+            value={gstin}
+            onChange={(event) => setGstin(event.target.value.trim().toUpperCase())}
+            placeholder="22AAAAA0000A1Z5"
+            className="min-h-12 w-full rounded-xl border border-slate-300 px-4 font-mono outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100"
+          />
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={isBusy || requestLock.current}
+            className="min-h-12 w-full rounded-xl border border-transparent bg-[#0b3d4b] px-5 font-bold text-white disabled:opacity-50"
+          >
+            {submitText()}
+          </button>
+          {successCard()}
+        </>
+      )}
+      {service === "bank-account" && (
+        <>
+          {!bankUnlocked && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+              Complete Aadhaar and PAN verification to unlock bank verification
+            </div>
+          )}
+          <label className="block text-sm font-semibold mt-2">Bank account number</label>
+          <input
+            type="text"
+            autoComplete="off"
+            maxLength={18}
+            value={bankAccount}
+            onChange={(event) => setBankAccount(event.target.value.replace(/\D/g, "").slice(0, 18))}
+            placeholder="1234567890"
+            disabled={!bankUnlocked}
+            className="min-h-12 w-full rounded-xl border border-slate-300 px-4 font-mono outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:bg-slate-50"
+          />
+          <label className="block text-sm font-semibold mt-2">IFSC code</label>
+          <input
+            type="text"
+            autoComplete="off"
+            maxLength={11}
+            value={bankIfsc}
+            onChange={(event) => setBankIfsc(event.target.value.trim().toUpperCase())}
+            placeholder="SBIN0001234"
+            disabled={!bankUnlocked}
+            className="min-h-12 w-full rounded-xl border border-slate-300 px-4 font-mono outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:bg-slate-50"
+          />
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={!bankUnlocked || isBusy || requestLock.current}
+            className="min-h-12 w-full rounded-xl border border-transparent bg-[#0b3d4b] px-5 font-bold text-white disabled:opacity-50"
+          >
+            {submitText()}
+          </button>
+          {successCard()}
+        </>
+      )}
+      {service === "digilocker" && (
+        <>
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={isBusy || requestLock.current || digilockerClientId !== ""}
+            className="min-h-12 w-full rounded-xl border border-transparent bg-[#0b3d4b] px-5 font-bold text-white disabled:opacity-50"
+          >
+            {submitText()}
+          </button>
+          {digilockerClientId !== "" && (
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm">
+                <Clock3 className="shrink-0 text-[#008aaa]" aria-hidden="true" />
+                <span>Checking DigiLocker status{digilockerPollSeconds > 0 && ` (${digilockerPollSeconds}s)`}</span>
+              </div>
+              {digilockerStatus === "pending" && (
+                <button
+                  type="button"
+                  onClick={handleDigilockerCancel}
+                  className="min-h-10 inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                >
+                  <X className="size-4" aria-hidden="true" /> Cancel
+                </button>
+              )}
+              {(digilockerStatus === "completed" || digilockerStatus === "verified" || digilockerStatus === "success") && (
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                  <p className="flex items-center gap-2 font-bold text-emerald-900">
+                    <BadgeCheck size={18} aria-hidden="true" /> DigiLocker connected
+                  </p>
+                  {digilockerDocuments.length > 0 ? (
+                    <>
+                      <p className="mt-2 text-sm font-semibold text-emerald-800">Documents fetched</p>
+                      <ul className="mt-1 space-y-1 text-sm text-emerald-800">
+                        {digilockerDocuments.slice(0, 10).map((doc, index) => (
+                          <li key={`${index}-${String(doc.type || doc.document_type || doc.name || "")}`} className="flex items-center gap-2 rounded bg-emerald-100 px-3 py-1">
+                            <FileText size={14} className="shrink-0" aria-hidden="true" />
+                            <span className="truncate text-sm">{String(doc.type || doc.document_type || doc.name || "Document").slice(0, 60)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <p className="mt-2 text-sm text-emerald-800">No documents found.</p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => verifyAnother("digilocker")}
+                    className="mt-3 inline-flex items-center gap-1 text-xs text-[#008aaa] underline underline-offset-2 hover:text-[#0787a4]"
+                  >
+                    <ArrowRight size={14} className="shrink-0" aria-hidden="true" /> Verify another
+                  </button>
+                </div>
+              )}
+              {(digilockerStatus === "failed" || digilockerStatus === "cancelled" || digilockerStatus === "expired") && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900">
+                  DigiLocker session ended. Try connecting again.
+                </div>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
 }
 
 export default IdentityChecksPage;

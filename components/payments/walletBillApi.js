@@ -170,6 +170,38 @@ export async function paymentApi(path, options = {}) {
   }
 }
 
+export async function verifyDrivingLicence({ dlNumber, dob }) {
+  return paymentApi("kyc/driving-licence/verify", { method: "POST", body: { dlNumber, dob } });
+}
+
+export async function verifyVehicleRc({ rcNumber }) {
+  return paymentApi("kyc/vehicle-rc/verify", { method: "POST", body: { rcNumber } });
+}
+
+export async function checkChallan({ vehicleNumber }) {
+  return paymentApi("kyc/challan/check", { method: "POST", body: { vehicleNumber } });
+}
+
+export async function verifyGst({ gstin }) {
+  return paymentApi("kyc/gst/verify", { method: "POST", body: { gstin } });
+}
+
+export async function verifyBankAccount({ accountNumber, ifsc }) {
+  return paymentApi("kyc/bank-account/verify", { method: "POST", body: { accountNumber, ifsc } });
+}
+
+export async function initiateDigilocker() {
+  return paymentApi("kyc/digilocker/initiate", { method: "POST", body: {} });
+}
+
+export async function getDigilockerStatus({ clientId }) {
+  return paymentApi(`kyc/digilocker/status?clientId=${encodeURIComponent(clientId)}`);
+}
+
+export async function getDigilockerDocuments({ clientId }) {
+  return paymentApi(`kyc/digilocker/documents?clientId=${encodeURIComponent(clientId)}`);
+}
+
 export async function downloadAuthenticatedFile(path, filename) {
   let blob;
   try {
