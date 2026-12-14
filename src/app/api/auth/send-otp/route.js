@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
+// const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "");
 
 export async function POST(request) {
   try {
@@ -13,14 +14,24 @@ export async function POST(request) {
         { status: 400 }
       );
     }
-
+   if (!API_BASE) {
+  return NextResponse.json(
+    { success: false, message: "Backend API is not configured." },
+    { status: 503 }
+  );
+}
     const response = await fetch(`${API_BASE}/api/v1/auth/send-otp`, {
       method: "POST",
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ mobileNumber }),
+      // body: JSON.stringify({ mobileNumber }),
+      body: JSON.stringify({
+  mobileNumber,
+  purpose: body?.purpose === "verification" ? "REGISTER" : "LOGIN",
+  ifLogin: body?.purpose === "login",
+}),
       cache: "no-store",
     });
 
