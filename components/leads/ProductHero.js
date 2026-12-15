@@ -3,7 +3,7 @@
 import { ShieldCheck } from "lucide-react";
 import { formatINR } from "./leadConstants";
 
-export function ProductHero({ product }) {
+export function ProductHero({ product, onApplyClick }) {
   const title = product?.title || "Service";
   const subtitle = product?.subtitle || "Apply online and get expert partner support.";
   const cashback = product?.cashback;
@@ -21,7 +21,7 @@ export function ProductHero({ product }) {
           <p className="mt-2 text-sm text-white/90 leading-relaxed">{subtitle}</p>
         </div>
         <div className="flex items-center gap-3">
-          <button type="button" className="px-6 py-2.5 rounded-xl border border-white text-white font-semibold bg-white/10 hover:bg-white/20 transition-colors">
+          <button type="button" onClick={onApplyClick} className="px-6 py-2.5 rounded-xl border border-white text-white font-semibold bg-white/10 hover:bg-white/20 transition-colors">
             {ctaLabel}
           </button>
         </div>

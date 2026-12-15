@@ -47,6 +47,7 @@ export default function LeadServicePage({ productType }) {
   const [savedAddresses, setSavedAddresses] = useState([]);
   const [form, setForm] = useState({ ...INITIAL_FORM });
   const idemRef = useRef(null);
+  const applySectionRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -59,6 +60,12 @@ export default function LeadServicePage({ productType }) {
     });
     setMounted(true);
     return () => { active = false; };
+  }, []);
+
+  const scrollToApply = useCallback(() => {
+    if (applySectionRef.current) {
+      applySectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }, []);
 
   const loadProduct = useCallback(async () => {
@@ -229,19 +236,17 @@ export default function LeadServicePage({ productType }) {
   return (
     <ToastProvider>
       <main className="min-h-screen bg-[#f1f8fa] pb-24 px-4 sm:p-6 lg:p-8">
-        <div className="mx-auto max-w-4xl">
-          <ProductHero product={pd} />
+        <div className="mx-auto max-w-[1120px]">
+          <ProductHero product={pd} onApplyClick={scrollToApply} />
           <HowItWorks steps={howItWorks} />
-          <BenefitsGrid benefits={benefitList} />
-          <FaqList faqList={faqList} />
           <SubTypeCards subTypes={normalizedSubTypes} selectedSubTypeValue={selectedSubType} onSelect={handleSelectSubType} />
           <PlansList selectedSubType={selectedSubType} plans={plans} selectedPlan={selectedPlan} handleSelectPlan={handleSelectPlan} />
           {selectedSubType && plans.length === 0 && !planRequired && (
-            <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-[#f8fafc] p-4 text-center">
-              <p className="text-xs text-slate-600">Plans will be shared by our team on call.</p>
+            <div className="mt-8 rounded-xl border border-[#E2E8F0] bg-[#f8fafc] p-6 text-center">
+              <p className="text-sm text-slate-600">Plans will be shared by our team on call.</p>
             </div>
           )}
-          <div className="mt-10">
+          <section ref={applySectionRef} id="apply" className="mt-12">
             <StepIndicator step={step} />
             {kycRequired && !verified && (
               <KycLock />
@@ -286,11 +291,13 @@ export default function LeadServicePage({ productType }) {
                 </div>
               </div>
             )}
-          </div>
+          </section>
+          <BenefitsGrid benefits={benefitList} />
+          <FaqList faqList={faqList} />
           {bookingSuccess && (
             <SuccessScreen bookingSuccess={bookingSuccess} onTrack={() => { setBookingSuccess(null); setStep(1); }} onApplyAnother={() => { setBookingSuccess(null); setStep(1); setSelectedPlan(null); setSelectedSubType(""); }} />
           )}
-          <p className="mt-6 text-xs text-slate-500 text-center">
+          <p className="mt-8 text-xs text-slate-500 text-center">
             Need help? <a href="/contact" className="text-[#0C3D4C] font-semibold hover:underline">Contact support</a>
           </p>
         </div>

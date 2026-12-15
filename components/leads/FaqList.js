@@ -9,8 +9,8 @@ export function FaqList({ faqList }) {
   if (items.length === 0) return null;
   const [open, setOpen] = useState(null);
   return (
-    <div className="mt-6">
-      <h3 className="text-sm font-bold text-[#0C3D4C] uppercase tracking-wider mb-3">FAQs</h3>
+    <section className="mt-10">
+      <h3 className="section-heading">FAQs</h3>
       <div className="space-y-2">
         {items.map((item, i) => {
           const isOpen = open === i;
@@ -33,7 +33,7 @@ export function FaqList({ faqList }) {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }
 
