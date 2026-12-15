@@ -10,11 +10,12 @@ export const metadata = {
 export default async function LoginPage() {
   const cookieStore = await cookies();
   const token = cookieStore.get("token")?.value || cookieStore.get("finunique_session")?.value;
-  
-  // If token exists, verify it's valid by calling the profile API
+
+  let loadError = null;
+
   if (token) {
     try {
-     const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") || "";
+      const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") || "";
       const response = await fetch(base + "/api/auth/me", {
         method: "GET",
         headers: {
@@ -24,22 +25,27 @@ export default async function LoginPage() {
         cache: "no-store",
         signal: AbortSignal.timeout(5000),
       });
-      
+
       if (response.ok) {
         // Token is valid, user is already logged in
         redirect("/dashboard");
       }
-      // Token is invalid - clear it and stay on login
-      const store = await cookies();
-      store.delete("token");
-      store.delete("finunique_session");
+      // Token invalid or expired: clear the session via the route handler, then return to login.
+      redirect("/api/auth/clear-session");
     } catch {
-      // API error - clear token and stay on login
-      const store = await cookies();
-      store.delete("token");
-      store.delete("finunique_session");
+      // Provider/network error (503, backend down, timeout): do not clear the session or redirect.
+      loadError = "We could not reach the sign-in service. Please check your connection and try again.";
     }
   }
-  
-  return <MultiStepAuthForm mode="login" />;
+
+  return (
+    <>
+      {loadError && (
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-950" role="alert">
+          {loadError}
+        </div>
+      )}
+      <MultiStepAuthForm mode="login" />
+    </>
+  );
 }
