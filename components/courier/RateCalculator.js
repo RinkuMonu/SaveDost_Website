@@ -12,7 +12,7 @@ export default function RateCalculator({ onBookThisCourier }) {
   const [weightKg, setWeightKg] = useState("");
   const [busy, setBusy] = useState(false);
   const [couriers, setCouriers] = useState([]);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
 
   const PINCODE_REGEX = /^\d{6}$/;
 
@@ -29,9 +29,13 @@ export default function RateCalculator({ onBookThisCourier }) {
       const data = res?.data || {};
       const list = Array.isArray(data) ? data : Array.isArray(data.couriers) ? data.couriers : [];
       setCouriers(list);
-      if (!list.length) setError("Delivery is not available for this route. Please try different pincodes.");
+      if (!list.length) setError({ code: "NOT_SERVICEABLE", message: "Delivery is not available for this route. Please try different pincodes.", data: {} });
     } catch (err) {
-      setError(err?.message || "Could not check rates. Please try again.");
+      if (!err.status && !err.code) {
+        setError({ code: "LOAD_ERROR", message: "Could not reach the server. Check your connection and try again.", data: {} });
+      } else {
+        setError(err);
+      }
     } finally {
       setBusy(false);
     }
@@ -63,7 +67,7 @@ export default function RateCalculator({ onBookThisCourier }) {
           </Button>
         </div>
       </div>
-      {error && <CourierErrorBox title="Rate check failed" error={{ code: "RATE_ERROR", message: error } } onRetry={checkRates} retryLabel="Retry" />}
+      {error && <CourierErrorBox title="Rate check failed" error={error} onRetry={checkRates} retryLabel="Retry" />}
       {couriers.length > 0 && (
         <div className="pt-2">
           <p className="text-sm font-semibold text-[#10B981]">Delivery available</p>

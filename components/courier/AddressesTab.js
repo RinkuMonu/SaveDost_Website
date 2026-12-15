@@ -5,39 +5,50 @@ import { Plus, Trash2 } from "lucide-react";
 import api from "../../lib/api";
 import { Badge, Button, Card, ConfirmDialog, EmptyState, Skeleton, useToast } from "../ui";
 import { AddressForm } from "./AddressForm";
+import { CourierErrorBox } from "./CourierErrorBox";
 
 function maskPhone(value) {
   const s = String(value || "");
   return s.length <= 4 ? s : `XXXXXX${s.slice(-4)}`;
 }
 
+const EMPTY_ERRORS = {};
+
 export default function AddressesTab() {
   const { toast } = useToast();
   const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [editForm, setEditForm] = useState(null);
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState(null);
+  const [formBusy, setFormBusy] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
       const res = await api.courier.getAddresses();
       const list = Array.isArray(res?.data) ? res.data : [];
       setAddresses(list);
-    } catch {
+    } catch (error) {
       setAddresses([]);
-      toast("Failed to load addresses", "Please try again.");
+      if (!error.status && !error.code) {
+        setError({ code: "LOAD_ERROR", message: "Could not reach the server. Check your connection and try again.", data: {} });
+      } else {
+        setError(error);
+      }
     } finally {
       setLoading(false);
     }
-  }, [toast]);
+  }, []);
 
   useEffect(() => { load(); }, [load]);
 
   const handleAdd = async (form) => {
+    setFormBusy(true);
     try {
       await api.courier.createAddress(form);
       setEditForm(null);
@@ -47,12 +58,15 @@ export default function AddressesTab() {
     } catch (error) {
       toast("Failed to save address", error?.message || "Please try again.");
       throw error;
+    } finally {
+      setFormBusy(false);
     }
   };
 
   const handleUpdate = async (form) => {
     const id = editingId;
     if (!id) return;
+    setFormBusy(true);
     try {
       await api.courier.updateAddress(id, form);
       setEditingId(null);
@@ -63,6 +77,8 @@ export default function AddressesTab() {
     } catch (error) {
       toast("Failed to update address", error?.message || "Please try again.");
       throw error;
+    } finally {
+      setFormBusy(false);
     }
   };
 
@@ -101,6 +117,7 @@ export default function AddressesTab() {
         </div>
         <Button onClick={() => setEditForm({ name: "", phone: "", addressLine1: "", addressLine2: "", landmark: "", pincode: "", city: "", state: "", saveAddress: true })} className="text-xs px-3 py-1.5">Add address</Button>
       </div>
+      {error && <CourierErrorBox title="Unable to load addresses" error={error} onRetry={() => load()} retryLabel="Try again" />}
       {loading && !addresses.length ? <div className="space-y-3">{[1, 2].map((i) => <Skeleton key={i} width="100%" height="80" rounded="xl" />)}</div> : null}
       {addresses.length === 0 && !loading && <EmptyState title="No saved addresses" description="Add an address to speed up future bookings." icon={<Plus className="text-[#0C3D4C]" size={22} />} />}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -110,7 +127,7 @@ export default function AddressesTab() {
           return (
             <Card key={`address-${id || idx}`} padded={false} className={`rounded-xl border p-4 ${editing ? "border-[#0C3D4C] bg-[#f0fafb]" : "border-[#E2E8F0] hover:border-[#026381] transition-colors"}`}>
               {editing ? (
-                <AddressForm value={address} busy={false} onSave={handleUpdate} onCancel={() => { setEditingId(null); setEditForm(null); }} mode="edit" errors={{}} />
+                <AddressForm value={address} busy={formBusy} onSave={handleUpdate} onCancel={() => { setEditingId(null); setEditForm(null); }} mode="edit" errors={EMPTY_ERRORS} />
               ) : (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -135,7 +152,7 @@ export default function AddressesTab() {
       </div>
       {editForm && !editingId && (
         <div className="mt-4 pt-4 border-t border-[#F1F5F9]">
-          <AddressForm value={editForm} busy={false} onSave={handleAdd} onCancel={() => setEditForm(null)} mode="add" errors={{}} />
+          <AddressForm value={editForm} busy={formBusy} onSave={handleAdd} onCancel={() => setEditForm(null)} mode="add" errors={EMPTY_ERRORS} />
         </div>
       )}
       {notice && <div className="mt-3 rounded-xl border border-[#E2E8F0] bg-[#ECFDF5] p-3 text-sm text-[#10B981]">{notice}</div>}

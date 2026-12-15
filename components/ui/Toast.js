@@ -56,8 +56,8 @@ export function ToastProvider({ children }) {
 
 export function useToast() {
   const ctx = useContext(ToastContext);
-  if (!ctx) return { toast: () => {} };
-  return ctx;
+  if (!ctx) return { toast: () => {}, addToast: () => {} };
+  return { ...ctx, toast: ctx.addToast };
 }
 
 export default ToastProvider;

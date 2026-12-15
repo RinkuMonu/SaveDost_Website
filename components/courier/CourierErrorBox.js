@@ -9,6 +9,9 @@ export function courierFriendlyMessage(error) {
   const msg = String(error?.message || "");
   const status = Number(error?.status);
   const low = msg.toLowerCase();
+  if (code === "SERVICE_NOT_CONFIGURED" || low.includes("not configured") || low.includes("service is not configured")) {
+    return "Courier service is not available right now. Please try again later.";
+  }
   if (code === "COURIER_PROVIDER_UNAVAILABLE" || low.includes("provider unavailable") || low.includes("service is not available")) {
     return "Courier service is not available right now. Please try again later.";
   }
@@ -16,6 +19,7 @@ export function courierFriendlyMessage(error) {
     return "This route is not serviceable right now. Please check the pickup and delivery pincodes.";
   }
   if (code === "PINCODE_INVALID") return "Please enter a valid 6-digit pincode.";
+  if (code === "PINCODE_NOT_FOUND") return "Pincode not found. Please enter a valid pincode.";
   if (code === "WEIGHT_EXCEEDED") return "Parcel weight exceeds the allowed limit for this route.";
   if (code === "DECLARATION_REQUIRED") return "Please accept the prohibited-items declaration to continue.";
   if (code === "COURIER_RATE_CHANGED") return "The courier rate has changed. Please confirm the new price.";

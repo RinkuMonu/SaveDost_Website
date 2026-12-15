@@ -10,6 +10,8 @@ function maskPhone(value) {
   return s.length <= 4 ? s : `XXXXXX${s.slice(-4)}`;
 }
 
+const EMPTY_ERRORS = {};
+
 function addressLine(address) {
   return [address?.addressLine1, address?.addressLine2, address?.landmark].filter(Boolean).join(", ") || "—";
 }
@@ -70,7 +72,7 @@ function AddressSelector({ title, kind, address, onSelect, addresses, loading, b
           <AddressForm mode="add" busy={busy} onCancel={() => setAdding(false)} onSave={async (form) => {
             setAdding(false);
             onAdd(kind, form);
-          }} errors={{}} />
+          }} errors={EMPTY_ERRORS} />
         </div>
       )}
     </Card>

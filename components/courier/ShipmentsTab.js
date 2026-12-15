@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Plus, RefreshCw, Truck } from "lucide-react";
 import api from "../../lib/api";
 import { formatMoney, formatPaymentDate } from "../payments/walletBillApi";
-import { Button, Card, ConfirmDialog, EmptyState, Input, Select, Skeleton, StatusPill } from "../ui";
+import { Button, Card, ConfirmDialog, EmptyState, Input, Select, Skeleton, StatusPill, useToast } from "../ui";
 import { CourierErrorBox } from "./CourierErrorBox";
 
 const STATUS_OPTIONS = [
@@ -21,6 +21,7 @@ const STATUS_OPTIONS = [
 ];
 
 export default function ShipmentsTab({ onTrackAwb, onBookAgain }) {
+  const { toast } = useToast();
   const [shipments, setShipments] = useState([]);
   const [page, setPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState("");
@@ -73,11 +74,17 @@ export default function ShipmentsTab({ onTrackAwb, onBookAgain }) {
       const pageCount = Number(raw?.pages) || (limit > 0 ? Math.max(1, Math.ceil(total / limit)) : 1);
       setShipments(list);
       setPages(Math.max(1, pageCount));
-    } catch {
+    } catch (error) {
       if (abort.signal.aborted) return;
       setShipments([]);
       setPages(1);
-      setError("Failed to load shipments. Please try again.");
+      // Network error (no response at all) - use LOAD_ERROR
+      if (!error.status && !error.code) {
+        setError({ code: "LOAD_ERROR", message: "Could not reach the server. Check your connection and try again.", data: {} });
+      } else {
+        // Real server error - pass the error object with real code/message/data
+        setError(error);
+      }
     } finally {
       if (abort.signal.aborted) return;
       setLoading(false);
@@ -95,6 +102,7 @@ export default function ShipmentsTab({ onTrackAwb, onBookAgain }) {
       await api.courier.cancelShipment(id);
       const refund = shipment.refund ?? shipment.amount ?? shipment.price ?? 0;
       setRefundNotice(`Refund of ${formatMoney(refund)} initiated to your wallet.`);
+      toast("Shipment cancelled", "Refund added to your wallet.");
       setDialog(null);
       await load(true);
     } catch {
@@ -110,6 +118,7 @@ export default function ShipmentsTab({ onTrackAwb, onBookAgain }) {
     if (!id) return;
     try {
       await api.courier.downloadLabel(id, `label-${awb}.pdf`);
+      toast("Label downloaded", `Label for AWB ${awb} has been downloaded.`);
     } catch {}
   };
 
@@ -144,7 +153,7 @@ export default function ShipmentsTab({ onTrackAwb, onBookAgain }) {
       {refreshing && shipments.length ? <Skeleton width="120" height="10" rounded="lg" className="mt-2" /> : null}
 
       {/* Error state */}
-      {error && <CourierErrorBox title="Unable to load shipments" error={{ code: "LOAD_ERROR", message: error } } onRetry={() => load(true)} retryLabel="Try again" />}
+      {error && <CourierErrorBox title="Unable to load shipments" error={error} onRetry={() => load(true)} retryLabel="Try again" />}
 
       {/* Filter row */}
       <div className="flex flex-wrap items-end gap-3">

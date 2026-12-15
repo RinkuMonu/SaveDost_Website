@@ -33,7 +33,7 @@ export default function TrackTab({ active, initialAwb }) {
   const [busy, setBusy] = useState(false);
   const [tracking, setTracking] = useState(false);
   const [trackData, setTrackData] = useState(null);
-  const [trackError, setTrackError] = useState("");
+  const [trackError, setTrackError] = useState(null);
   const timerRef = useRef(null);
 
   const isDelivered = trackData ? String(trackData.status || "").toLowerCase() === "delivered" : false;
@@ -41,7 +41,7 @@ export default function TrackTab({ active, initialAwb }) {
   const refreshTracking = useCallback(async () => {
     if (!awb || busy) return;
     setBusy(true);
-    setTrackError("");
+    setTrackError(null);
     try {
       const res = await api.courier.trackShipment(awb);
       const data = res?.data || {};
@@ -56,12 +56,11 @@ export default function TrackTab({ active, initialAwb }) {
       setTracking(true);
       toast("Tracking updated", `AWB ${data.awb || awb} is ${data.status || "—"}`);
     } catch (error) {
-      setTrackError(error?.message || "Could not fetch tracking details. Please try again.");
-      toast("Tracking failed", error?.message || "Could not fetch tracking details.");
+      setTrackError(error);
     } finally {
       setBusy(false);
     }
-  }, [awb, busy, toast]);
+  }, [awb, busy]);
 
   useEffect(() => {
     setTrackData(null);
@@ -106,7 +105,7 @@ export default function TrackTab({ active, initialAwb }) {
         <span className="shrink-0 rounded-full border border-[#0C3D4C] bg-[#026381] flex items-center justify-center text-white text-xs font-bold">T</span>
         <h3 className="font-semibold text-[#0C3D4C]">Track shipment</h3>
       </div>
-      {trackError && <CourierErrorBox title="Tracking failed" error={{ code: "TRACK_ERROR", message: trackError } } onRetry={refreshTracking} retryLabel="Retry" />}
+      {trackError && <CourierErrorBox title="Tracking failed" error={trackError} onRetry={refreshTracking} retryLabel="Retry" />}
       {!tracking && (
         <div className="space-y-4">
           <Input id="courier-track-awb" label="AWB number" value={awb} onChange={(e) => setAwb(e.target.value.replace(/\s/g, ""))} placeholder="Enter AWB number" />

@@ -5,7 +5,7 @@ import { getClientSession } from "../auth/sessionClient";
 import api, { clearIdempotencyKey, makeIdempotencyKey } from "../../lib/api";
 import { paymentApi } from "../payments/walletBillApi";
 import { ArrowRight } from "lucide-react";
-import { Button, Card, StepIndicator, Tabs, ToastProvider } from "../ui";
+import { Button, Card, StepIndicator, Tabs, ToastProvider, useToast } from "../ui";
 import CourierHero from "./CourierHero";
 import CourierErrorBox, { courierFriendlyMessage } from "./CourierErrorBox";
 import AddressStep from "./AddressStep";
@@ -32,6 +32,7 @@ function formatINR(amount) {
 }
 
 export default function CourierPage() {
+  const { toast } = useToast();
   const [tab, setTab] = useState("book");
   const [step, setStep] = useState(1);
   const [mounted, setMounted] = useState(false);
@@ -86,8 +87,9 @@ export default function CourierPage() {
     try {
       const res = await api.courier.getAddresses();
       setSavedAddresses(Array.isArray(res?.data) ? res.data : []);
-    } catch {
+    } catch (err) {
       setSavedAddresses([]);
+      toast("Unable to load addresses", courierFriendlyMessage(err));
     } finally {
       setAddressesLoading(false);
     }
@@ -165,12 +167,13 @@ export default function CourierPage() {
       const addr = created;
       setSavedAddresses((prev) => [...prev, addr]);
       if (kind === "pickup") setPickupAddress(addr); else setDeliveryAddress(addr);
+      toast("Address saved", "Your address has been added.");
     } catch (err) {
-      setBookingError(courierFriendlyMessage(err));
+      toast("Failed to save address", courierFriendlyMessage(err));
     } finally {
       setAddressesBusy(false);
     }
-  }, []);
+  }, [toast]);
 
   const onParcelChange = useCallback((updates) => {
     setParcel((prev) => ({ ...prev, ...updates }));
@@ -221,6 +224,8 @@ export default function CourierPage() {
         setCouriers([]);
         idemRef.current = null;
         clearIdempotencyKey("courier-shipment");
+        const awb = data.awb || data.trackingNumber || data.shipmentId || "";
+        toast("Shipment booked", awb ? `AWB: ${awb}` : "Your parcel has been booked.");
       })
       .catch((err) => {
         if (err.code === "COURIER_RATE_CHANGED") {
