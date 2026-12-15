@@ -906,3 +906,10 @@ input[type="number"] {
   .card-motion:hover .card-motion-bottom-line, .card-motion.is-tap-active .card-motion-bottom-line { transform: scaleX(1) !important; opacity: 1; }
   .card-motion.has-image .card-motion-img, .card-motion.has-image .card-motion-media-overlay { transition: opacity 150ms ease !important; transform: none !important; }
 }
+
+.sticky-bottom-mobile {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  z-index: 20;
+}

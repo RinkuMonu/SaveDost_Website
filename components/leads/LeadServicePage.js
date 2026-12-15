@@ -1,0 +1,300 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import api from "../../lib/api";
+import { getClientSession } from "../auth/sessionClient";
+import { Button, Skeleton, ToastProvider, useToast } from "../ui";
+import { LeadFriendlyErrorBox } from "./LeadFriendlyError";
+import { KycLock } from "./KycLock";
+import { StepIndicator } from "./StepIndicator";
+import { DetailsStep } from "./DetailsStep";
+import { AddressStep } from "./AddressStep";
+import { ReviewStep } from "./ReviewStep";
+import { SuccessScreen } from "./SuccessScreen";
+import { ProductHero } from "./ProductHero";
+import { HowItWorks } from "./HowItWorks";
+import { BenefitsGrid } from "./BenefitsGrid";
+import { FaqList } from "./FaqList";
+import { SubTypeCards } from "./SubTypeCards";
+import { PlansList } from "./PlansList";
+import { getDetailsComponent } from "./detailsRegistry";
+import { formatINR, maskPhone, normalizeSubTypes, toArray } from "./leadConstants";
+import { validateStep1, validateStep2, validateStep3, validateStep4 } from "./leadValidation";
+
+const INITIAL_FORM = {
+  name: "", mobile: "", email: "", otpVerified: false,
+  addressLine1: "", addressLine2: "", landmark: "", pincode: "", city: "", state: "",
+  propertyType: "", monthlyBill: "", roofArea: "", systemSize: "", preference: "",
+  businessName: "", monthlyVolume: "", installationTime: "", notes: "",
+  alreadyHaveRouter: false, preferredCallbackTime: "", consentAccepted: false,
+};
+
+export default function LeadServicePage({ productType }) {
+  const { toast } = useToast();
+  const [session, setSession] = useState(null);
+  const [mounted, setMounted] = useState(false);
+  const [error, setError] = useState(null);
+  const [step, setStep] = useState(1);
+  const [bookingBusy, setBookingBusy] = useState(false);
+  const [bookingError, setBookingError] = useState(null);
+  const [bookingSuccess, setBookingSuccess] = useState(null);
+  const [fieldErrors, setFieldErrors] = useState({});
+
+  const [productData, setProductData] = useState(null);
+  const [selectedSubType, setSelectedSubType] = useState("");
+  const [selectedPlan, setSelectedPlan] = useState(null);
+  const [plans, setPlans] = useState([]);
+  const [savedAddresses, setSavedAddresses] = useState([]);
+  const [form, setForm] = useState({ ...INITIAL_FORM });
+  const idemRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    getClientSession().then((s) => {
+      if (!active) return;
+      setSession(s);
+      if (!(s?.authenticated)) {
+        window.location.assign(`/login?returnTo=${encodeURIComponent(window.location.pathname)}`);
+      }
+    });
+    setMounted(true);
+    return () => { active = false; };
+  }, []);
+
+  const loadProduct = useCallback(async () => {
+    setError(null);
+    try {
+      const res = await api.leads.getLeadProduct(productType);
+      setProductData(res?.data || res || null);
+    } catch (err) {
+      setError(err);
+    }
+  }, [productType]);
+
+  const loadAddresses = useCallback(async () => {
+    try {
+      const res = await api.courier.getAddresses();
+      setSavedAddresses(Array.isArray(res?.data) ? res.data : []);
+    } catch {
+      setSavedAddresses([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (session === null || !mounted) return;
+    if (!session?.authenticated) return;
+    loadProduct();
+    loadAddresses();
+  }, [session, productType, mounted]);
+
+  const subTypes = useMemo(() => toArray(productData?.subTypes), [productData]);
+  const normalizedSubTypes = useMemo(() => normalizeSubTypes(subTypes), [subTypes]);
+
+  useEffect(() => {
+    if (!selectedSubType && normalizedSubTypes.length === 1) {
+      setSelectedSubType(normalizedSubTypes[0].value);
+    }
+  }, [normalizedSubTypes, selectedSubType]);
+
+  const benefitList = useMemo(() => toArray(productData?.benefits), [productData]);
+  const faqList = useMemo(() => toArray(productData?.faqs), [productData]);
+  const howItWorks = useMemo(() => toArray(productData?.howItWorks) || ["Apply", "We verify", "Partner contacts you", "Done"], [productData]);
+  const planRequired = useMemo(() => plans.length > 0, [plans]);
+
+  const kycRequired = productData?.kycRequired !== false;
+  const otpRequired = productData?.otpRequired !== false;
+  const verified = productData?.kycRequired === false;
+
+  const handleInput = useCallback((field, value) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+  }, []);
+
+  const handleOtpVerified = useCallback(() => {
+    setForm((prev) => ({ ...prev, otpVerified: true }));
+  }, []);
+
+  const handleSelectSubType = useCallback((value) => {
+    setSelectedSubType(String(value || ""));
+    setSelectedPlan(null);
+    setStep(2);
+  }, []);
+
+  const handleSelectPlan = useCallback((plan) => {
+    setSelectedPlan(plan);
+  }, []);
+
+  const handleUseSavedAddress = useCallback((addr) => {
+    setForm((prev) => ({
+      ...prev,
+      addressLine1: addr.addressLine1 || "",
+      addressLine2: addr.addressLine2 || "",
+      landmark: addr.landmark || "",
+      pincode: addr.pincode || "",
+      city: addr.city || "",
+      state: addr.state || "",
+    }));
+  }, []);
+
+  const buildLeadBody = useCallback(() => {
+    if (!idemRef.current) idemRef.current = api.makeIdempotencyKey("lead-create");
+    return {
+      productType,
+      subType: selectedSubType || "",
+      planId: selectedPlan?.id || selectedPlan?.name || "",
+      applicant: { name: form.name, mobile: form.mobile, email: form.email },
+      address: {
+        addressLine1: form.addressLine1, addressLine2: form.addressLine2, landmark: form.landmark,
+        pincode: form.pincode, city: form.city, state: form.state,
+      },
+      details: {
+        propertyType: form.propertyType, monthlyBill: form.monthlyBill, roofArea: form.roofArea,
+        systemSize: form.systemSize, preference: form.preference, businessName: form.businessName,
+        monthlyVolume: form.monthlyVolume, installationTime: form.installationTime, notes: form.notes,
+        preferredCallbackTime: form.preferredCallbackTime, alreadyHaveRouter: form.alreadyHaveRouter,
+      },
+      preferredCallbackTime: form.installationTime,
+      notes: form.notes,
+      consentAccepted: form.consentAccepted,
+      idempotencyKey: idemRef.current,
+    };
+  }, [productType, selectedSubType, selectedPlan, form]);
+
+  const handleSubmit = useCallback(async () => {
+    if (bookingBusy) return;
+    let valid = true;
+    if (step === 1) valid = validateStep1(form, otpRequired);
+    if (step === 2) valid = validateStep2(form);
+    if (step === 3) valid = validateStep3(form, productType, planRequired, selectedPlan);
+    if (step === 4) valid = validateStep4(form);
+    if (!valid) { setBookingError("Please complete all required fields to continue."); return; }
+    setBookingBusy(true);
+    setBookingError(null);
+    setFieldErrors({});
+    try {
+      const res = await api.leads.createLead(buildLeadBody());
+      const data = res?.data || res || {};
+      setBookingSuccess(data);
+      idemRef.current = null;
+      setForm({ ...INITIAL_FORM });
+      setSelectedPlan(null);
+      setSelectedSubType("");
+      setStep(1);
+      toast("Application submitted", `Reference: ${data.applicationReference || data.reference || data.id || "—"}`);
+    } catch (err) {
+      idemRef.current = null;
+      setBookingError(err?.message || "Submission failed. Please try again.");
+      if (err?.data?.fields && typeof err.data.fields === "object") {
+        setFieldErrors(err.data.fields);
+      }
+    } finally {
+      setBookingBusy(false);
+    }
+  }, [bookingBusy, step, form, otpRequired, productType, planRequired, selectedPlan, buildLeadBody, toast]);
+
+  const isStepValid = (s) => {
+    if (s === 1) return validateStep1(form, otpRequired);
+    if (s === 2) return validateStep2(form);
+    if (s === 3) return validateStep3(form, productType, planRequired, selectedPlan);
+    if (s === 4) return validateStep4(form);
+    return false;
+  };
+
+  if (!mounted || session === null) {
+    return (
+      <div className="min-h-screen bg-[#f1f8fa] p-4 sm:p-6 lg:p-8">
+        <div className="mx-auto max-w-3xl"><div className="space-y-3">{[1, 2, 3].map((i) => <Skeleton key={i} width="100%" height="56" rounded="xl" />)}</div></div>
+      </div>
+    );
+  }
+  if (error && !productData) {
+    return (
+      <div className="min-h-screen bg-[#f1f8fa] p-4 sm:p-6 lg:p-8">
+        <div className="mx-auto max-w-3xl">
+          <LeadFriendlyErrorBox title="Unable to load service" error={error} onRetry={loadProduct} retryLabel="Try again" />
+        </div>
+      </div>
+    );
+  }
+  if (!productData) {
+    return (
+      <div className="min-h-screen bg-[#f1f8fa] p-4 sm:p-6 lg:p-8">
+        <div className="mx-auto max-w-3xl"><div className="space-y-3">{[1, 2, 3].map((i) => <Skeleton key={i} width="100%" height="56" rounded="xl" />)}</div></div>
+      </div>
+    );
+  }
+  const DetailsComp = getDetailsComponent(productType);
+  const pd = productData;
+
+  return (
+    <ToastProvider>
+      <main className="min-h-screen bg-[#f1f8fa] pb-24 px-4 sm:p-6 lg:p-8">
+        <div className="mx-auto max-w-4xl">
+          <ProductHero product={pd} />
+          <HowItWorks steps={howItWorks} />
+          <BenefitsGrid benefits={benefitList} />
+          <FaqList faqList={faqList} />
+          <SubTypeCards subTypes={normalizedSubTypes} selectedSubTypeValue={selectedSubType} onSelect={handleSelectSubType} />
+          <PlansList selectedSubType={selectedSubType} plans={plans} selectedPlan={selectedPlan} handleSelectPlan={handleSelectPlan} />
+          {selectedSubType && plans.length === 0 && !planRequired && (
+            <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-[#f8fafc] p-4 text-center">
+              <p className="text-xs text-slate-600">Plans will be shared by our team on call.</p>
+            </div>
+          )}
+          <div className="mt-10">
+            <StepIndicator step={step} />
+            {kycRequired && !verified && (
+              <KycLock />
+            )}
+            {(!kycRequired || verified) && (
+              <div className="mt-6 space-y-4">
+                {step === 1 && (
+                  <DetailsStep form={form} handleInput={handleInput} otpRequired={otpRequired} onError={setBookingError} handleOtpVerified={handleOtpVerified} fieldErrors={fieldErrors} />
+                )}
+                {step === 2 && (
+                  <AddressStep form={form} handleInput={handleInput} savedAddresses={savedAddresses} handleUseSavedAddress={handleUseSavedAddress} fieldErrors={fieldErrors} />
+                )}
+                {step === 3 && (
+                  <DetailsComp form={form} handleInput={handleInput} fieldErrors={fieldErrors} />
+                )}
+                {step === 4 && (
+                  <ReviewStep pd={pd} selectedSubType={selectedSubType} selectedPlan={selectedPlan} formatINR={formatINR} maskPhone={maskPhone} form={form} handleInput={handleInput} fieldErrors={fieldErrors} />
+                )}
+                <div className={`sticky-bottom-mobile ${bookingSuccess ? "hidden" : ""}`}>
+                  <div className="bg-white border-t border-[#E2E8F0] p-4 sm:p-6 shadow-md">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      {step > 1 && (
+                        <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} disabled={bookingBusy} className="sm:w-auto">Back</Button>
+                      )}
+                      <div className="flex items-end gap-2 w-full sm:w-auto">
+                        <button
+                          type="button"
+                          disabled={!isStepValid() || bookingBusy || bookingSuccess}
+                          onClick={handleSubmit}
+                          className={`ml-auto rounded-xl border px-5 py-3 font-bold transition-colors ${!isStepValid() || bookingBusy ? "border-[#CBD5E1] text-[#6B7280] hover:bg-[#F8FAFC]" : "border-[#0C3D4C] bg-[#0C3D4C] text-white hover:bg-[#0A3044]"}`}
+                        >
+                          {bookingBusy ? "Submitting…" : step === 4 ? (
+                            <>Submit application</>
+                          ) : (
+                            <>Continue <span className="text-[10px] opacity-60 ml-1">→</span></>
+                          )}
+                        </button>
+                        {bookingError && <span className="text-xs text-[#EF4444]">{bookingError}</span>}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+          {bookingSuccess && (
+            <SuccessScreen bookingSuccess={bookingSuccess} onTrack={() => { setBookingSuccess(null); setStep(1); }} onApplyAnother={() => { setBookingSuccess(null); setStep(1); setSelectedPlan(null); setSelectedSubType(""); }} />
+          )}
+          <p className="mt-6 text-xs text-slate-500 text-center">
+            Need help? <a href="/contact" className="text-[#0C3D4C] font-semibold hover:underline">Contact support</a>
+          </p>
+        </div>
+      </main>
+    </ToastProvider>
+  );
+}

@@ -20,6 +20,10 @@ import {
   Phone,
   ShieldCheck,
   Truck,
+  Router,
+  CreditCard,
+  Sun,
+  FileText,
   X,
 } from "lucide-react";
 
@@ -41,6 +45,8 @@ const navGroups = [
       { label: "Digital Gold & Silver", href: "/digital-gold-silver" },
       { label: "Add Money / Wallet", href: "/service-payment/add-money" },
       { label: "BBPS Services", href: "/bbps" },
+      { label: "Wi-Fi Connection", href: "/wifi", icon: Router, description: "Airtel/Jio broadband connection" },
+      { label: "Solar Installation", href: "/solar-installation", icon: Sun, description: "Home rooftop, Society, Commercial" },
     ],
   },
   {
@@ -80,6 +86,8 @@ const navGroups = [
       { label: "Credit Card", href: "/credit-card" },
       { label: "PAN Card", href: "/pan-card" },
       { label: "Courier", href: "/courier", icon: Truck, description: "Send parcels anywhere in India" },
+      { label: "Payment Solutions", href: "/payment-solutions", icon: CreditCard, description: "QR, POS, Payment link, Gateway" },
+      { label: "My Applications", href: "/my-applications", icon: FileText, description: "Track your service applications" },
     ],
   },
   {
@@ -90,6 +98,7 @@ const navGroups = [
       { label: "Personal Loan", href: "/loan/personal-loan" },
     
       { label: "Business Loan", href: "/loan/business-loan" },
+      { label: "Banking Services", href: "/banking-services", icon: CreditCard, description: "Savings, Demat, Fixed deposit" },
      
     ],
   },
