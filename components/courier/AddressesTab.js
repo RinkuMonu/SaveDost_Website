@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import api from "../../lib/api";
-import { Badge, Button, Card, ConfirmDialog, EmptyState, Skeleton } from "../ui";
+import { Badge, Button, Card, ConfirmDialog, EmptyState, Skeleton, useToast } from "../ui";
 import { AddressForm } from "./AddressForm";
 
 function maskPhone(value) {
@@ -12,6 +12,7 @@ function maskPhone(value) {
 }
 
 export default function AddressesTab() {
+  const { toast } = useToast();
   const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -28,10 +29,11 @@ export default function AddressesTab() {
       setAddresses(list);
     } catch {
       setAddresses([]);
+      toast("Failed to load addresses", "Please try again.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [toast]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -40,8 +42,10 @@ export default function AddressesTab() {
       await api.courier.createAddress(form);
       setEditForm(null);
       setNotice("Address saved.");
+      toast("Address saved", "Your address has been added.");
       await load();
     } catch (error) {
+      toast("Failed to save address", error?.message || "Please try again.");
       throw error;
     }
   };
@@ -54,8 +58,10 @@ export default function AddressesTab() {
       setEditingId(null);
       setEditForm(null);
       setNotice("Address updated.");
+      toast("Address updated", "Your address has been updated.");
       await load();
     } catch (error) {
+      toast("Failed to update address", error?.message || "Please try again.");
       throw error;
     }
   };
@@ -66,9 +72,11 @@ export default function AddressesTab() {
       await api.courier.deleteAddress(dialog);
       setDialog(null);
       setNotice("Address deleted.");
+      toast("Address deleted", "The address has been removed.");
       await load();
     } catch {
       setDialog(null);
+      toast("Failed to delete address", "Please try again.");
     }
   };
 
@@ -76,8 +84,10 @@ export default function AddressesTab() {
     try {
       await api.courier.updateAddress(id, { isDefault: true });
       setNotice("Default address updated.");
+      toast("Default address updated", "Your default address has been changed.");
       await load();
     } catch (error) {
+      toast("Failed to update default address", error?.message || "Please try again.");
       throw error;
     }
   };
@@ -94,11 +104,11 @@ export default function AddressesTab() {
       {loading && !addresses.length ? <div className="space-y-3">{[1, 2].map((i) => <Skeleton key={i} width="100%" height="80" rounded="xl" />)}</div> : null}
       {addresses.length === 0 && !loading && <EmptyState title="No saved addresses" description="Add an address to speed up future bookings." icon={<Plus className="text-[#0C3D4C]" size={22} />} />}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {addresses.map((address) => {
+        {addresses.map((address, idx) => {
           const id = address.id || address._id;
           const editing = editingId === id;
           return (
-            <Card key={id} padded={false} className={`rounded-xl border p-4 ${editing ? "border-[#0C3D4C] bg-[#f0fafb]" : "border-[#E2E8F0] hover:border-[#026381] transition-colors"}`}>
+            <Card key={`address-${id || idx}`} padded={false} className={`rounded-xl border p-4 ${editing ? "border-[#0C3D4C] bg-[#f0fafb]" : "border-[#E2E8F0] hover:border-[#026381] transition-colors"}`}>
               {editing ? (
                 <AddressForm value={address} busy={false} onSave={handleUpdate} onCancel={() => { setEditingId(null); setEditForm(null); }} mode="edit" errors={{}} />
               ) : (

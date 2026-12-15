@@ -58,11 +58,11 @@ export default function CourierStep({ couriers, loading, error, selectedCourier,
         </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {sorted.map((courier) => {
+        {sorted.map((courier, idx) => {
           const price = Number(courier.price || 0);
           const days = courier.etaDays || 0;
           return (
-            <Card key={courier.id || courier._id || courier.name} padded={false} className={`cursor-pointer rounded-2xl border px-4 py-4 transition-colors hover:border-[#0C3D4C] hover:shadow-md ${selectedCourier && (selectedCourier.id || selectedCourier._id) === (courier.id || courier._id) ? "border-[#0C3D4C] bg-[#f0fafb]" : "border-transparent"}`} onClick={() => onSelect(courier)} role="option" aria-selected={Boolean(selectedCourier && (selectedCourier.id || selectedCourier._id) === (courier.id || courier._id))}>
+            <Card key={`courier-${courier.id || courier._id || courier.name || idx}`} padded={false} className={`cursor-pointer rounded-2xl border px-4 py-4 transition-colors hover:border-[#0C3D4C] hover:shadow-md ${selectedCourier && (selectedCourier.id || selectedCourier._id) === (courier.id || courier._id) ? "border-[#0C3D4C] bg-[#f0fafb]" : "border-transparent"}`} onClick={() => onSelect(courier)} role="option" aria-selected={Boolean(selectedCourier && (selectedCourier.id || selectedCourier._id) === (courier.id || courier._id))}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">

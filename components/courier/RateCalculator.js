@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Search, Truck } from "lucide-react";
 import api from "../../lib/api";
-import { Button, Card, EmptyState, Input, Skeleton } from "../ui";
+import { Button, Badge, Card, EmptyState, Input, Skeleton } from "../ui";
 import { CourierErrorBox } from "./CourierErrorBox";
 
-export default function RateCalculator() {
+export default function RateCalculator({ onBookThisCourier }) {
   const [pickupPincode, setPickupPincode] = useState("");
   const [deliveryPincode, setDeliveryPincode] = useState("");
   const [weightKg, setWeightKg] = useState("");
@@ -44,7 +44,7 @@ export default function RateCalculator() {
         <h3 className="font-semibold text-[#0C3D4C]">Rate calculator</h3>
       </div>
       <p className="text-sm text-[#6B7280]">Check which couriers serve your route and compare prices before booking.</p>
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-1.5">
           <label className="text-sm font-semibold text-[#374151]">Pickup pincode <span className="text-[#EF4444] ml-0.5">*</span></label>
           <Input id="courier-calc-pickup" type="tel" inputMode="numeric" maxLength={6} value={pickupPincode} onChange={(e) => setPickupPincode(e.target.value.replace(/\D/g, ""))} placeholder="110001" />
@@ -55,11 +55,11 @@ export default function RateCalculator() {
         </div>
         <div className="flex flex-col gap-1.5">
           <label className="text-sm font-semibold text-[#374151]">Weight (kg) <span className="text-[#EF4444] ml-0.5">*</span></label>
-          <Input id="courier-calc-weight" type="number" step="0.01" min="0" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} inputMode="decimal" />
+          <Input id="courier-calc-weight" type="number" step="0.1" min="0.1" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} inputMode="numeric" placeholder="0.5" />
         </div>
         <div className="flex items-end">
-          <Button type="button" onClick={checkRates} disabled={busy} className="w-full">
-            {busy ? <span className="flex items-center gap-2"><span className="animate-pulse inline-block w-3 h-3 rounded-full bg-current"></span> Checking</span> : <span><Search size={16} /> Check rates</span>}
+          <Button type="button" onClick={checkRates} disabled={busy} className="w-full py-2.5 whitespace-nowrap">
+            {busy ? <span className="flex items-center gap-2"><span className="animate-pulse inline-block w-3 h-3 rounded-full bg-current"></span> Checking</span> : <span className="flex items-center gap-2"><Search size={16} /> Check rates</span>}
           </Button>
         </div>
       </div>
@@ -68,13 +68,22 @@ export default function RateCalculator() {
         <div className="pt-2">
           <p className="text-sm font-semibold text-[#10B981]">Delivery available</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {couriers.map((c) => (
-              <Card key={c.id || c.name} padded={false} className="rounded-xl border p-3 text-center">
-                <p className="text-xs font-semibold text-[#173558]">{c.name || "Courier"}</p>
-                <p className="mt-1 font-extrabold text-[#0C3D4C]">\u20B9{Number(c.price || 0).toLocaleString("en-IN")}</p>
-                <p className="mt-1 text-xs text-[#6B7280]">{c.etaDays || 0} day{c.etaDays !== 1 ? "s" : ""} ETA</p>
-              </Card>
-            ))}
+            {couriers.map((c, idx) => {
+              const price = Number(c.price || 0);
+              const days = c.etaDays || 0;
+              const minPrice = Math.min(...couriers.map((x) => Number(x.price || 0)));
+              const minDays = Math.min(...couriers.map((x) => x.etaDays || 999));
+              return (
+                <Card key={`rate-${c.id || c.name || idx}`} padded={false} className="rounded-xl border p-3 text-center">
+                  <p className="text-xs font-semibold text-[#173558]">{c.name || "Courier"}</p>
+                  {price === minPrice && <Badge variant="success" className="text-[10px] px-2 mx-auto">Cheapest</Badge>}
+                  {days === minDays && price !== minPrice && <Badge variant="info" className="text-[10px] px-2 mx-auto">Fastest</Badge>}
+                  <p className="mt-1 font-extrabold text-[#0C3D4C]">\u20B9{price.toLocaleString("en-IN")}</p>
+                  <p className="mt-1 text-xs text-[#6B7280]">{days} day{days !== 1 ? "s" : ""} ETA</p>
+                  <button type="button" onClick={() => onBookThisCourier?.(c, pickupPincode, deliveryPincode, weightKg)} className="mt-3 w-full rounded-xl border border-[#0C3D4C] bg-[#0C3D4C] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#0A3044] transition-colors">Book this courier</button>
+                </Card>
+              );
+            })}
           </div>
         </div>
       )}

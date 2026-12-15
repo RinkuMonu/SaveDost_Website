@@ -258,6 +258,11 @@ export default function CourierPage() {
     setTrackAwb("");
   }, []);
 
+  const handleRateBook = useCallback((courier, pickupPincode, deliveryPincode, weightKg) => {
+    setTab("book");
+    setStep(1);
+  }, []);
+
   const handleTrackAwb = useCallback((awb) => {
     setTrackAwb(awb);
     setTab("track");
@@ -370,18 +375,33 @@ export default function CourierPage() {
         </div>
       )}
       {step <= 4 && !bookingSuccess && (
-        <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          {step > 1 && (
-            <Button variant="outline" onClick={goBack} disabled={bookingBusy} className="sm:w-auto">Back</Button>
+        <>
+          {step === 1 && !(pickupAddress && deliveryAddress) && (
+            <p className="mb-3 text-xs text-[#6B7280] text-center sm:text-left">Please select both pickup and delivery addresses.</p>
           )}
-          <div className="flex items-end gap-2 w-full sm:w-auto">
-            {step === 4 ? null : (
-              <Button type="button" onClick={goNext} disabled={!stepComplete || bookingBusy} className="ml-auto">
-                Continue <ArrowRight size={16} />
-              </Button>
-            )}
+          {step === 2 && !isParcelValid && (
+            <p className="mb-3 text-xs text-[#6B7280] text-center sm:text-left">Please complete parcel details and accept the declaration.</p>
+          )}
+          {step === 3 && !selectedCourier && (
+            <p className="mb-3 text-xs text-[#6B7280] text-center sm:text-left">Please choose a courier.</p>
+          )}
+          <div className={`sticky-bottom ${step <= 4 ? "" : "hidden"}`}>
+            <div className="bg-white border-t border-[#E2E8F0] p-4 sm:p-6 shadow-md">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                {step > 1 && (
+                  <Button variant="outline" onClick={goBack} disabled={bookingBusy} className="sm:w-auto">Back</Button>
+                )}
+                <div className="flex items-end gap-2 w-full sm:w-auto">
+                  {step === 4 ? null : (
+                    <Button type="button" onClick={goNext} disabled={!stepComplete || bookingBusy} className="ml-auto">
+                      Continue <ArrowRight size={16} />
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </Card>
   );
@@ -400,12 +420,13 @@ export default function CourierPage() {
           {mounted ? (
             <Tabs items={TABS.map((item) => ({ ...item, children: item.value === "book" ? bookPanel : item.value === "track" ? trackPanel : item.value === "shipments" ? shipmentsPanel : addressesPanel }))} value={tab} onValueChange={setTab} />
           ) : null}
-          <RateCalculator />
+          <RateCalculator onBookThisCourier={handleRateBook} />
           <WhyChooseUs />
         </div>
         <style jsx>{`
           .step-panel { animation: stepFade 0.35s ease-out both; }
           @keyframes stepFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+          .sticky-bottom { position: sticky; bottom: 0; }
         `}</style>
       </main>
     </ToastProvider>

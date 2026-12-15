@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RefreshCw, Share2 } from "lucide-react";
 import api from "../../lib/api";
-import { Button, Card, EmptyState, Input, StatusPill } from "../ui";
+import { Button, Card, EmptyState, Input, StatusPill, useToast } from "../ui";
 import { CourierErrorBox } from "./CourierErrorBox";
 import { ClipboardCopy } from "./ClipboardCopy";
 
@@ -28,6 +28,7 @@ function eventTime(value) {
 }
 
 export default function TrackTab({ active, initialAwb }) {
+  const { toast } = useToast();
   const [awb, setAwb] = useState(initialAwb || "");
   const [busy, setBusy] = useState(false);
   const [tracking, setTracking] = useState(false);
@@ -40,6 +41,7 @@ export default function TrackTab({ active, initialAwb }) {
   const refreshTracking = useCallback(async () => {
     if (!awb || busy) return;
     setBusy(true);
+    setTrackError("");
     try {
       const res = await api.courier.trackShipment(awb);
       const data = res?.data || {};
@@ -52,13 +54,14 @@ export default function TrackTab({ active, initialAwb }) {
         events,
       });
       setTracking(true);
-      setTrackError("");
+      toast("Tracking updated", `AWB ${data.awb || awb} is ${data.status || "—"}`);
     } catch (error) {
       setTrackError(error?.message || "Could not fetch tracking details. Please try again.");
+      toast("Tracking failed", error?.message || "Could not fetch tracking details.");
     } finally {
       setBusy(false);
     }
-  }, [awb, busy]);
+  }, [awb, busy, toast]);
 
   useEffect(() => {
     setTrackData(null);
@@ -90,6 +93,7 @@ export default function TrackTab({ active, initialAwb }) {
     try {
       if (navigator.share) await navigator.share({ title: `Track ${awb}`, text: "Track your SaveDost shipment", url });
       else await navigator.clipboard.writeText(url);
+      toast("Tracking link copied", "Share this link to track your shipment.");
     } catch {}
   };
 

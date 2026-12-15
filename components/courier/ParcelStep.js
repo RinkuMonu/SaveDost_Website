@@ -30,7 +30,6 @@ export default function ParcelStep({ parcel, errors, onChange, declarationAccept
 
   const validate = () => {
     const next = parcelValidation(parcel, declarationAccepted);
-    setLocalErrors(next);
     return Object.keys(next).length === 0;
   };
 
