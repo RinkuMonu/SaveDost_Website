@@ -1,0 +1,84 @@
+"use client";
+
+import { useState } from "react";
+import { Search, Truck } from "lucide-react";
+import api from "../../lib/api";
+import { Button, Card, EmptyState, Input, Skeleton } from "../ui";
+import { CourierErrorBox } from "./CourierErrorBox";
+
+export default function RateCalculator() {
+  const [pickupPincode, setPickupPincode] = useState("");
+  const [deliveryPincode, setDeliveryPincode] = useState("");
+  const [weightKg, setWeightKg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [couriers, setCouriers] = useState([]);
+  const [error, setError] = useState("");
+
+  const PINCODE_REGEX = /^\d{6}$/;
+
+  const checkRates = async () => {
+    setError("");
+    setCouriers([]);
+    if (!PINCODE_REGEX.test(pickupPincode)) { setError("Enter a valid 6-digit pickup pincode."); return; }
+    if (!PINCODE_REGEX.test(deliveryPincode)) { setError("Enter a valid 6-digit delivery pincode."); return; }
+    const weight = Number(weightKg);
+    if (!weight || weight <= 0) { setError("Enter a valid weight greater than 0."); return; }
+    setBusy(true);
+    try {
+      const res = await api.courier.serviceability({ pickupPincode, deliveryPincode, weightKg: weight, length: 10, breadth: 10, height: 10 });
+      const data = res?.data || {};
+      const list = Array.isArray(data) ? data : Array.isArray(data.couriers) ? data.couriers : [];
+      setCouriers(list);
+      if (!list.length) setError("Delivery is not available for this route. Please try different pincodes.");
+    } catch (err) {
+      setError(err?.message || "Could not check rates. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card className="flex min-w-0 flex-col gap-4">
+      <div className="flex items-center gap-2">
+        <Truck className="shrink-0 text-[#0C3D4C]" size={20} />
+        <h3 className="font-semibold text-[#0C3D4C]">Rate calculator</h3>
+      </div>
+      <p className="text-sm text-[#6B7280]">Check which couriers serve your route and compare prices before booking.</p>
+      <div className="grid gap-4 sm:grid-cols-4">
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-[#374151]">Pickup pincode <span className="text-[#EF4444] ml-0.5">*</span></label>
+          <Input id="courier-calc-pickup" type="tel" inputMode="numeric" maxLength={6} value={pickupPincode} onChange={(e) => setPickupPincode(e.target.value.replace(/\D/g, ""))} placeholder="110001" />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-[#374151]">Delivery pincode <span className="text-[#EF4444] ml-0.5">*</span></label>
+          <Input id="courier-calc-delivery" type="tel" inputMode="numeric" maxLength={6} value={deliveryPincode} onChange={(e) => setDeliveryPincode(e.target.value.replace(/\D/g, ""))} placeholder="400001" />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-[#374151]">Weight (kg) <span className="text-[#EF4444] ml-0.5">*</span></label>
+          <Input id="courier-calc-weight" type="number" step="0.01" min="0" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} inputMode="decimal" />
+        </div>
+        <div className="flex items-end">
+          <Button type="button" onClick={checkRates} disabled={busy} className="w-full">
+            {busy ? <span className="flex items-center gap-2"><span className="animate-pulse inline-block w-3 h-3 rounded-full bg-current"></span> Checking</span> : <span><Search size={16} /> Check rates</span>}
+          </Button>
+        </div>
+      </div>
+      {error && <CourierErrorBox title="Rate check failed" error={{ code: "RATE_ERROR", message: error } } onRetry={checkRates} retryLabel="Retry" />}
+      {couriers.length > 0 && (
+        <div className="pt-2">
+          <p className="text-sm font-semibold text-[#10B981]">Delivery available</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {couriers.map((c) => (
+              <Card key={c.id || c.name} padded={false} className="rounded-xl border p-3 text-center">
+                <p className="text-xs font-semibold text-[#173558]">{c.name || "Courier"}</p>
+                <p className="mt-1 font-extrabold text-[#0C3D4C]">\u20B9{Number(c.price || 0).toLocaleString("en-IN")}</p>
+                <p className="mt-1 text-xs text-[#6B7280]">{c.etaDays || 0} day{c.etaDays !== 1 ? "s" : ""} ETA</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
+      {busy && !couriers.length && !error && <div className="h-32 flex items-center justify-center"><Skeleton width="40%" height="10" rounded="lg" /></div>}
+    </Card>
+  );
+}

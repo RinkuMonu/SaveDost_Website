@@ -78,6 +78,7 @@ const navGroups = [
       { label: "Identity & KYC", href: "/identity-kyc" },
       { label: "Credit Card", href: "/credit-card" },
       { label: "PAN Card", href: "/pan-card" },
+      { label: "Courier", href: "/courier" },
     ],
   },
   {
