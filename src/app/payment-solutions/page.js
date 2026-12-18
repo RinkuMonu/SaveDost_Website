@@ -112,6 +112,34 @@ export default function PaymentSolutionsPage() {
               ))}
             </div>
           </div>
+
+          {/* finUnique Smart Android POS */}
+          <div className="mt-10 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+              finUnique Android POS Terminals
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
+              Smart POS Machines — Tap &amp; Pay, Cards &amp; Dynamic QR
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              PCI 6 SRED certified Android POS terminals with NFC contactless Tap &amp; Pay, thermal receipt printing, self-healing software, and 4G + dual-band Wi-Fi connectivity.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { title: "finUnique POS Lite", desc: "Android 11, 6.5\" HD touchscreen, high-speed thermal printer, and rear camera for barcode scanning." },
+                { title: "finUnique POS Mini", desc: "Android 14, 5\" touch display, 5000mAh long-lasting battery, and compact handheld/countertop form." },
+                { title: "finUnique Keypad POS", desc: "Android 11 hybrid (2.8\" touchscreen + physical keypad) with 5000mAh battery for fast cashier billing." },
+                { title: "PCI 6 SRED Certified", desc: "Globally certified hardware security protecting every chip, swipe, and contactless NFC transaction." },
+                { title: "Tap & Pay + Dynamic QR", desc: "Accepts RuPay, Visa, Mastercard, mobile wallets, and dynamic UPI QR on a single screen." },
+                { title: "4G, Wi-Fi & Self-Healing", desc: "4G, 2.4/5GHz Wi-Fi, and Bluetooth with intelligent auto-recovery software to prevent downtime." },
+              ].map((pos) => (
+                <div key={pos.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                  <h3 className="text-sm font-semibold text-[#0C3D4C]">{pos.title}</h3>
+                  <p className="mt-1.5 text-xs text-[#6B7280]">{pos.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
