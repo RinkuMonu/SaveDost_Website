@@ -104,7 +104,7 @@ const values = [
   {
     icon: Lightbulb,
     title: "Keep Improving",
-    text: "We learn, test and improve the experience one useful step at a time.",
+    text: "We learn, refine and improve the experience one useful step at a time.",
   },
 ];
 

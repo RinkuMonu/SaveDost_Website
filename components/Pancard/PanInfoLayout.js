@@ -5,7 +5,7 @@ const pages = [
   { label: "Guidelines", href: "/pan-card/guideline-foreign" },
   { label: "Instructions", href: "/pan-card/instruction-foreign" },
   { label: "Documents", href: "/pan-card/documents-foreign" },
-  { label: "Do's & Don'ts", href: "/pan-card/do's" },
+  { label: "Do's & Don'ts", href: "/pan-card/dos-and-donts" },
 ];
 
 export default function PanInfoLayout({ eyebrow, title, description, items }) {

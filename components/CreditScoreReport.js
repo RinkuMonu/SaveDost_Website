@@ -166,15 +166,8 @@ function ValidationForm() {
 
 // ✅ Main Component
 const CreditScoreReport = () => {
-  const [score, setScore] = useState(0);
-  const [instant, setInstant] = useState(false);
-
-  const onSubmit = (e) => {
-    e.preventDefault();
-    setInstant(true);
-    setScore(calculateScore());
-    setTimeout(() => setInstant(false), 0);
-  };
+  const score = 0;
+  const instant = false;
 
   const creditFactors = [
     { label: "Credit Card Utilization", value: 25 },

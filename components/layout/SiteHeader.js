@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { FaApple } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { clearClientSession, getClientSession } from "../auth/sessionClient";
+import NotificationBell from "../payments/NotificationBell";
 import {
   ArrowRight,
   ChevronDown,
@@ -18,6 +19,11 @@ import {
   Menu,
   Phone,
   ShieldCheck,
+  Truck,
+  Router,
+  CreditCard,
+  Sun,
+  FileText,
   X,
 } from "lucide-react";
 
@@ -26,6 +32,7 @@ const navGroups = [
     label: "Recharge & Bills",
     links: [
       { label: "Mobile Recharge", href: "/service-payment/mobile" },
+      { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DTH Recharge", href: "/service-payment/dth" },
       { label: "FASTag Recharge", href: "/service-payment/fastag" },
       { label: "Electricity Bill", href: "/service-payment/electricity" },
@@ -38,6 +45,8 @@ const navGroups = [
       { label: "Digital Gold & Silver", href: "/digital-gold-silver" },
       { label: "Add Money / Wallet", href: "/service-payment/add-money" },
       { label: "BBPS Services", href: "/bbps" },
+      { label: "Wi-Fi Connection", href: "/wifi", icon: Router, description: "Airtel/Jio broadband connection" },
+      { label: "Solar Installation", href: "/solar-installation", icon: Sun, description: "Home rooftop, Society, Commercial" },
     ],
   },
   {
@@ -54,6 +63,18 @@ const navGroups = [
     label: "Payment Services",
     links: [
       { label: "Financial Payments", href: "/financial-payments" },
+      { label: "Wallet", href: "/wallet" },
+      { label: "Contact Book", href: "/contact-book" },
+      { label: "Payouts", href: "/payouts" },
+      { label: "Money Transfer", href: "/money-transfer" },
+      { label: "AEPS Banking", href: "/aeps/portal" },
+      { label: "Collections", href: "/collections" },
+      { label: "Expense Cards", href: "/expense-cards" },
+      { label: "Identity Checks", href: "/identity-checks" },
+      { label: "Rewards", href: "/rewards" },
+      { label: "Account", href: "/account" },
+      { label: "Notifications", href: "/notifications" },
+      { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DMT / Money Transfer", href: "/dmt" },
       { label: "AePS", href: "/aeps" },
       { label: "mATM", href: "/matm" },
@@ -64,6 +85,9 @@ const navGroups = [
       { label: "Identity & KYC", href: "/identity-kyc" },
       { label: "Credit Card", href: "/credit-card" },
       { label: "PAN Card", href: "/pan-card" },
+      { label: "Courier", href: "/courier", icon: Truck, description: "Send parcels anywhere in India" },
+      { label: "Payment Solutions", href: "/payment-solutions", icon: CreditCard, description: "QR, POS, Payment link, Gateway" },
+      { label: "My Applications", href: "/my-applications", icon: FileText, description: "Track your service applications" },
     ],
   },
   {
@@ -74,6 +98,7 @@ const navGroups = [
       { label: "Personal Loan", href: "/loan/personal-loan" },
     
       { label: "Business Loan", href: "/loan/business-loan" },
+      { label: "Banking Services", href: "/banking-services", icon: CreditCard, description: "Savings, Demat, Fixed deposit" },
      
     ],
   },
@@ -102,7 +127,7 @@ const navGroups = [
   },
 ];
 
-function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMenu, startNavigation }) {
+function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMenu, startNavigation, pathname }) {
   const isOpen = activeMenu === group.label;
   const isLocked = lockMenu === group.label;
 
@@ -132,22 +157,35 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
       </button>
 
       <div
-        className={`absolute left-0 top-17 min-w-56 overflow-hidden rounded-lg border border-gray-100 bg-white py-2 shadow-[0_12px_35px_rgba(0,38,91,0.16)] transition-all duration-150 ${
-          isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
-        }`}
+        className={`absolute left-0 top-17 min-w-56 z-50 rounded-lg border border-gray-100 bg-white shadow-[0_12px_35px_rgba(0,38,91,0.16)] transition-all duration-150 [max-height:calc(100vh-108px)] [overflow-y:auto] [overscroll-behavior:contain] ${group.links.length > 12 ? "lg:grid-cols-2 lg:gap-3" : ""} ${isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"} border-t-0 border-r-0 border-b border-l`}
       >
-        {group.links.map((link) => (
-          <Link
-            key={link.href + link.label}
-            href={link.href}
-            onClick={(event) => startNavigation(event, group.label)}
-            className="block whitespace-nowrap px-5 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
-          >
-            {link.label}
-          </Link>
-        ))}
+        {group.links.map((link) => {
+          const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
+          const isMulti = group.links.length > 12;
+          return (
+            <Link
+              key={link.href + link.label}
+              href={link.href}
+              onClick={(event) => startNavigation(event, group.label)}
+              className={`block whitespace-nowrap px-5 py-3 text-sm font-medium transition-colors rounded-md ${isMulti ? "text-left" : ""} ${linkActive ? "bg-[#eff8ff] text-[#003a80]" : "text-gray-700 hover:bg-[#eff8ff] hover:text-[#003a80]"}`}
+            >
+              {link.icon ? (
+                <div className="flex items-center gap-2 mb-1">
+                  <link.icon size={14} className="text-[#003a80]" />
+                  <span>{link.label}</span>
+                </div>
+              ) : (
+                link.label
+              )}
+              {link.description && (
+                <span className="block mt-0.5 text-[10px] text-[#6b7280]">{link.description}</span>
+              )}
+            </Link>
+          );
+        })}
       </div>
     </div>
+  
   );
 }
 
@@ -322,7 +360,9 @@ export default function SiteHeader() {
           />
         </Link>
 
-  
+        <div className="flex items-center gap-1 lg:hidden">
+          <NotificationBell enabled={Boolean(session?.authenticated)} refreshKey={pathname} />
+        </div>
 <nav
   ref={navRef}
   className="ml-auto hidden h-full min-w-0 flex-1 items-center justify-end gap-1 lg:flex xl:gap-3"
@@ -338,11 +378,13 @@ export default function SiteHeader() {
         lockMenu={lockedMenu}
         setLockMenu={setLockedMenu}
         startNavigation={startNavigation}
+        pathname={pathname}
       />
     ))}
   </div>
 
   <div className="ml-1 flex shrink-0 items-center gap-2 border-l border-slate-200 pl-2 xl:ml-2 xl:gap-3 xl:pl-3">
+    <NotificationBell enabled={Boolean(session?.authenticated)} refreshKey={pathname} />
     <button
       type="button"
       onClick={() => setDownloadOpen(true)}
@@ -381,6 +423,29 @@ export default function SiteHeader() {
             >
               Dashboard
             </Link>
+            <Link
+              href="/account"
+              onClick={startNavigation}
+              className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
+            >
+              Account
+            </Link>
+            <Link
+              href="/notifications"
+              onClick={startNavigation}
+              className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
+            >
+              Notifications
+            </Link>
+            {String(session?.user?.role || "").toUpperCase() === "ADMIN" ? (
+              <Link
+                href="/admin"
+                onClick={startNavigation}
+                className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-[#eff8ff] hover:text-[#003a80]"
+              >
+                Admin
+              </Link>
+            ) : null}
             <button
               type="button"
               onClick={logout}
@@ -454,7 +519,7 @@ export default function SiteHeader() {
 
                 {session?.authenticated ? (
                   <Link
-                    href="/profile"
+                    href="/account"
                     onClick={(event) => {
                       closeMobileMenu();
                       startNavigation(event);
@@ -486,14 +551,14 @@ export default function SiteHeader() {
               </div>
 
               <nav
-                className="profile-drawer-scrollbar flex-1 overflow-y-auto overscroll-contain px-4 py-4"
+                className="profile-drawer-scrollbar flex-1 overflow-y-auto overscroll-contain [max-height:calc(100vh-170px)] px-4 py-4"
                 aria-label="Mobile navigation links"
               >
                 <div className="space-y-2">
                   {navGroups.map((group) => {
                     const isOpen = mobileDropdown === group.label;
                     const groupActive = group.links.some(
-                      (link) => pathname === link.href || pathname.startsWith(`${link.href}/`)
+                      (link) => Boolean(link.href && pathname && (pathname === link.href || pathname.startsWith(`${link.href}/`)))
                     );
                     return (
                       <div
@@ -527,7 +592,7 @@ export default function SiteHeader() {
                           <div className="overflow-hidden">
                             <div className="mx-3 mb-3 grid gap-1 border-t border-[#e4eff1] pt-2">
                               {group.links.map((link) => {
-                                const linkActive = pathname === link.href;
+                                const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
                                 return (
                                   <Link
                                     key={link.href + link.label}
@@ -536,15 +601,27 @@ export default function SiteHeader() {
                                       closeMobileMenu();
                                       startNavigation(event);
                                     }}
-                                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-[13px] font-semibold transition ${
+                                    className={`flex flex-col items-start justify-between rounded-xl px-3 py-2.5 text-[13px] font-semibold transition ${
                                       linkActive
                                         ? "bg-[#e3f6f9] text-[#026381]"
                                         : "text-slate-600 hover:bg-[#f0f8f9] hover:text-[#026381]"
                                     }`}
                                   >
-                                    {link.label}
-                                    {linkActive && (
-                                      <span className="h-1.5 w-1.5 rounded-full bg-[#00a8e8]" />
+                                    <div className="flex items-center gap-2 w-full">
+                                      {link.icon ? (
+                                        <>
+                                          <link.icon size={13} className="text-[#026381] shrink-0" />
+                                          <span>{link.label}</span>
+                                        </>
+                                      ) : (
+                                        link.label
+                                      )}
+                                      {linkActive && (
+                                        <span className="h-1.5 w-1.5 rounded-full bg-[#00a8e8]" />
+                                      )}
+                                    </div>
+                                    {link.description && (
+                                      <span className="block mt-0.5 text-[10px] text-[#6b7280]">{link.description}</span>
                                     )}
                                   </Link>
                                 );
@@ -666,11 +743,11 @@ export default function SiteHeader() {
                   Your account is protected by mobile OTP authentication.
                 </div>
                 <Link
-                  href="/profile"
+                  href="/account"
                   onClick={() => setProfileOpen(false)}
                   className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#026381] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#0C3D4C]"
                 >
-                  View Full Account
+                  View Account
                 </Link>
               </div>
 

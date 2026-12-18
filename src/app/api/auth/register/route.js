@@ -1,46 +1,103 @@
 import { NextResponse } from "next/server";
 
-const REGISTER_URL = "https://server.finuniques.in/api/v1/auth/register";
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "");
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const mobileNumber = String(body?.mobileNumber || "").trim();
+    const signupProof =
+      request.cookies.get("signup_proof")?.value;
 
-    if (!/^[6-9]\d{9}$/.test(mobileNumber)) {
+    if (!signupProof) {
       return NextResponse.json(
-        { success: false, message: "Enter a valid 10-digit Indian mobile number." },
-        { status: 400 }
+        { success: false, message: "Verify mobile number first." },
+        { status: 401 }
       );
     }
 
-    const response = await fetch(REGISTER_URL, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        mobileNumber,
-        role: "User",
-        clientSource: "APP",
-      }),
-      cache: "no-store",
-    });
-
-    const responseText = await response.text();
-    let data;
-
-    try {
-      data = responseText ? JSON.parse(responseText) : {};
-    } catch {
-      data = { message: responseText || "The registration service returned an invalid response." };
+    if (!API_BASE) {
+      return NextResponse.json(
+        { success: false, message: "Backend not configured." },
+        { status: 503 }
+      );
     }
 
-    return NextResponse.json(data, { status: response.status });
+    const response = await fetch(
+      API_BASE + "/api/v1/auth/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          signupDraft: true,
+          signupProof,
+          mobileNumber: body.mobileNumber,
+          name: body.name,
+          email: body.email,
+          password: body.password,
+          confirmPassword: body.confirmPassword,
+          dateOfBirth: body.dateOfBirth,
+          gender: body.gender,
+          occupation: body.occupation,
+          pinCode: body.pinCode,
+          address: body.address
+        }),
+        cache: "no-store",
+        redirect: "error"
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.success !== true || !data.userId) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: response.status >= 500
+            ? "Registration service unavailable."
+            : data.message || "Registration failed."
+        },
+        { status: response.ok ? 502 : response.status }
+      );
+    }
+
+    const result = NextResponse.json({
+      success: true,
+      userId: data.userId,
+      message: "Account details saved."
+    }, { status: 201 });
+
+    if (typeof data.signupSession !== "string" ||
+        !data.signupSession) {
+      return NextResponse.json(
+        { success: false, message: "Signup session missing." },
+        { status: 502 }
+      );
+    }
+
+    result.cookies.set("signup_session", data.signupSession, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      path: "/api/kyc",
+      maxAge: 1800
+    });
+
+    result.cookies.set("signup_proof", "", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      path: "/api/auth/register",
+      maxAge: 0
+    });
+
+    return result;
   } catch {
     return NextResponse.json(
-      { success: false, message: "Unable to create the user account. Please try again." },
+      { success: false, message: "Registration service unavailable." },
       { status: 502 }
     );
   }

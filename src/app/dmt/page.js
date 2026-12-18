@@ -41,7 +41,7 @@ const steps = [
   {
     number: 2,
     title: "Document Upload and Checking",
-    text: "Post the identity and address verification documents. We will test them within a short period of time so as to make sure they are safe and legal.",
+    text: "Submit identity and address verification documents. We will review them promptly to confirm they meet our safety and compliance requirements.",
     icon: "/dmt/e2.png",
   },
   {

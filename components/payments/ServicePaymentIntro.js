@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import Recharge3DScene from "./Recharge3DScene";
 import {
@@ -151,7 +152,7 @@ export default function ServicePaymentIntro({
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             className="grid h-28 w-28 place-items-center overflow-hidden rounded-[30px] bg-transparent"
           >
-            <img
+            <Image
               src="/image/SaveDost-initial.png"
               alt="SaveDost"
               width={346}

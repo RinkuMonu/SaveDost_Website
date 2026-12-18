@@ -48,9 +48,6 @@ export default function LegalPolicyPage({
           <div className="bg-white p-5">
             <p className="text-xs font-bold uppercase text-slate-400">Brand &amp; operator</p>
             <p className="mt-2 font-bold text-[#0C3D4C]">SaveDost</p>
-            <p className="mt-1 text-xs text-slate-500">
-              Powered and operated by Finunique Small Private Limited
-            </p>
           </div>
           <div className="bg-white p-5">
             <p className="text-xs font-bold uppercase text-slate-400">Effective date</p>

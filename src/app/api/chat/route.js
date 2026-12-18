@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const SYSTEM_PROMPT = `You are the AI assistant for SaveDost, a utility, insurance, and travel-booking
-platform in India, powered by Finunique. Be warm, concise, and professional.
+platform in India. Be warm, concise, and professional.
 
 SaveDost's services are:
 - Utility Services: Bill Payments, Recharges (mobile/DTH), BBPS Services

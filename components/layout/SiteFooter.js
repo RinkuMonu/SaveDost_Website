@@ -16,8 +16,10 @@ const navigationLinks = [
     title: "Recharge & Bills",
     links: [
       ["Mobile Recharge", "/service-payment/mobile"],
+      ["Bill Payments", "/service-payment/bill-payments"],
       ["DTH Recharge", "/service-payment/dth"],
       ["FASTag Recharge", "/service-payment/fastag"],
+      ["Gift Cards", "/service-payment/gift-card"],
       ["Electricity Bill", "/service-payment/electricity"],
       ["BBPS Services", "/bbps"],
     ],
@@ -36,6 +38,18 @@ const navigationLinks = [
     title: "Financial Services",
     links: [
       ["Financial Payments", "/financial-payments"],
+      ["Wallet", "/wallet"],
+      ["Contact Book", "/contact-book"],
+      ["Payouts", "/payouts"],
+      ["Money Transfer", "/money-transfer"],
+      ["AEPS Banking", "/aeps/portal"],
+      ["Collections", "/collections"],
+      ["Expense Cards", "/expense-cards"],
+      ["Identity Checks", "/identity-checks"],
+      ["Rewards", "/rewards"],
+      ["Account", "/account"],
+      ["Notifications", "/notifications"],
+      ["Bill Payments", "/service-payment/bill-payments"],
       ["DMT / Money Transfer", "/dmt"],
       ["AePS", "/aeps"],
       ["Identity & KYC", "/identity-kyc"],
@@ -253,8 +267,7 @@ export default function SiteFooter() {
       <div className="border-t border-[#c7e3ea] bg-white/45">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-5 text-center text-[11px] text-[#456b76] sm:px-6 lg:flex-row lg:text-left">
           <p>
-            &copy; {new Date().getFullYear()} SaveDost. Powered by Finunique Small Private Limited.
-            All rights reserved.
+            &copy; {new Date().getFullYear()} SaveDost. All rights reserved.
           </p>
           <nav className="flex flex-wrap justify-center gap-x-3 gap-y-2">
             {legalLinks.map(([label, href], index) => (

@@ -175,9 +175,6 @@ export default function Privacy() {
                           Brand &amp; operator
                         </dt>
                         <dd className="mt-2 font-bold text-[#0C3D4C]">SaveDost</dd>
-                        <dd className="mt-1 text-xs text-slate-500">
-                          Powered and operated by Finunique Small Private Limited
-                        </dd>
                       </div>
                     </dl>
                   </div>
