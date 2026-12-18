@@ -96,7 +96,7 @@ export default function AnimatedHeroPreview() {
                   ?.nextElementSibling?.scrollIntoView({ behavior: "smooth", block: "start" })
               }
             >
-              Explore SaveDost <ArrowRight size={18} />
+              Explore finUnique <ArrowRight size={18} />
             </button>
             <Link
               href="https://www.youtube.com/@Save_Dost"
@@ -145,7 +145,7 @@ export default function AnimatedHeroPreview() {
 
         <section
           className={`visual-stage ${heroVisible ? "hero-visible" : ""}`}
-          aria-label="SaveDost mobile application preview"
+          aria-label="finUnique mobile application preview"
         >
           <div className="visual-halo" aria-hidden="true" />
           <div className="orbit orbit-a" aria-hidden="true" />
@@ -184,8 +184,8 @@ export default function AnimatedHeroPreview() {
                 </div>
                 <div className="app-brand">
                   <Image
-                    src="/image/SaveDost logo.png"
-                    alt="SaveDost"
+                    src="/image/finunque_logo_new.png"
+                    alt="finUnique"
                     width={1686}
                     height={933}
                   />
@@ -669,7 +669,7 @@ export default function AnimatedHeroPreview() {
           font-size: 11px;
         }
         .app-brand img {
-          width: 82px;
+          width: 44px;
           height: auto;
           object-fit: contain;
         }

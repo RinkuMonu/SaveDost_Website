@@ -1,7 +1,7 @@
 import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCategoryPage";
 
 export const metadata = {
-  title: "Life Insurance | SaveDost",
+  title: "Life Insurance | finUnique",
   description: "Explore life insurance options for financial security, term cover, and protection planning with simple guidance and sample plan details.",
 };
 

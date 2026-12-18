@@ -4,7 +4,7 @@ import { ShieldCheck, IndianRupee, Headphones, Zap, Users, LineChart } from "luc
 import CardMotion from "../CardMotion";
 
 const reasons = [
-  { icon: ShieldCheck, title: "RBI & NPCI Compliant", desc: "SaveDost Micro ATM services follow strict RBI and NPCI regulations, guaranteeing safe, secure, and fully compliant transactions." },
+  { icon: ShieldCheck, title: "RBI & NPCI Compliant", desc: "finUnique Micro ATM services follow strict RBI and NPCI regulations, guaranteeing safe, secure, and fully compliant transactions." },
   { icon: IndianRupee, title: "Attractive Commission Structure", desc: "Earn generous commissions on every cash withdrawal, balance check, and mini statement transaction." },
   { icon: Zap, title: "Fast & Reliable Transactions", desc: "Experience instant transactions with high success rates and minimal downtime across all banks." },
   { icon: Headphones, title: "24\u00D77 Technical Support", desc: "Our dedicated team is available around the clock to assist with any transaction or device-related issues." },
@@ -18,11 +18,11 @@ export default function WhyMicroATM() {
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-[#0C3D4C]">
-            Why Choose SaveDost for Micro ATM?
+            Why Choose finUnique for Micro ATM?
           </h2>
           <p className="mt-4 text-gray-600 text-lg">
             Empower your retail business with secure, profitable, and reliable Micro ATM services
-            backed by SaveDost.
+            backed by finUnique.
           </p>
         </div>
 

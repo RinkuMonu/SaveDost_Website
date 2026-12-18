@@ -8,13 +8,13 @@ import GoogleAuthProvider from "../../components/auth/GoogleAuthProvider";
 export const metadata = {
   metadataBase: new URL("https://savedost.com"),
   title: {
-    default: "SaveDost | Payments, Recharge and Financial Services",
-    template: "%s | SaveDost",
+    default: "finUnique | Payments, Recharge and Financial Services",
+    template: "%s | finUnique",
   },
   description:
-    "Recharge, pay bills, explore insurance, booking, PAN card, credit and loan services with SaveDost.",
+    "Recharge, pay bills, explore insurance, booking, PAN card, credit and loan services with finUnique.",
   keywords: [
-    "SaveDost",
+    "finUnique",
     "bill payment",
     "mobile recharge",
     "insurance",
@@ -26,27 +26,27 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "SaveDost",
-    title: "SaveDost | Payments, Recharge and Financial Services",
+    siteName: "finUnique",
+    title: "finUnique | Payments, Recharge and Financial Services",
     description:
-      "Recharge, pay bills, explore insurance, booking, PAN card, credit and loan services with SaveDost.",
+      "Recharge, pay bills, explore insurance, booking, PAN card, credit and loan services with finUnique.",
     url: "/",
     images: [
       {
-        url: "/image/SaveDost-initial.png",
-        alt: "SaveDost",
+        url: "/image/finunique logo without text.png",
+        alt: "finUnique",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SaveDost | Payments, Recharge and Financial Services",
+    title: "finUnique | Payments, Recharge and Financial Services",
     description:
-      "Recharge, pay bills, explore insurance, booking, PAN card, credit and loan services with SaveDost.",
-    images: ["/image/SaveDost-initial.png"],
+      "Recharge, pay bills, explore insurance, booking, PAN card, credit and loan services with finUnique.",
+    images: ["/image/finunique logo without text.png"],
   },
   icons: {
-    icon: "/image/SaveDost-initial.png",
+    icon: "/image/finunique logo without text.png",
   },
 };
 
@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
           "@type": "WebPage",
           "@id": "https://savedost.com/"
         },
-        "headline": "SaveDost Bill Payment, Recharge, Insurance, Booking, Credit Card, pancard, Loan",
+        "headline": "finUnique Bill Payment, Recharge, Insurance, Booking, Credit Card, pancard, Loan",
         "image": "https://savedost.com/_next/image?url=%2Fimage%2Fmen-home.png&w=1200&q=75",
         "author": { "@type": "Organization", "name": "" },
         "publisher": {
@@ -91,7 +91,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        <link rel="icon" type="image/png" href="/image/SaveDost-initial.png" />
+        <link rel="icon" type="image/png" href="/image/finunique logo without text.png" />
 
         {/* Google Tag Manager */}
         <Script id="google-tag-manager" strategy="afterInteractive">
@@ -103,7 +103,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </Script>
         <meta
           property="og:image"
-          content="https://savedost.com/image/SaveDost-initial.png"
+          content="https://savedost.com/image/finunique logo without text.png"
         />
       </head>
 
