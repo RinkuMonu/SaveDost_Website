@@ -106,7 +106,7 @@ export default function LoanEnquiryForm({
       await Swal.fire({
         icon: "success",
         title: "Request submitted",
-        text: "The SaveDost team will review your details and follow up with the next steps.",
+        text: "The finUnique team will review your details and follow up with the next steps.",
         confirmButtonColor: "#026381",
       });
       setForm((current) => ({

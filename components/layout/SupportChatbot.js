@@ -65,7 +65,7 @@ const SERVICE_MENU = [
 
 // 👇 EDIT THESE to your real company contact details — shown at the end of the lead flow
 const COMPANY_CONTACT = {
-  email: "support@savedost.com",
+  email: "support@finuniques.in",
 };
 
 // Ordered steps for the lead-capture flow. This now runs automatically
@@ -73,7 +73,7 @@ const COMPANY_CONTACT = {
 const LEAD_STEPS = [
   {
     key: "name",
-    question: "Hi there! I'm the SaveDost assistant. Let's get you sorted — what's your name?",
+    question: "Hi there! I'm the finUnique assistant. Let's get you sorted — what's your name?",
   },
   {
     key: "email",
@@ -321,7 +321,7 @@ export default function SupportChatbot() {
                 <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-[#3730A3]" />
               </div>
               <div>
-                <p className="font-semibold leading-tight tracking-tight">SaveDost</p>
+                <p className="font-semibold leading-tight tracking-tight">finUnique</p>
                 <p className="text-xs text-indigo-100/90">
                   {isLoading ? "Typing…" : "Online · You can ask me anything"}
                 </p>

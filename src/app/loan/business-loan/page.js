@@ -2,7 +2,7 @@ import LoanProductPage from "../../../../components/LoanProductPage";
 import { loanProducts } from "../../../data/loanProducts";
 
 export const metadata = {
-  title: "Business Loan | SaveDost",
+  title: "Business Loan | finUnique",
   description: "Explore business funding for working capital, equipment and expansion.",
 };
 export default function BusinessLoanPage() {

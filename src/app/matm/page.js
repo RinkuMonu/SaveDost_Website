@@ -73,7 +73,7 @@ function Page() {
     { icon: <TagIcon />, title: "Cost-Effective Micro ATM Solutions", description: "Access Micro ATM devices at an affordable price of just \u20B91,300 + GST, making digital banking simple and accessible.", image: "/image/matmimg2.jpg", imagePosition: "center right" },
     { icon: <PackageCheckIcon />, title: "Round-the-Clock Support", description: "Our dedicated team is available 24/7 to help you whenever you need assistance.", image: "/image/matmimg2.jpg", imagePosition: "top center" },
     { icon: <TagIcon />, title: "Reliable & Secure Technology", description: "Experience smooth and safe digital transactions powered by cutting-edge technology.", image: "/image/matmimg2.jpg", imagePosition: "bottom center" },
-    { icon: <PackageCheckIcon />, title: "Trusted Nationwide", description: "Join thousands of retailers and distributors across India who trust SaveDost for seamless banking services.", image: "/image/matmimg2.jpg", imagePosition: "30% 40%" },
+    { icon: <PackageCheckIcon />, title: "Trusted Nationwide", description: "Join thousands of retailers and distributors across India who trust finUnique for seamless banking services.", image: "/image/matmimg2.jpg", imagePosition: "30% 40%" },
   ];
 
   const faqs = [
@@ -122,7 +122,7 @@ function Page() {
         <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 md:py-16 lg:px-8 lg:py-20">
           <div className="matm-feature-heading mb-10 text-center md:mb-12">
             <h2 className="text-2xl lg:text-4xl font-bold text-[#0C3D4C] leading-tight mb-4">
-              Benefits of Micro ATM with SaveDost
+              Benefits of Micro ATM with finUnique
             </h2>
             <p className="text-lg text-zinc-600 mt-2 max-w-2xl mx-auto">
               We help you expand your digital services business with reliable technology, secure

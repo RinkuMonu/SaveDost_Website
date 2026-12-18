@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Search } from "lucide.react";
+import { Search } from "lucide-react";
 import { Button, Card, EmptyState, Input, PageHeader, Skeleton, StatusPill } from "../ui";
 import { downloadAuthenticatedFile, formatMoney, formatPaymentDate, mapPaymentError, paymentApi } from "./walletBillApi";
 

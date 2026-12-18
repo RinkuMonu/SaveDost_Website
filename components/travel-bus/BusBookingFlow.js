@@ -12,7 +12,7 @@ import { busApi, normalizeTrips } from "./busUtils";
 const STEPS = ["Search", "Buses", "Seats", "Passengers", "Summary", "Result"];
 
 const SAMPLE_TRIPS = [
-  { id: "d1", travels: "SaveDost Express", busType: "AC Sleeper", departureTime: "21:30", arrivalTime: "05:45", duration: "8h 15m", durationMinutes: 495, departureMinutes: 1290, availableSeats: 12, fare: 899, rating: 4.6 },
+  { id: "d1", travels: "finUnique Express", busType: "AC Sleeper", departureTime: "21:30", arrivalTime: "05:45", duration: "8h 15m", durationMinutes: 495, departureMinutes: 1290, availableSeats: 12, fare: 899, rating: 4.6 },
   { id: "d2", travels: "Royal Roadways", busType: "Volvo AC Seater", departureTime: "06:15", arrivalTime: "12:00", duration: "5h 45m", durationMinutes: 345, departureMinutes: 375, availableSeats: 18, fare: 749, rating: 4.4 },
   { id: "d3", travels: "Moonlight Travels", busType: "Non-AC Sleeper", departureTime: "23:00", arrivalTime: "07:30", duration: "8h 30m", durationMinutes: 510, departureMinutes: 1380, availableSeats: 7, fare: 599, rating: 4.1 },
   { id: "d4", travels: "CityLink Bharat", busType: "AC Seater", departureTime: "13:45", arrivalTime: "19:10", duration: "5h 25m", durationMinutes: 325, departureMinutes: 825, availableSeats: 24, fare: 699, rating: 4.3 },

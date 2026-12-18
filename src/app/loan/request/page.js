@@ -1,8 +1,8 @@
 import LoanEnquiryForm from "../../../../components/LoanEnquiryForm";
 
 export const metadata = {
-  title: "Loan Eligibility & Enquiry | SaveDost",
-  description: "Submit a SaveDost loan eligibility request or product enquiry.",
+  title: "Loan Eligibility & Enquiry | finUnique",
+  description: "Submit a finUnique loan eligibility request or product enquiry.",
 };
 
 export default async function LoanRequestPage({ searchParams }) {
