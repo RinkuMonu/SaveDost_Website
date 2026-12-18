@@ -125,15 +125,19 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-7xl px-5 pb-7 pt-0 sm:px-6 lg:pt-3 lg:pb-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr_1.15fr] lg:gap-0">
           <section className="lg:pr-8 pt-0">
-            <Link href="/" className="inline-flex flex-col items-start gap-1" aria-label="SaveDost home">
+            <Link href="/" className="inline-flex flex-col items-start gap-1" aria-label="finUnique home">
+              <span className="flex items-center gap-2.5">
               <Image
-                src="/image/SaveDost logo.png"
-                alt="SaveDost Logo"
-                width={1686}
-                height={933}
-                className="h-auto  w-50 object-contain sm:w-36"
-                priority
+                src="/image/finunique logo without text.png"
+                width={48}
+                height={48}
+                alt=""
+                className="h-[48px] w-[48px] object-contain"
               />
+              <span className="text-2xl font-bold tracking-tight text-[#125d8a]">
+                fin<span className="text-[#0096d6]">Unique</span>
+              </span>
+            </span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#315f6d]">
                 Powered by FinUnique
               </span>
@@ -144,10 +148,10 @@ export default function SiteFooter() {
             </p>
             <div className="mt-5 space-y-3 text-xs text-[#315f6d]">
               <a
-                href="mailto:support@savedost.com"
+                href="mailto:support@finuniques.in"
                 className="flex items-center gap-2 transition hover:text-[#00a8e8]"
               >
-                <Mail size={14} /> support@savedost.com
+                <Mail size={14} /> support@finuniques.in
               </a>
             </div>
           </section>
@@ -190,7 +194,7 @@ export default function SiteFooter() {
           <section className="border-[#c7e3ea] lg:border-l lg:px-8">
             <FooterHeading>Company</FooterHeading>
             <p className="text-xs leading-5 text-[#456b76]">
-              SaveDost, powered by FinUnique, is a trusted digital services platform that helps
+              finUnique, powered by FinUnique, is a trusted digital services platform that helps
               users across India access recharges, bill payments, travel bookings and essential
               financial services securely and conveniently.
             </p>
@@ -267,7 +271,7 @@ export default function SiteFooter() {
       <div className="border-t border-[#c7e3ea] bg-white/45">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-5 text-center text-[11px] text-[#456b76] sm:px-6 lg:flex-row lg:text-left">
           <p>
-            &copy; {new Date().getFullYear()} SaveDost. All rights reserved.
+            &copy; {new Date().getFullYear()} finUnique. All rights reserved.
           </p>
           <nav className="flex flex-wrap justify-center gap-x-3 gap-y-2">
             {legalLinks.map(([label, href], index) => (

@@ -157,12 +157,13 @@ export async function paymentApi(path, options = {}) {
 
     const session = await getClientSession({ force: true });
     if (session?.authenticated) {
-      try {
-        return await sendRequest(path, options);
-      } catch (retryError) {
-        if (retryError.status === 401) redirectToLogin();
-        throw retryError;
+      const method = String(options.method || "GET").toUpperCase();
+
+      if (method !== "GET" && method !== "HEAD") {
+        throw error;
       }
+
+      return await sendRequest(path, options);
     }
 
     redirectToLogin();

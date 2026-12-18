@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Dashboard | SaveDost",
-  description: "SaveDost dashboard.",
+  title: "Dashboard | finUnique",
+  description: "finUnique dashboard.",
 };
 
 export default async function DashboardPage() {
@@ -20,7 +20,7 @@ export default async function DashboardPage() {
       const response = await fetch(base + "/api/auth/me", {
         headers: {
           Accept: "application/json",
-          Authorization: "Bearer " + token
+          cookie: "token=" + token
         },
         cache: "no-store",
         redirect: "error",
@@ -45,10 +45,10 @@ export default async function DashboardPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top_left,#eaf5f3,transparent_34%),radial-gradient(circle_at_bottom_right,#eef2fa,transparent_36%),#f8fafb] px-4 py-10">
       <div className="w-full max-w-xl rounded-[24px] border border-white bg-white p-8 text-center shadow-[0_20px_55px_rgba(15,42,68,0.14)] sm:p-10">
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0289ad]">SaveDost</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0289ad]">finUnique</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0b1931]">Dashboard</h1>
         <p className="mt-3 text-sm leading-6 text-slate-500">
-          Welcome, {user.name || "SaveDost User"}. Your account is securely connected.
+          Welcome, {user.name || "finUnique User"}. Your account is securely connected.
         </p>
         <Link
           href="/"

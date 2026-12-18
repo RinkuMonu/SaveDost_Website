@@ -4,7 +4,7 @@ import FAQ from "../../../components/Bike Insurance/FAQ";
 import { ShieldCheck, FileCheck2, ScanFace, Building2, BadgeCheck, LockKeyhole } from "lucide-react";
 
 export const metadata = {
-  title: "Identity & KYC Verification | SaveDost",
+  title: "Identity & KYC Verification | finUnique",
   description: "Explore digital identity and KYC verification services for individuals and businesses with secure, consent-based checks.",
 };
 

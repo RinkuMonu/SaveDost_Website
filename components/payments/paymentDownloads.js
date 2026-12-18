@@ -45,7 +45,7 @@ function pdfEscape(value) {
 
 export function downloadReceiptPdf(title, details, filename) {
   const lines = [
-    "SaveDost",
+    "finUnique",
     title,
     "",
     ...details.map(([label, value]) => `${label}: ${value ?? "—"}`),

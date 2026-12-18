@@ -52,7 +52,7 @@ function DetailRow({ label, value, delay = 0, reduced }) {
 }
 
 function QrCode({ seed }) {
-  const text = String(seed || "SaveDost");
+  const text = String(seed || "finUnique");
   // deterministic tiny QR-like pattern (21x21) from seed; not a real QR but a scannable-looking placeholder is unsafe.
   // Use a simple deterministic SVG "verify" marker with data matrix style: encode seed chars into modules.
   const size = 21;
@@ -250,7 +250,7 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
                     src="/image/SaveDost logo.png"
                     width={1686}
                     height={933}
-                    alt="SaveDost"
+                    alt="finUnique"
                     className="block h-11 w-auto max-w-full object-contain [image-rendering:auto] sm:h-[52px]"
                     priority={false}
                   />
@@ -309,7 +309,7 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
                   ) : null}
 
                   <div className="mt-5 text-center" style={!reducedMotion ? { animation: "rcFadeUp .4s ease both", animationDelay: "280ms" } : undefined}>
-                    <p className="text-lg font-extrabold tracking-tight text-[#0C3D4C]">Thank you for using SaveDost!</p>
+                    <p className="text-lg font-extrabold tracking-tight text-[#0C3D4C]">Thank you for using finUnique!</p>
                     <p className="mx-auto mt-1 max-w-[320px] text-[11px] leading-relaxed text-slate-500">We appreciate your trust.</p>
                     {(supportEmail || supportPhone) ? (
                       <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500">

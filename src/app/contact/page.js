@@ -152,7 +152,7 @@ function Contact() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.88fr_1.12fr]">
           <div className="text-center lg:text-left">
             <span className="inline-flex rounded-full border border-[#b9e1e9] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#026381] shadow-sm">
-              Contact SaveDost
+              Contact finUnique
             </span>
             <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-[#0C3D4C] sm:text-4xl lg:text-[52px] lg:leading-[1.1]">
               Let&apos;s find the right <span className="text-[#0289ad]">solution together.</span>
@@ -166,8 +166,8 @@ function Contact() {
                 <a
                   href={
                     isMobile
-                      ? `mailto:${saveDostData.contact_us.customer_support_email}?subject=SaveDost%20support`
-                      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(saveDostData.contact_us.customer_support_email)}&su=SaveDost%20support`
+                      ? `mailto:${saveDostData.contact_us.customer_support_email}?subject=finUnique%20support`
+                      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(saveDostData.contact_us.customer_support_email)}&su=finUnique%20support`
                   }
                   target={isMobile ? undefined : "_blank"}
                   rel={isMobile ? undefined : "noopener noreferrer"}
@@ -185,7 +185,7 @@ function Contact() {
                 src={data.centerImage}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                alt="SaveDost customer support"
+                alt="finUnique customer support"
                 className="object-contain mix-blend-multiply"
                 priority
               />
@@ -342,10 +342,10 @@ function Contact() {
 
                   {/* <p className="text-gray-500 text-sm">
                     <a
-                      href="mailto:support@savedost.com"
+                      href="mailto:support@finuniques.in"
                       className="hover:underline"
                     >
-                      support@savedost.com
+                      support@finuniques.in
                     </a>
                   </p> */}
                 </div>

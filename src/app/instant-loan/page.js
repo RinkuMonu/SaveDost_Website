@@ -21,9 +21,9 @@ import LoanEMICalculator from "../../../components/LoanEMICalculator";
 import ScrollReveal from "../../../components/ScrollReveal";
 
 export const metadata = {
-  title: "Instant Loan Online | Quick Digital Loan Assistance | SaveDost",
+  title: "Instant Loan Online | Quick Digital Loan Assistance | finUnique",
   description:
-    "Learn how SaveDost helps you explore instant loan options through a simple digital journey, clear eligibility guidance, document support, and secure assistance.",
+    "Learn how finUnique helps you explore instant loan options through a simple digital journey, clear eligibility guidance, document support, and secure assistance.",
 };
 
 const benefits = [
@@ -45,7 +45,7 @@ const benefits = [
   {
     icon: Headphones,
     title: "Helpful assistance",
-    text: "SaveDost helps you understand the journey and connect with suitable lending options.",
+    text: "finUnique helps you understand the journey and connect with suitable lending options.",
   },
 ];
 
@@ -155,9 +155,9 @@ const faqs = [
       "An instant loan generally refers to a loan with a digital application and faster assessment process. Approval and disbursal times still depend on lender verification, eligibility, and documentation.",
   },
   {
-    question: "Does SaveDost directly approve the loan?",
+    question: "Does finUnique directly approve the loan?",
     answer:
-      "SaveDost helps users explore and navigate loan options. The lending institution makes the final eligibility, approval, interest-rate, and disbursal decision.",
+      "finUnique helps users explore and navigate loan options. The lending institution makes the final eligibility, approval, interest-rate, and disbursal decision.",
   },
   {
     question: "How quickly can funds be received?",
@@ -244,10 +244,10 @@ export default function InstantLoanPage() {
         <div className="mx-auto max-w-7xl">
           <ScrollReveal className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">
-              How SaveDost helps
+              How finUnique helps
             </p>
             <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
-              How SaveDost helps you explore instant credit
+              How finUnique helps you explore instant credit
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
               From understanding requirements to reviewing the next step, our platform keeps the
@@ -294,7 +294,7 @@ export default function InstantLoanPage() {
                 How the instant loan journey works
               </h2>
               <p className="mt-4 leading-7 text-slate-600">
-                SaveDost helps you prepare and navigate the journey; the lender completes assessment
+                finUnique helps you prepare and navigate the journey; the lender completes assessment
                 and makes the final decision.
               </p>
               <div className="relative mt-6 h-[210px] sm:mt-8 sm:h-[280px]">
@@ -365,7 +365,7 @@ export default function InstantLoanPage() {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">
-                SaveDost advantages
+                finUnique advantages
               </p>
               <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
                 Benefits that help you borrow smarter

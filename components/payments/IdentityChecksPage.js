@@ -705,7 +705,7 @@ function IdentityChecksPage() {
           {completed ? <section className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-start gap-4"><span className="grid h-12 w-12 shrink-0 animate-pulse place-items-center rounded-full bg-emerald-100 text-emerald-700"><Check size={26} /></span><div><h2 className="text-2xl font-extrabold">KYC Verified</h2><p className="mt-1 text-slate-600">Your identity checks are complete and eligible services are unlocked.</p></div></div>
-              <Link href="/wallet" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-5 font-bold text-white">Go to Wallet <ArrowRight size={18} /></Link>
+              <Link href="/send-money" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-5 font-bold text-white">Go to Send Money <ArrowRight size={18} /></Link>
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2"><div className="rounded-2xl border border-emerald-100 p-4"><p className="text-xs font-semibold text-slate-500">Aadhaar</p><p className="mt-1 font-semibold">{aadhaarName || "Verified"}</p><p className="mt-1 text-sm text-slate-600">Ending ••••{aadhaarLast4 || "••••"}</p></div><div className="rounded-2xl border border-emerald-100 p-4"><p className="text-xs font-semibold text-slate-500">PAN</p><p className="mt-1 font-semibold">{panResult?.nameOnPan || "Verified"}</p><p className="mt-1 font-mono text-sm text-slate-600">{panResult?.panMasked || "••••••••••"}</p></div></div>
             <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1.3fr]">

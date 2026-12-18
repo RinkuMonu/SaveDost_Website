@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Loan Services | SaveDost",
-  description: "Explore digital loan services and guidance from SaveDost.",
+  title: "Loan Services | finUnique",
+  description: "Explore digital loan services and guidance from finUnique.",
 };
 
 export default function LoanLayout({ children }) {
