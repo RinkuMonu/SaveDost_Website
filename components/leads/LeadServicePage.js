@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import api from "../../lib/api";
 import { getClientSession } from "../auth/sessionClient";
 import { Button, Skeleton, ToastProvider, useToast } from "../ui";
+import { ArrowRight } from "lucide-react";
 import { LeadFriendlyErrorBox } from "./LeadFriendlyError";
 import { KycLock } from "./KycLock";
 import { StepIndicator } from "./StepIndicator";
@@ -66,6 +67,11 @@ export default function LeadServicePage({ productType }) {
     if (applySectionRef.current) {
       applySectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  }, []);
+
+  const scrollToHowItWorks = useCallback(() => {
+    // HowItWorks section is near the top; scroll slightly to bring it into view
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const loadProduct = useCallback(async () => {
@@ -237,69 +243,73 @@ export default function LeadServicePage({ productType }) {
     <ToastProvider>
       <main className="min-h-screen bg-[#f1f8fa] pb-24 px-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-[1120px]">
-          <ProductHero product={pd} onApplyClick={scrollToApply} />
+          <ProductHero product={pd} onApplyClick={scrollToApply} onHowItWorksClick={scrollToHowItWorks} />
           <HowItWorks steps={howItWorks} />
           <SubTypeCards subTypes={normalizedSubTypes} selectedSubTypeValue={selectedSubType} onSelect={handleSelectSubType} />
           <PlansList selectedSubType={selectedSubType} plans={plans} selectedPlan={selectedPlan} handleSelectPlan={handleSelectPlan} />
-          {selectedSubType && plans.length === 0 && !planRequired && (
-            <div className="mt-8 rounded-xl border border-[#E2E8F0] bg-[#f8fafc] p-6 text-center">
-              <p className="text-sm text-slate-600">Plans will be shared by our team on call.</p>
+          <section ref={applySectionRef} id="apply" className="mt-8 bg-white rounded-3xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+            <div className="px-6 sm:px-8 py-5 border-b border-[#F1F5F9] bg-[#F8FAFC]">
+              <h3 className="text-sm font-bold text-[#0C3D4C] uppercase tracking-wider">Apply now</h3>
             </div>
-          )}
-          <section ref={applySectionRef} id="apply" className="mt-12">
-            <StepIndicator step={step} />
-            {kycRequired && !verified && (
-              <KycLock />
-            )}
-            {(!kycRequired || verified) && (
-              <div className="mt-6 space-y-4">
-                {step === 1 && (
-                  <DetailsStep form={form} handleInput={handleInput} otpRequired={otpRequired} onError={setBookingError} handleOtpVerified={handleOtpVerified} fieldErrors={fieldErrors} />
-                )}
-                {step === 2 && (
-                  <AddressStep form={form} handleInput={handleInput} savedAddresses={savedAddresses} handleUseSavedAddress={handleUseSavedAddress} fieldErrors={fieldErrors} />
-                )}
-                {step === 3 && (
-                  <DetailsComp form={form} handleInput={handleInput} fieldErrors={fieldErrors} />
-                )}
-                {step === 4 && (
-                  <ReviewStep pd={pd} selectedSubType={selectedSubType} selectedPlan={selectedPlan} formatINR={formatINR} maskPhone={maskPhone} form={form} handleInput={handleInput} fieldErrors={fieldErrors} />
-                )}
-                <div className={`sticky-bottom-mobile ${bookingSuccess ? "hidden" : ""}`}>
-                  <div className="bg-white border-t border-[#E2E8F0] p-4 sm:p-6 shadow-md">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      {step > 1 && (
-                        <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} disabled={bookingBusy} className="sm:w-auto">Back</Button>
-                      )}
-                      <div className="flex items-end gap-2 w-full sm:w-auto">
-                        <button
-                          type="button"
-                          disabled={!isStepValid() || bookingBusy || bookingSuccess}
-                          onClick={handleSubmit}
-                          className={`ml-auto rounded-xl border px-5 py-3 font-bold transition-colors ${!isStepValid() || bookingBusy ? "border-[#CBD5E1] text-[#6B7280] hover:bg-[#F8FAFC]" : "border-[#0C3D4C] bg-[#0C3D4C] text-white hover:bg-[#0A3044]"}`}
-                        >
-                          {bookingBusy ? "Submitting…" : step === 4 ? (
-                            <>Submit application</>
-                          ) : (
-                            <>Continue <span className="text-[10px] opacity-60 ml-1">→</span></>
-                          )}
-                        </button>
-                        {bookingError && <span className="text-xs text-[#EF4444]">{bookingError}</span>}
+            <div className="p-4 sm:p-6">
+              <StepIndicator step={step} />
+              {kycRequired && !verified && (
+                <KycLock />
+              )}
+              {(!kycRequired || verified) && (
+                <div className="mt-6 space-y-4">
+                  {step === 1 && (
+                    <DetailsStep form={form} handleInput={handleInput} otpRequired={otpRequired} onError={setBookingError} handleOtpVerified={handleOtpVerified} fieldErrors={fieldErrors} />
+                  )}
+                  {step === 2 && (
+                    <AddressStep form={form} handleInput={handleInput} savedAddresses={savedAddresses} handleUseSavedAddress={handleUseSavedAddress} fieldErrors={fieldErrors} />
+                  )}
+                  {step === 3 && (
+                    <DetailsComp form={form} handleInput={handleInput} fieldErrors={fieldErrors} />
+                  )}
+                  {step === 4 && (
+                    <ReviewStep pd={pd} selectedSubType={selectedSubType} selectedPlan={selectedPlan} formatINR={formatINR} maskPhone={maskPhone} form={form} handleInput={handleInput} fieldErrors={fieldErrors} />
+                  )}
+                  <div className={`sticky-bottom-mobile ${bookingSuccess ? "hidden" : ""}`}>
+                    <div className="bg-white border-t border-[#E2E8F0] p-4 sm:p-6 shadow-md">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        {step > 1 && (
+                          <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} disabled={bookingBusy} className="sm:w-auto">Back</Button>
+                        )}
+                        <div className="flex items-end gap-2 w-full sm:w-auto">
+                          <button
+                            type="button"
+                            disabled={!isStepValid() || bookingBusy || bookingSuccess}
+                            onClick={handleSubmit}
+                            className={`ml-auto rounded-xl border px-5 py-3 font-bold transition-colors ${!isStepValid() || bookingBusy ? "border-[#CBD5E1] text-[#6B7280] hover:bg-[#F8FAFC]" : "border-[#0C3D4C] bg-[#0C3D4C] text-white hover:bg-[#0A3044]"}`}
+                          >
+                            {bookingBusy ? "Submitting…" : step === 4 ? (
+                              <>Submit application</>
+                            ) : (
+                              <>Continue <span className="text-[10px] opacity-60 ml-1">→</span></>
+                            )}
+                          </button>
+                          {bookingError && <span className="text-xs text-[#EF4444]">{bookingError}</span>}
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </section>
           <BenefitsGrid benefits={benefitList} />
           <FaqList faqList={faqList} />
+          <div className="mt-8 rounded-2xl border border-[#E2E8F0] bg-[#f1f8fa] p-6 sm:p-8 text-center">
+            <p className="text-sm text-[#0C3D4C] font-semibold mb-2">Need help?</p>
+            <p className="text-xs text-slate-600 mb-4">Have questions before applying?</p>
+            <a href="/contact" className="inline-flex items-center gap-2 rounded-xl border border-[#0C3D4C] px-5 py-2.5 text-[#0C3D4C] font-semibold hover:bg-[#0C3D4C] hover:text-white transition-colors">
+              Contact support <ArrowRight size={14} />
+            </a>
+          </div>
           {bookingSuccess && (
             <SuccessScreen bookingSuccess={bookingSuccess} onTrack={() => { setBookingSuccess(null); setStep(1); }} onApplyAnother={() => { setBookingSuccess(null); setStep(1); setSelectedPlan(null); setSelectedSubType(""); }} />
           )}
-          <p className="mt-8 text-xs text-slate-500 text-center">
-            Need help? <a href="/contact" className="text-[#0C3D4C] font-semibold hover:underline">Contact support</a>
-          </p>
         </div>
       </main>
     </ToastProvider>
