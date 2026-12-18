@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Coins, TrendingUp, ShieldCheck, Gift, Truck, Repeat2 } from "lucide-react";
 
 export const metadata = {
-  title: "Digital Gold & Silver | SaveDost",
-  description: "Buy, sell, and save in digital gold and silver with SaveDost. Explore SIP, delivery, and rewards options.",
+  title: "Digital Gold & Silver | finUnique",
+  description: "Buy, sell, and save in digital gold and silver with finUnique. Explore SIP, delivery, and rewards options.",
 };
 
 const services = [
@@ -25,15 +25,15 @@ const plans = [
 ];
 
 const faqs = [
-  { question: "Can I buy digital gold and silver on SaveDost?", answer: "SaveDost can surface supported digital gold and silver journeys through partner integrations. This frontend shows sample service information where live APIs are unavailable." },
+  { question: "Can I buy digital gold and silver on finUnique?", answer: "finUnique can surface supported digital gold and silver journeys through partner integrations. This frontend shows sample service information where live APIs are unavailable." },
   { question: "Is physical delivery available?", answer: "Physical gold/silver delivery may be available subject to partner, product, location, and applicable charges." },
-  { question: "Are returns guaranteed?", answer: "No. Digital gold/silver prices are market-linked and can fluctuate. SaveDost does not guarantee investment returns." },
+  { question: "Are returns guaranteed?", answer: "No. Digital gold/silver prices are market-linked and can fluctuate. finUnique does not guarantee investment returns." },
 ];
 
 export default function Page() {
   const data = {
     id: 1, subheading: "DIGITAL GOLD & SILVER", heading: "Save, buy, and gift in gold & silver",
-    description: "Explore digital gold, digital silver, SIP options, gift cards, and rewards through SaveDost's partner-enabled services.",
+    description: "Explore digital gold, digital silver, SIP options, gift cards, and rewards through finUnique's partner-enabled services.",
     bgImage: "/financial-payments-hero-v2.png", centerImage: "/about/Money3d.png", buttonText: "Explore Options", buttonHref: "#plans",
   };
   return (

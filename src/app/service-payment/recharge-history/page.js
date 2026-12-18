@@ -175,7 +175,7 @@ function HeroIllustration({ reducedMotion }) {
                         </svg>
                       </div>
                     </div>
-                    <p className="mt-4 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-100/80">SaveDost</p>
+                    <p className="mt-4 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-100/80">finUnique</p>
                     <p className="mt-1 text-center text-[15px] font-extrabold leading-tight text-white">Recharge<br />Successful</p>
                     <div className="mx-auto mt-3 h-1.5 w-16 rounded-full bg-white/20" />
                     <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-white/10" />
@@ -481,11 +481,11 @@ function Coin({ size = 40 }) {
       const pdfBlob = new Blob([arrayBuffer], { type: "application/pdf" });
       const disposition = String(response.headers.get("content-disposition") || "");
       const match = disposition.match(/filename\*?=(?:UTF-8''|"?)([^";\n]+)/i);
-      const fileName = match ? decodeURIComponent(match[1].replace(/"/g, "").trim()) : `SaveDost-Receipt-${referenceId}.pdf`;
+      const fileName = match ? decodeURIComponent(match[1].replace(/"/g, "").trim()) : `finUnique-Receipt-${referenceId}.pdf`;
       const url = URL.createObjectURL(pdfBlob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = fileName || `SaveDost-Receipt-${referenceId}.pdf`;
+      a.download = fileName || `finUnique-Receipt-${referenceId}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -580,7 +580,7 @@ function Coin({ size = 40 }) {
       const res = await fetch(`/api/recharge/transactions/export?${q.toString()}`, { credentials: "include" });
       if (res.status === 401) { await handleAuth({ status: 401 }); return; }
       if (!res.ok) { let msg = "Unable to export."; try { const j = await res.json(); msg = j?.message || j?.error || msg; } catch {} throw new Error(msg); }
-      const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = format === "xlsx" ? "SaveDost-Recharge-History.xlsx" : "SaveDost-Recharge-History.csv"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = format === "xlsx" ? "finUnique-Recharge-History.xlsx" : "finUnique-Recharge-History.csv"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     } catch (e) { setNotice(toErrorMessage(e?.message, "Unable to export.")); }
     finally { setExporting(""); }
   };
@@ -628,7 +628,7 @@ function Coin({ size = 40 }) {
               </div>
               <div className="min-w-0" style={{ animation: reducedMotion ? "none" : "rhTitleUp 700ms cubic-bezier(.2,.8,.2,1) both" }}>
                 <p className="inline-flex flex-col items-start text-xs font-bold uppercase tracking-[0.18em] text-cyan-100/85">
-                  <span>SaveDost Payments</span>
+                  <span>finUnique Payments</span>
                   <span className="mt-2 h-[2px] w-20 rounded-full bg-[linear-gradient(90deg,#fb923c_0%,#fbbf24_45%,rgba(251,191,36,0)_100%)]" />
                 </p>
                 <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Recharge History</h1>

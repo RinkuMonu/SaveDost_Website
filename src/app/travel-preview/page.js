@@ -72,7 +72,7 @@ export default function TravelPreviewPage() {
           </div>
 
           <div className="hidden shrink-0 pb-4 text-right lg:block">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">SaveDost</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique</p>
             <p className="text-xl font-extrabold text-[#0C3D4C]">Travel</p>
           </div>
         </div>

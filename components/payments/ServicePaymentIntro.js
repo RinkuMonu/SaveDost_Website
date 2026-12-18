@@ -88,7 +88,7 @@ const orbitStyles = [
 
 export default function ServicePaymentIntro({
   serviceSlug = "more",
-  serviceTitle = "SaveDost service",
+  serviceTitle = "finUnique service",
 }) {
   const reduceMotion = useReducedMotion();
   const serviceIcons = serviceIconSets[serviceSlug] || [
@@ -153,8 +153,8 @@ export default function ServicePaymentIntro({
             className="grid h-28 w-28 place-items-center overflow-hidden rounded-[30px] bg-transparent"
           >
             <Image
-              src="/image/SaveDost-initial.png"
-              alt="SaveDost"
+              src="/image/finunique logo without text.png"
+              alt="finUnique"
               width={346}
               height={405}
               className="h-24 w-auto object-contain"

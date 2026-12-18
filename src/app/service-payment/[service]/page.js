@@ -417,7 +417,7 @@ export default async function ServicePaymentPage({ params }) {
         {service === "bus-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">SaveDost Travel</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique Travel</p>
               <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Bus Tickets</h1>
               <p className="mt-1 text-sm text-slate-600">Search buses, select seats, add passengers, and pay securely from your wallet.</p>
             </div>
@@ -426,7 +426,7 @@ export default async function ServicePaymentPage({ params }) {
         ) : service === "train-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">SaveDost Travel</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique Travel</p>
               <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Train Tickets</h1>
               <p className="mt-1 text-sm text-slate-600">Search trains, select seats, add passengers, and pay securely from your wallet.</p>
             </div>
@@ -435,7 +435,7 @@ export default async function ServicePaymentPage({ params }) {
         ) : service === "flight-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">SaveDost Travel</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique Travel</p>
               <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Flight Tickets</h1>
               <p className="mt-1 text-sm text-slate-600">Search flights, select seats, add passengers, and pay securely from your wallet.</p>
             </div>
@@ -444,7 +444,7 @@ export default async function ServicePaymentPage({ params }) {
         ) : service === "hotel-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">SaveDost Travel</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique Travel</p>
               <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Hotels</h1>
               <p className="mt-1 text-sm text-slate-600">Search hotels, choose rooms, add guests, and pay securely from your wallet.</p>
             </div>

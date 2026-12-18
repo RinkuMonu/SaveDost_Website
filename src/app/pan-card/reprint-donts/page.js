@@ -74,12 +74,12 @@ export default function Reprintguideline() {
           <ul className="list-disc list-inside text-gray-700 leading-relaxed space-y-2 marker:text-[#0077b6]">
             <li>
               E-mail:{" "}
-              <a href="mailto:support@savedost.com" className="text-blue-600 hover:underline">
-                support@savedost.com
+              <a href="mailto:support@finuniques.in" className="text-blue-600 hover:underline">
+                support@finuniques.in
               </a>
             </li>
             <li>
-              Track Status / SMS Status: Send <strong>SaveDost 15-digit Acknowledgement No.</strong>{" "}
+              Track Status / SMS Status: Send <strong>finUnique 15-digit Acknowledgement No.</strong>{" "}
               to <strong>57575</strong> to obtain application status.
             </li>
           </ul>
