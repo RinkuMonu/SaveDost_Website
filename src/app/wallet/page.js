@@ -1,4 +1,4 @@
-import WalletPage from "../../../components/payments/WalletPage";
+import WalletPage from "../../../components/payments/PartnerWalletPage";
 
 export const metadata = {
   title: "Wallet",

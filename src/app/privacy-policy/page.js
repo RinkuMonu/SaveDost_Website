@@ -100,7 +100,7 @@ export default function Privacy() {
                 Privacy Policy
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">
-                Learn how SaveDost collects, protects, and responsibly uses your information.
+                Learn how finUnique collects, protects, and responsibly uses your information.
               </p>
             </div>
           </div>
@@ -174,7 +174,7 @@ export default function Privacy() {
                         <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
                           Brand &amp; operator
                         </dt>
-                        <dd className="mt-2 font-bold text-[#0C3D4C]">SaveDost</dd>
+                        <dd className="mt-2 font-bold text-[#0C3D4C]">finUnique</dd>
                       </div>
                     </dl>
                   </div>

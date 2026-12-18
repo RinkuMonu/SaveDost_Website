@@ -346,8 +346,12 @@ export default function MultiStepAuthForm({ mode }) {
       clearClientSession();
       setMessage("Login successful. Redirecting...");
       const returnTo = new URLSearchParams(window.location.search).get("returnTo");
-      router.push(returnTo?.startsWith("/") ? returnTo : "/dashboard");
-      router.refresh();
+      const target = new URL(returnTo || "/dashboard", window.location.origin);
+      window.location.replace(
+        target.origin === window.location.origin
+          ? target.pathname + target.search
+          : "/dashboard"
+      );
     } catch (error) {
       setMessage(error.message || "Unable to verify OTP. Please try again.");
     } finally {
@@ -643,7 +647,7 @@ export default function MultiStepAuthForm({ mode }) {
             <p className="mt-1 text-sm text-slate-500">
               {isSignup
                 ? "Complete secure verification in a few simple steps"
-                : "Login to access your SaveDost account"}
+                : "Login to access your finUnique account"}
             </p>
 
             {isSignup && <SignupProgress currentStep={signupStep} />}
@@ -1352,11 +1356,11 @@ function Brand() {
     <Link
       href="/"
       className="inline-flex w-fit items-center gap-3 transition-opacity duration-200 hover:opacity-80"
-      aria-label="Go to SaveDost home page"
+      aria-label="Go to finUnique home page"
     >
       <Image
-        src="/image/SaveDost-initial.png"
-        alt="SaveDost"
+        src="/image/finunique logo without text.png"
+        alt="finUnique"
         width={40}
         height={40}
         className="h-9 w-9 shrink-0 object-contain"
@@ -1498,7 +1502,7 @@ function LoginVisual() {
         <div className="relative h-56 w-36 overflow-hidden rounded-[30px] border-[7px] border-[#354d6c] bg-white shadow-2xl">
           <span className="absolute left-1/2 top-1 h-3 w-14 -translate-x-1/2 rounded-full bg-[#1c293a]" />
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <Image src="/image/SaveDost-initial.png" alt="" width={42} height={49} />
+            <Image src="/image/finunique logo without text.png" alt="" width={42} height={49} />
             <ShieldCheck size={56} className="mt-5 text-[#00a8e8]" fill="#e8f7fb" />
             <span className="mt-3 text-[9px] font-bold text-[#12396d]">
               Safe &amp; Simple Payments
@@ -1529,7 +1533,7 @@ function SignupVisual() {
           <Check size={22} strokeWidth={3} />
         </span>
       </div>
-      <h2 className="relative mt-10 text-center text-xl font-extrabold">Why Join SaveDost?</h2>
+      <h2 className="relative mt-10 text-center text-xl font-extrabold">Why Join finUnique?</h2>
       <ul className="relative mx-auto mt-6 w-full max-w-[210px] space-y-4">
         {reasons.map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-center gap-3 text-xs font-medium leading-5">

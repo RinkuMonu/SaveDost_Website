@@ -31,7 +31,7 @@
 //       authenticated: true,
 //       user: {
 //         id: user.id || user._id || "",
-//         name: user.name || user.fullName || user.username || "SaveDost User",
+//         name: user.name || user.fullName || user.username || "finUnique User",
 //         email: user.email || "",
 //         mobile: user.mobileNumber || user.mobile || user.phone_number || "",
 //         avatar: user.avatar || user.ownerPhoto || null,
@@ -94,7 +94,7 @@
 //       authenticated: true,
 //       user: {
 //         id: claims.id || claims._id || "",
-//         name: claims.name || claims.fullName || claims.username || "SaveDost User",
+//         name: claims.name || claims.fullName || claims.username || "finUnique User",
 //         email: claims.email || "",
 //         mobile: claims.mobileNumber || claims.mobile || claims.phone_number || "",
 //         avatar: claims.avatar || null,
@@ -110,7 +110,7 @@
 //     return NextResponse.json({
 //       authenticated: true,
 //       user: {
-//         name: claims.name || claims.fullName || claims.username || "SaveDost User",
+//         name: claims.name || claims.fullName || claims.username || "finUnique User",
 //         email: claims.email || "",
 //         mobile: claims.mobileNumber || claims.mobile || claims.phone_number || verifiedMobile,
 //         avatar: claims.avatar || null,
@@ -147,7 +147,7 @@ async function fetchBackendMe(cookieHeader) {
       authenticated: true,
       user: {
         id: user.id || user._id || "",
-        name: user.name || user.fullName || user.username || "SaveDost User",
+        name: user.name || user.fullName || user.username || "finUnique User",
         email: user.email || "",
         mobile: user.mobileNumber || user.mobile || user.phone_number || "",
         avatar: user.avatar || user.ownerPhoto || null,

@@ -4,7 +4,7 @@ import { ArrowLeft, Star } from "lucide-react";
 import { formatINR } from "./hotelUtils";
 
 const HOTELS = [
-  { id: "h1", name: "SaveDost Grand Inn", area: "City Center", rating: 4.6, amenities: "Free Wi-Fi  -  Breakfast  -  AC", pricePerNight: 3499 },
+  { id: "h1", name: "finUnique Grand Inn", area: "City Center", rating: 4.6, amenities: "Free Wi-Fi  -  Breakfast  -  AC", pricePerNight: 3499 },
   { id: "h2", name: "Lakeview Residency", area: "Near Lake Road", rating: 4.4, amenities: "Pool  -  Parking  -  Restaurant", pricePerNight: 2899 },
   { id: "h3", name: "Urban Comfort Suites", area: "Business District", rating: 4.2, amenities: "Wi-Fi  -  Gym  -  Room Service", pricePerNight: 2599 },
   { id: "h4", name: "Royal Orchid Stay", area: "Old Town", rating: 4.7, amenities: "Breakfast  -  Spa  -  Airport Pickup", pricePerNight: 4299 },

@@ -1,7 +1,7 @@
 import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCategoryPage";
 
 export const metadata = {
-  title: "Hospicash Insurance | SaveDost",
+  title: "Hospicash Insurance | finUnique",
   description: "Explore hospicash plans that provide fixed daily cash benefits during eligible hospital stays, with simple sample plan information.",
 };
 

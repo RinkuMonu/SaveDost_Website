@@ -153,7 +153,7 @@ const allProducts = [
 
 const promotions = [
   {
-    eyebrow: "SaveDost Business",
+    eyebrow: "finUnique Business",
     title: "Manage every payment in one place",
     description: "Simple, secure and convenient utility payments for your everyday needs.",
     button: "Explore Services",
@@ -297,7 +297,7 @@ export default function RechargeBillsPreviewPage() {
                 <div className="absolute -bottom-52 right-2 h-[410px] w-[140px] rounded-[30px] border-[5px] border-[#26343b] bg-white shadow-[0_12px_28px_rgba(12,61,76,0.28)]">
                   <div className="mx-auto mt-2 h-2 w-14 rounded-full bg-[#26343b]" />
                   <div className="mt-4 flex items-center justify-center gap-1 text-[11px] font-extrabold text-[#026381]">
-                    SAVEDOST
+                    finUnique
                   </div>
                   <div className="mt-6 grid place-items-center text-[#026381]">
                     <PromoIcon size={38} strokeWidth={1.5} />

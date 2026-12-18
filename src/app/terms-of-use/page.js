@@ -16,10 +16,10 @@ export default function TermsOfUsePage() {
     <LegalPolicyPage
       title={saveDostData.policies.terms_and_conditions.title}
       eyebrow="User agreement"
-      description="The terms that apply when you access SaveDost and use its supported services."
+      description="The terms that apply when you access finUnique and use its supported services."
       effectiveDate={saveDostData.document.effective_date}
       sections={sections}
-      summary="Use SaveDost lawfully, provide accurate details, review transactions before confirming, protect your credentials, and contact support promptly if something goes wrong."
+      summary="Use finUnique lawfully, provide accurate details, review transactions before confirming, protect your credentials, and contact support promptly if something goes wrong."
     />
   );
 }

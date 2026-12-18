@@ -122,7 +122,7 @@ export default function Recharge3DScene({ type = "mobile" }) {
             <CheckLayer />
             <div className="recharge-3d-layer recharge-3d-logo" aria-hidden="true">
               <div className="recharge-3d-logo-badge">
-                <Image src="/image/SaveDost-initial.png" alt="SaveDost" width={346} height={405} className="h-10 w-auto object-contain" />
+                <Image src="/image/finunique logo without text.png" alt="finUnique" width={346} height={405} className="h-10 w-auto object-contain" />
               </div>
             </div>
             <div className="recharge-3d-layer recharge-3d-pill"><span>{label}</span></div>

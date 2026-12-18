@@ -108,7 +108,7 @@ export default function CollectionsPage() {
   const hideQr = () => runAction("qr-disable", async () => {
     await paymentApi("collections/qr/disable", { method: "POST" });
     setConfirmAction(null);
-    setNotice("Static QR hidden in SaveDost. Previously downloaded copies may still work.");
+    setNotice("Static QR hidden in finUnique. Previously downloaded copies may still work.");
     await loadData();
   });
 
@@ -216,13 +216,13 @@ export default function CollectionsPage() {
                     <a href={qr.image} download="savedost-static-qr.png" className={`${secondaryButtonClass} mt-4`}><Download size={15} /> Download QR</a>
                   </div>
                 ) : (
-                  <EmptyState title="Static QR hidden" description="The QR is hidden in SaveDost. Previously downloaded copies may still work." />
+                  <EmptyState title="Static QR hidden" description="The QR is hidden in finUnique. Previously downloaded copies may still work." />
                 )}
                 {qr?.active ? <button type="button" onClick={() => setConfirmAction({ kind: "disable-qr" })} className={`${secondaryButtonClass} mt-4`}><ShieldCheck size={15} /> Hide static QR</button> : null}
               </Card>
               <Card title="Important QR notice">
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-                  Hiding the QR only removes it from SaveDost. Anyone who saved or downloaded an earlier copy may still be able to use it. Contact support if you suspect misuse.
+                  Hiding the QR only removes it from finUnique. Anyone who saved or downloaded an earlier copy may still be able to use it. Contact support if you suspect misuse.
                 </div>
               </Card>
             </div>
@@ -309,7 +309,7 @@ export default function CollectionsPage() {
         open={Boolean(confirmAction)}
         title={confirmAction?.kind === "disable-qr" ? "Hide static QR?" : "Create collection order?"}
         description={confirmAction?.kind === "disable-qr"
-          ? "This hides the QR only inside SaveDost. Previously downloaded copies may still work."
+          ? "This hides the QR only inside finUnique. Previously downloaded copies may still work."
           : `Create a ${formatMoney(amount)} collection order? Payments on its public page follow the current service mode.`}
         confirmLabel={confirmAction?.kind === "disable-qr" ? "Hide QR" : "Create order"}
         busy={Boolean(busy)}

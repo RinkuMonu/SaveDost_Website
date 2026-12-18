@@ -18,7 +18,7 @@ export default function LegalRegulatoryNotePage() {
       description="Important regulatory notes and compliance information."
       effectiveDate={saveDostData.document.effective_date}
       sections={sections}
-      summary="These are important legal and regulatory notes regarding the operation and compliance of SaveDost."
+      summary="These are important legal and regulatory notes regarding the operation and compliance of finUnique."
     />
   );
 }

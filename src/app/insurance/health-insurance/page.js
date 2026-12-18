@@ -1,7 +1,7 @@
 import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCategoryPage";
 
 export const metadata = {
-  title: "Health Insurance | SaveDost",
+  title: "Health Insurance | finUnique",
   description: "Explore health insurance options for hospitalization, medical expenses, and family protection with clear guidance and sample plan details.",
 };
 

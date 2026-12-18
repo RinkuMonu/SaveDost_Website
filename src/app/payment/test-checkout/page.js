@@ -218,7 +218,7 @@ function CheckoutConfirmationInner() {
       <div className="mx-auto w-full max-w-lg">
         {/* Header: logo centered */}
         <div className="flex flex-col items-center gap-4 text-center mb-6">
-          <Image src="/image/SaveDost logo.png" alt="SaveDost Logo" width={1686} height={933} className="h-auto w-32 object-contain sm:w-40" priority />
+          <Image src="/image/SaveDost logo.png" alt="finUnique Logo" width={1686} height={933} className="h-auto w-32 object-contain sm:w-40" priority />
           <div className="flex items-center gap-1.5 text-xs text-slate-500">
             <Lock size={12} />
             <span>Secure checkout</span>
