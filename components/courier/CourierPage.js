@@ -168,6 +168,26 @@ export default function CourierPage() {
           </div>
         </div>
       </section>
+
+      {/* FAQs */}
+      <section className="border-t border-[#E2E8F0] bg-white py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-2xl font-bold sm:text-3xl">Courier &amp; Parcel FAQs</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {[
+              { q: "How many pincodes does finUnique Courier cover?", a: "We support doorstep pickup and delivery across 19,000+ serviceable pincodes across India." },
+              { q: "Is Cash on Delivery (COD) available for merchants?", a: "Yes, finUnique merchants and e-commerce sellers can enable COD with fast remittance to their wallet or bank." },
+              { q: "How do I track my parcel?", a: "Once picked up, you receive a tracking ID to monitor live shipment milestones until delivery." },
+              { q: "Can I compare courier rates before booking?", a: "Yes, you can compare pricing and estimated delivery times across top courier partners before confirming." },
+            ].map((faq) => (
+              <div key={faq.q} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                <h3 className="text-base font-semibold">{faq.q}</h3>
+                <p className="mt-2 text-sm text-[#6B7280]">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
