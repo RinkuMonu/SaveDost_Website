@@ -381,7 +381,7 @@ export const loanProducts = {
     benefits: [
       {
         title: "Collateral-free & 100% digital",
-        text: "No need to pledge personal or business assets. Complete your application online with quick approvals and rapid disbursal.",
+        text: "No need to pledge personal or business assets. Complete your application online on finUnique with quick approvals and rapid disbursal.",
       },
       {
         title: "Flexible amounts & EMI tenures",
@@ -390,6 +390,18 @@ export const loanProducts = {
       {
         title: "Transparent rates & nil foreclosure",
         text: "Interest rates start from 6% p.a. (up to 36% p.a. for 6+ months; up to 45% p.a. below 6 months) with nil foreclosure charges.",
+      },
+      {
+        title: "Built for retailers & MSMEs",
+        text: "Ideal for kirana stores, finUnique merchants, distributors, and service businesses managing daily stock and seasonal demand.",
+      },
+      {
+        title: "Minimal digital paperwork",
+        text: "Apply with PAN, Aadhaar, selfie verification, and 3 months' bank statements—no lengthy branch visits or physical files.",
+      },
+      {
+        title: "Dedicated finUnique guidance",
+        text: "Get end-to-end support from eligibility check to disbursal, plus an EMI planner to keep monthly repayments comfortable.",
       },
     ],
     assistanceBanners: [
