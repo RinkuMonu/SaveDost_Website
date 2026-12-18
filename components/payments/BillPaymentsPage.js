@@ -732,6 +732,47 @@ export default function BillPaymentsPage() {
             )}
           </>
         )}
+
+        {/* Business Utility Bill Payment Solution (BBPS / Bharat Connect) */}
+        <section className="mt-10 border-t border-[#E2E8F0] pt-8">
+          <div className="mb-5">
+            <Badge variant="outline" className="mb-2 border-[#0C3D4C]/20 text-[#0C3D4C]">
+              Business Utility Solution
+            </Badge>
+            <h2 className="text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+              Utility Bill Payment Solution for Businesses
+            </h2>
+            <p className="mt-1 text-sm text-[#6B7280]">
+              Streamline recurring corporate utility expenses—electricity, water, gas, broadband, FASTag, and municipal taxes—through BBPS / Bharat Connect.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Card className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold text-[#0C3D4C]">Unified Dashboard & Automation</h3>
+              <p className="mt-1.5 text-sm text-[#6B7280]">
+                Manage, track, and clear recurring utility expenditures across branches and offices from a single corporate interface.
+              </p>
+            </Card>
+            <Card className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold text-[#0C3D4C]">BBPS / Bharat Connect Interoperability</h3>
+              <p className="mt-1.5 text-sm text-[#6B7280]">
+                Centralized, secure biller network with real-time bill fetch, instant payment confirmation, and automated reconciliation.
+              </p>
+            </Card>
+            <Card className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold text-[#0C3D4C]">API & ERP Integration</h3>
+              <p className="mt-1.5 text-sm text-[#6B7280]">
+                Embed or automate utility bill payment workflows directly into your existing ERP, accounting, or internal software systems.
+              </p>
+            </Card>
+            <Card className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold text-[#0C3D4C]">Expense & Cash Flow Management</h3>
+              <p className="mt-1.5 text-sm text-[#6B7280]">
+                Eliminate administrative friction, avoid late-payment penalties, and maintain clear digital receipts for auditing and tax compliance.
+              </p>
+            </Card>
+          </div>
+        </section>
       </div>
     );
   }
