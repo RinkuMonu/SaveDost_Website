@@ -1508,7 +1508,7 @@ function GoogleSocialOptions({ googleLoading, onSuccess, onError, onNonOAuthErro
 function MissingGoogleSocialOptions({ loggedRef }) {
   useEffect(() => {
     if (!loggedRef.current) {
-      console.error("NEXT_PUBLIC_GOOGLE_CLIENT_ID is missing");
+      console.warn("NEXT_PUBLIC_GOOGLE_CLIENT_ID is missing");
       loggedRef.current = true;
     }
   }, [loggedRef]);
