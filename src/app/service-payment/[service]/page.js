@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import PaymentServiceNavigation from "../../../../components/payments/PaymentServiceNavigation";
 import ServiceProviderSelector from "../../../../components/ServiceProviderSelector";
 import ServicePaymentForm from "../../../../components/payments/ServicePaymentForm";
@@ -404,7 +405,7 @@ export default async function ServicePaymentPage({ params }) {
   const { service } = await params;
   const activeService = services.find((item) => item.slug === service) || services[0];
 
-  if (service === "gift-card") return <GiftCardsPage />;
+  if (service === "gift-card") redirect("/gift-cards");
   if (service === "train-booking") return <TrainBookingPage />;
 
   return (

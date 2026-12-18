@@ -112,6 +112,28 @@ export default function SolarInstallationPage() {
         </div>
       </section>
 
+      {/* Solar System Options */}
+      <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-xl font-bold sm:text-2xl">Solar Systems for Every Need</h2>
+          <p className="mt-1 text-sm text-[#6B7280]">
+            Choose the right solar setup based on your roof size, power backup needs, and monthly electricity bill.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {[
+              { title: "On-Grid Rooftop Solar (1 kW – 10 kW)", desc: "Best for homes with reliable grid supply; export excess power via net metering and maximize savings." },
+              { title: "Hybrid Solar with Battery", desc: "Combines solar + battery backup so essential appliances keep running even during power cuts." },
+              { title: "Commercial & Society Solar (10 kW+)", desc: "High-capacity systems for shops, warehouses, schools, and housing societies with fast ROI." },
+            ].map((opt) => (
+              <div key={opt.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                <h3 className="text-sm font-semibold text-[#0C3D4C]">{opt.title}</h3>
+                <p className="mt-1.5 text-xs text-[#6B7280]">{opt.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQs */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <h2 className="text-2xl font-bold sm:text-3xl">Solar Installation FAQs</h2>

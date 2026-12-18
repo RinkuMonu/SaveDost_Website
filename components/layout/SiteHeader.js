@@ -41,7 +41,7 @@ const navGroups = [
       { label: "Broadband / Landline", href: "/service-payment/broadband" },
       { label: "Book LPG Cylinder", href: "/service-payment/cylinder" },
       { label: "OTT Subscription", href: "/service-payment/ott" },
-      { label: "Gift Cards", href: "/service-payment/gift-card" },
+      { label: "Gift Cards", href: "/gift-cards" },
       { label: "Digital Gold & Silver", href: "/digital-gold-silver" },
       { label: "BBPS Services", href: "/bbps" },
       { label: "Wi-Fi Connection", href: "/wifi", icon: Router, description: "Airtel/Jio broadband connection" },
