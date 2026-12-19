@@ -133,6 +133,36 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Corporate Rewards & API Features */}
+      <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+            Corporate Rewards &amp; APIs
+          </p>
+          <h2 className="mt-1 text-xl font-bold sm:text-2xl">
+            Built for Employee Recognition, Loyalty &amp; Partner Incentives
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+            Eliminate physical procurement and logistics—issue branded digital e-vouchers with status tracking, balance checks, and API automation.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { title: "Employee Recognition & Retention", desc: "Reward performance, work anniversaries, and milestones for remote and in-office teams." },
+              { title: "Festive & Occasion Gifting", desc: "Seamless corporate gifting for Diwali, Christmas, birthdays, and team celebrations." },
+              { title: "Customer Loyalty & Campaigns", desc: "Incentivize customer actions, referrals, and promotional campaigns to boost retention." },
+              { title: "Partner & Channel Incentives", desc: "Motivate dealers, distributors, and sales partners with instant brand vouchers." },
+              { title: "Customization & Branding", desc: "Personalize gift cards with custom messages and brand identity for higher visibility." },
+              { title: "API-Driven Management", desc: "Automate issuance, track card status, and check balances via finUnique REST APIs." },
+            ].map((item) => (
+              <div key={item.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                <h3 className="text-sm font-semibold text-[#0C3D4C]">{item.title}</h3>
+                <p className="mt-1.5 text-xs text-[#6B7280]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQs */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <h2 className="text-2xl font-bold sm:text-3xl">Gift Card FAQs</h2>
