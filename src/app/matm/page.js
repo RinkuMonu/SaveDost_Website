@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import ServiceBanner from "../../../components/ServiceBanner";
@@ -240,6 +240,37 @@ function Page() {
       </section>
 
       <WhyMicroATM />
+
+      {/* finUnique mATM Services & Benefits */}
+      <section className="bg-[#F8FAFC] py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+              finUnique Micro ATM (mATM)
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
+              Turn Your Shop Into a Mini-ATM &amp; Earn Commission
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              Offer instant debit-card cash withdrawals and balance enquiries to customers in your neighborhood using a compact finUnique mATM device.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "All Debit Cards Supported", desc: "Accepts RuPay, Visa, and Mastercard debit cards from any Indian bank." },
+              { title: "Instant Cash Withdrawal", desc: "Customers can withdraw cash securely with chip & PIN verification in seconds." },
+              { title: "Balance Enquiry", desc: "Check bank account balance on the spot with instant digital/printed receipts." },
+              { title: "Attractive Merchant Earnings", desc: "Earn instant commission on every mATM transaction with fast wallet settlement." },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
+                <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <FAQ faqs={faqs} subheading="Find answers to common questions about micro-ATM services, transactions and support." />
     </>
   );
