@@ -1,16 +1,11 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/profile",
-  "/wallet",
   "/send-money",
-  "/contact-book",
-  "/payouts",
   "/money-transfer",
   "/aeps/portal",
-  "/collections",
-  "/expense-cards",
   "/identity-checks",
   "/rewards",
   "/account",
@@ -104,14 +99,9 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/profile/:path*",
-    "/wallet/:path*",
     "/send-money/:path*",
-    "/contact-book/:path*",
-    "/payouts/:path*",
     "/money-transfer/:path*",
     "/aeps/portal/:path*",
-    "/collections/:path*",
-    "/expense-cards/:path*",
     "/identity-checks/:path*",
     "/rewards/:path*",
     "/account/:path*",
