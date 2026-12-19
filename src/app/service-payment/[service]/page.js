@@ -581,6 +581,51 @@ export default async function ServicePaymentPage({ params }) {
             </div>
           </div>
         )}
+        {service === "bank-transfer" && (
+          <div className="mt-8 space-y-8">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+                finUnique Bank Transfers
+              </p>
+              <h2 className="mt-1 text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+                Fast, Secure Bank-to-Bank Transfers (IMPS, NEFT &amp; RTGS)
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+                Send money directly to any Indian bank account using Account Number and IFSC code—available 24x7 with instant confirmation.
+              </p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { title: "24x7 Instant IMPS", desc: "Transfer funds anytime, including weekends and bank holidays, with instant credit." },
+                  { title: "NEFT & RTGS Support", desc: "Flexible transfer modes for both everyday payments and high-value settlements." },
+                  { title: "IFSC & Account Check", desc: "Verify recipient bank details before sending to prevent failed or wrong transfers." },
+                  { title: "Instant UTR & Receipts", desc: "Get a unique UTR reference number and downloadable receipt for every transfer." },
+                ].map((item) => (
+                  <div key={item.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h3 className="text-sm font-semibold text-[#0C3D4C]">{item.title}</h3>
+                    <p className="mt-1.5 text-xs text-[#6B7280]">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <h3 className="text-lg font-bold text-[#0C3D4C]">Bank Transfer FAQs</h3>
+              <div className="mt-4 grid gap-3 md:grid-cols-2">
+                {[
+                  { q: "How fast is an IMPS bank transfer?", a: "IMPS transfers are processed in real time and credited within seconds, 24x7." },
+                  { q: "What details do I need to send money?", a: "You only need the recipient's bank account number, IFSC code, and account holder name." },
+                  { q: "Can I save frequent recipients?", a: "Yes, use the finUnique Contact Book to save and verify recipients for one-tap repeat transfers." },
+                  { q: "Where do I find my transfer reference?", a: "Every completed transfer generates a UTR number and digital receipt in your transaction history." },
+                ].map((faq) => (
+                  <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>
+                    <p className="mt-1 text-xs text-[#6B7280]">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );
