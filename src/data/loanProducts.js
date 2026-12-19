@@ -368,6 +368,16 @@ export const loanProducts = {
     heroImage: "/loan/generated/business-loan-hero.png",
     heroAlt: "Indian small business owners planning growth with a tablet",
     heroOverlay: "from-[#123c3c]/96 via-[#123c3c]/68 to-transparent",
+    overviewLabel: "What is a business loan?",
+    overviewTitle: "Dedicated capital for a specific business purpose",
+    overviewText:
+      "A business loan provides funding for eligible operating or growth needs, then repayment is made through regular instalments. The lender assesses the business, repayment capacity, credit profile, and the proposed use of funds rather than offering a one-size-fits-all facility.",
+    overviewPoints: [
+      "Keep daily operations and stock cycles moving",
+      "Fund expansion, technology, or equipment",
+      "Choose a tenure that matches business cash flow",
+      "Assess fees and total repayment before acceptance",
+    ],
     highlights: [
       { value: "Operate", label: "Working capital" },
       { value: "Expand", label: "New capacity" },
@@ -444,6 +454,7 @@ export const loanProducts = {
       "Required business vintage under lender policy",
       "Documented turnover, cash flow, and repayment capacity",
       "Acceptable banking, tax, credit, and compliance profile",
+      "Udyam or MSME registration may be requested or eligible for a relevant scheme",
     ],
     documentsTitle: "Business-loan documents",
     documents: [
@@ -451,6 +462,7 @@ export const loanProducts = {
       "Bank statements and income-tax returns",
       "GST returns and financial statements where applicable",
       "Business registration, ownership, and purpose documents",
+      "Udyam registration certificate when applying for an MSME-linked facility",
     ],
     guidanceText: "Prepare cash-flow, tax, banking, and business-purpose information.",
     faqLabel: "Business Loan Help",
@@ -476,6 +488,16 @@ export const loanProducts = {
         question: "Why are GST and bank records important?",
         answer:
           "They can help demonstrate operating activity, revenue patterns, cash flow, and the business’s ability to service repayment.",
+      },
+      {
+        question: "Is Udyam registration compulsory for every business loan?",
+        answer:
+          "No. Udyam or MSME registration may be required or beneficial for a specific lender or scheme, but registration alone does not guarantee approval or a particular rate.",
+      },
+      {
+        question: "How much can a business borrow?",
+        answer:
+          "The eligible amount depends on turnover, banking activity, tax records, existing obligations, credit profile, loan purpose, and the lender’s policy.",
       },
     ],
   },

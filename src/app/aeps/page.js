@@ -16,6 +16,15 @@ import Aepskeyfeatures from "../../../components/Aepskeyfeatures";
 import Aepstransaction from "../../../components/Aepstransaction";
 import Image from "next/image";
 import FAQ from "../../../components/Bike Insurance/FAQ";
+import {
+  BadgeCheck,
+  FileCheck2,
+  Fingerprint,
+  Landmark,
+  Smartphone,
+  Store,
+  Wifi,
+} from "lucide-react";
 
 function page() {
   const data = {
@@ -98,6 +107,21 @@ function page() {
       answer:
         "You can use it at AEPS‑enabled service points/agents nearby & no need to visit a bank branch.",
     },
+    {
+      question: "What documents are needed to start AEPS services?",
+      answer:
+        "Typically, you need valid identity and address details, PAN, bank account details with IFSC, and a mobile number. Verification may also require KYC and any applicable provider checks.",
+    },
+    {
+      question: "What equipment do I need as an AEPS agent?",
+      answer:
+        "You need a shop or service point, an Android smartphone or computer, stable internet, and an RD-compatible registered biometric fingerprint device.",
+    },
+    {
+      question: "How can I become an AEPS retailer?",
+      answer:
+        "Register through the finUnique contact or application journey, complete the required verification and KYC, set up your compatible biometric device, and start after your account is activated.",
+    },
   ];
   return (
     <>
@@ -127,6 +151,98 @@ function page() {
       </section> */}
       {/* <ServicesSection3 data={aepsData} /> */}
       <AepsService />
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0289ad]">
+                Start your AEPS journey
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0C3D4C] sm:text-4xl">
+                Turn your shop into a trusted Aadhaar banking point
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
+                With the required account verification and compatible equipment, your existing shop
+                can help nearby customers withdraw cash, check balances, and complete eligible
+                Aadhaar-based banking services.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                {
+                  icon: Store,
+                  title: "Establish a service point",
+                  text: "Use an existing shop or local service counter where customers can receive guided assistance.",
+                },
+                {
+                  icon: Smartphone,
+                  title: "Use a compatible device",
+                  text: "An Android smartphone or computer with internet access can run the supported AEPS journey.",
+                },
+                {
+                  icon: Fingerprint,
+                  title: "Set up biometric access",
+                  text: "Use an RD-compatible registered fingerprint scanner approved for your AEPS account.",
+                },
+                {
+                  icon: Wifi,
+                  title: "Keep connectivity stable",
+                  text: "A reliable internet connection helps complete verification and real-time transactions smoothly.",
+                },
+              ].map(({ icon: Icon, title, text }) => (
+                <article
+                  key={title}
+                  className="rounded-2xl border border-[#d9e8ec] bg-[#f8fcfd] p-5 shadow-[0_8px_24px_rgba(12,61,76,0.05)]"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e3f3f6] text-[#026381]">
+                    <Icon size={21} />
+                  </span>
+                  <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10 rounded-[24px] bg-[#0C3D4C] p-6 text-white sm:p-8">
+            <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9edff1]">
+                  Registration essentials
+                </p>
+                <h3 className="mt-2 text-2xl font-extrabold">
+                  Prepare these details before applying
+                </h3>
+                <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                  {[
+                    { icon: FileCheck2, text: "Aadhaar and PAN details" },
+                    { icon: Landmark, text: "Bank account and IFSC" },
+                    { icon: BadgeCheck, text: "Mobile verification and KYC" },
+                  ].map(({ icon: Icon, text }) => (
+                    <div
+                      key={text}
+                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3"
+                    >
+                      <Icon size={20} className="shrink-0 text-[#84d5eb]" />
+                      <p className="text-sm font-semibold leading-5">{text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <p className="text-sm font-bold text-[#9edff1]">Simple activation journey</p>
+                <ol className="mt-3 space-y-2 text-sm leading-6 text-white/85">
+                  <li>1. Submit your application and required details.</li>
+                  <li>2. Complete verification and applicable KYC.</li>
+                  <li>3. Set up the approved biometric device.</li>
+                  <li>4. Start eligible transactions after activation.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <HowItWorks1 />
       <ComplianceSection />
       {/* <AepsAdvantages /> */}
@@ -138,6 +254,74 @@ function page() {
       <Video />
 
       <Aepstransaction />
+
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl space-y-10">
+          <div className="overflow-hidden rounded-3xl border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
+            <div className="border-b border-[#d7e9ed] bg-[#eef8fa] px-6 py-5 sm:px-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                AePS Operations Matrix
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                What customers can do with Aadhaar biometric banking
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="bg-[#0c3d4c] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Service</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">What Is Needed</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Debit Card / PIN</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Output / Receipt</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Cash Withdrawal", "Aadhaar No., Bank Name, Fingerprint", "Not required", "Cash + RRN transaction receipt"],
+                    ["Balance Enquiry", "Aadhaar No., Bank Name, Fingerprint", "Not required", "Current available balance + RRN"],
+                    ["Mini Statement", "Aadhaar No., Bank Name, Fingerprint", "Not required", "Recent ledger entries (bank-supported)"],
+                    ["Cash Deposit (select banks)", "Aadhaar No., Bank Name, Fingerprint", "Not required", "Deposit confirmation + RRN"],
+                  ].map(([svc, need, card, out]) => (
+                    <tr key={svc} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{svc}</th>
+                      <td className="px-6 py-4 text-slate-600">{need}</td>
+                      <td className="px-6 py-4 font-semibold text-emerald-700">{card}</td>
+                      <td className="px-6 py-4 text-slate-600">{out}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              [
+                "Biometric Device Readiness",
+                "Keep your UIDAI-approved RD-service scanner clean, firmware updated, and connected through a reliable OTG/USB cable to minimise scan failures.",
+              ],
+              [
+                "Timeout & Pending Safety",
+                "If a withdrawal returns Timeout or Pending, never hand out cash until final status confirms Success—share the bank RRN so customers can track auto-reversal.",
+              ],
+              [
+                "Privacy & Consent First",
+                "Always obtain customer consent before capturing biometric data and never record Aadhaar numbers or fingerprints on paper or personal phones.",
+              ],
+            ].map(([title, text]) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ContactBanner />
       <FAQ
         faqs={faqs}

@@ -1,10 +1,17 @@
 import RewardsPage from "../../../components/payments/RewardsPage";
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
-  title: "Rewards",
-  description: "Explore and redeem available rewards.",
+  title: "Rewards | finUnique",
+  description:
+    "Explore and redeem eligible reward points, cashback offers, and vouchers with transparent status tracking.",
 };
 
 export default function Page() {
-  return <RewardsPage />;
+  return (
+    <>
+      <RewardsPage />
+      <PaymentServiceGuide slug="rewards" />
+    </>
+  );
 }

@@ -1,10 +1,17 @@
 import PayoutsPage from "../../../components/payments/PayoutsPage";
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
-  title: "Payouts",
-  description: "Manage payout records, scheduled payouts and payout links.",
+  title: "Payouts | finUnique",
+  description:
+    "Manage single, bulk, scheduled payouts and payout links with live status, UTR tracking, and rail comparisons.",
 };
 
 export default function Page() {
-  return <PayoutsPage />;
+  return (
+    <>
+      <PayoutsPage />
+      <PaymentServiceGuide slug="payouts" />
+    </>
+  );
 }

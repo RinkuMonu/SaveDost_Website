@@ -1,17 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import {
-  BusFront,
-  Clock3,
-  Globe2,
-  Plane,
-  PlaneTakeoff,
-  TrainFront,
-} from "lucide-react";
+import { BusFront, Clock3, Globe2, Plane, PlaneTakeoff, TrainFront } from "lucide-react";
 import BusBookingFlow from "../../../components/travel-bus/BusBookingFlow";
 import TrainBookingFlow from "../../../components/travel-train/TrainBookingFlow";
 import FlightBookingFlow from "../../../components/travel-flight/FlightBookingFlow";
+import TravelBookingGuide from "../../../components/TravelBookingGuide";
 
 const travelOptions = [
   { id: "bus", label: "Bus", icon: BusFront, available: true },
@@ -72,7 +66,9 @@ export default function TravelPreviewPage() {
           </div>
 
           <div className="hidden shrink-0 pb-4 text-right lg:block">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">
+              finUnique
+            </p>
             <p className="text-xl font-extrabold text-[#0C3D4C]">Travel</p>
           </div>
         </div>
@@ -82,6 +78,17 @@ export default function TravelPreviewPage() {
             {activeOption === "bus" && <BusBookingFlow />}
             {activeOption === "trains" && <TrainBookingFlow />}
             {activeOption === "flights" && <FlightBookingFlow />}
+            {activeOption !== "international" && (
+              <TravelBookingGuide
+                service={
+                  activeOption === "bus"
+                    ? "bus-booking"
+                    : activeOption === "trains"
+                      ? "train-booking"
+                      : "flight-booking"
+                }
+              />
+            )}
           </div>
         ) : (
           <div className="mt-5 flex min-h-[160px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-8 text-center sm:min-h-[180px] sm:px-8 sm:py-10">

@@ -19,6 +19,7 @@ import FAQ from "../Bike Insurance/FAQ";
 import {
   benefits,
   faqs,
+  governanceLinks,
   journey,
   missionVision,
   securityPoints,
@@ -26,6 +27,7 @@ import {
   statistics,
   storyPoints,
   values,
+  whoWeServe,
 } from "./aboutData";
 
 const container = {
@@ -506,6 +508,79 @@ function SecuritySection() {
   );
 }
 
+function WhoWeServeSection() {
+  return (
+    <section className="bg-[#f5fafb] px-5 py-20 sm:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <SectionHeading
+            label="Who We Serve"
+            title="Built for everyday users across India"
+            text="Whether you're paying a household bill, renewing vehicle cover, or booking a trip, finUnique aims to keep every journey clear and straightforward."
+            centered
+          />
+        </Reveal>
+        <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {whoWeServe.map(({ icon: Icon, title, text }) => (
+            <Reveal key={title} className="h-full">
+              <article className="h-full rounded-2xl border border-[#dcebed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,.05)]">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#eaf7f9] text-[#026381]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function GovernanceSection() {
+  return (
+    <section className="px-5 py-20 sm:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <SectionHeading
+            label="Transparency & Governance"
+            title="Clear policies you can review anytime"
+            text="FINUNIQUE SMALL PRIVATE LIMITED publishes straightforward service, privacy, refund, and grievance policies so users always know what to expect."
+            centered
+          />
+        </Reveal>
+        <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {governanceLinks.map(({ title, text, href }) => (
+            <Reveal key={title} className="h-full">
+              <Link
+                href={href}
+                className="group flex h-full flex-col rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-6 transition hover:-translate-y-1 hover:border-[#8bcbd6] hover:bg-white hover:shadow-[0_14px_30px_rgba(12,61,76,.09)]"
+              >
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{text}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#0289ad] group-hover:text-[#0C3D4C]">
+                  Read policy
+                  <ArrowRight
+                    size={15}
+                    className="transition group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-xs leading-5 text-slate-500">
+          Depending on the service, finUnique may act as a technology platform, facilitator, or
+          service provider. Regulated financial products remain governed by the respective partner
+          bank, NBFC, insurer, or service provider.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function ValuesSection() {
   return (
     <section className="bg-[#f7fafb] px-5 py-20 sm:px-8 lg:py-28">
@@ -625,10 +700,12 @@ export default function AboutUsPage() {
       <LeadershipSection />
       <MissionVisionSection />
       <ServicesSection />
+      <WhoWeServeSection />
       <BenefitsSection />
       <SecuritySection />
       <ValuesSection />
       <JourneySection />
+      <GovernanceSection />
       <CtaSection />
       <FAQ
         faqs={faqs}

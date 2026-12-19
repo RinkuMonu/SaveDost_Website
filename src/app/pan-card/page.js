@@ -12,6 +12,35 @@ import PancardAllotment2 from "../../../components/PancardAllotment2";
 import PanMoreinfo from "../../../components/PanMoreinfo";
 import ReprintOfPANCard from "../../../components/ReprintOfPANCard";
 import PanCorrectionCard from "../../../components/PanCorrectionCard";
+import FAQ from "../../../components/Bike Insurance/FAQ";
+
+const panFaqs = [
+  {
+    question: "Which PAN form should I use: Form 49A, 49AA, or Correction?",
+    answer:
+      "Indian citizens apply using Form 49A, foreign citizens/entities use Form 49AA, and existing PAN holders updating name, DOB, photo, or address use the Change/Correction/Reprint form.",
+  },
+  {
+    question: "What is the difference between e-PAN and a physical PAN card?",
+    answer:
+      "An e-PAN is a digitally signed PDF carrying the exact same legal validity as a physical card; you can choose e-PAN only for faster digital access or opt for both e-PAN and physical delivery to your address.",
+  },
+  {
+    question: "Can one individual legally hold two PAN cards?",
+    answer:
+      "No. Under Indian tax law, holding more than one active PAN is prohibited and may attract penalties—surrender any duplicate PAN immediately.",
+  },
+  {
+    question: "How long does PAN card allotment or correction take?",
+    answer:
+      "Timelines depend on NSDL/Protean or UTIITSL verification and document accuracy; e-PAN is typically issued faster than physical cards dispatched by post.",
+  },
+  {
+    question: "Why should my PAN match my Aadhaar details?",
+    answer:
+      "Matching name, date of birth, and gender between PAN and Aadhaar enables smoother PAN-Aadhaar linking, ITR e-filing, KYC onboarding, and banking services.",
+  },
+];
 
 function page() {
   const data = {
@@ -150,6 +179,53 @@ function page() {
         <PanCorrectionCard />
       </section>
       <PanMoreinfo />
+
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl border border-[#d7e9ed] shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
+          <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              Quick Reference
+            </p>
+            <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
+              Compare PAN application &amp; update options
+            </h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-[#0c3d4c] text-white">
+                <tr>
+                  <th scope="col" className="px-6 py-3.5 font-semibold">Service</th>
+                  <th scope="col" className="px-6 py-3.5 font-semibold">Form Used</th>
+                  <th scope="col" className="px-6 py-3.5 font-semibold">When to Choose</th>
+                  <th scope="col" className="px-6 py-3.5 font-semibold">PAN Number Changes?</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e3f0f3]">
+                {[
+                  ["New PAN (Indian Citizen)", "Form 49A", "First-time applicant (individual/company)", "New 10-char PAN allotted"],
+                  ["New PAN (Foreign Citizen)", "Form 49AA", "NRI/foreign citizen or foreign entity", "New 10-char PAN allotted"],
+                  ["PAN Correction / Update", "CSF Form", "Update name, DOB, father's name, photo, or sign", "No — same PAN retained"],
+                  ["Reprint of PAN Card", "Reprint Request", "Lost, damaged, or faded card with no data change", "No — same PAN retained"],
+                ].map(([svc, form, when, chg]) => (
+                  <tr key={svc} className="hover:bg-[#f7fbfc]">
+                    <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{svc}</th>
+                    <td className="px-6 py-4 font-semibold text-[#026381]">{form}</td>
+                    <td className="px-6 py-4 text-slate-600">{when}</td>
+                    <td className="px-6 py-4 text-slate-600">{chg}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <FAQ
+        faqs={panFaqs}
+        label="PAN Card Help"
+        title="PAN Card FAQs"
+        subheading="Quick answers about Form 49A vs 49AA, e-PAN validity, corrections, duplicates, and Aadhaar matching."
+      />
 
       <PartnersSection />
 

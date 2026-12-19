@@ -11,6 +11,8 @@ import {
   Zap,
 } from "lucide-react";
 import ScrollReveal from "../ScrollReveal";
+import ServiceDeepGuides from "./ServiceDeepGuides";
+import { serviceGuidesData } from "./serviceGuidesData";
 
 const descriptions = {
   mobile:
@@ -435,6 +437,10 @@ const capabilities = {
 };
 
 export default function ServiceInformation({ service }) {
+  if (serviceGuidesData[service.slug]) {
+    return <ServiceDeepGuides slug={service.slug} />;
+  }
+
   const description =
     descriptions[service.slug] ||
     `This service helps you complete an eligible ${service.title.toLowerCase()} request through supported providers on finUnique.`;

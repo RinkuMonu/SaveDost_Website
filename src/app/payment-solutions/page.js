@@ -1,10 +1,17 @@
 import LeadServicePage from "../../../components/leads/LeadServicePage";
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
-  title: "Payment Solutions | SaveDost",
-  description: "Apply for QR, POS, payment link, or payment gateway for your business online.",
+  title: "Payment Solutions | finUnique",
+  description:
+    "Apply for QR/Soundbox, POS machines, payment links, or online payment gateways for your business—compare features, onboarding steps, and FAQs.",
 };
 
 export default function PaymentSolutionsPage() {
-  return <LeadServicePage productType="PAYMENT_SOLUTIONS" />;
+  return (
+    <>
+      <LeadServicePage productType="PAYMENT_SOLUTIONS" />
+      <PaymentServiceGuide slug="payment-solutions" />
+    </>
+  );
 }

@@ -6,22 +6,22 @@ const benefits = [
   {
     image: "/insurance/b1.png",
     title: "Financial Protection",
-    text: "Support against eligible covered loss or damage.",
+    text: "Help manage the financial impact of events covered by your policy.",
   },
   {
     image: "/insurance/b2.png",
-    title: "Peace of Mind",
-    text: "Greater confidence for every insured journey.",
+    title: "Health & family support",
+    text: "Explore benefits designed around eligible health or life needs.",
   },
   {
     image: "/insurance/b3.png",
-    title: "Business Continuity",
-    text: "Protection for eligible commercial operations.",
+    title: "Cover choices",
+    text: "Choose from available cover limits and benefits that suit your circumstances.",
   },
   {
     image: "/insurance/b4.png",
-    title: "Useful Add-ons",
-    text: "Optional benefits with selected policy offerings.",
+    title: "Ongoing support",
+    text: "Keep policy details close and follow the insurer's renewal and claim guidance.",
   },
 ];
 
@@ -39,11 +39,11 @@ export default function InsuranceBenefitsSection() {
               Insurance Benefits
             </p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Protection that supports every journey
+              Protection that fits the moments that matter
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
-              Policy benefits depend on the insurer, selected coverage, exclusions, and applicable
-              terms.
+              Benefits differ across health, life, motor, travel, and general insurance. Always
+              check the selected policy&apos;s limits, exclusions, and conditions.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
