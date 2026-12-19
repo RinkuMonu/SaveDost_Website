@@ -906,3 +906,33 @@ input[type="number"] {
   .card-motion:hover .card-motion-bottom-line, .card-motion.is-tap-active .card-motion-bottom-line { transform: scaleX(1) !important; opacity: 1; }
   .card-motion.has-image .card-motion-img, .card-motion.has-image .card-motion-media-overlay { transition: opacity 150ms ease !important; transform: none !important; }
 }
+
+.sticky-bottom-mobile {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  z-index: 20;
+}
+
+.section-heading {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0c3d4c;
+  margin: 0 0 0.75rem 0;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.section-heading::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 1.25rem;
+  background: #0c3d4c;
+  border-radius: 2px;
+}
