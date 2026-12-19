@@ -827,6 +827,37 @@ function Page() {
 
       <PartnersSection />
       {/* <TestimonialSlider /> */}
+
+      {/* finUnique Travel & Booking Highlights */}
+      <section className="bg-[#F8FAFC] py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+              finUnique Travel &amp; Booking
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
+              Seamless Flights, Trains, Buses &amp; Hotels in One Place
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              Compare fares, select seats, and get instant e-tickets with 24x7 travel support and transparent cancellations.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "Domestic & International Flights", desc: "Compare leading airlines, grab best fare deals, and get instant PNR confirmation." },
+              { title: "IRCTC Train Reservations", desc: "Check live seat availability, PNR status, and book confirmed railway tickets." },
+              { title: "AC & Sleeper Bus Bookings", desc: "Choose from thousands of intercity bus routes with live seat maps and boarding points." },
+              { title: "Verified Hotel Stays", desc: "Book budget and business hotels across India with instant booking vouchers." },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
+                <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <FAQ
         faqs={faqs}
         subheading="Find answers to common questions about travel booking and support."
