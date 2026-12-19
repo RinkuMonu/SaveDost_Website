@@ -18,7 +18,7 @@ export function BankingDetails({ form, handleInput, fieldErrors = {} }) {
         <Select id="bank-deposit" label="Expected deposit amount" value={form.depositRange || ""} onChange={(v) => handleInput("depositRange", v || "")} options={["Under 1 lakh", "1 to 5 lakh", "Above 5 lakh"].map((t) => ({ value: t, label: t }))} placeholder="Select range" error={depositErr || fieldErrors.depositRange} required />
       )}
       <Select id="bank-call" label="Best time to call" value={form.preferredCallbackTime || ""} onChange={(v) => handleInput("preferredCallbackTime", v || "")} options={["Morning (9am-12pm)", "Afternoon (12pm-4pm)", "Evening (4pm-8pm)"].map((t) => ({ value: t, label: t }))} placeholder="Select call time" error={callErr || fieldErrors.preferredCallbackTime} required />
-      <Input id="bank-notes" label="Additional notes (optional)" value={form.notes} onChange={(e) => handleInput("notes", e.target.value)} error={fieldErrors.notes} placeholder="Any additional details…" />
+      <Input id="bank-notes" label="Additional notes (optional)" value={form.notes} onChange={(e) => handleInput("notes", e.target.value)} error={fieldErrors.notes} placeholder="Any additional detailsGǪ" />
       <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 mt-2">
         <p className="text-sm text-slate-600">We do not collect Aadhaar, PAN or bank details here. Our partner will ask for them securely.</p>
       </div>
