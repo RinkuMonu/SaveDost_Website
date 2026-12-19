@@ -1,88 +1,197 @@
 "use client";
 
-import { X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import api from "../../lib/api";
+import { Button } from "../ui";
+import { ClipboardCopy } from "../courier/ClipboardCopy";
+import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { StatusChip } from "./StatusChip";
+import { StatusTimeline } from "./StatusTimeline";
+import { maskPhone } from "./leadConstants";
+
+const CANCELABLE_STATUS = ["SUBMITTED", "VERIFIED"];
 
 export function ApplicationDrawer({ open, application, onClose, onCancel }) {
-  if (!open || !application) return null;
+  const [drawerData, setDrawerData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [drawerError, setDrawerError] = useState(null);
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const [cancelBusy, setCancelBusy] = useState(false);
+  const openRef = useRef(false);
 
-  const ref = application.applicationReference || application.reference || application.id || "—";
-  const status = application.status || "SUBMITTED";
-  const canCancel = !["COMPLETED", "REJECTED", "CANCELLED"].includes(String(status).toUpperCase());
+  const loadLead = useCallback(async (id) => {
+    setLoading(true);
+    setDrawerError(null);
+    try {
+      const res = await api.leads.getLead(id);
+      const data = res?.data || res || null;
+      setDrawerData(data);
+    } catch (err) {
+      setDrawerError(err?.message || "Failed to load application details.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (open && application && !openRef.current) {
+      openRef.current = true;
+      setDrawerData(application);
+      if (application.id) {
+        loadLead(application.id);
+      }
+    }
+    if (!open) {
+      openRef.current = false;
+      setCancelOpen(false);
+    }
+  }, [open, application, loadLead]);
+
+  const handleCancel = async () => {
+    if (!drawerData?.id) return;
+    setCancelBusy(true);
+    try {
+      await api.leads.cancelLead(drawerData.id);
+      setCancelOpen(false);
+      onClose();
+      onCancel?.();
+    } catch (err) {
+      setCancelBusy(false);
+      setDrawerError(err?.message || "Failed to cancel application.");
+    } finally {
+      setCancelBusy(false);
+    }
+  };
+
+  const app = drawerData || application;
+  if (!open || !app) return null;
+
+  const isCancelable = CANCELABLE_STATUS.includes(String(app.status || "").toUpperCase());
+  const cashback = app.cashbackAmount != null && app.cashbackAmount > 0 ? app.cashbackAmount : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/40">
-      <div className="flex h-full w-full max-w-md flex-col bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
-          <div>
-            <p className="text-xs font-medium text-[#6B7280]">Application Reference</p>
-            <h3 className="font-mono text-sm font-semibold text-[#0C3D4C]">{ref}</h3>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F1F5F9] hover:text-[#0C3D4C]"
-            aria-label="Close drawer"
-          >
-            <X className="h-5 w-5" />
-          </button>
+    <div
+      className="fixed inset-0 z-50 flex items-end"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={(e) => e.stopPropagation()} />
+      <div className="relative w-full max-w-2xl bg-white rounded-t-3xl shadow-2xl p-6 sm:p-8 flex flex-col gap-6 mx-4 sm:mx-0 mb-4" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-2">
+          <h2 className="text-xl font-extrabold text-[#0C3D4C]">Application Details</h2>
+          <Button type="button" variant="outline" onClick={onClose} size="sm">Close</Button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 space-y-4">
-          <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-            <span className="text-sm font-medium text-[#374151]">Current Status</span>
-            <StatusChip status={status} />
+        {loading && !drawerData && (
+          <div className="space-y-3 py-4">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="h-20 rounded-xl bg-[#E2E8F0] animate-pulse" />
+            ))}
           </div>
+        )}
 
-          <div className="space-y-2 rounded-xl border border-[#E2E8F0] p-4 text-sm">
-            {application.productType && (
-              <div className="flex justify-between gap-2">
-                <span className="text-[#6B7280]">Service</span>
-                <span className="font-medium text-[#0C3D4C]">{application.productType}</span>
-              </div>
-            )}
-            {application.fullName && (
-              <div className="flex justify-between gap-2">
-                <span className="text-[#6B7280]">Applicant</span>
-                <span className="font-medium text-[#0C3D4C]">{application.fullName}</span>
-              </div>
-            )}
-            {application.phone && (
-              <div className="flex justify-between gap-2">
-                <span className="text-[#6B7280]">Phone</span>
-                <span className="font-medium text-[#0C3D4C]">{application.phone}</span>
-              </div>
-            )}
-            {application.city && (
-              <div className="flex justify-between gap-2">
-                <span className="text-[#6B7280]">Location</span>
-                <span className="font-medium text-[#0C3D4C]">
-                  {[application.city, application.state, application.pincode].filter(Boolean).join(", ")}
-                </span>
-              </div>
-            )}
+        {!loading && drawerError && (
+          <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4">
+            <p className="text-sm text-[#6B7280]">{drawerError}</p>
           </div>
-        </div>
+        )}
 
-        <div className="flex items-center justify-end gap-2 border-t border-[#E2E8F0] px-5 py-4">
-          {canCancel && onCancel && (
-            <button
-              type="button"
-              onClick={() => onCancel(application)}
-              className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-2 text-sm font-semibold text-[#B91C1C] hover:bg-[#FEE2E2]"
-            >
-              Cancel Application
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl bg-[#0C3D4C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#082f3e]"
-          >
-            Close
-          </button>
-        </div>
+        {!loading && !drawerError && (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <p className="text-xs text-[#6B7280] uppercase tracking-wider mb-1">Reference</p>
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="font-mono font-bold text-[#0C3D4C] break-all">{app.reference || app.id || "—"}</span>
+                  <ClipboardCopy value={String(app.reference || app.id || "")} />
+                </div>
+              </div>
+              <div>
+                <p className="text-xs text-[#6B7280] uppercase tracking-wider mb-1">Status</p>
+                <StatusChip status={app.status} />
+              </div>
+              <div>
+                <p className="text-xs text-[#6B7280] uppercase tracking-wider mb-1">Service</p>
+                <p className="text-sm text-slate-600">{app.productType || "—"}</p>
+              </div>
+              <div>
+                <p className="text-xs text-[#6B7280] uppercase tracking-wider mb-1">Sub-type</p>
+                <p className="text-sm text-slate-600">{app.subType || "—"}</p>
+              </div>
+              {app.partnerReference && (
+                <div>
+                  <p className="text-xs text-[#6B7280] uppercase tracking-wider mb-1">Partner reference</p>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-slate-600 break-all">{app.partnerReference}</span>
+                    <ClipboardCopy value={String(app.partnerReference)} />
+                  </div>
+                </div>
+              )}
+              {cashback != null && (
+                <div>
+                  <p className="text-xs text-[#6B7280] uppercase tracking-wider mb-1">Cashback</p>
+                  <p className="text-sm font-semibold text-[#10B981]">+{new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(cashback)}</p>
+                </div>
+              )}
+            </div>
+
+            <div className="bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] p-4">
+              <p className="text-xs text-[#6B7280] uppercase tracking-wider mb-2">Applicant details</p>
+              <div className="grid gap-2 sm:grid-cols-2 text-sm">
+                <div>
+                  <span className="block text-xs text-[#6B7280]">Name</span>
+                  <span className="text-slate-600">{app.applicant?.name || "—"}</span>
+                </div>
+                <div>
+                  <span className="block text-xs text-[#6B7280]">Mobile</span>
+                  <span className="text-sm text-slate-600 font-mono">{maskPhone(app.applicant?.mobile || "")}</span>
+                </div>
+                <div className="col-span-2">
+                  <span className="block text-xs text-[#6B7280]">Email</span>
+                  <span className="text-slate-600">{app.applicant?.email || "—"}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] p-4">
+              <p className="text-xs text-[#6B7280] uppercase tracking-wider mb-2">Address</p>
+              <p className="text-sm text-slate-600">{[
+                app.address?.addressLine1,
+                app.address?.addressLine2,
+                app.address?.landmark,
+                app.address?.city,
+                app.address?.state,
+                app.address?.pincode,
+              ].filter(Boolean).join(", ") || "—"}</p>
+            </div>
+
+            <StatusTimeline statusHistory={app.statusHistory} currentStatus={app.status} />
+
+            <div className="flex gap-3">
+              {isCancelable && (
+                <Button type="button" onClick={() => setCancelOpen(true)} variant="outline">
+                  Cancel application
+                </Button>
+              )}
+              <a href="/contact" className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[#0C3D4C] text-[#0C3D4C] font-semibold hover:bg-[#0C3D4C] hover:text-white transition-colors">
+                Contact support
+              </a>
+            </div>
+          </>
+        )}
       </div>
+
+      <ConfirmDialog
+        open={cancelOpen}
+        title="Cancel application?"
+        description="Are you sure you want to cancel this application?"
+        confirmLabel="Cancel"
+        cancelLabel="No, keep it"
+        loading={cancelBusy}
+        onConfirm={handleCancel}
+        onCancel={() => setCancelOpen(false)}
+      />
     </div>
   );
 }
