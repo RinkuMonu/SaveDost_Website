@@ -10,8 +10,8 @@ export default function GiftCardTrigger() {
   if (!visible) return null;
 
   return (
-    <div className="group fixed bottom-3 left-2 z-40 overflow-hidden rounded-xl border border-white/70 bg-linear-to-b from-[#073f58] to-[#071c2a] text-white shadow-[0_12px_32px_rgba(7,28,42,0.28)] ring-1 ring-[#00a8e8]/40 transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-[0_16px_38px_rgba(2,99,129,0.34)] sm:bottom-5 sm:left-5 sm:rounded-2xl">
-      <span className="pointer-events-none absolute -top-5 -right-5 h-12 w-12 rounded-full bg-[#58d7ed]/20 blur-xl" />
+    <div className="group fixed bottom-3 left-2 z-40 animate-[bounce_3s_ease-in-out_infinite] overflow-hidden rounded-xl border border-white/70 bg-linear-to-b from-[#073f58] to-[#071c2a] text-white shadow-[0_12px_32px_rgba(7,28,42,0.28)] ring-1 ring-[#00a8e8]/40 transition-all duration-300 hover:[animation-play-state:paused] hover:-translate-y-1 hover:scale-105 hover:shadow-[0_16px_38px_rgba(2,99,129,0.34)] sm:bottom-5 sm:left-5 sm:rounded-2xl">
+      <span className="pointer-events-none absolute -top-5 -right-5 h-12 w-12 animate-pulse rounded-full bg-[#58d7ed]/30 blur-xl" />
       <button
         type="button"
         onClick={() => setVisible(false)}
@@ -21,7 +21,7 @@ export default function GiftCardTrigger() {
         <X size={12} strokeWidth={2.5} />
       </button>
       <Link
-        href="/service-payment/gift-card"
+        href="/gift-cards"
         aria-label="Explore gift cards"
         className="flex flex-col items-center p-2 sm:p-3"
       >
