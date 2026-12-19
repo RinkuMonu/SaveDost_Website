@@ -1,11 +1,98 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { MdOutlineMail } from "react-icons/md";
 import { FaRegClock } from "react-icons/fa6";
+import {
+  ArrowRight,
+  CheckCircle2,
+  CreditCard,
+  FileText,
+  Landmark,
+  Plane,
+  ReceiptText,
+  ShieldAlert,
+  ShieldCheck,
+  UserCog,
+} from "lucide-react";
+import FAQ from "../../../components/Bike Insurance/FAQ";
 import { apiFetch } from "../../../components/payments/rechargeShared";
 import Swal from "sweetalert2";
 import saveDostData from "../../../save_dost.json";
+
+const supportCategories = [
+  {
+    icon: ReceiptText,
+    title: "Recharge & Bill Payments",
+    text: "Help with mobile/DTH recharges, BBPS utility bills, confirmation delays, or biller fetch errors.",
+  },
+  {
+    icon: CreditCard,
+    title: "Payments, Failed & Refund Requests",
+    text: "Assistance with debited-but-failed transactions, duplicate charges, pending reversals, or Add Money status.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Insurance Guidance",
+    text: "Questions about car, bike, taxi, commercial vehicle, health, life, hospicash, or credit-life pages.",
+  },
+  {
+    icon: Landmark,
+    title: "Loans & Credit Cards",
+    text: "Queries about loan application facilitation, eligibility steps, or supported credit-card journeys.",
+  },
+  {
+    icon: Plane,
+    title: "Travel Bookings & Gift Cards",
+    text: "Support regarding flight, bus, train, or hotel booking references and branded gift-card queries.",
+  },
+  {
+    icon: UserCog,
+    title: "Account, Privacy & Grievances",
+    text: "Help with account access, KYC updates, privacy requests, technical bugs, or complaint escalation.",
+  },
+];
+
+const policyLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Use", href: "/terms-of-use" },
+  { label: "Refund Policy", href: "/refund-policy" },
+  { label: "Grievance Redressal", href: "/grievance-redressal-policy" },
+];
+
+const contactFaqs = [
+  {
+    question: "What are finUnique support hours?",
+    answer:
+      "Support is available Monday to Saturday, 9:30 AM to 6:30 PM (closed on Sundays). Emails and contact-form messages sent outside office hours are reviewed on the next working day.",
+  },
+  {
+    question: "My payment was debited, but the bill or recharge failed. What should I do?",
+    answer:
+      "Avoid repeating the payment immediately. Check the transaction status and your bank/UPI statement, keep the Transaction ID ready, and email or submit the form so the team can verify the reversal/settlement status.",
+  },
+  {
+    question: "What details help support resolve my request faster?",
+    answer:
+      "Share your registered mobile number, Transaction ID/Reference Number, transaction date, amount, service name, and a brief description (plus screenshots if helpful—never share OTPs or passwords).",
+  },
+  {
+    question: "How do I report a suspected unauthorized transaction?",
+    answer:
+      "Contact support immediately with your registered mobile number and transaction reference, and simultaneously notify your bank or payment provider so they can take protective action.",
+  },
+  {
+    question: "How can I escalate an unresolved complaint?",
+    answer:
+      "Reply to your existing complaint thread requesting escalation, or review the Grievance Redressal Policy linked above for full complaint-handling details.",
+  },
+  {
+    question: "Can I reach out about partnerships or general feedback?",
+    answer:
+      "Yes. Use the contact form or email above with your organisation details and query summary, and your message will be routed to the relevant team.",
+  },
+];
 
 function Contact() {
   const data = {
@@ -403,16 +490,116 @@ function Contact() {
       </section>
 
       {/* ----------- Additional Sections ----------- */}
-      {/* <section className="py-16">
-        <BenefitsSection2 />
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              What We Help With
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Choose the right topic for your query
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Our team supports questions across everyday payments, bookings, insurance guides, and
+              account concerns.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {supportCategories.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 shadow-[0_8px_22px_rgba(12,61,76,0.04)]"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
-      <section className="py-16">
-        <PartnersSection />
+
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+          <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)] sm:p-8">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+              <FileText size={21} aria-hidden="true" />
+            </span>
+            <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
+              Include these details for faster resolution
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              When writing about a transaction or service issue, sharing these details upfront helps
+              our support team look up your record quickly:
+            </p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {saveDostData.contact_us.support_request_details.map((detail) => (
+                <li
+                  key={detail}
+                  className="flex items-start gap-2.5 text-sm leading-6 text-slate-600"
+                >
+                  <CheckCircle2
+                    size={17}
+                    className="mt-1 shrink-0 text-[#0289ad]"
+                    aria-hidden="true"
+                  />
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <div className="flex flex-col gap-5">
+            <article className="rounded-[24px] border border-[#f2d0d4] bg-[#fff8f8] p-6 sm:p-7">
+              <div className="flex items-start gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-700">
+                  <ShieldAlert size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                    Safety reminder: Protect your account
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    finUnique support will <strong>never</strong> ask for your OTP, UPI PIN, card
+                    CVV, or account password. Share only your registered mobile number and
+                    transaction reference when requesting assistance.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-7">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Helpful policy &amp; escalation links
+              </h3>
+              <p className="mt-1 text-sm text-slate-600">
+                Review refund timelines, privacy rights, and complaint escalation procedures:
+              </p>
+              <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {policyLinks.map(({ label, href }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="inline-flex items-center justify-between rounded-xl border border-[#d7e9ed] bg-[#f7fbfc] px-4 py-3 text-sm font-bold text-[#0C3D4C] transition hover:border-[#0289ad] hover:text-[#0289ad]"
+                  >
+                    <span>{label}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
-      <section className="pt-6">
-        <TestimonialSlider />
-      </section>
-      <ContactBanner /> */}
+
+      <FAQ
+        faqs={contactFaqs}
+        label="Support Help"
+        title="Contact & Support FAQs"
+        subheading="Quick answers about office hours, failed payments, required details, safety reminders, and escalations."
+      />
     </>
   );
 }

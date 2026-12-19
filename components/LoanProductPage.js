@@ -78,6 +78,43 @@ export default function LoanProductPage({ product }) {
         </div>
       </section>
 
+      {product.overviewTitle && (
+        <section className="bg-[#f1f8fa] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
+            <ScrollReveal direction="left">
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0289ad]">
+                {product.overviewLabel}
+              </p>
+              <h2 className="mt-3 text-2xl font-extrabold text-[#0C3D4C] sm:text-4xl">
+                {product.overviewTitle}
+              </h2>
+              <p className="mt-4 leading-7 text-slate-600">{product.overviewText}</p>
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                {product.overviewPoints.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 rounded-xl border border-[#d8e9ed] bg-white p-4 text-sm font-semibold leading-6 text-slate-700"
+                  >
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#0289ad]" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+            <ScrollReveal direction="right">
+              <div className="relative h-[260px] overflow-hidden rounded-3xl border border-[#d8e9ed] bg-white shadow-[0_18px_45px_rgba(12,61,76,.12)] sm:h-[360px]">
+                <Image
+                  src={product.featureImage}
+                  fill
+                  alt={product.featureAlt}
+                  className="object-contain p-6"
+                />
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+      )}
+
       <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal className="mx-auto max-w-3xl text-center">

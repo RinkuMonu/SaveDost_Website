@@ -7,21 +7,27 @@ import { ArrowRight } from "lucide-react";
 const steps = [
   {
     number: "01",
-    title: "Select Insurance",
-    text: "Choose the vehicle insurance category relevant to your needs.",
+    title: "Choose a category",
+    text: "Select the type of cover that fits your needs, such as health, life, motor, or travel.",
     image: "/aeps/onlineapply.svg",
   },
   {
     number: "02",
-    title: "Share Documents",
-    text: "Provide the details and documents requested for verification.",
+    title: "Share your details",
+    text: "Provide accurate information and the documents requested for the selected policy.",
     image: "/aeps/document.svg",
   },
   {
     number: "03",
-    title: "Review & Proceed",
-    text: "Review the available policy information before making your decision.",
+    title: "Review & pay",
+    text: "Check the cover, exclusions, premium, payment schedule, and renewal terms before proceeding.",
     image: "/aeps/payment.svg",
+  },
+  {
+    number: "04",
+    title: "Keep policy details",
+    text: "Save your policy and support details; contact the insurer early when a renewal is due.",
+    image: "/insurance/i3.png",
   },
 ];
 
@@ -34,13 +40,13 @@ export default function InsuranceProcessSteps() {
             How It Works
           </p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-            A straightforward insurance journey
+            From choosing cover to renewal
           </h2>
           <p className="mt-3 text-base leading-7 text-slate-600">
-            Move from selecting a category to reviewing an insurance option in three clear stages.
+            Understand the steps, compare policy terms, and keep renewal dates in view.
           </p>
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
             <article
               key={step.number}
