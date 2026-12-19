@@ -117,7 +117,7 @@ function errorHint(code, error) {
     IFSC_INVALID: "Enter a valid IFSC code.",
     KYC_REQUIRED: "Complete identity verification before using this service.",
     KYC_STEP_LOCKED: "Complete Aadhaar and PAN verification first.",
-    KYC_RATE_LIMITED: "Too many attempts. Please wait and try later.",
+    KYC_RATE_LIMITED: "Too many requests. Please try again after some time.",
     KYC_CHECK_NOT_AVAILABLE: "This verification is not available yet.",
     VALIDATION_ERROR: "Review the highlighted fields and correct the information.",
   };
@@ -295,7 +295,10 @@ function IdentityChecksPage() {
     }
   }, [historyMonths, historyPage, loadHistory, loadStatus]);
 
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {
+    loadStatus();
+    loadHistory(historyMonths, historyPage);
+  }, []);
   useEffect(() => { if (otpRequested) otpRefs.current[0]?.focus(); }, [otpRequested]);
   useEffect(() => {
     if (profile?.steps?.aadhaar !== "verified") return undefined;
@@ -408,7 +411,7 @@ function IdentityChecksPage() {
       setOtpRequested(true); setOtp(""); setOtpSeconds(Number(sent.resendAfterSeconds || 30));
       await loadStatus();
       retryActionRef.current = null;
-    } catch (requestError) { setError(requestError); retryActionRef.current = requestOtp; }
+    } catch (requestError) { setError(requestError); if (apiCode(requestError) !== "KYC_RATE_LIMITED") retryActionRef.current = requestOtp; }
     finally { requestLock.current = false; setBusy(""); }
   }
 
@@ -435,7 +438,7 @@ function IdentityChecksPage() {
         try { await loadStatus(); } catch { /* Preserve the original verification error. */ }
       }
       setError(requestError);
-      retryActionRef.current = verifyOtp;
+      if (apiCode(requestError) !== "KYC_RATE_LIMITED") retryActionRef.current = verifyOtp;
     } finally { requestLock.current = false; setBusy(""); }
   }
 
@@ -459,7 +462,7 @@ function IdentityChecksPage() {
       retryActionRef.current = null;
     } catch (requestError) {
       setError(requestError);
-      retryActionRef.current = verifyPan;
+      if (apiCode(requestError) !== "KYC_RATE_LIMITED") retryActionRef.current = verifyPan;
       if (apiCode(requestError) === "PAN_NAME_MISMATCH") {
         const details = requestError?.data?.errors?.[0] || {};
         setPanMismatch({ aadhaarName: details.aadhaarName || aadhaarName || "Verified name unavailable", panName: details.panName || panName });
@@ -693,8 +696,6 @@ function IdentityChecksPage() {
           <button type="button" onClick={refresh} disabled={pageLoading} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-sky-200 bg-white px-4 font-semibold text-[#087c98] disabled:opacity-50 sm:self-auto"><RefreshCw size={17} className={pageLoading ? "animate-spin" : ""} />Refresh status</button>
         </header>
 
-        {error && <ErrorNotice error={error} onDismiss={() => setError(null)} onRetry={["KYC_PROVIDER_UNAVAILABLE", "KYC_PROVIDER_BAD_RESPONSE", "SERVICE_NOT_CONFIGURED"].includes(apiCode(error)) ? () => { const retry = retryActionRef.current || refresh; setError(null); retry(); } : null} />}
-
         <>
           <section className="overflow-hidden rounded-3xl border border-sky-100 bg-gradient-to-br from-white to-[#e8f7fa] p-5 shadow-sm sm:p-7" aria-labelledby="kyc-banner-title">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -750,11 +751,11 @@ function IdentityChecksPage() {
             <article className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <div className="flex items-center gap-3"><AadhaarIcon /><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0787a4]">Step 1</p><h2 className="mt-1 text-xl font-extrabold">Aadhaar verification</h2></div></div>
               <p className="mt-2 text-sm leading-6 text-slate-600">Verify your Aadhaar number.</p>
-              {aadhaarDone ? <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><p className="flex items-center gap-2 font-bold text-emerald-900"><BadgeCheck size={18} />Aadhaar verified</p>{aadhaarName && <p className="mt-2 text-sm text-emerald-900">Verified name: {aadhaarName}</p>}{aadhaarLast4 && <p className="mt-1 text-sm text-emerald-800">Aadhaar ending •••• {aadhaarLast4}</p>}</div> : <>
+              {error && (!retryActionRef.current || retryActionRef.current === requestOtp || retryActionRef.current === verifyOtp) && <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4" role="alert"><p className="text-sm text-rose-700">{apiMessage(error)}</p></div>}
+              {aadhaarDone ? <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><p className="flex items-center gap-2 font-bold text-emerald-900"><BadgeCheck size={18} />Aadhaar verified</p>{aadhaarName ? <p className="mt-2 text-sm text-emerald-900">Verified name: {aadhaarName}</p> : panResult?.nameOnPan && <p className="mt-2 text-sm text-emerald-900">Verified name: {panResult.nameOnPan}</p>}{aadhaarLast4 && <p className="mt-1 text-sm text-emerald-800">Aadhaar ending •••• {aadhaarLast4}</p>}</div> : <>
                 {!otpRequested ? <div className="mt-5 space-y-4">
                   <label className="block text-sm font-semibold" htmlFor="aadhaar-number">Aadhaar number</label>
                   <input ref={aadhaarInputRef} id="aadhaar-number" type="password" inputMode="numeric" autoComplete="off" maxLength={12} value={aadhaar} onChange={(event) => setAadhaar(event.target.value.replace(/\D/g, "").slice(0, 12))} placeholder="•••• •••• ••••" disabled={busy === "otp"} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 font-mono tracking-[0.18em] outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:bg-slate-50" aria-describedby="aadhaar-secure-note" />
-                  {error && ["AADHAAR_INVALID", "INVALID_AADHAAR", "KYC_CONSENT_REQUIRED", "CONSENT_REQUIRED"].includes(apiCode(error)) && <p className="text-sm text-rose-700">{apiMessage(error)}</p>}
                   <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-slate-50 p-3 text-sm leading-5"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 h-4 w-4 accent-[#087c98]" /><span><strong>I agree to share my Aadhaar details for KYC verification.</strong><span className="mt-1 block text-slate-600">I consent to a secure, purpose-limited identity check.</span></span></label>
                   <button type="button" onClick={requestOtp} disabled={busy === "otp" || !consent || !validAadhaar(aadhaar)} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy === "otp" ? <RefreshCw size={17} className="animate-spin" /> : null}{busy === "otp" ? "Requesting OTP…" : "Request OTP"}</button>
                 </div> : <div className="mt-5 space-y-4">
@@ -778,7 +779,7 @@ function IdentityChecksPage() {
               {panDone ? <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><p className="flex items-center gap-2 font-bold text-emerald-900"><BadgeCheck size={18} />PAN verified</p><p className="mt-2 text-sm text-emerald-900">{panResult?.nameOnPan || panName || "Verified name"}</p><p className="mt-1 font-mono text-sm text-emerald-800">{panResult?.panMasked || "••••••••••"}</p></div> : <div className="mt-5 space-y-4">
                 <label className="block text-sm font-semibold" htmlFor="pan-number">PAN number</label>
                 <input id="pan-number" type="password" autoComplete="off" maxLength={10} value={pan} onChange={(event) => setPan(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10))} placeholder="Enter PAN" disabled={panLocked || busy === "pan"} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 font-mono uppercase outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:cursor-not-allowed disabled:bg-slate-100" />
-                {error && ["PAN_INVALID", "PAN_NAME_MISMATCH", "PAN_INACTIVE", "CONSENT_REQUIRED"].includes(apiCode(error)) && <p className="text-sm text-rose-700">{apiMessage(error)}</p>}
+                {error && (!retryActionRef.current || retryActionRef.current === verifyPan) && <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4" role="alert"><p className="text-sm text-rose-700">{apiMessage(error)}</p></div>}
                 <label className="block text-sm font-semibold" htmlFor="pan-name">Name as per PAN</label>
                 <input ref={panNameInputRef} id="pan-name" type="text" autoComplete="off" maxLength={120} value={panName} onChange={(event) => setPanName(event.target.value)} placeholder="Enter name as on PAN" disabled={panLocked || busy === "pan"} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 outline-none focus:border-[#0787a4] focus:ring-2 focus:ring-sky-100 disabled:cursor-not-allowed disabled:bg-slate-100" />
                 <button type="button" onClick={verifyPan} disabled={panLocked || busy === "pan" || !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan) || panName.trim().length < 2} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy === "pan" ? <RefreshCw size={17} className="animate-spin" /> : null}{busy === "pan" ? "Verifying…" : "Verify PAN"}</button>
