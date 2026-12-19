@@ -1,7 +1,15 @@
 import ServiceBanner from "../../../components/ServiceBanner";
 import ContactBanner from "../../../components/ContactBanner";
 import FAQ from "../../../components/Bike Insurance/FAQ";
-import { ShieldCheck, FileCheck2, ScanFace, Building2, BadgeCheck, LockKeyhole } from "lucide-react";
+import {
+  BadgeCheck,
+  Building2,
+  CheckCircle2,
+  FileCheck2,
+  LockKeyhole,
+  ScanFace,
+  ShieldCheck,
+} from "lucide-react";
 
 export const metadata = {
   title: "Identity & KYC Verification | finUnique",
@@ -16,9 +24,36 @@ const checks = [
 ];
 
 const faqs = [
-  { question: "What is Identity & KYC verification?", answer: "It includes consent-based digital checks to verify individual or business identity details through supported providers." },
-  { question: "Is user consent required?", answer: "Yes. Consent-based checks should only be performed with appropriate user authorization and applicable legal requirements." },
-  { question: "Are all checks available instantly?", answer: "Availability depends on provider integration, documentation, due diligence, and approval requirements. This page shows frontend sample/service information." },
+  {
+    question: "What is Identity & KYC verification?",
+    answer:
+      "It includes consent-based digital checks to verify individual or business identity details, documents, and bank accounts through supported verification providers.",
+  },
+  {
+    question: "Is user consent required before running a verification?",
+    answer:
+      "Yes. Consent-based checks should only be performed with explicit user authorisation and in compliance with applicable legal and regulatory requirements.",
+  },
+  {
+    question: "What is the difference between OCR and live verification?",
+    answer:
+      "OCR extracts text fields from an uploaded ID image or cheque to reduce manual typing, while verification cross-checks submitted details against supported authoritative records.",
+  },
+  {
+    question: "Why is Aadhaar masking important?",
+    answer:
+      "Masking hides the first 8 digits of an Aadhaar number in stored copies so only the last 4 digits remain visible, helping reduce privacy exposure during document handling.",
+  },
+  {
+    question: "Are all business verification checks available instantly?",
+    answer:
+      "Turnaround depends on provider availability, consent, documentation, due diligence, and applicable approval criteria. Some checks may return asynchronous results.",
+  },
+  {
+    question: "Can businesses verify vendors and bank accounts in one workflow?",
+    answer:
+      "Yes—combining entity checks (like GST/CIN/UDYAM) with bank account/VPA verification helps reduce onboarding friction and payout errors before releasing funds.",
+  },
 ];
 
 export default function Page() {
@@ -47,6 +82,66 @@ export default function Page() {
             ))}
           </div>
           <div className="mt-8 rounded-2xl border border-[#d7e9ed] bg-[#eff9fb] p-5 text-sm text-slate-600 flex gap-3"><LockKeyhole className="shrink-0 text-[#026381]" size={20} /><p>*Some checks may require explicit consent, legal eligibility, and authorized provider access. Displayed as frontend service capability information.</p></div>
+
+          {/* Use-case comparison & onboarding workflow */}
+          <div className="mt-12 overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
+            <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
+              <h3 className="text-xl font-extrabold text-[#0C3D4C]">
+                Individual KYC vs Business KYB verification
+              </h3>
+              <p className="mt-1 text-sm text-slate-600">
+                Understand the documents and checks typically combined for each onboarding type.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="bg-[#0c3d4c] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Dimension</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Individual KYC</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Business KYB</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Primary identifiers", "PAN, masked Aadhaar, DL, Voter ID, Passport", "GSTIN, CIN/MCA, Udyam, FSSAI, TAN"],
+                    ["Financial validation", "Bank account & UPI VPA name match", "Entity bank account & authorised signatory checks"],
+                    ["Fraud & biometric checks", "Face match, liveness & document OCR", "Director DIN, entity status & bank statement analysis"],
+                    ["Typical use cases", "Customer wallets, lending, insurance & agents", "Merchant onboarding, vendors & B2B payouts"],
+                  ].map(([dim, kyc, kyb]) => (
+                    <tr key={dim} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{dim}</th>
+                      <td className="px-6 py-4 text-slate-600">{kyc}</td>
+                      <td className="px-6 py-4 text-slate-600">{kyb}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="mt-12 rounded-[26px] bg-[#0C3D4C] p-6 text-white sm:p-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              Verification Workflow
+            </p>
+            <h3 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+              How consent-based digital verification works
+            </h3>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["STEP 01", "Obtain User Consent", "Explain what is being verified and capture explicit authorisation before querying any record."],
+                ["STEP 02", "Capture Minimal Data", "Collect only required ID numbers or document scans via OCR to reduce typing errors."],
+                ["STEP 03", "Match & Screen", "Run verification against supported providers for name, status, or face-match signals."],
+                ["STEP 04", "Log Audit Outcome", "Retain masked records and reference IDs securely as required by compliance rules."],
+              ].map(([step, title, text]) => (
+                <article key={title} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+                  <span className="text-xs font-black tracking-[0.14em] text-[#91d05a]">{step}</span>
+                  <h4 className="mt-2.5 text-base font-extrabold">{title}</h4>
+                  <p className="mt-2 text-sm leading-6 text-white/75">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
       <FAQ faqs={faqs} subheading="Common questions about identity and KYC verification." />

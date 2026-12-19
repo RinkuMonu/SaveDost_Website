@@ -6,23 +6,23 @@ import { ArrowRight, BadgeCheck, Camera, FileText, IdCard } from "lucide-react";
 const documents = [
   {
     icon: IdCard,
-    title: "Identity & Address",
-    text: "Valid identity and address proof requested by the insurer.",
+    title: "Identity & contact",
+    text: "Keep the identity, address, and contact details requested for the policy or claim.",
   },
   {
     icon: FileText,
-    title: "Vehicle Documents",
-    text: "Registration certificate, driving licence, and previous policy where applicable.",
+    title: "Policy or asset records",
+    text: "Policy number and relevant vehicle, trip, loan, or other insured-item records, as applicable.",
   },
   {
     icon: Camera,
-    title: "Vehicle Information",
-    text: "Vehicle details or photographs if required during verification.",
+    title: "Bills & supporting evidence",
+    text: "Keep repair estimates, invoices, medical bills, or incident evidence if relevant to your claim.",
   },
   {
     icon: BadgeCheck,
-    title: "Additional Records",
-    text: "Any further documents requested for the selected policy or vehicle type.",
+    title: "Insurer-specific forms",
+    text: "Complete claim forms and provide additional documents requested for your policy and claim type.",
   },
 ];
 
@@ -32,14 +32,14 @@ export default function InsuranceDocumentsSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[.82fr_1.18fr]">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
-            Document Checklist
+            Policy & Claim Documents
           </p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#0C3D4C] sm:text-4xl">
-            Keep the necessary details ready
+            Know which records may be requested
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-600">
-            Document requirements vary by insurer and policy. Keeping common records ready can help
-            make verification smoother.
+            Requirements differ by insurer, product, and claim. These are common examples, not a
+            complete list—confirm the exact requirements with your insurer before submitting.
           </p>
           <Link
             href="/contact"

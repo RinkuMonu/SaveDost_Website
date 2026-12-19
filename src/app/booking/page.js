@@ -12,7 +12,43 @@ import TestimonialSlider from "../../../components/TestimonialSlider";
 import ContactBanner from "../../../components/ContactBanner";
 import BookingServicesSection from "../../../components/BookingServices";
 import FAQ from "../../../components/Bike Insurance/FAQ";
-import { BusFront, Hotel, Plane, TrainFront } from "lucide-react";
+import {
+  BusFront,
+  CalendarDays,
+  Hotel,
+  Luggage,
+  MapPin,
+  Plane,
+  ShieldCheck,
+  TrainFront,
+} from "lucide-react";
+
+const flightPlanningSteps = [
+  {
+    icon: MapPin,
+    title: "Choose your route",
+    description: "Start with your departure city, destination, and preferred travel date.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Compare the details",
+    description: "Review available timings, journey duration, and fare options for your trip.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Confirm with care",
+    description: "Check passenger names, baggage allowance, and change or cancellation rules.",
+  },
+];
+
+const popularFlightRoutes = [
+  "Delhi – Mumbai",
+  "Delhi – Goa",
+  "Mumbai – Bengaluru",
+  "Bengaluru – Hyderabad",
+  "Delhi – Singapore",
+  "Mumbai – Bangkok",
+];
 
 function Page() {
   const tabs = [
@@ -583,6 +619,26 @@ function Page() {
       question: "What support is available if I face issues?",
       answer: "Our support team is available Monday to Saturday, 9:30 AM to 6:30 PM.",
     },
+    {
+      question: "What should I check before confirming a flight booking?",
+      answer:
+        "Review the travel dates, airports, passenger names, baggage allowance, and the fare's change or cancellation conditions before completing your booking.",
+    },
+    {
+      question: "Are baggage and cancellation rules the same for every flight?",
+      answer:
+        "No. Baggage allowance and change or cancellation conditions vary by airline and fare type. Check the rules shown for your selected itinerary.",
+    },
+    {
+      question: "Can flight fares or seat availability change?",
+      answer:
+        "Fares and availability can change as you plan. Review the final itinerary and total shown before confirming your booking.",
+    },
+    {
+      question: "Can I book a flight for an international destination?",
+      answer:
+        "Available destinations depend on the flight options for your route. Select flight booking to check the current options for your trip.",
+    },
   ];
   return (
     <>
@@ -823,7 +879,226 @@ function Page() {
                     </section> */}
         </div>
       </section>
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-8 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_12px_34px_rgba(12,61,76,0.06)] sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:p-12">
+            <div className="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#e7f7fb] via-[#f2fbfd] to-[#d8f0f6] p-5 sm:min-h-[320px]">
+              <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/90 px-3 py-1.5 text-xs font-bold text-[#026381] shadow-sm">
+                <Plane size={15} aria-hidden="true" />
+                Flight planning
+              </span>
+              <Image
+                src="/booking/air1.png"
+                alt="Illustration of an airplane and a route marker"
+                width={612}
+                height={612}
+                className="h-full max-h-[290px] w-full object-contain"
+                sizes="(max-width: 1024px) 90vw, 40vw"
+              />
+            </div>
+
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Flight booking guide
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+                Plan your flight with confidence
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+                Explore domestic and international travel options, compare available itineraries,
+                and choose a flight that suits your schedule. A few quick checks before booking can
+                make your journey easier from take-off to arrival.
+              </p>
+
+              <div className="mt-7 grid gap-4 sm:grid-cols-3">
+                {flightPlanningSteps.map(({ icon: Icon, title, description }, index) => (
+                  <article
+                    key={title}
+                    className="rounded-2xl border border-[#e1edf0] bg-[#f8fcfd] p-4"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e1f4f8] text-[#027f9f]">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <p className="mt-4 text-xs font-bold uppercase tracking-wide text-[#0289ad]">
+                      Step {index + 1}
+                    </p>
+                    <h3 className="mt-1 text-sm font-extrabold text-[#0C3D4C]">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+                  </article>
+                ))}
+              </div>
+
+              <div className="mt-5 flex items-start gap-3 rounded-xl bg-[#f0f8fa] p-4">
+                <Luggage size={19} className="mt-0.5 shrink-0 text-[#027f9f]" aria-hidden="true" />
+                <p className="text-sm leading-6 text-slate-600">
+                  Baggage allowances, seat options, and ticket conditions can differ by airline and
+                  fare. Check the details for your selected flight before you pay.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">
+                  Route inspiration
+                </p>
+                <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                  Popular flight routes to explore
+                </h2>
+              </div>
+              <p className="max-w-xl text-sm leading-6 text-slate-600">
+                These city pairs are ideas for your next trip. Routes, schedules, and fares vary by
+                travel date and availability.
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {popularFlightRoutes.map((route) => (
+                <span
+                  key={route}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#d8e9ed] bg-[#f7fbfc] px-4 py-2 text-sm font-semibold text-[#28515e]"
+                >
+                  <Plane size={14} className="text-[#0289ad]" aria-hidden="true" />
+                  {route}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-8 rounded-[28px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:p-10">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+                Before you confirm
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
+                A smooth booking, from search to confirmation
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">
+                Compare available options, enter accurate traveller or guest details, and review the
+                final amount before payment. Confirmation details are available to save for your
+                journey or stay.
+              </p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {[
+                {
+                  icon: MapPin,
+                  title: "Choose the right option",
+                  text: "Compare route, destination, date, timing, availability, and fare or room category.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Enter accurate details",
+                  text: "Check names, age, contact information, identification, and passenger or guest counts.",
+                },
+                {
+                  icon: Luggage,
+                  title: "Review travel requirements",
+                  text: "Check baggage, boarding, check-in, hotel, cancellation, and provider-specific rules.",
+                },
+                {
+                  icon: CalendarDays,
+                  title: "Keep confirmation details",
+                  text: "Save the booking reference, PNR, e-ticket, hotel voucher, or payment receipt.",
+                },
+              ].map(({ icon: Icon, title, text }) => (
+                <article key={title} className="rounded-2xl border border-[#dcebef] bg-white p-5">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e3f3f6] text-[#026381]">
+                    <Icon size={20} />
+                  </span>
+                  <h3 className="mt-4 text-sm font-extrabold text-[#0C3D4C]">{title}</h3>
+                  <p className="mt-2 text-xs leading-5 text-slate-600">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
       <BookingServicesSection />
+
+      {/* Travel Mode Comparison, ID Checklist & Refund Guidance */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="overflow-hidden rounded-[24px] border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
+            <div className="border-b border-[#d7e9ed] bg-[#eef8fa] px-6 py-5 sm:px-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Travel Guide
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Compare travel &amp; stay options at a glance
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                A quick reference for IDs, confirmations, baggage, and cancellation checks across
+                all four booking categories.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[740px] text-left text-sm">
+                <thead className="bg-[#0c3d4c] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Category</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Confirmation Proof</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Typical ID Needed</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Arrival / Check-In Buffer</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Key Rule to Check</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Bus Booking", "M-ticket / e-ticket & booking ID", "Valid photo ID (Aadhaar/DL/Voter)", "15–30 min before boarding", "Boarding point & operator cancellation slab"],
+                    ["Train Booking", "PNR & Ticket PDF / SMS", "Original govt photo ID (for reserved)", "20–30 min before departure", "CNF/RAC/WL status & chart timing"],
+                    ["Flight Booking", "PNR / E-ticket & boarding pass", "Govt ID (domestic) / Passport (intl)", "2 hrs domestic · 3 hrs intl", "Exact name match & baggage limit"],
+                    ["Hotel Booking", "Booking voucher & ref ID", "Original photo ID for all adult guests", "Check standard 12–2 PM check-in", "Free-cancellation deadline & taxes"],
+                  ].map(([cat, proof, idDoc, buf, rule]) => (
+                    <tr key={cat} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-4 font-extrabold text-[#0C3D4C]">{cat}</th>
+                      <td className="px-6 py-4 text-slate-600">{proof}</td>
+                      <td className="px-6 py-4 text-slate-600">{idDoc}</td>
+                      <td className="px-6 py-4 text-slate-600">{buf}</td>
+                      <td className="px-6 py-4 text-slate-600">{rule}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                icon: ShieldCheck,
+                title: "Name & ID Accuracy",
+                text: "Enter passenger and guest names exactly as printed on the government ID or passport you will carry during the journey or hotel check-in.",
+              },
+              {
+                icon: CalendarDays,
+                title: "Cancellation & Refund Slabs",
+                text: "Refund eligibility usually shrinks as the travel or check-in date approaches. Read fare rules and free-cancellation cutoffs before confirming.",
+              },
+              {
+                icon: Luggage,
+                title: "Keep Offline Copies Ready",
+                text: "Save your PNR, e-ticket PDF, or hotel voucher directly on your phone so low mobile signal at stations, highways, or airports never slows you down.",
+              },
+            ].map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                  <Icon size={21} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <PartnersSection />
       {/* <TestimonialSlider /> */}

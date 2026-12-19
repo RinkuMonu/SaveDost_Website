@@ -1,163 +1,211 @@
-import Link from "next/link";
-import { Wifi, Zap, Tv, Wrench, ArrowRight, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
+import { CheckCircle2, FileText, Minus, Router, ShieldCheck, Wifi } from "lucide-react";
+import LeadServicePage from "../../../components/leads/LeadServicePage";
+import { WifiSpeedFinder } from "../../../components/payments/RechargeInteractiveTools";
 
 export const metadata = {
   title: "Wi-Fi Connection | finUnique",
-  description: "Apply for Airtel/Jio broadband Wi-Fi connection online with expert partner support.",
+  description:
+    "Apply for Airtel or Jio broadband Wi-Fi connections online—compare Fiber vs AirFiber, estimate the right speed tier, and review installation requirements and FAQs.",
 };
 
-const WIFI_BENEFITS = [
+const connectionTypes = [
   {
-    icon: Zap,
-    title: "High-Speed Fiber Broadband",
-    tag: "Up to 1 Gbps",
-    desc: "Enjoy ultra-fast, low-latency fiber internet from Airtel Xstream Fiber and JioFiber for home, WFH, and business.",
+    title: "Fiber Broadband (FTTH)",
+    tag: "Best Stability",
+    text: "Dedicated optical-fiber cable brought directly inside your home or office for consistent, low-latency symmetrical speeds.",
   },
   {
-    icon: Tv,
-    title: "Unlimited Data & OTT Bundles",
-    tag: "Entertainment + Work",
-    desc: "Choose plans with unlimited data, free voice calling, and bundled OTT subscriptions.",
+    title: "AirFiber / Fixed Wireless",
+    tag: "No Cable Pull",
+    text: "Uses 5G fixed-wireless outdoor receivers—great for areas or buildings where underground fiber wiring is unavailable.",
   },
   {
-    icon: Wrench,
-    title: "Quick Doorstep Installation",
-    tag: "24–48 Hr Setup",
-    desc: "Check feasibility at your pincode and get fast technician installation with Wi-Fi router setup.",
+    title: "Mesh & Dual-Band Setup",
+    tag: "Larger Homes",
+    text: "Combines 2.4 GHz (wider range) and 5 GHz (faster speed) Wi-Fi routers or mesh nodes to eliminate dead zones across floors.",
   },
   {
-    icon: Wifi,
-    title: "finUnique Partner Support",
-    tag: "End-to-End Help",
-    desc: "Compare plans, submit KYC digitally, and track your broadband connection status in one place.",
+    title: "Home Office & Business Plans",
+    tag: "Higher Uptime",
+    text: "Supports video calls, cloud backups, and multiple devices—ask the provider about priority support or static IP options.",
   },
+];
+
+const wifiFaqs = [
+  [
+    "What documents are needed for a new Wi-Fi connection?",
+    "Providers typically request a valid government ID and address proof (such as Aadhaar, passport, or utility bill) for eKYC verification during booking and installation.",
+  ],
+  [
+    "How long does broadband installation usually take?",
+    "Once feasibility is confirmed for your pincode/building and KYC is complete, partner technicians commonly schedule installation within 24 to 72 hours depending on local slot availability.",
+  ],
+  [
+    "Should I choose Fiber (FTTH) or AirFiber?",
+    "Choose wired Fiber (FTTH) wherever available for the lowest latency and most consistent speeds. AirFiber is a strong alternative when building wiring or fiber availability is restricted.",
+  ],
+  [
+    "Do I get a Wi-Fi router with the new connection?",
+    "Many providers supply a dual-band ONT/router on free-to-use, refundable deposit, or bundled rental terms—confirm exact hardware charges and return conditions before installation.",
+  ],
+  [
+    "What is the difference between 2.4 GHz and 5 GHz Wi-Fi bands?",
+    "2.4 GHz travels farther through walls at moderate speeds, while 5 GHz delivers much higher speeds and lower interference when you are closer to the router.",
+  ],
+  [
+    "Do I need society or landlord permission for fiber cabling?",
+    "In gated apartments or rented homes, check with your society office or landlord before technicians drill entry points or route external cables.",
+  ],
 ];
 
 export default function WifiPage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0C3D4C]">
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0C3D4C] via-[#104d60] to-[#082f3e] py-16 px-4 text-white sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
-            <Wifi className="h-3.5 w-3.5" />
-            finUnique Broadband Services
-          </span>
-          <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
-            Reliable Wi-Fi &amp; Fiber Connection for Home and Business.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
-            Apply online for Airtel Xstream Fiber or JioFiber broadband connections with transparent plans, minimal KYC, and fast 24–48 hour installation.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#0C3D4C] shadow-sm hover:bg-white/90 transition"
-            >
-              Check Pincode Feasibility
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/service-payment/broadband"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition"
-            >
-              Pay Broadband Bill
-            </Link>
-          </div>
-        </div>
-      </section>
+    <>
+      <LeadServicePage productType="WIFI" />
 
-      {/* Benefits */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {WIFI_BENEFITS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm"
-              >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0C3D4C]/10 text-[#0C3D4C]">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <span className="mt-3 inline-block rounded-full bg-[#0C3D4C]/10 px-2.5 py-0.5 text-xs font-semibold text-[#0C3D4C]">
-                  {item.tag}
-                </span>
-                <h3 className="mt-3 text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
-                <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
+      <div className="bg-[#f1f8fa] px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1120px] space-y-8">
+          <section className="grid items-center gap-8 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_14px_35px_rgba(12,61,76,0.06)] sm:p-10 lg:grid-cols-[1.05fr_.95fr]">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Broadband Connection Guide
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Choose the right Wi-Fi technology for your space
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                Availability, monthly rental, OTT bundles, and router terms vary by pincode and
+                service provider (such as Airtel or Jio). Compare options before booking a site
+                visit.
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {connectionTypes.map((item) => (
+                  <article
+                    key={item.title}
+                    className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-4"
+                  >
+                    <span className="inline-block rounded-full bg-[#dff3f7] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#026381]">
+                      {item.tag}
+                    </span>
+                    <h3 className="mt-2 text-sm font-extrabold text-[#0C3D4C]">{item.title}</h3>
+                    <p className="mt-1 text-xs leading-5 text-slate-600">{item.text}</p>
+                  </article>
+                ))}
               </div>
-            );
-          })}
-        </div>
-      </section>
+            </div>
+            <div className="relative h-64 overflow-hidden rounded-2xl bg-[#eef8fa] sm:h-80">
+              <Image
+                src="/image/broadband-vec.jpg"
+                alt="High-speed home fiber Wi-Fi broadband setup"
+                fill
+                sizes="(max-width: 1024px) 90vw, 440px"
+                className="object-contain p-4 mix-blend-multiply"
+              />
+            </div>
+          </section>
 
-      {/* Popular Speed Tiers */}
-      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-xl font-bold sm:text-2xl">Popular Fiber Speed Tiers</h2>
-          <p className="mt-1 text-sm text-[#6B7280]">
-            Choose a speed tier that matches your household or office usage.
-          </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { speed: "40 Mbps", name: "Essential Home", desc: "Ideal for browsing, online classes, and HD streaming on 2–3 devices." },
-              { speed: "100 Mbps", name: "Family & OTT", desc: "Smooth 4K streaming, video calls, and bundled OTT apps." },
-              { speed: "300 Mbps", name: "Work From Home Pro", desc: "Built for heavy downloads, cloud backups, and multi-user offices." },
-              { speed: "1 Gbps", name: "Ultra Business", desc: "Maximum fiber speed for shops, studios, and high-traffic teams." },
-            ].map((tier) => (
-              <div key={tier.speed} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                <span className="text-lg font-extrabold text-[#0C3D4C]">{tier.speed}</span>
-                <h3 className="mt-1 text-sm font-semibold text-[#0C3D4C]">{tier.name}</h3>
-                <p className="mt-1.5 text-xs text-[#6B7280]">{tier.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          <WifiSpeedFinder title="Estimate the Wi-Fi speed your home or office needs" />
 
-      {/* 4-Step Installation Process */}
-      <section className="border-t border-[#E2E8F0] bg-white py-14 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-2xl font-bold sm:text-3xl">How to Get Your Wi-Fi Connection</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { step: "01", title: "Check Pincode", desc: "Verify Airtel Xstream Fiber or JioFiber availability at your address." },
-              { step: "02", title: "Select Your Plan", desc: "Pick your preferred speed, validity, and OTT bundle." },
-              { step: "03", title: "Quick Digital KYC", desc: "Complete Aadhaar/PAN verification online in minutes." },
-              { step: "04", title: "24–48 Hr Setup", desc: "Technician installs the fiber line and configures your Wi-Fi router." },
-            ].map((s) => (
-              <div key={s.step} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                <span className="text-xs font-bold text-[#0C3D4C]/60">STEP {s.step}</span>
-                <h3 className="mt-2 text-base font-semibold">{s.title}</h3>
-                <p className="mt-1.5 text-sm text-[#6B7280]">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          <section className="overflow-hidden rounded-[28px] border border-[#d7e9ed] bg-white shadow-[0_14px_35px_rgba(12,61,76,0.06)]">
+            <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
+              <h2 className="text-xl font-extrabold text-[#0C3D4C]">
+                Fiber (FTTH) vs AirFiber vs Mobile Hotspot
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="bg-[#0c3d4c] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Fiber (FTTH)</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">AirFiber (5G FWA)</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Mobile Hotspot</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Speed stability", "Very high", "Good (signal-dependent)", "Fluctuates with network load"],
+                    ["Always-on multi-device use", true, true, false],
+                    ["Building cable required", "Yes (optical fiber)", "Minimal (outdoor unit)", "No"],
+                    ["Latency for calls & gaming", "Lowest", "Low to moderate", "Higher"],
+                    ["Best suited for", "WFH, heavy streaming & offices", "Areas without fiber cables", "Light travel/backup use"],
+                  ].map(([f, a, b, c]) => (
+                    <tr key={f} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{f}</th>
+                      {[a, b, c].map((v, i) => (
+                        <td key={`${f}-${i}`} className="px-6 py-4 text-slate-600">
+                          {v === true ? (
+                            <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                              <CheckCircle2 size={15} aria-hidden="true" /> Yes
+                            </span>
+                          ) : v === false ? (
+                            <span className="inline-flex items-center gap-1 text-slate-400">
+                              <Minus size={15} aria-hidden="true" /> Limited
+                            </span>
+                          ) : (
+                            v
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
-      {/* FAQs */}
-      <section className="border-t border-[#E2E8F0] bg-white py-14 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-2xl font-bold sm:text-3xl">Wi-Fi Connection FAQs</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {[
-              { q: "Which broadband providers are available?", a: "You can apply for Airtel Xstream Fiber and JioFiber connections depending on pincode availability." },
-              { q: "How long does installation take?", a: "Once your address feasibility is confirmed, installation is typically completed within 24–48 hours." },
-              { q: "What documents are needed for a new Wi-Fi connection?", a: "Only basic digital KYC (Aadhaar/PAN) and installation address details are required." },
-              { q: "Is the Wi-Fi router included?", a: "Yes, eligible plans include a dual-band Wi-Fi router with standard installation." },
-            ].map((faq) => (
-              <div key={faq.q} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                <h3 className="flex items-start gap-2 text-base font-semibold">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                  <span>{faq.q}</span>
-                </h3>
-                <p className="mt-2 text-sm text-[#6B7280]">{faq.a}</p>
+          <section className="grid gap-5 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_14px_35px_rgba(12,61,76,0.06)] sm:p-10 lg:grid-cols-2">
+            <div>
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                <FileText size={20} aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
+                Installation checklist &amp; requirements
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                {[
+                  "Valid ID & address proof (for eKYC verification)",
+                  "Active mobile number for installation OTP & alerts",
+                  "Confirm preferred router placement near a power socket",
+                  "Check society/landlord approval for cable routing if required",
+                  "Confirm installation, security deposit, and billing-cycle charges",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2
+                      size={16}
+                      className="mt-1 shrink-0 text-[#65ae31]"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                <Wifi size={20} aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
+                Quick Wi-Fi Connection FAQs
+              </h3>
+              <div className="mt-4 grid gap-2.5">
+                {wifiFaqs.map(([q, a]) => (
+                  <details
+                    key={q}
+                    className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-4 py-3 open:bg-white"
+                  >
+                    <summary className="cursor-pointer text-sm font-bold text-[#0C3D4C]">{q}</summary>
+                    <p className="mt-2 text-xs leading-6 text-slate-600">{a}</p>
+                  </details>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          </section>
         </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }
+
