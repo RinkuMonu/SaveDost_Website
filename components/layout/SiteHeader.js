@@ -459,14 +459,23 @@ export default function SiteHeader() {
         </div>
       </div>
     ) : (
-      <Link
-        href="/login"
-        onClick={startNavigation}
-        className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#026381] bg-[#026381] px-3 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(2,99,129,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0C3D4C] hover:shadow-[0_6px_16px_rgba(2,99,129,0.25)] xl:gap-2 xl:px-3.5 xl:py-2.5 xl:text-sm"
-      >
-        <CircleUserRound size={17} strokeWidth={2} />
-        Sign In
-      </Link>
+      <div className="flex shrink-0 items-center gap-2">
+        <Link
+          href="/login"
+          onClick={startNavigation}
+          className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#026381] bg-[#026381] px-3 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(2,99,129,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0C3D4C] hover:shadow-[0_6px_16px_rgba(2,99,129,0.25)] xl:gap-2 xl:px-3.5 xl:py-2.5 xl:text-sm"
+        >
+          <CircleUserRound size={17} strokeWidth={2} />
+          Sign In
+        </Link>
+        <Link
+          href="/signup"
+          onClick={startNavigation}
+          className="text-xs font-medium text-[#026381] hover:text-[#00a8e8] underline"
+        >
+          Create account
+        </Link>
+      </div>
     )}
   </div>
 </nav>
@@ -551,11 +560,7 @@ export default function SiteHeader() {
                   </div>
                 )}
               </div>
-
-              <nav
-                className="profile-drawer-scrollbar flex-1 overflow-y-auto overscroll-contain [max-height:calc(100vh-170px)] px-4 py-4"
-                aria-label="Mobile navigation links"
-              >
+              <nav className="profile-drawer-scrollbar flex-1 overflow-y-auto overscroll-contain [max-height:calc(100vh-170px)] px-4 py-4" aria-label="Mobile navigation links">
                 <div className="space-y-2">
                   {navGroups.map((group) => {
                     const isOpen = mobileDropdown === group.label;
@@ -657,16 +662,28 @@ export default function SiteHeader() {
                     <LogOut size={18} /> Logout
                   </button>
                 ) : (
-                  <Link
-                    href="/login"
-                    onClick={(event) => {
-                      closeMobileMenu();
-                      startNavigation(event);
-                    }}
-                    className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#026381] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(2,99,129,.2)]"
-                  >
-                    <CircleUserRound size={19} /> Sign In
-                  </Link>
+                  <div className="flex flex-col gap-2">
+                    <Link
+                      href="/login"
+                      onClick={(event) => {
+                        closeMobileMenu();
+                        startNavigation(event);
+                      }}
+                      className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#026381] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(2,99,129,.2)]"
+                    >
+                      <CircleUserRound size={19} /> Sign In
+                    </Link>
+                    <Link
+                      href="/signup"
+                      onClick={(event) => {
+                        closeMobileMenu();
+                        startNavigation(event);
+                      }}
+                      className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl border border-[#026381] bg-white px-4 py-3 text-sm font-bold text-[#026381]"
+                    >
+                      Create account
+                    </Link>
+                  </div>
                 )}
               </div>
             </motion.aside>
