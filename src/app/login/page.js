@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import MultiStepAuthForm from "../../../components/auth/MultiStepAuthForm";
+
+export const metadata = {
+  title: "Sign In | finUnique",
+  description: "Login to access your finUnique account.",
+};
 
 export default function LoginPage() {
-  redirect("/");
+  return <MultiStepAuthForm mode="login" />;
 }
