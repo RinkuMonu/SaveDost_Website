@@ -125,26 +125,26 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-6 lg:pt-12 lg:pb-10">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr_1.15fr] lg:gap-0">
           <section className="lg:pr-8 pt-0">
-            <Link href="/" className="inline-flex flex-col items-start gap-1" aria-label="finUnique home">
+            <Link href="/" className="inline-flex flex-col items-start gap-1.5" aria-label="finUnique home">
               <span className="flex items-center gap-2.5">
-              <Image
-                src="/image/finunique logo without text.png"
-                width={48}
-                height={48}
-                alt=""
-                className="h-[48px] w-[48px] object-contain"
-              />
-              <span className="text-2xl font-bold tracking-tight text-[#125d8a]">
-                fin<span className="text-[#0096d6]">Unique</span>
+                <Image
+                  src="/image/finunique logo without text.png"
+                  width={44}
+                  height={44}
+                  alt=""
+                  className="h-[44px] w-[44px] object-contain"
+                />
+                <span className="text-2xl font-bold tracking-tight text-[#125d8a]">
+                  fin<span className="text-[#0096d6]">Unique</span>
+                </span>
               </span>
-            </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#315f6d]">
-                Powered by FinUnique
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#315f6d]">
+                Digital Payments &amp; Financial Services
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-xs leading-5 text-[#456b76]">
-              Making everyday digital payments and financial services simple, secure and accessible
-              for users across India.
+              Simplifying everyday digital payments, utility bills, and financial services with
+              fast, secure, and reliable access across India.
             </p>
             <div className="mt-5 space-y-3 text-xs text-[#315f6d]">
               <a
@@ -194,9 +194,8 @@ export default function SiteFooter() {
           <section className="border-[#c7e3ea] lg:border-l lg:px-8">
             <FooterHeading>Company</FooterHeading>
             <p className="text-xs leading-5 text-[#456b76]">
-              finUnique, powered by FinUnique, is a trusted digital services platform that helps
-              users across India access recharges, bill payments, travel bookings and essential
-              financial services securely and conveniently.
+              finUnique is a trusted digital services platform enabling seamless recharges, bill
+              payments, travel bookings, and essential financial services across India.
             </p>
             <div className="mt-5 flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-[#c7e3ea]">
               <ShieldCheck size={30} className="shrink-0 text-[#00a8e8]" />
