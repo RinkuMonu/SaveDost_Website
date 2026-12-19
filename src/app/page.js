@@ -6,6 +6,8 @@ import HomeSecurity from "../../components/HomeSecurity";
 import HomeOnboarding from "../../components/HomeOnboarding";
 import UtilitiesHome from "../../components/UtilitiesHome";
 import TestimonialSlider from "../../components/TestimonialSlider";
+import OurServicesSection from "../../components/home/OurServicesSection";
+import SimpleProcessSection from "../../components/home/SimpleProcessSection";
 import ComplianceSection from "../../components/ComplianceSection";
 import HomeMap from "../../components/HomeMap";
 import APi from "../../components/APi";
@@ -38,6 +40,8 @@ export default function Home() {
       {/* <HomePaymentGatewaySection /> */}
       <HomeMap />
       <TestimonialSlider />
+      <OurServicesSection />
+      <SimpleProcessSection />
       <ComplianceSection />
       <HomeFAQ />
       <ContactBanner variant="home" />
