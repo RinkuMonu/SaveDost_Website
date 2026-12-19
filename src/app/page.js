@@ -28,14 +28,14 @@ export default function Home() {
       <HomePromoBanners />
       <HomeCreditScoreSection />
       <HomeAppDownload />
-      {/* <HomePartners /> */}
+      <HomePartners />
       {/* <APi /> */}
-      {/* <HomeOnboarding /> */}
+      <HomeOnboarding />
       {/* <HomeRechargeSection /> */}
       {/* <HomeSecurity /> */}
-      {/* <HomeTrustedSecureSection /> */}
+      <HomeTrustedSecureSection />
       {/* <UtilitiesHome /> */}
-      {/* <HomePaymentGatewaySection /> */}
+      <HomePaymentGatewaySection />
       <HomeMap />
       <TestimonialSlider />
       <ComplianceSection />

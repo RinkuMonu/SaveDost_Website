@@ -111,7 +111,7 @@ function FooterHeading({ children, centered = false }) {
       className={`mb-5 text-xs font-bold uppercase tracking-wide text-[#0C3D4C] ${centered ? "text-center" : ""}`}
     >
       {children}
-      <span className={`mt-2 block h-0.5 w-8 bg-[#018EDE] ${centered ? "mx-auto" : ""}`} />
+      <span className={`mt-2 block h-0.5 w-8 rounded-full bg-[#018EDE] ${centered ? "mx-auto" : ""}`} />
     </h3>
   );
 }
@@ -120,9 +120,9 @@ export default function SiteFooter() {
   return (
     <footer
       id="site-footer"
-      className="border-t border-[#c7e3ea] bg-[#eaf6f9] text-[#0C3D4C]"
+      className="border-t-2 border-[#018EDE]/30 bg-gradient-to-b from-[#eaf6f9] via-[#f0f9fb] to-[#e3f3f7] text-[#0C3D4C]"
     >
-      <div className="mx-auto max-w-7xl px-5 pb-7 pt-0 sm:px-6 lg:pt-3 lg:pb-8">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-6 lg:pt-12 lg:pb-10">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr_1.15fr] lg:gap-0">
           <section className="lg:pr-8 pt-0">
             <Link href="/" className="inline-flex flex-col items-start gap-1.5" aria-label="finUnique home">
@@ -177,7 +177,7 @@ export default function SiteFooter() {
                   href="/free-credit-score"
                   className="flex items-center gap-2 text-[#315f6d] transition hover:text-[#00a8e8]"
                 >
-                  <Gauge size={14} /> Free Credit Score
+                  Free Credit Score
                 </Link>
               </li>
               <li>
@@ -185,7 +185,7 @@ export default function SiteFooter() {
                   href="/loan-emi"
                   className="flex items-center gap-2 whitespace-nowrap text-[#315f6d] transition hover:text-[#00a8e8]"
                 >
-                  <Gauge size={14} className="shrink-0" /> Loan EMI Calculator
+                  Loan EMI Calculator
                 </Link>
               </li>
             </ul>

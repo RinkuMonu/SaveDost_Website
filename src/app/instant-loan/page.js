@@ -464,10 +464,10 @@ export default function InstantLoanPage() {
                 Simple digital journey
               </span>
               <Image
-                src="/loan/per2.png"
+                src="/loan/generated/personal-loan-hero.png"
                 fill
-                alt="Digital instant loan application checklist"
-                className="object-contain p-8 pt-16 transition duration-500 hover:scale-105"
+                alt="Indian professional completing a digital instant loan application"
+                className="rounded-2xl object-cover object-top transition duration-500 hover:scale-105"
               />
             </div>
           </ScrollReveal>
@@ -507,6 +507,36 @@ export default function InstantLoanPage() {
               Get application help <ArrowRight size={17} />
             </Link>
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* finUnique Instant Loan Highlights */}
+      <section className="bg-[#F8FAFC] py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+              finUnique Instant Loan
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
+              Quick, Paperless Credit for Everyday &amp; Urgent Needs
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              Whether it is a medical emergency, home repair, education fee, or short-term cash flow gap, get transparent digital loan assistance with finUnique.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "100% Digital Journey", desc: "Apply online in minutes with mobile OTP and paperless KYC—no branch visits." },
+              { title: "Minimal Documentation", desc: "Keep your PAN Card, Aadhaar Card, and recent bank statements ready." },
+              { title: "Flexible EMI Tenures", desc: "Choose repayment tenures that fit your monthly budget and income cycle." },
+              { title: "Salaried & Self-Employed", desc: "Available for salaried professionals, business owners, and finUnique merchants." },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
+                <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
