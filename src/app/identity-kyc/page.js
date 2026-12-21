@@ -54,6 +54,21 @@ const faqs = [
     answer:
       "Yes—combining entity checks (like GST/CIN/UDYAM) with bank account/VPA verification helps reduce onboarding friction and payout errors before releasing funds.",
   },
+  {
+    question: "Which common documents are checked during KYC verification?",
+    answer:
+      "Depending on the service, checks may cover PAN, Aadhaar/OVD address proof, bank account/IFSC, GST registration, or business incorporation documents.",
+  },
+  {
+    question: "Why might an accurate document still fail an automated check?",
+    answer:
+      "Common reasons include glare/blur on scans, name initials differing from official databases, married-name mismatches, or temporary source-database downtime.",
+  },
+  {
+    question: "How should businesses handle customer KYC documents safely?",
+    answer:
+      "Collect documents only with informed consent, restrict access to authorised staff, avoid storing raw ID images in public chats, and comply with Indian data-protection rules.",
+  },
 ];
 
 export default function Page() {
@@ -141,6 +156,29 @@ export default function Page() {
                 </article>
               ))}
             </div>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Who uses Identity &amp; KYC verification?
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li><strong className="text-[#0C3D4C]">Individuals:</strong> Complete consented identity checks smoothly when accessing eligible financial, booking, or onboarding services.</li>
+                <li><strong className="text-[#0C3D4C]">Retailers &amp; Agents:</strong> Confirm customer and bank details cleanly before assisting with regulated service applications.</li>
+                <li><strong className="text-[#0C3D4C]">Businesses:</strong> Verify vendor PAN, GST, entity status, and bank accounts before onboarding or initiating payouts.</li>
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Privacy, compliance &amp; important limitations
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li>Verification lookups require explicit user consent and must be used strictly for lawful onboarding or fraud-prevention purposes.</li>
+                <li>Always mask Aadhaar digits where required and avoid circulating raw customer ID photos over unsecured chat groups.</li>
+                <li>A passing check confirms data alignment with the source—it does not guarantee loan, card, or partner approval.</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>

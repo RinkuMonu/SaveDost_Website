@@ -122,6 +122,11 @@ function page() {
       answer:
         "Register through the finUnique contact or application journey, complete the required verification and KYC, set up your compatible biometric device, and start after your account is activated.",
     },
+    {
+      question: "How is this AEPS overview page different from the AEPS Banking portal?",
+      answer:
+        "This page introduces Aadhaar-enabled banking services, requirements, and setup for visitors, whereas AEPS Banking (/aeps/portal) is the signed-in agent workspace for live transactions and activity logs.",
+    },
   ];
   return (
     <>
@@ -318,6 +323,29 @@ function page() {
                 <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
               </article>
             ))}
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Who benefits from AePS services?
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li><strong className="text-[#0C3D4C]">Customers:</strong> Access cash withdrawals, balance enquiries, and mini statements using Aadhaar + fingerprint without carrying a debit card.</li>
+                <li><strong className="text-[#0C3D4C]">Local Retailers:</strong> Expand neighbourhood shops into convenient assisted banking counters with compliant RD devices.</li>
+                <li><strong className="text-[#0C3D4C]">Distributors:</strong> Onboard and support regional retail networks operating under applicable partner and KYC rules.</li>
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Important limits &amp; regulatory reminders
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li>Daily withdrawal limits, bank support, and authentication rules are governed by NPCI, UIDAI, and the customer&apos;s issuing bank.</li>
+                <li>Customers must link Aadhaar with their active bank account (and ensure AEPS access is enabled by their bank) before transacting.</li>
+                <li>Always issue a receipt displaying the bank RRN and verify Success status before handing out cash.</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>

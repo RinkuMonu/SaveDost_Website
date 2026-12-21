@@ -39,6 +39,21 @@ const creditFaqs = [
     answer:
       "Yes—several banks offer fixed-deposit-backed secured credit cards designed for first-time borrowers looking to build credit history responsibly.",
   },
+  {
+    question: "How do I pay my credit card bill safely?",
+    answer:
+      "Pay the Total Amount Due at least 2–3 days before the statement due date through supported bill-payment/bank rails and retain your confirmation receipt.",
+  },
+  {
+    question: "Does submitting a credit card application guarantee approval?",
+    answer:
+      "No. Final eligibility, credit limit, fees, and card issuance decisions are made solely by the issuing bank or financial institution.",
+  },
+  {
+    question: "What charges should I compare before choosing a credit card?",
+    answer:
+      "Compare joining and annual fees, fee-waiver spend criteria, finance charges on revolving dues, late-payment penalties, cash-advance fees, and foreign-currency markups.",
+  },
 ];
 
 const features = [
@@ -188,6 +203,34 @@ export default function CreditCardPage() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div className="rounded-[24px] border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:p-9">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              How Card Applications Work
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+              4 steps from comparing cards to issuer decision
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["STEP 01", "Pick Card Category", "Choose cashback, rewards, travel, fuel, or FD-backed secured options matching your spending."],
+                ["STEP 02", "Review Fees & Criteria", "Check annual fees, fee-waiver spend slabs, income requirements, and interest charges."],
+                ["STEP 03", "Submit Application & KYC", "Provide accurate identity, income, and employment details for bank verification."],
+                ["STEP 04", "Bank Review & Decision", "The issuing bank independently evaluates eligibility, credit limit, and card dispatch."],
+              ].map(([step, title, text]) => (
+                <article key={title} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+                  <span className="text-xs font-black tracking-[0.14em] text-[#91d05a]">{step}</span>
+                  <h3 className="mt-2 text-base font-extrabold">{title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-white/75">{text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-xs leading-5 text-white/70">
+              Important: finUnique facilitates card information and application journeys only.
+              Approval, credit limit, rewards structure, and fees are determined solely by the
+              issuing bank. Never share card CVVs, PINs, or OTPs with anyone.
+            </p>
           </div>
         </div>
       </section>

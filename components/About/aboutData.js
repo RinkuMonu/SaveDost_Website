@@ -277,6 +277,29 @@ export const missionVision = [
   },
 ];
 
+export const problemsSolved = [
+  {
+    icon: ListChecks,
+    title: "Fragmented Everyday Apps",
+    text: "Users often juggle separate apps for mobile recharges, utility bills, travel, insurance guides, and gifting. finUnique brings these journeys into one organised place.",
+  },
+  {
+    icon: Eye,
+    title: "Unclear Service Details",
+    text: "Financial and bill-payment terms can feel confusing. We pair each category with clear step-by-step guides, checklists, and FAQs before you commit.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Scattered Payment Records",
+    text: "Paper slips and mixed SMS alerts make tracking tough. Digital confirmation references keep records simpler to review whenever support is needed.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Digital Accessibility",
+    text: "Clean layouts and guided inputs help both first-time digital users and everyday power users navigate mobile and desktop screens comfortably.",
+  },
+];
+
 export const storyPoints = [
   "Simple digital experiences",
   "Secure payment technology",

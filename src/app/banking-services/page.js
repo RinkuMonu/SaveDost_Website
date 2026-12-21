@@ -1,10 +1,17 @@
 import LeadServicePage from "../../../components/leads/LeadServicePage";
+import BankingServicesGuide from "../../../components/leads/BankingServicesGuide";
 
 export const metadata = {
   title: "Banking Services | SaveDost",
-  description: "Apply for savings account, demat account, or fixed deposit online.",
+  description:
+    "Explore and apply for Savings Account, Demat Account, and Fixed Deposit services with KYC guidance, comparisons, calculators, and FAQs.",
 };
 
 export default function BankingServicesPage() {
-  return <LeadServicePage productType="BANKING" />;
+  return (
+    <>
+      <LeadServicePage productType="BANKING" />
+      <BankingServicesGuide />
+    </>
+  );
 }

@@ -10,6 +10,7 @@ import {
   CreditCard,
   FileText,
   Landmark,
+  Phone,
   Plane,
   ReceiptText,
   ShieldAlert,
@@ -91,6 +92,21 @@ const contactFaqs = [
     question: "Can I reach out about partnerships or general feedback?",
     answer:
       "Yes. Use the contact form or email above with your organisation details and query summary, and your message will be routed to the relevant team.",
+  },
+  {
+    question: "What response expectation should I keep in mind after submitting the form?",
+    answer:
+      "Queries received during office hours (Mon–Sat, 9:30 AM – 6:30 PM) are picked up by the relevant team as promptly as possible. Messages sent after hours or on Sundays are reviewed on the next working day.",
+  },
+  {
+    question: "What types of technical issues can I report through Contact Us?",
+    answer:
+      "You can report login issues, OTP delays, page errors, form failures, or broken receipt downloads—mention your browser/device and brief steps so our technical team can reproduce the issue.",
+  },
+  {
+    question: "Should I share OTPs, UPI PINs, or card CVVs when requesting help?",
+    answer:
+      "Never. finUnique support only needs your registered mobile number, Transaction ID/reference, date, amount, and a description of the issue.",
   },
 ];
 
@@ -320,7 +336,7 @@ function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="Enter your name"
+                  placeholder="Enter your full name (letters only)"
                 />
                 {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
               </div>
@@ -328,7 +344,7 @@ function Contact() {
               {/* Business Email */}
               <div className="mb-4">
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
-                  Business Email
+                  Email Address
                 </label>
                 <input
                   type="email"
@@ -336,14 +352,14 @@ function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="Enter your email"
+                  placeholder="you@example.com"
                 />
                 {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
               </div>
 
               <div className="mb-4">
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
-                  Mobile Number
+                  Registered Mobile Number
                 </label>
                 <input
                   type="text"
@@ -352,21 +368,23 @@ function Contact() {
                   onChange={handleChange}
                   maxLength="10"
                   className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="Enter your phone number"
+                  placeholder="10-digit Indian mobile number"
                 />
                 {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
               </div>
 
               {/* Message */}
               <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-slate-700">Message</label>
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  Message (include service name &amp; Transaction ID if applicable)
+                </label>
                 <textarea
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   className="w-full resize-none rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
                   rows="3"
-                  placeholder="Tell us about your needs.."
+                  placeholder="Tell us whether this is a general, service, technical, or business enquiry..."
                 ></textarea>
                 {errors.message && <p className="text-red-500 text-sm">{errors.message}</p>}
               </div>
@@ -440,6 +458,23 @@ function Contact() {
 
               <li className="flex items-start gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#026381]">
+                  <Phone className="h-4 w-4 text-white" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-bold">Support Phone</p>
+                  <p className="mt-1 text-sm text-slate-600">
+                    <a
+                      href={`tel:${saveDostData.contact_us.customer_support_phone}`}
+                      className="hover:underline"
+                    >
+                      {saveDostData.contact_us.customer_support_phone}
+                    </a>
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#026381]">
                   <FaRegClock className="text-white" />
                 </span>
                 <div>
@@ -456,16 +491,12 @@ function Contact() {
                   <MdOutlineMail className="text-lg text-white" />
                 </span>
                 <div>
-                  <p className="font-bold">Email support</p>
+                  <p className="font-bold">Enquiry &amp; Response Expectations</p>
                   <p className="mt-1 text-sm leading-5 text-slate-600">
-                    For assistance, write to {saveDostData.contact_us.customer_support_email}.
+                    For general, service, technical, or business queries, write to{" "}
+                    {saveDostData.contact_us.customer_support_email}. Messages outside office hours
+                    are reviewed on the next working day.
                   </p>
-                  {/* <p className="text-gray-500 text-sm">
-                    <span className="font-bold">Corporate Office:</span>Office
-                    No. 101/2, Vakratunda Corporate Park Premises Co-operative
-                    Society Limited, Off Aarey Road, Goregaon (East), Mumbai –
-                    400 063
-                  </p> */}
                 </div>
               </li>
             </ul>
