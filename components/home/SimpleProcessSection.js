@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 const CARD_BORDER = "#d9e1e5";
 const CARD_HOVER_BORDER = "border-[#a9d4dc]";
@@ -87,8 +87,8 @@ export default function SimpleProcessSection() {
           {STEPS.map((step, index) => {
             const isLast = index === STEPS.length - 1;
             return (
-              <>
-                <div key={`step-${step.number}`} className="flex flex-col items-center gap-4 h-full">
+              <Fragment key={step.number}>
+                <div className="flex flex-col items-center gap-4 h-full">
                   <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#00a8e8] bg-white text-[#00a8e8] font-extrabold text-sm shadow-sm">
                     {step.number}
                   </div>
@@ -117,7 +117,7 @@ export default function SimpleProcessSection() {
                     <ArrowRight size={20} strokeWidth={2.2} className="text-[#00a8e8]" />
                   </div>
                 )}
-              </>
+              </Fragment>
             );
           })}
         </div>
