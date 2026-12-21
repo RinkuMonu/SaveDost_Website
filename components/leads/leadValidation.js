@@ -82,10 +82,8 @@ export function validateStep2(form) {
 
 export function validateStep3(form, productType, planRequired, selectedPlan) {
   if (planRequired && !selectedPlan) return false;
-  if (productType === "solar" && !form.propertyType) return false;
   if (productType === "banking" && !form.preference) return false;
   if (productType === "payment" && (!form.businessName || !form.monthlyVolume)) return false;
-  if (productType === "wifi" && !form.installationTime) return false;
   return true;
 }
 

@@ -3,12 +3,10 @@ import { ClipboardList, Search, Clock, CheckCircle2, ArrowRight } from "lucide-r
 
 export const metadata = {
   title: "My Applications | finUnique",
-  description: "Track your Wi-Fi, Solar, Banking, Payment Solutions, and Loan applications on finUnique.",
+  description: "Track your Banking, Payment Solutions, and Loan applications on finUnique.",
 };
 
 const CATEGORIES = [
-  { title: "Wi-Fi & Broadband", desc: "Track Airtel Xstream Fiber and JioFiber installation status.", href: "/wifi" },
-  { title: "Solar Installation", desc: "Check site survey, subsidy, and net-metering progress.", href: "/solar-installation" },
   { title: "Payment Solutions", desc: "View QR, Soundbox, Smart POS, and Payment Gateway onboarding.", href: "/payment-solutions" },
   { title: "Business & Personal Loans", desc: "Monitor loan eligibility, KYC verification, and disbursal.", href: "/loan/business-loan" },
   { title: "Digi Kendra", desc: "Track your neighborhood banking & merchant activation.", href: "/digi-kendra" },
@@ -36,7 +34,7 @@ export default function MyApplicationsPage() {
             Track all your finUnique service applications in one place.
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
-            Stay updated on your Wi-Fi, Solar, Payment Solutions, Digi Kendra, and Loan requests—from submission to activation.
+            Stay updated on your Payment Solutions, Digi Kendra, and Loan requests—from submission to activation.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

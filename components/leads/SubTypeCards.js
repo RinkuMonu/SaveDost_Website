@@ -1,14 +1,11 @@
 "use client";
 
-import { Wifi, Sun, Landmark, QrCode, CreditCard, Link, Building2, PiggyBank, Layout, Check } from "lucide-react";
+import { Wifi, Landmark, QrCode, CreditCard, Link, Building2, PiggyBank, Layout, Check } from "lucide-react";
 import { normalizeSubTypes, toArray } from "./leadConstants";
 
 const SUBTYPE_ICONS = {
   AIRTEL: Wifi,
   JIO: Wifi,
-  ROOFTOP_HOME: Sun,
-  SOCIETY: Sun,
-  COMMERCIAL: Sun,
   SAVINGS_ACCOUNT: PiggyBank,
   DEMAT_ACCOUNT: Building2,
   FIXED_DEPOSIT: CreditCard,

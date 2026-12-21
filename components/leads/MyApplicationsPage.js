@@ -9,11 +9,9 @@ import { StatusChip } from "./StatusChip";
 import { ApplicationDrawer } from "./ApplicationDrawer";
 
 const STATUS_OPTIONS = ["SUBMITTED", "VERIFIED", "SENT_TO_PARTNER", "IN_PROGRESS", "SCHEDULED", "COMPLETED", "REJECTED", "CANCELLED"];
-const PRODUCT_OPTIONS = ["WIFI", "SOLAR", "BANKING", "PAYMENT_SOLUTIONS"];
+const PRODUCT_OPTIONS = ["BANKING", "PAYMENT_SOLUTIONS"];
 
 const PRODUCT_LABELS = {
-  WIFI: "Wi-Fi Connection",
-  SOLAR: "Solar Installation",
   BANKING: "Banking Services",
   PAYMENT_SOLUTIONS: "Payment Solutions",
 };
@@ -143,7 +141,7 @@ export default function MyApplicationsPage() {
     return (
       <div className="min-h-screen bg-[#f1f8fa] p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-2xl">
-          <EmptyState title="No applications yet" description="You haven't submitted any service applications." actionLabel="Browse services" actionHref="/wifi" />
+          <EmptyState title="No applications yet" description="You haven't submitted any service applications." actionLabel="Browse services" actionHref="/contact" />
         </div>
       </div>
     );

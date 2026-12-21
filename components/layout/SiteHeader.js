@@ -20,9 +20,7 @@ import {
   Phone,
   ShieldCheck,
   Truck,
-  Router,
   CreditCard,
-  Sun,
   FileText,
   X,
 } from "lucide-react";
@@ -44,8 +42,6 @@ const navGroups = [
       { label: "Gift Cards", href: "/gift-cards" },
       { label: "Digital Gold & Silver", href: "/digital-gold-silver" },
       { label: "BBPS Services", href: "/bbps" },
-      { label: "Wi-Fi Connection", href: "/wifi", icon: Router, description: "Airtel/Jio broadband connection" },
-      { label: "Solar Installation", href: "/solar-installation", icon: Sun, description: "Home rooftop, Society, Commercial" },
     ],
   },
   {

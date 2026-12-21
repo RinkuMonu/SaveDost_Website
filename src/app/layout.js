@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import DynamicSeo from "../../components/SEO/DynamicSeo";
+import ApiToaster from "./api-toaster";
 import SiteLayout from "../../components/layout/SiteLayout";
 import GoogleAuthProvider from "../../components/auth/GoogleAuthProvider";
 
@@ -126,6 +127,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <GoogleAuthProvider>
           <SiteLayout>{children}</SiteLayout>
         </GoogleAuthProvider>
+
+        <ApiToaster />
       </body>
     </html>
   );
