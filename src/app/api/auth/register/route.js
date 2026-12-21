@@ -53,12 +53,19 @@ export async function POST(request) {
     const data = await response.json();
 
     if (!response.ok || data.success !== true || !data.userId) {
+      const backendMessage =
+        typeof data?.message === "string" && data.message.trim()
+          ? data.message
+          : null;
+
       return NextResponse.json(
         {
           success: false,
-          message: response.status >= 500
-            ? "Registration service unavailable."
-            : data.message || "Registration failed."
+          message:
+            backendMessage ||
+            (response.status >= 500
+              ? "Registration service unavailable."
+              : "Registration failed.")
         },
         { status: response.ok ? 502 : response.status }
       );

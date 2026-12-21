@@ -244,7 +244,125 @@ function page() {
 
       <DmtWork />
       <AdvantageDMT />
+
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="overflow-hidden rounded-3xl border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
+            <div className="border-b border-[#d7e9ed] bg-[#eef8fa] px-6 py-5 sm:px-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Remittance Essentials
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                DMT Transfer Modes: IMPS vs NEFT
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Understand how domestic remittance routes funds to bank accounts across India.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[620px] text-left text-sm">
+                <thead className="bg-[#0c3d4c] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">IMPS Remittance</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">NEFT Remittance</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Typical credit speed", "Near-instant (seconds to minutes)", "Half-hourly batch clearing (24x7)"],
+                    ["Required beneficiary info", "Account No., Bank Name & IFSC", "Account No., Bank Name & IFSC"],
+                    ["Availability", "Round the clock, incl. holidays", "Round the clock, incl. holidays"],
+                    ["Best use case", "Urgent family or shop-counter transfers", "Planned non-urgent transfers"],
+                  ].map(([f, imps, neft]) => (
+                    <tr key={f} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{f}</th>
+                      <td className="px-6 py-4 text-slate-600">{imps}</td>
+                      <td className="px-6 py-4 text-slate-600">{neft}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              [
+                "Sender Registration & KYC",
+                "Customers register once with a mobile number and applicable KYC/OTP verification before adding beneficiaries and initiating remittances.",
+              ],
+              [
+                "Status & UTR Tracking",
+                "Every remittance records Success, Pending, Failed, or Reversed status with a bank UTR number so senders and recipients can track credit.",
+              ],
+              [
+                "Charges & Limits Transparency",
+                "Applicable transfer slabs, daily/monthly caps, and service fees are displayed before confirming—never pay unstated extra fees.",
+              ],
+            ].map(([title, text]) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* <ContactBanner /> */}
+
+      {/* finUnique DMT Highlights & Process */}
+      <section className="bg-[#F8FAFC] py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+              finUnique Domestic Money Transfer
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
+              Send Money to Any Bank Account in India — 24x7
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              Help walk-in customers and families remit funds safely via IMPS and NEFT with instant bank verification, UTR receipts, and attractive merchant commissions.
+            </p>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { title: "24x7 IMPS & NEFT", desc: "Transfer money round-the-clock, including Sundays and bank holidays." },
+                { title: "Instant Account Verification", desc: "Verify recipient account holder name before sending to prevent errors." },
+                { title: "OTP-Secured Transfers", desc: "Every remittance is protected with sender mobile OTP and encrypted APIs." },
+                { title: "Instant Merchant Commission", desc: "Earn steady income on every DMT transaction at your kirana or Digi Kendra." },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                  <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
+                  <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="text-xl font-bold text-[#0C3D4C]">How DMT Works on finUnique</h3>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { step: "01", title: "Enter Sender Mobile", desc: "Verify the sender's mobile number with a quick OTP." },
+                { step: "02", title: "Add & Verify Beneficiary", desc: "Enter bank account number and IFSC, then verify recipient name." },
+                { step: "03", title: "Choose Mode & Amount", desc: "Select IMPS for instant credit or NEFT, and confirm the amount." },
+                { step: "04", title: "Get Instant UTR Receipt", desc: "Share the printed or digital UTR receipt with your customer." },
+              ].map((s) => (
+                <div key={s.step} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                  <span className="text-xs font-bold text-[#0C3D4C]/60">STEP {s.step}</span>
+                  <h4 className="mt-1.5 text-sm font-semibold text-[#0C3D4C]">{s.title}</h4>
+                  <p className="mt-1 text-xs text-[#6B7280]">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <FAQ
         faqs={faqs}
         subheading="Find answers to common questions about domestic money transfers and transaction support."

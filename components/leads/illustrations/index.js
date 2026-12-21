@@ -11,4 +11,6 @@ export function getIllustrationForType(productType) {
   return Comp || BankIllustration;
 }
 
-export default { ILLUSTRATIONS_BY_TYPE, getIllustrationForType };
+const illustrationsExport = { ILLUSTRATIONS_BY_TYPE, getIllustrationForType };
+
+export default illustrationsExport;

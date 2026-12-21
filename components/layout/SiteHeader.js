@@ -342,7 +342,7 @@ export default function SiteHeader() {
         <Link
           href="/"
           onClick={startNavigation}
-          className="flex shrink-0 items-center gap-2.5"
+          className="relative z-10 flex shrink-0 items-center gap-2.5"
           aria-label="finUnique home"
         >
           <Image
@@ -363,10 +363,10 @@ export default function SiteHeader() {
         </div>
 <nav
   ref={navRef}
-  className="ml-auto hidden h-full min-w-0 flex-1 items-center justify-end gap-1 lg:flex xl:gap-3"
+  className="ml-4 hidden h-full min-w-0 flex-1 items-center justify-end gap-1 lg:flex xl:gap-2.5"
   aria-label="Main navigation"
 >
-  <div className="flex h-full min-w-0 flex-1 items-center justify-end gap-0.5 xl:gap-3">
+  <div className="flex h-full min-w-0 flex-1 items-center justify-start gap-0.5 text-[13px] xl:gap-1.5 xl:text-sm">
     {navGroups.map((group) => (
       <DesktopDropdown
         key={group.label}
@@ -391,7 +391,7 @@ export default function SiteHeader() {
       className="flex shrink-0 items-center gap-1 whitespace-nowrap p-1 text-xs font-semibold text-[#002f6c] transition-colors hover:text-[#00a8e8] xl:gap-1.5 xl:text-sm"
     >
       <Download size={16} strokeWidth={1.8} />
-      <span>Download App</span>
+      <span className="hidden 2xl:inline">Download App</span>
     </button>
 
     {session?.authenticated ? (

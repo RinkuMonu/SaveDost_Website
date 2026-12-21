@@ -14,6 +14,7 @@ import FlightBookingFlow from "../../../../components/travel-flight/FlightBookin
 import HotelBookingFlow from "../../../../components/travel-hotel/HotelBookingFlow";
 import GiftCardsPage from "../../../../components/payments/GiftCardsPage";
 import TrainBookingPage from "../../../../components/payments/TrainBookingPage";
+import TravelBookingGuide from "../../../../components/TravelBookingGuide";
 import {
   BadgeIndianRupee,
   CarFront,
@@ -418,36 +419,60 @@ export default async function ServicePaymentPage({ params }) {
         {service === "bus-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique Travel</p>
-              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Bus Tickets</h1>
-              <p className="mt-1 text-sm text-slate-600">Search buses, select seats, add passengers, and pay securely from your wallet.</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">
+                finUnique Travel
+              </p>
+              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Book Bus Tickets
+              </h1>
+              <p className="mt-1 text-sm text-slate-600">
+                Search buses, select seats, add passengers, and pay securely from your wallet.
+              </p>
             </div>
             <BusBookingFlow />
           </div>
         ) : service === "train-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique Travel</p>
-              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Train Tickets</h1>
-              <p className="mt-1 text-sm text-slate-600">Search trains, select seats, add passengers, and pay securely from your wallet.</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">
+                finUnique Travel
+              </p>
+              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Book Train Tickets
+              </h1>
+              <p className="mt-1 text-sm text-slate-600">
+                Search trains, select seats, add passengers, and pay securely from your wallet.
+              </p>
             </div>
             <TrainBookingFlow />
           </div>
         ) : service === "flight-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique Travel</p>
-              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Flight Tickets</h1>
-              <p className="mt-1 text-sm text-slate-600">Search flights, select seats, add passengers, and pay securely from your wallet.</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">
+                finUnique Travel
+              </p>
+              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Book Flight Tickets
+              </h1>
+              <p className="mt-1 text-sm text-slate-600">
+                Search flights, select seats, add passengers, and pay securely from your wallet.
+              </p>
             </div>
             <FlightBookingFlow />
           </div>
         ) : service === "hotel-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">finUnique Travel</p>
-              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Hotels</h1>
-              <p className="mt-1 text-sm text-slate-600">Search hotels, choose rooms, add guests, and pay securely from your wallet.</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00a8e8]">
+                finUnique Travel
+              </p>
+              <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Book Hotels
+              </h1>
+              <p className="mt-1 text-sm text-slate-600">
+                Search hotels, choose rooms, add guests, and pay securely from your wallet.
+              </p>
             </div>
             <HotelBookingFlow />
           </div>
@@ -455,7 +480,10 @@ export default async function ServicePaymentPage({ params }) {
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-[radial-gradient(circle_at_top_right,rgba(130,201,80,0.16),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(0,168,232,0.14),transparent_34%),linear-gradient(135deg,#e9f6f8,#f7fbfc)] p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:grid lg:grid-cols-[450px_1fr] lg:items-stretch lg:gap-6 lg:p-7">
             <span className="pointer-events-none absolute left-[42%] top-8 h-3 w-3 rounded-full bg-[#82c950]" />
             <span className="pointer-events-none absolute bottom-10 right-[4%] h-5 w-5 rounded-full border-4 border-[#00a8e8]/30" />
-            <ScrollReveal direction="left" className="relative z-10 flex w-full justify-center lg:items-start lg:justify-start">
+            <ScrollReveal
+              direction="left"
+              className="relative z-10 flex w-full justify-center lg:items-start lg:justify-start"
+            >
               {activeService.slug === "mobile" ? (
                 <MobileRechargeForm slug={activeService.slug} />
               ) : activeService.slug === "dth" ? (
@@ -478,6 +506,9 @@ export default async function ServicePaymentPage({ params }) {
               />
             </div>
           </div>
+        )}
+        {["bus-booking", "train-booking", "flight-booking", "hotel-booking"].includes(service) && (
+          <TravelBookingGuide service={service} />
         )}
         <ServiceProviderSelector service={service} />
         <ServiceOffers
@@ -571,6 +602,96 @@ export default async function ServicePaymentPage({ params }) {
                   { q: "Can I renew an existing OTT plan?", a: "Yes, enter your registered mobile number or email, choose your plan, and renew without losing your watchlist." },
                   { q: "What payment methods are accepted?", a: "You can pay using UPI, debit/credit cards, netbanking, or your finUnique wallet." },
                   { q: "Are there any cashback or bundle deals?", a: "Check the Offers & Deals section above for eligible first-time user discounts and bank promotions." },
+                ].map((faq) => (
+                  <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>
+                    <p className="mt-1 text-xs text-[#6B7280]">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+        {service === "bank-transfer" && (
+          <div className="mt-8 space-y-8">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+                finUnique Bank Transfers
+              </p>
+              <h2 className="mt-1 text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+                Fast, Secure Bank-to-Bank Transfers (IMPS, NEFT &amp; RTGS)
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+                Send money directly to any Indian bank account using Account Number and IFSC code—available 24x7 with instant confirmation.
+              </p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { title: "24x7 Instant IMPS", desc: "Transfer funds anytime, including weekends and bank holidays, with instant credit." },
+                  { title: "NEFT & RTGS Support", desc: "Flexible transfer modes for both everyday payments and high-value settlements." },
+                  { title: "IFSC & Account Check", desc: "Verify recipient bank details before sending to prevent failed or wrong transfers." },
+                  { title: "Instant UTR & Receipts", desc: "Get a unique UTR reference number and downloadable receipt for every transfer." },
+                ].map((item) => (
+                  <div key={item.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h3 className="text-sm font-semibold text-[#0C3D4C]">{item.title}</h3>
+                    <p className="mt-1.5 text-xs text-[#6B7280]">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <h3 className="text-lg font-bold text-[#0C3D4C]">Bank Transfer FAQs</h3>
+              <div className="mt-4 grid gap-3 md:grid-cols-2">
+                {[
+                  { q: "How fast is an IMPS bank transfer?", a: "IMPS transfers are processed in real time and credited within seconds, 24x7." },
+                  { q: "What details do I need to send money?", a: "You only need the recipient's bank account number, IFSC code, and account holder name." },
+                  { q: "Can I save frequent recipients?", a: "Yes, use the finUnique Contact Book to save and verify recipients for one-tap repeat transfers." },
+                  { q: "Where do I find my transfer reference?", a: "Every completed transfer generates a UTR number and digital receipt in your transaction history." },
+                ].map((faq) => (
+                  <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>
+                    <p className="mt-1 text-xs text-[#6B7280]">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+        {service === "cylinder" && (
+          <div className="mt-8 space-y-8">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+                finUnique LPG Booking
+              </p>
+              <h2 className="mt-1 text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+                Book Your LPG Gas Cylinder Online in Seconds
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+                Book Indane, Bharat Gas, or HP Gas cylinders anytime via Bharat Connect (BBPS) with instant booking confirmation and secure digital payments.
+              </p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { title: "All Major LPG Providers", desc: "Supports Indane (IndianOil), Bharat Gas (BPCL), and HP Gas across India." },
+                  { title: "Quick Consumer Lookup", desc: "Enter your Consumer ID or registered mobile number to fetch booking details." },
+                  { title: "24x7 Instant Booking", desc: "Book your refill cylinder anytime without waiting on IVRS calls." },
+                  { title: "Digital Receipt & Tracking", desc: "Get instant booking reference and pay securely via UPI, cards, or wallet." },
+                ].map((item) => (
+                  <div key={item.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h3 className="text-sm font-semibold text-[#0C3D4C]">{item.title}</h3>
+                    <p className="mt-1.5 text-xs text-[#6B7280]">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <h3 className="text-lg font-bold text-[#0C3D4C]">LPG Cylinder Booking FAQs</h3>
+              <div className="mt-4 grid gap-3 md:grid-cols-2">
+                {[
+                  { q: "Which LPG gas providers are supported?", a: "You can book refills for Indane, Bharat Gas, and HP Gas on finUnique." },
+                  { q: "What details do I need to book a cylinder?", a: "Select your LPG provider and enter your 10-digit registered mobile number or Consumer ID." },
+                  { q: "Can I pay online for my LPG cylinder?", a: "Yes, pay securely using UPI, debit/credit cards, netbanking, or your finUnique wallet." },
+                  { q: "How will I know my booking is confirmed?", a: "You receive an instant booking confirmation and digital receipt on finUnique and SMS." },
                 ].map((faq) => (
                   <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                     <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>

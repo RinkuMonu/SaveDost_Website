@@ -9,10 +9,260 @@ export default function Page() {
   return (
     <InsuranceCategoryPage
       slug="hospicash"
+      categoryIcon="hospicash"
       subheading="Hospicash Insurance"
       heading="Daily cash support during hospitalization."
       description="Explore hospicash plans that provide fixed daily cash benefits during eligible hospital stays, with simple sample plan information."
-      heroImage="/insurance/about.jpg"
+      guidanceItems={[
+        {
+          title: "Fixed daily benefit",
+          text: "Check the amount payable per eligible day and how the insurer counts hospitalisation days.",
+        },
+        {
+          title: "Stay requirements",
+          text: "Review minimum admission duration, eligible treatment, and any intensive-care benefit rules.",
+        },
+        {
+          title: "Benefit limits",
+          text: "Check the maximum payable days, annual limits, and whether multiple claims are allowed.",
+        },
+        {
+          title: "Waiting periods",
+          text: "Read waiting periods, exclusions, and conditions related to pre-existing illnesses.",
+        },
+      ]}
+      eligibilitySummary="Eligibility and payable benefits depend on the insured person's age, the covered hospital stay, minimum-stay rules, and the insurer's assessment. Review exclusions and disclose health details as requested."
+      premiumSummary="Premiums depend on the selected daily benefit, policy term, age, and product conditions. Check the payment schedule, due date, and renewal terms; the cash benefit is not a promise to reimburse the full hospital bill."
+      claimSteps={[
+        {
+          title: "Check the policy conditions",
+          text: "Confirm the minimum stay, covered admission, notification deadline, and claim process with the insurer.",
+        },
+        {
+          title: "Collect hospital records",
+          text: "Keep admission and discharge records that show the dates and reason for the hospital stay.",
+        },
+        {
+          title: "Send the claim",
+          text: "Submit the claim form and supporting records requested by the insurer, then retain the reference number.",
+        },
+      ]}
+      claimDocuments={[
+        "Policy details, certificate number, and claimant identity",
+        "Hospital admission and discharge summaries showing exact dates & times",
+        "Treatment records, diagnosis note, and itemised bills if requested",
+        "ICU admission note (if claiming an ICU cash multiplier)",
+        "Completed claim form and cancelled cheque / bank details",
+      ]}
+      planTypes={{
+        label: "Hospicash Variants",
+        heading: "How daily hospital cash plans can be structured",
+        subheading:
+          "Hospicash plans pay a fixed amount per eligible hospital day to help with everyday incidental expenses alongside—or separate from—your health policy.",
+        items: [
+          {
+            title: "Basic Daily Cash Plan",
+            badge: "Fixed Per Day",
+            text: "Pays a pre-selected fixed allowance for every qualifying day of inpatient hospitalisation beyond the minimum stay threshold.",
+            highlights: [
+              "Choice of daily slab (per product)",
+              "Flexible use of cash payout",
+              "Annual maximum day cap applies",
+            ],
+          },
+          {
+            title: "ICU Multiplier Benefit",
+            badge: "Higher Daily Rate",
+            text: "Many plans offer an enhanced cash amount (such as 2x the regular daily benefit) for eligible days spent in an ICU.",
+            highlights: [
+              "Applies only to documented ICU days",
+              "Separate ICU day limit may apply",
+              "Verify exact definition in wording",
+            ],
+          },
+          {
+            title: "Surgical / Convalescence",
+            badge: "Lump-Sum Option",
+            text: "Select plans include a one-time cash allowance for listed surgeries or recovery periods after a longer hospital stay.",
+            highlights: [
+              "Usually triggered after stated stay days",
+              "Subject to listed procedure schedule",
+              "Check once-per-year claim limits",
+            ],
+          },
+          {
+            title: "Individual or Family Plan",
+            badge: "Flexible Scope",
+            text: "Cover may be purchased for an individual member, eligible family members, or as an add-on attached to a base health policy.",
+            highlights: [
+              "Standalone or rider formats exist",
+              "Per-member vs per-policy day limits",
+              "Age eligibility differs by insurer",
+            ],
+          },
+        ],
+      }}
+      comparisonTable={{
+        heading: "Hospicash vs standard health insurance",
+        subheading:
+          "Hospicash complements indemnity health insurance—it is designed for non-medical out-of-pocket costs rather than full hospital bills.",
+        columns: ["Hospicash Plan", "Standard Health Insurance"],
+        rows: [
+          {
+            feature: "How the payout is calculated",
+            values: [
+              "Fixed cash amount per eligible day",
+              "Actual eligible medical bills up to sum insured",
+            ],
+          },
+          {
+            feature: "Covers travel, food, attendant & lost daily income",
+            values: [true, false],
+          },
+          {
+            feature: "Pays entire major surgery/hospital bill",
+            values: [false, true],
+          },
+          {
+            feature: "Minimum hospital stay threshold (e.g. 24+ hrs)",
+            values: [
+              "Often strictly applied (some plans 24–48 hrs)",
+              "Typically 24 hrs (plus listed daycare)",
+            ],
+          },
+          {
+            feature: "Can complement an existing health policy",
+            values: [true, "Base cover for medical expenses"],
+          },
+        ],
+      }}
+      inclusionsExclusions={{
+        subheading:
+          "Check minimum-stay rules, maximum payable days per year, and waiting periods before relying on a Hospicash benefit.",
+        inclusions: [
+          "Fixed daily cash for eligible inpatient admissions meeting minimum hour requirements",
+          "Enhanced daily allowance for qualifying ICU stays where included in the plan",
+          "Freedom to use the cash payout for travel, meals, attendant stay, or consumables",
+          "Eligible payouts independent of actual bill size (subject to policy terms)",
+          "Convalescence or surgical lump-sum allowance where offered by the selected variant",
+        ],
+        exclusions: [
+          "Outpatient (OPD) visits or short admissions below the minimum required duration",
+          "Claims arising during initial, specified-illness, or pre-existing waiting periods",
+          "Hospitalisation days exceeding the per-incident or annual maximum day cap",
+          "Cosmetic, dental, wellness, or non-medically necessary admissions",
+          "Undisclosed pre-existing conditions or excluded treatments listed in the policy",
+        ],
+      }}
+      addOns={{
+        heading: "Extra benefits to look for in Hospicash plans",
+        subheading:
+          "Optional or built-in enhancements differ by insurer—check which features belong in your specific variant.",
+        items: [
+          {
+            title: "Double ICU Cash",
+            text: "Increases the daily cash payout during qualifying ICU admissions to help offset higher family expenses.",
+          },
+          {
+            title: "Recovery / Convalescence Cash",
+            text: "Provides a fixed recovery allowance after an eligible extended hospitalisation beyond a stated number of days.",
+          },
+          {
+            title: "Accidental Admission Cover",
+            text: "Many plans waive the initial waiting period for hospital stays caused directly by a covered accident.",
+          },
+          {
+            title: "Daycare Cash Benefit",
+            text: "Select variants extend a partial or fixed allowance for listed daycare procedures that don't require overnight stays.",
+          },
+          {
+            title: "Ambulance Cash Allowance",
+            text: "Offers a modest fixed sum per eligible hospitalisation toward emergency transport costs.",
+          },
+          {
+            title: "Low-Deductible / Day-1 Rules",
+            text: "Some plans pay from the first eligible day once the minimum stay is crossed—always verify whether a 1-day deductible applies.",
+          },
+        ],
+        note: "Hospicash benefits are fixed-benefit payouts capped by days and terms—they are not a substitute for comprehensive medical-bill health insurance.",
+      }}
+      tipsGuide={{
+        label: "Hospicash Reading Guide",
+        heading: "How to evaluate a daily cash policy",
+        subheading:
+          "Small rule differences—like 24-hour vs 48-hour minimums or franchise days—change how much a claim pays.",
+        leftCard: {
+          title: "Rules to verify in the schedule",
+          text: "Confirm these five numbers before choosing a Hospicash plan:",
+          rows: [
+            { label: "Daily cash benefit amount", value: "Fixed per eligible day" },
+            { label: "Minimum admission threshold", value: "Check 24 hrs vs 48 hrs" },
+            { label: "Franchise / deductible days", value: "Day 1 paid or skipped?" },
+            { label: "Max days per claim / policy year", value: "Review both caps" },
+            { label: "ICU multiplier & max ICU days", value: "Confirm wording" },
+          ],
+          note: "Check whether the policy defines a 'day' as each completed 24-hour block or calendar day.",
+        },
+        rightCard: {
+          title: "Practical tips for Hospicash policyholders",
+          items: [
+            {
+              title: "Pair it with a base health policy",
+              text: "Use Hospicash to cushion incidental expenses (travel, food, deductibles, lost daily wages) while a regular health policy handles hospital bills.",
+            },
+            {
+              title: "Preserve exact admission & discharge times",
+              text: "Ask the hospital to clearly record timestamps on the discharge summary so minimum-stay eligibility is easy to verify.",
+            },
+            {
+              title: "Review waiting periods carefully",
+              text: "Just like health plans, Hospicash commonly carries initial, named-illness, and pre-existing disease waiting periods.",
+            },
+            {
+              title: "Confirm how multiple claims work",
+              text: "Check the maximum number of eligible days allowed per hospitalisation as well as across the entire policy year.",
+            },
+            {
+              title: "Check overlap rules with existing policies",
+              text: "Confirm what documents are required if you submit a Hospicash claim alongside a cashless or reimbursement health claim.",
+            },
+          ],
+        },
+      }}
+      faqItems={[
+        [
+          "Is hospicash the same as medical-bill reimbursement?",
+          "No. Hospicash pays a fixed daily cash benefit for qualifying hospital stays, regardless of your exact medical bill amount, subject to policy rules and day caps.",
+        ],
+        [
+          "Does every hospital stay qualify for hospicash?",
+          "No. Minimum stay duration (such as 24 or 48 continuous hours), eligible medical treatment, waiting periods, exclusions, and annual day caps all apply.",
+        ],
+        [
+          "Can I claim hospicash along with my regular health insurance?",
+          "In many cases yes, because fixed-benefit policies work differently from indemnity bill-reimbursement plans—but always confirm each policy's claim rules and required documents.",
+        ],
+        [
+          "What is a franchise or deductible day in hospicash?",
+          "Some plans require a qualifying minimum stay and skip payout for the first 24 hours (paying from Day 2 onward), while others pay from Day 1 once the threshold is crossed.",
+        ],
+        [
+          "How can I spend the daily cash payout?",
+          "Because it is a fixed benefit paid to you (or the eligible account), it can typically be used for incidental costs such as travel, meals, attendant stays, non-payable consumables, or lost wages.",
+        ],
+        [
+          "Is ICU stay paid at a higher rate?",
+          "Many Hospicash plans offer a higher daily benefit (often 2x) for documented ICU days, subject to a separate ICU day limit and policy definition.",
+        ],
+        [
+          "Are daycare procedures covered under hospicash?",
+          "Standard Hospicash focuses on overnight inpatient stays meeting minimum hours. Daycare procedures are usually excluded unless specifically included by your chosen variant.",
+        ],
+        [
+          "Can I buy hospicash without a base health policy?",
+          "Standalone Hospicash plans are offered by select insurers, while others sell it as a rider attached to health insurance. Still, Hospicash alone does not cover large hospital bills.",
+        ],
+      ]}
     />
   );
 }

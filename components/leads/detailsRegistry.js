@@ -10,4 +10,6 @@ export function getDetailsComponent(productType) {
   return DETAILS_REGISTRY[String(productType || "").toUpperCase()] || BankingDetails;
 }
 
-export default { DETAILS_REGISTRY, getDetailsComponent };
+const detailsRegistryExport = { DETAILS_REGISTRY, getDetailsComponent };
+
+export default detailsRegistryExport;
