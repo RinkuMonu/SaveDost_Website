@@ -43,7 +43,22 @@ function page() {
     {
       question: "What if my payment fails?",
       answer:
-        "Failed payments are refunded automatically, or our support team can assist you quickly.",
+        "If money is debited on a failed attempt, eligible reversals are processed back to the original payment source per bank and payment-network timelines, or support can assist using your reference ID.",
+    },
+    {
+      question: "Where do I find my Consumer ID, CA Number, or BP Number?",
+      answer:
+        "Look at the top header of your printed or PDF utility invoice—electricity boards use Consumer/CA/K-Number, water boards use K/Connection ID, and piped gas distributors use BP/Customer Number.",
+    },
+    {
+      question: "Should I pay my bill again if it shows Pending?",
+      answer:
+        "No. Wait for bank and biller confirmation before retrying so you avoid making a duplicate payment against the same billing cycle.",
+    },
+    {
+      question: "Can I keep a digital copy of my paid bill receipt?",
+      answer:
+        "Yes—every successful payment records a unique transaction reference and digital receipt inside your payment/bill history for tax, rental, or verification records.",
     },
   ];
   return (
@@ -106,6 +121,69 @@ function page() {
 
       <ServiceGrid />
       <BillManagement />
+
+      {/* Consumer ID Reference & 4-Step Bill Flow */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="rounded-[28px] border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:p-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              Simple 4-Step Process
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+              How online bill fetching &amp; payment works
+            </h2>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["01 · Choose Category", "Pick electricity, water, gas, broadband, DTH, or postpaid mobile."],
+                ["02 · Select Biller", "Choose your exact state utility board or registered service provider."],
+                ["03 · Verify Fetched Bill", "Confirm the displayed consumer name, due date, and payable total."],
+                ["04 · Pay & Retain Receipt", "Complete payment securely and save your digital reference ID."],
+              ].map(([step, text]) => (
+                <article key={step} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+                  <p className="text-xs font-black uppercase tracking-[0.14em] text-[#91d05a]">{step}</p>
+                  <p className="mt-2 text-sm leading-6 text-white/75">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
+            <div className="border-b border-[#d7e9ed] bg-[#f7fbfc] px-6 py-4">
+              <h2 className="text-xl font-extrabold text-[#0C3D4C]">
+                Quick guide: Which number do you need for each bill?
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px] text-left text-sm">
+                <thead className="bg-[#0C3D4C] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Bill Type</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Common Identifier</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Where to Find It</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Electricity Bill", "Consumer No. / CA No. / K-No.", "Top section of printed or PDF DISCOM bill"],
+                    ["Water Bill", "K-Number / Connection / RR ID", "Latest municipal water board invoice"],
+                    ["Piped Gas (PNG)", "BP Number / Customer ID", "CGD welcome letter, SMS, or bi-monthly bill"],
+                    ["Broadband / Landline", "Account ID / STD + Landline No.", "ISP monthly GST invoice or app profile"],
+                    ["DTH / Cable TV", "Subscriber ID / VC Number", "Set-top box sticker or TV Menu/Info screen"],
+                    ["LPG Cylinder", "17-digit LPG ID / Mobile No.", "Gas connection passbook (blue book) or memo"],
+                  ].map(([type, id, where]) => (
+                    <tr key={type} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-3.5 font-bold text-[#0C3D4C]">{type}</th>
+                      <td className="px-6 py-3.5 text-slate-600">{id}</td>
+                      <td className="px-6 py-3.5 text-slate-600">{where}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <FAQ
         faqs={faqs}
         subheading="Find answers to common questions about utility bill payments, transaction status and support."

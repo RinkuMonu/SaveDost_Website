@@ -71,6 +71,16 @@ const faqs = [
     answer:
       "No. Digital gold and silver prices are market-linked and can rise or fall. finUnique does not guarantee investment returns.",
   },
+  {
+    question: "Is GST applicable when buying digital gold or silver?",
+    answer:
+      "Yes, applicable GST is charged on digital precious-metal purchases as per prevailing Indian tax laws. Always review the tax breakdown before confirming your order.",
+  },
+  {
+    question: "How are digital gold and silver gains taxed on sale?",
+    answer:
+      "Taxation follows prevailing Indian income-tax rules for precious metals based on holding period and applicable tax slabs. Retain all purchase and sale invoices or consult a qualified tax advisor.",
+  },
 ];
 
 export default function Page() {
@@ -222,6 +232,28 @@ export default function Page() {
                 <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
               </article>
             ))}
+          </div>
+
+          <div className="rounded-2xl border border-[#d7e9ed] bg-white p-6">
+            <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+              Key checks before buying or selling digital bullion
+            </h3>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                "Check both live buy and sell prices to understand the spread before ordering.",
+                "Review minimum sell/delivery gram limits and shipping charges upfront.",
+                "Store digital purchase invoices for cost-basis tracking and tax filing.",
+                "Check whether any partner vault custody fee applies after extended holding periods.",
+              ].map((tip) => (
+                <p
+                  key={tip}
+                  className="flex items-start gap-2 rounded-xl border border-[#e3f0f3] bg-[#f7fbfc] p-3.5 text-xs leading-5 text-slate-600"
+                >
+                  <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" />
+                  <span>{tip}</span>
+                </p>
+              ))}
+            </div>
           </div>
 
           <p className="flex items-start gap-2 rounded-xl border border-[#d7e9ed] bg-white px-4 py-3 text-xs leading-5 text-slate-600">
