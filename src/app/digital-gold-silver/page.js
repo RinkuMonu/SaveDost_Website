@@ -4,10 +4,14 @@ import FAQ from "../../../components/Bike Insurance/FAQ";
 import { GoldSilverSipEstimator } from "../../../components/payments/RechargeInteractiveTools";
 import Link from "next/link";
 import {
+  ArrowRight,
+  BookOpen,
   CheckCircle2,
   Coins,
+  Compass,
   Gift,
   Info,
+  Lightbulb,
   LockKeyhole,
   Repeat2,
   ShieldCheck,
@@ -264,6 +268,89 @@ export default function Page() {
               fluctuate with market conditions.
             </span>
           </p>
+        </div>
+      </section>
+
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Explore More
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Guides &amp; resources for digital bullion
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
+              Dive deeper into how digital gold and silver work, plan your savings journey, explore
+              gifting options, and make informed buying decisions.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: BookOpen,
+                title: "Gold & Silver Learning Centre",
+                description:
+                  "Understand 24K & 999 purity standards, vaulting, spreads, and key bullion concepts.",
+                href: "/digital-gold-silver/learning-centre",
+                badge: "Learn",
+              },
+              {
+                icon: Compass,
+                title: "Your Gold & Silver Journey",
+                description:
+                  "Follow the step-by-step path from your first ₹100 purchase to SIPs and redemption.",
+                href: "/digital-gold-silver/your-journey",
+                badge: "Journey",
+              },
+              {
+                icon: Gift,
+                title: "Gold & Silver Gifting Guide",
+                description:
+                  "Discover festive, wedding, and corporate gifting ideas with digital & physical options.",
+                href: "/digital-gold-silver/gifting-guide",
+                badge: "Gifting",
+              },
+              {
+                icon: Lightbulb,
+                title: "Smart Buying Guide",
+                description:
+                  "Compare SIP vs lump-sum strategies, GST & tax tracking, and smart buying checklists.",
+                href: "/digital-gold-silver/smart-buying-guide",
+                badge: "Strategy",
+              },
+            ].map(({ icon: Icon, title, description, href, badge }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group flex flex-col justify-between rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 transition hover:-translate-y-1 hover:border-[#0289ad] hover:bg-white hover:shadow-lg"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381] transition group-hover:bg-[#0289ad] group-hover:text-white">
+                      <Icon size={21} aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#026381] border border-[#d7e9ed]">
+                      {badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-lg font-extrabold text-[#0C3D4C] group-hover:text-[#026381]">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+                </div>
+                <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#0289ad] group-hover:text-[#026381]">
+                  <span>Read guide</span>
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
