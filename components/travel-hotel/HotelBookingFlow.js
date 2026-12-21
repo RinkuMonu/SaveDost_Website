@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PaymentAppModal from "../payments/PaymentAppModal";
 import { useRouter } from "next/navigation";
 import HotelSearchForm from "./HotelSearchForm";
 import HotelResults from "./HotelResults";
@@ -31,6 +32,7 @@ export default function HotelBookingFlow() {
   const [maxStep, setMaxStep] = useState(0);
   const [booking, setBooking] = useState(INITIAL_BOOKING);
   const [paying, setPaying] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [result, setResult] = useState(null);
 
   const goTo = (next) => {
@@ -73,6 +75,11 @@ export default function HotelBookingFlow() {
     }
   };
 
+  const handlePayApp = () => {
+    if (paying || step !== 4) return;
+    setShowPaymentApp(true);
+  };
+
   const resetFlow = () => {
     setStep(0);
     setMaxStep(0);
@@ -95,6 +102,12 @@ export default function HotelBookingFlow() {
 
   return (
     <div className="w-full">
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Hotel Booking"
+      />
+
       <div className="mb-5 flex flex-wrap gap-2">
         {STEPS.map((label, i) => {
           const active = i === step;
@@ -145,7 +158,7 @@ export default function HotelBookingFlow() {
         <HotelBookingSummary
           booking={booking}
           onBack={() => !paying && setStep(3)}
-          onPay={handlePay}
+          onPay={handlePayApp}
           paying={paying}
         />
       )}

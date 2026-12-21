@@ -119,7 +119,6 @@ export default function ServicePaymentForm({
                       name="service"
                       aria-label="Select Service"
                       defaultValue=""
-                      onChange={(event) => index === 0 && event.target.value && requireSignin()}
                       className={`h-12 w-full rounded-xl border px-[14px] text-sm text-slate-700 outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 ${errorClass}`}
                     >
                       <option value="" disabled>
@@ -147,7 +146,6 @@ export default function ServicePaymentForm({
                       inputMode="numeric"
                       placeholder={getPlaceholder(field)}
                       aria-label={field}
-                      onChange={(event) => index === 0 && event.target.value && requireSignin()}
                       className={`${baseInputClass} pl-9`}
                     />
                   </div>
@@ -158,7 +156,6 @@ export default function ServicePaymentForm({
                     type="text"
                     placeholder={getPlaceholder(field)}
                     aria-label={field}
-                    onChange={(event) => index === 0 && event.target.value && requireSignin()}
                     className={baseInputClass}
                   />
                 )}

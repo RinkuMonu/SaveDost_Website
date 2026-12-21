@@ -405,8 +405,8 @@ export default async function ServicePaymentPage({ params }) {
   const { service } = await params;
   const activeService = services.find((item) => item.slug === service) || services[0];
 
-  if (service === "gift-card") redirect("/gift-cards");
-  if (service === "train-booking") return <TrainBookingPage />;
+  
+  
 
   return (
     <main className="min-h-[610px] bg-[linear-gradient(180deg,#f1f8fa_0%,#f4f7fb_28%,#f4f7fb_100%)]">
@@ -431,7 +431,7 @@ export default async function ServicePaymentPage({ params }) {
               <h1 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">Book Train Tickets</h1>
               <p className="mt-1 text-sm text-slate-600">Search trains, select seats, add passengers, and pay securely from your wallet.</p>
             </div>
-            <TrainBookingFlow />
+            <><p className="mx-auto max-w-6xl p-4 text-sm text-slate-600">Availability and fares must be confirmed in the finUnique app. No ticket or payment is created here.</p><TrainBookingFlow /></>
           </div>
         ) : service === "flight-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">

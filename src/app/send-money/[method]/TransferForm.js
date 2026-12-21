@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import PaymentAppModal from "../../../../components/payments/PaymentAppModal";
 import { ArrowLeft, Smartphone, AtSign, ShieldCheck } from "lucide-react";
 
 export default function TransferForm({ method }) {
@@ -12,6 +13,7 @@ export default function TransferForm({ method }) {
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
   const [review, setReview] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
 
   const validRecipient = isMobile
     ? /^\d{10}$/.test(recipient)
@@ -164,14 +166,15 @@ export default function TransferForm({ method }) {
 
               <button
                 type="button"
-                disabled
-                className="mt-5 w-full cursor-not-allowed rounded-xl bg-gray-300 py-3 font-bold text-gray-600"
+                disabled={!validRecipient || !validAmount || !review}
+                onClick={() => setShowPaymentApp(true)}
+                className="mt-5 w-full rounded-xl bg-[#00758b] py-3 font-bold text-white disabled:opacity-50"
               >
                 Pay Now
               </button>
 
               <p className="mt-3 text-center text-xs text-gray-600">
-                Payment provider integration is pending.
+                Continue in the finUnique app to complete your payment.
                 No money has been transferred.
               </p>
             </div>
@@ -184,6 +187,11 @@ export default function TransferForm({ method }) {
 
         </div>
       </div>
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Send Money"
+      />
     </main>
   );
 }

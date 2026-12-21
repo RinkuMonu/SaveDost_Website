@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import PaymentAppModal from "../../../../components/payments/PaymentAppModal";
 import jsQR from "jsqr";
 import { ArrowLeft, Camera, Upload, QrCode } from "lucide-react";
 
@@ -65,6 +66,7 @@ export default function ScanPayPage() {
   const [recipient, setRecipient] = useState(null);
   const [amount, setAmount] = useState("");
   const [review, setReview] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
 
   const releaseCamera = useCallback(() => {
     generation.current += 1;
@@ -295,13 +297,15 @@ export default function ScanPayPage() {
 
                   <p className="break-all text-sm">{recipient.upi}</p>
 
-                  <button disabled
-                    className="w-full cursor-not-allowed rounded-xl bg-gray-300 py-3 font-bold text-gray-600">
+                  <button type="button"
+                    disabled={!recipient || !validAmount || !review}
+                    onClick={() => setShowPaymentApp(true)}
+                    className="w-full rounded-xl bg-[#00758b] py-3 font-bold text-white disabled:opacity-50">
                     Pay Now
                   </button>
 
                   <p className="text-center text-xs text-gray-500">
-                    Payment integration pending.
+                    Continue in the finUnique app to complete your payment.
                     No money has been transferred.
                   </p>
 
@@ -313,6 +317,11 @@ export default function ScanPayPage() {
 
         </div>
       </div>
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Scan & Pay"
+      />
     </main>
   );
 }

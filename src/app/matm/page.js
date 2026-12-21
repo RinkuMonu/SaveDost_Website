@@ -139,8 +139,6 @@ function Page() {
               {features.map((feature, index) => (
                 <CardMotion
                   key={feature.title}
-                  image={feature.image}
-                  imagePosition={feature.imagePosition}
                   className="matm-feature-card card-motion-card group h-full rounded-[16px] border border-[#dce9ee] bg-white p-5 shadow-[0_8px_24px_rgba(12,61,76,0.04)] sm:p-6"
                   style={{ transitionDelay: `${800 + index * 120}ms` }}
                 >

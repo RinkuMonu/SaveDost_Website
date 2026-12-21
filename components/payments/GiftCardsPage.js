@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Checkout from "./Checkout";
+import PaymentAppModal from "./PaymentAppModal";
 import {
   Card,
   Field,
@@ -36,6 +37,7 @@ export default function GiftCardsPage() {
   const [amount, setAmount] = useState("500");
   const [quantity, setQuantity] = useState("1");
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [checkoutDraft, setCheckoutDraft] = useState(null);
   const [revealed, setRevealed] = useState({});
   const [busy, setBusy] = useState("");
@@ -98,9 +100,28 @@ export default function GiftCardsPage() {
     setConfirmOpen(true);
   };
 
+  const startPurchaseApp = () => {
+    if (!selection || !Number.isFinite(total) || total < minimum || total > maximum || Number(quantity) < 1 || Number(quantity) > 10) {
+      setError(`Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`);
+      return;
+    }
+    if (!Number.isSafeInteger(Number(quantity)) || !Number.isSafeInteger(Number(amount)) || Number(amount) <= 0) {
+      setError("Enter a valid amount and quantity.");
+      return;
+    }
+    setError("");
+    setConfirmOpen(true);
+  };
+
   const confirmPurchase = () => {
     setConfirmOpen(false);
     setCheckoutDraft({ ...selection, amount: Number(amount), quantity: Number(quantity), total });
+    setNotice("");
+  };
+
+  const confirmPurchaseApp = () => {
+    setConfirmOpen(false);
+    setShowPaymentApp(true);
     setNotice("");
   };
 
@@ -213,7 +234,7 @@ export default function GiftCardsPage() {
         <ServiceModeNotice
           mode={service.mode}
           active={service.active}
-          unavailableMessage={!canCheckout ? "Checkout is unavailable for the current service configuration." : undefined}
+          unavailableMessage={!canCheckout ? "Website checkout is unavailable. Continue in the finUnique app." : undefined}
         />
       ) : null}
       {error ? <ErrorNotice onRetry={loadData}>{error}</ErrorNotice> : null}
@@ -254,7 +275,7 @@ export default function GiftCardsPage() {
           )}
         </Card>
 
-        <Card title="Order details" description="Checkout funding is added to your wallet before the voucher order is submitted.">
+        <Card title="Order details" description="Review your order details and continue in the finUnique app.">
           {!selection ? <EmptyState title="Choose a card" description="Select a card from the catalog to review its order details." /> : (
             <div className="space-y-4">
               <div className="rounded-xl bg-[#f3f9fa] p-4">
@@ -273,7 +294,7 @@ export default function GiftCardsPage() {
                 <span className="text-slate-600">Order total</span>
                 <strong className="text-[#0C3D4C]">{formatMoney(total)}</strong>
               </div>
-              <button type="button" className={`${buttonClass} w-full`} onClick={startPurchase} disabled={!canCheckout || modeLoading || busy === "purchase"}>
+              <button type="button" className={`${buttonClass} w-full`} onClick={startPurchaseApp} disabled={busy === "purchase"}>
                 Continue to checkout
               </button>
             </div>
@@ -308,7 +329,12 @@ export default function GiftCardsPage() {
         confirmLabel="Continue"
         busy={busy === "purchase"}
         onCancel={() => setConfirmOpen(false)}
-        onConfirm={confirmPurchase}
+        onConfirm={confirmPurchaseApp}
+      />
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Gift Cards"
       />
     </FeaturePage>
   );

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/profile",
+  "/contact-book",
   "/send-money",
   "/money-transfer",
   "/aeps/portal",
@@ -54,9 +55,20 @@ export async function middleware(request) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("token")?.value;
 
-  const isProtected = PROTECTED_PREFIXES.some(
-    (p) => pathname === p || pathname.startsWith(p + "/")
-  );
+  const publicTransferPages = [
+    "/send-money",
+    "/send-money/mobile",
+    "/send-money/upi",
+    "/send-money/scan",
+    "/service-payment/gift-card",
+    "/service-payment/train-booking",
+  ];
+
+  const isProtected =
+    !publicTransferPages.includes(pathname) &&
+    PROTECTED_PREFIXES.some(
+      (p) => pathname === p || pathname.startsWith(p + "/")
+    );
 
   const isAuthPage =
     pathname === "/login" || pathname === "/signup";
@@ -99,6 +111,7 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/profile/:path*",
+    "/contact-book/:path*",
     "/send-money/:path*",
     "/money-transfer/:path*",
     "/aeps/portal/:path*",
