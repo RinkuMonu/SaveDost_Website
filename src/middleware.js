@@ -15,6 +15,40 @@ const PROTECTED_PREFIXES = [
   "/service-payment/train-booking",
 ];
 
+const SERVICE_PREFIXES = [
+  "/service-payment",
+  "/gift-cards",
+  "/digital-gold-silver",
+  "/bbps",
+  "/wallet",
+  "/payouts",
+  "/money-transfer",
+  "/loans",
+  "/loan",
+  "/insurance",
+  "/booking",
+  "/financial-payments",
+  "/instant-loan",
+  "/banking-services",
+  "/credit-card",
+  "/pan-card",
+  "/dmt",
+  "/aeps",
+  "/matm",
+  "/payment-solutions",
+  "/collections",
+  "/expense-cards",
+  "/digi-kendra",
+  "/my-applications",
+  "/recharge",
+];
+
+const PUBLIC_PATHS = ["/", "/about", "/contact", "/blog"];
+
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL
   ?.replace(/\/+$/, "")
@@ -54,38 +88,44 @@ export async function middleware(request) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("token")?.value;
 
+  const isService = SERVICE_PREFIXES.some(
+    (p) => pathname === p || pathname.startsWith(p + "/")
+  );
+
   const isProtected = PROTECTED_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(p + "/")
   );
 
-  const isAuthPage =
-    pathname === "/login" || pathname === "/signup";
+  const isPublic = PUBLIC_PATHS.includes(pathname);
 
-  if (!isProtected && !isAuthPage) {
+  // Public pages and non-protected routes: never redirect
+  if (isPublic || (!isService && !isProtected)) {
     return NextResponse.next();
   }
 
+  // Service routes: redirect to external utility login if not authenticated
+  if (isService) {
+    if (!token) {
+      return NextResponse.redirect(UTILITY_LOGIN_URL);
+    }
+    const user = await verifySession(token);
+    if (!user) {
+      return NextResponse.redirect(UTILITY_LOGIN_URL);
+    }
+    return NextResponse.next();
+  }
+
+  // Existing protected routes: redirect to external utility login if not authenticated
   const user = await verifySession(token);
 
-  if (isProtected && !user) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.search = "";
-    url.searchParams.set("returnTo", pathname);
-    return NextResponse.redirect(url);
+  if (!user) {
+    return NextResponse.redirect(UTILITY_LOGIN_URL);
   }
 
   if (
     (pathname === "/admin" || pathname.startsWith("/admin/")) &&
     String(user?.role || "").toUpperCase() !== "ADMIN"
   ) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    url.search = "";
-    return NextResponse.redirect(url);
-  }
-
-  if (isAuthPage && user) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     url.search = "";
@@ -109,7 +149,31 @@ export const config = {
     "/notifications/:path*",
     "/service-payment/gift-card/:path*",
     "/service-payment/train-booking/:path*",
-    "/login",
-    "/signup",
+    // Service routes requiring login
+    "/service-payment/:path*",
+    "/gift-cards",
+    "/digital-gold-silver",
+    "/bbps",
+    "/wallet",
+    "/payouts",
+    "/money-transfer",
+    "/loans/:path*",
+    "/loan/:path*",
+    "/insurance/:path*",
+    "/booking",
+    "/financial-payments",
+    "/instant-loan",
+    "/banking-services",
+    "/credit-card",
+    "/pan-card/:path*",
+    "/dmt",
+    "/aeps/:path*",
+    "/matm",
+    "/payment-solutions",
+    "/collections",
+    "/expense-cards",
+    "/digi-kendra",
+    "/my-applications",
+    "/recharge",
   ],
 };

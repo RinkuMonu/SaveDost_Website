@@ -6,6 +6,10 @@ import { isIdempotencyKeyError } from "./walletBillApi";
 export const POLL_INTERVAL_MS = 5000;
 export const POLL_MAX_MS = 120000;
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 export function formatINR(v) {
   const n = Number(v || 0);
   if (!Number.isFinite(n)) return "₹0";
@@ -103,7 +107,7 @@ export async function apiFetch(path, options = {}) {
     if (res.status === 401 || !session?.authenticated) {
       if (typeof window !== "undefined") {
         const returnTo = `${window.location.pathname}${window.location.search}`;
-        window.location.assign(`/login?returnTo=${encodeURIComponent(returnTo)}`);
+        window.location.assign(UTILITY_LOGIN_URL);
       }
     }
   }

@@ -8,6 +8,10 @@ import { LeadFriendlyErrorBox } from "./LeadFriendlyError";
 import { StatusChip } from "./StatusChip";
 import { ApplicationDrawer } from "./ApplicationDrawer";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 const STATUS_OPTIONS = [
   "SUBMITTED",
   "VERIFIED",
@@ -78,7 +82,7 @@ export default function MyApplicationsPage() {
   useEffect(() => {
     if (session === null) return;
     if (!session?.authenticated) {
-      window.location.assign(`/login?returnTo=${encodeURIComponent(window.location.pathname)}`);
+      window.location.assign(UTILITY_LOGIN_URL);
       return;
     }
     loadApplications();

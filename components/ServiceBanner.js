@@ -4,6 +4,10 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 const ServiceBanner = ({ data }) => {
   return (
     <div className="relative flex flex-col md:flex-row items-center justify-between ">
@@ -24,7 +28,7 @@ const ServiceBanner = ({ data }) => {
               <p className="my-5 max-w-md text-sm leading-6 text-[#5D5D5D] sm:my-8 sm:text-base">
                 {data.description}
               </p>
-              <Link href={data?.buttonHref || "/signup"} className="pan-hero-button">
+              <Link href={data?.buttonHref || UTILITY_SIGNUP_URL} className="pan-hero-button">
                 {data?.buttonText || "Register now"}
               </Link>
             </div>

@@ -3,6 +3,10 @@ import React from "react";
 import { Share2 } from "lucide-react";
 import Link from "next/link";
 
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 const page = () => {
   const cards = [
     {
@@ -93,7 +97,7 @@ const page = () => {
             Start your PAN card application today and get it delivered to your doorstep quickly and
             securely.
           </p>
-          <Link href="/signup" className="pan-hero-button">
+          <Link href={UTILITY_SIGNUP_URL} className="pan-hero-button">
             Register
           </Link>
         </div>

@@ -2,8 +2,11 @@
 
 import { getClientSession } from "../auth/sessionClient";
 
-const IDEMPOTENCY_STORAGE_PREFIX = "savedost:idempotency:";
+const IDEMPOTENCY_STORAGE_PREFIX = "finunique:idempotency:";
 const IDEMPOTENCY_ERROR_MESSAGE = "We couldn't securely confirm this request. Please try again.";
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
 const fallbackIdempotencyKeys = new Map();
 
 function createIdempotencyValue() {
@@ -72,7 +75,10 @@ export function isIdempotencyKeyError(data) {
   return messageParts.some((message) => typeof message === "string" && /idempotency[\s_-]*key/i.test(message));
 }
 
+const DEFAULT_TIMEOUT_MS = 15000;
+
 export function mapPaymentError(error) {
+  if (error?.code === "TIMEOUT") return "The request took too long. Please try again.";
   if (error?.code === "IDEMPOTENCY_KEY") return IDEMPOTENCY_ERROR_MESSAGE;
   const data = error?.data || error?.response?.data || {};
   const code = String(data?.code || error?.code || "").toUpperCase();
@@ -102,21 +108,48 @@ export function mapPaymentError(error) {
 function redirectToLogin() {
   if (typeof window === "undefined") return;
   const returnTo = `${window.location.pathname}${window.location.search}`;
-  window.location.assign(`/login?returnTo=${encodeURIComponent(returnTo)}`);
+  window.location.assign(UTILITY_LOGIN_URL);
 }
 
 async function sendRequest(path, options) {
-  const response = await fetch(`/api/backend/${path}`, {
-    credentials: "include",
-    cache: "no-store",
-    ...options,
-    headers: {
-      Accept: "application/json",
-      ...(options?.body ? { "Content-Type": "application/json" } : {}),
-      ...(options?.headers || {}),
-    },
-    body: options?.body ? JSON.stringify(options.body) : undefined,
-  });
+  const { signal: callerSignal, ...rest } = options || {};
+  const requestSignal = callerSignal && typeof callerSignal.aborted === "boolean" ? callerSignal : null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+  const handleCallerAbort = () => controller.abort();
+  if (requestSignal) {
+    if (requestSignal.aborted) controller.abort();
+    else requestSignal.addEventListener("abort", handleCallerAbort, { once: true });
+  }
+
+  let response;
+  try {
+    response = await fetch(`/api/backend/${path}`, {
+      credentials: "include",
+      cache: "no-store",
+      ...rest,
+      signal: controller.signal,
+      headers: {
+        Accept: "application/json",
+        ...(rest?.body ? { "Content-Type": "application/json" } : {}),
+        ...(rest?.headers || {}),
+      },
+      body: rest?.body ? JSON.stringify(rest.body) : undefined,
+    });
+  } catch (error) {
+    if (controller.signal.aborted) {
+      const timedOut = !requestSignal?.aborted;
+      const err = new Error(timedOut ? "The request took too long. Please try again." : "Request cancelled.");
+      err.status = 0;
+      err.code = timedOut ? "TIMEOUT" : "ABORTED";
+      throw err;
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    if (requestSignal) requestSignal.removeEventListener("abort", handleCallerAbort);
+  }
+
   const text = await response.text();
   let data = {};
   try {
@@ -169,6 +202,29 @@ export async function paymentApi(path, options = {}) {
     redirectToLogin();
     throw error;
   }
+}
+
+export const MEMORY_CACHE_TTL_MS = 1000 * 60 * 30;
+
+const memoryCache = new Map();
+
+export function cachedPaymentGet(path, options = {}, ttlMs = MEMORY_CACHE_TTL_MS) {
+  const key = `GET:${path}`;
+  const now = Date.now();
+  const hit = memoryCache.get(key);
+  if (hit && !hit.promise && hit.expiresAt > now) return Promise.resolve(hit.value);
+  if (hit && hit.promise && hit.expiresAt > now) return hit.promise;
+  const promise = paymentApi(path, options)
+    .then((data) => {
+      memoryCache.set(key, { value: data, promise: undefined, expiresAt: Date.now() + ttlMs });
+      return data;
+    })
+    .catch((err) => {
+      memoryCache.delete(key);
+      throw err;
+    });
+  memoryCache.set(key, { promise, expiresAt: Date.now() + ttlMs });
+  return promise;
 }
 
 export async function verifyDrivingLicence({ dlNumber, dob }) {

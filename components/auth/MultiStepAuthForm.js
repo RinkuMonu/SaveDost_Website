@@ -33,6 +33,13 @@ import {
 } from "lucide-react";
 import { clearClientSession, getClientSession } from "./sessionClient";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 const paymentServices = [
   { icon: Smartphone, label: "Recharge & Bills" },
   { icon: Zap, label: "Fast Payments" },
@@ -653,7 +660,7 @@ export default function MultiStepAuthForm({ mode }) {
 
       sessionStorage.removeItem("finunique_signup_progress");
       setSignupCompleted(true);
-      router.replace("/login?registered=1");
+      window.location.assign(UTILITY_LOGIN_URL);
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -851,7 +858,7 @@ export default function MultiStepAuthForm({ mode }) {
                   This mobile number is not registered. Please create an account first.
                 </p>
                 <Link
-                  href="/signup"
+                  href={UTILITY_SIGNUP_URL}
                   className="shrink-0 rounded-lg bg-[#026381] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#0C3D4C]"
                 >
                   Sign Up
@@ -875,7 +882,7 @@ export default function MultiStepAuthForm({ mode }) {
             <p className="mt-3 text-center text-sm text-slate-600">
               {isSignup ? "Already have an account?" : "Don’t have an account?"}{" "}
               <Link
-                href={isSignup ? "/login" : "/signup"}
+                href={isSignup ? UTILITY_LOGIN_URL : UTILITY_SIGNUP_URL}
                 className="font-bold text-[#026381] hover:text-[#00a8e8] hover:underline"
               >
                 {isSignup ? "Login" : "Sign Up"}
@@ -1402,8 +1409,8 @@ function Brand() {
       aria-label="Go to finUnique home page"
     >
       <Image
-        src="/image/finunique logo without text.png"
-        alt="finUnique"
+        src="/logo.png"
+        alt="Finunique"
         width={40}
         height={40}
         className="h-9 w-9 shrink-0 object-contain"
@@ -1545,7 +1552,7 @@ function LoginVisual() {
         <div className="relative h-56 w-36 overflow-hidden rounded-[30px] border-[7px] border-[#354d6c] bg-white shadow-2xl">
           <span className="absolute left-1/2 top-1 h-3 w-14 -translate-x-1/2 rounded-full bg-[#1c293a]" />
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <Image src="/image/finunique logo without text.png" alt="" width={42} height={49} />
+            <Image src="/logo.png" alt="Finunique" width={42} height={49} />
             <ShieldCheck size={56} className="mt-5 text-[#00a8e8]" fill="#e8f7fb" />
             <span className="mt-3 text-[9px] font-bold text-[#12396d]">
               Safe &amp; Simple Payments

@@ -25,6 +25,10 @@ import {
   X,
 } from "lucide-react";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 const navGroups = [
   {
     label: "Recharge & Bills",
@@ -310,7 +314,7 @@ export default function SiteHeader() {
     setSession({ authenticated: false });
     setProfileOpen(false);
     closeMobileMenu();
-    window.location.href = "/login";
+    window.location.href = UTILITY_LOGIN_URL;
   };
 
   useEffect(() => {
@@ -346,10 +350,10 @@ export default function SiteHeader() {
           aria-label="finUnique home"
         >
           <Image
-            src="/image/finunique logo without text.png"
+            src="/logo.png"
             width={48}
             height={48}
-            alt="finUnique Logo"
+            alt="Finunique"
             priority
             className="h-[48px] w-[48px] object-contain"
           />
@@ -454,25 +458,18 @@ export default function SiteHeader() {
           </div>
         </div>
       </div>
-    ) : (
+    ) : session !== null ? (
       <div className="flex shrink-0 items-center gap-2">
-        <Link
-          href="/login"
-          onClick={startNavigation}
+        <button
+          type="button"
+          onClick={() => window.location.assign(UTILITY_LOGIN_URL)}
           className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#026381] bg-[#026381] px-3 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(2,99,129,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0C3D4C] hover:shadow-[0_6px_16px_rgba(2,99,129,0.25)] xl:gap-2 xl:px-3.5 xl:py-2.5 xl:text-sm"
         >
           <CircleUserRound size={17} strokeWidth={2} />
-          Sign In
-        </Link>
-        <Link
-          href="/signup"
-          onClick={startNavigation}
-          className="text-xs font-medium text-[#026381] hover:text-[#00a8e8] underline"
-        >
-          Create account
-        </Link>
+         Sign Up
+        </button>
       </div>
-    )}
+    ) : null}
   </div>
 </nav>
 
@@ -657,30 +654,20 @@ export default function SiteHeader() {
                   >
                     <LogOut size={18} /> Logout
                   </button>
-                ) : (
+                ) : session !== null ? (
                   <div className="flex flex-col gap-2">
-                    <Link
-                      href="/login"
-                      onClick={(event) => {
-                        closeMobileMenu();
-                        startNavigation(event);
-                      }}
-                      className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#026381] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(2,99,129,.2)]"
-                    >
-                      <CircleUserRound size={19} /> Sign In
-                    </Link>
-                    <Link
-                      href="/signup"
-                      onClick={(event) => {
-                        closeMobileMenu();
-                        startNavigation(event);
-                      }}
-                      className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl border border-[#026381] bg-white px-4 py-3 text-sm font-bold text-[#026381]"
-                    >
-                      Create account
-                    </Link>
-                  </div>
-                )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          closeMobileMenu();
+                          window.location.assign(UTILITY_LOGIN_URL);
+                        }}
+                        className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[#026381] bg-[#026381] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(2,99,129,.2)]"
+                      >
+                        <CircleUserRound size={19} /> Login / Sign up
+                      </button>
+                    </div>
+                  ) : null}
               </div>
             </motion.aside>
           </div>,

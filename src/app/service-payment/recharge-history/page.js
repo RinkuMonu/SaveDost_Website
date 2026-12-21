@@ -13,6 +13,10 @@ import OperatorLogo from "../../../../components/payments/OperatorLogo";
 import { apiFetch, normalizeList, toErrorMessage, sortOperatorsByGuide, copyText } from "../../../../components/payments/rechargeShared";
 import { clearClientSession } from "../../../../components/auth/sessionClient";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 const STATUS_VALUES = new Set(["", "success", "pending", "failed", "refunded", "not_completed"]);
 const SORT_VALUES = new Set(["newest", "oldest", "amount_high", "amount_low"]);
 const LIMIT_VALUES = new Set([10, 20, 50]);
@@ -284,7 +288,7 @@ function Coin({ size = 40 }) {
   useEffect(() => { if (!exportOpen) return; const onDoc = (e) => { if (exportRef.current && !exportRef.current.contains(e.target)) setExportOpen(false); }; document.addEventListener("mousedown", onDoc); return () => document.removeEventListener("mousedown", onDoc); }, [exportOpen]);
 
   const handleAuth = useCallback(async (err) => {
-    if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push("/login?returnTo=/service-payment/recharge-history"); return true; }
+    if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); window.location.assign(UTILITY_LOGIN_URL); return true; }
     return false;
   }, [router]);
 

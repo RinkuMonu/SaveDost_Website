@@ -180,6 +180,10 @@ const VERIFICATION_SERVICES = [
   { key: "digilocker", name: "DigiLocker", icon: Cloud, hash: "#digilocker" },
 ];
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 function IdentityChecksPage() {
   const [profile, setProfile] = useState(null);
   const [pageLoading, setPageLoading] = useState(true);
@@ -322,7 +326,7 @@ function IdentityChecksPage() {
   useEffect(() => {
     const logout = async () => {
       try { await fetch("/api/auth/logout", { method: "POST", credentials: "include" }); } catch { /* Session expires server-side if unavailable. */ }
-      window.location.assign("/login");
+      window.location.assign(UTILITY_LOGIN_URL);
     };
     const resetIdle = () => {
       window.clearTimeout(idleWarningRef.current);
@@ -427,7 +431,7 @@ function IdentityChecksPage() {
       setOtp(""); setOtpRequested(false); setOtpSeconds(0); setAadhaar("");
       await Promise.all([loadStatus(), loadHistory(historyMonths, 1)]);
       setHistoryPage(1);
-      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
       retryActionRef.current = null;
     } catch (requestError) {
       const code = apiCode(requestError);
@@ -458,7 +462,7 @@ function IdentityChecksPage() {
       setPanResult(result); setPan("");
       await Promise.all([loadStatus(), loadHistory(historyMonths, 1)]);
       setHistoryPage(1);
-      if (result.status === "verified") window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      if (result.status === "verified") window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
       retryActionRef.current = null;
     } catch (requestError) {
       setError(requestError);
@@ -477,7 +481,7 @@ function IdentityChecksPage() {
       await api.kyc.resetKyc();
       setConsent(false); setAadhaar(""); setAadhaarLast4(""); setAadhaarName(""); setOtp(""); setOtpRequested(false); setPan(""); setPanName(""); setPanResult(null); setPanMismatch(null); setBankAccount(""); setBankIfsc(""); setBankResult(null);
       await refresh();
-      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
     } catch (requestError) { setError(requestError); retryActionRef.current = resetRejectedKyc; }
     finally { requestLock.current = false; setBusy(""); }
   }
@@ -493,7 +497,7 @@ function IdentityChecksPage() {
       const response = await api.kyc.verifyBank({ accountNumber, ifsc, idempotencyKey: idempotencyKey() });
       setBankResult(response?.data || null); setBankAccount("");
       await Promise.all([loadStatus(), loadHistory(historyMonths, 1)]);
-      setHistoryPage(1); window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      setHistoryPage(1); window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
       retryActionRef.current = null;
     } catch (requestError) { setError(requestError); retryActionRef.current = verifyBank; }
     finally { requestLock.current = false; setBusy(""); }
@@ -515,7 +519,7 @@ function IdentityChecksPage() {
       const response = await verifyDrivingLicence({ dlNumber: num, dob });
       setDlResult(response?.data || null); setDlNumber(""); setDlDob("");
       await loadHistory(historyMonths, 1); setHistoryPage(1);
-      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
       retryActionRef.current = null;
     } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleDrivingLicence; }
     finally { setDlLoading(false); requestLock.current = false; }
@@ -530,7 +534,7 @@ function IdentityChecksPage() {
       const response = await verifyVehicleRc({ rcNumber: num });
       setRcResult(response?.data || null); setRcNumber("");
       await loadHistory(historyMonths, 1); setHistoryPage(1);
-      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
       retryActionRef.current = null;
     } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleVehicleRc; }
     finally { setRcLoading(false); requestLock.current = false; }
@@ -545,7 +549,7 @@ function IdentityChecksPage() {
       const response = await checkChallan({ vehicleNumber: num });
       setChallanResult(response?.data || null); setChallanNumber("");
       await loadHistory(historyMonths, 1); setHistoryPage(1);
-      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
       retryActionRef.current = null;
     } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleChallan; }
     finally { setChallanLoading(false); requestLock.current = false; }
@@ -560,7 +564,7 @@ function IdentityChecksPage() {
       const response = await verifyGst({ gstin: num });
       setGstResult(response?.data || null); setGstin("");
       await loadHistory(historyMonths, 1); setHistoryPage(1);
-      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
       retryActionRef.current = null;
     } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleGst; }
     finally { setGstLoading(false); requestLock.current = false; }
@@ -577,7 +581,7 @@ function IdentityChecksPage() {
       const response = await verifyBankAccount({ accountNumber, ifsc });
       setBankResult(response?.data || null); setBankAccount(""); setBankIfsc("");
       await loadHistory(historyMonths, 1); setHistoryPage(1);
-      window.dispatchEvent(new CustomEvent("savedost:kyc-status-updated"));
+      window.dispatchEvent(new CustomEvent("finunique:kyc-status-updated"));
       retryActionRef.current = null;
     } catch (requestError) { setVerifyError(requestError); retryActionRef.current = handleBankAccount; }
     finally { setBankLoading(false); requestLock.current = false; }
@@ -837,7 +841,7 @@ function IdentityChecksPage() {
           )}
         </Drawer>
       </div>
-      {idleWarning && <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="idle-title"><div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl"><div className="flex gap-3"><Clock3 className="mt-1 text-amber-600" /><div><h2 id="idle-title" className="text-lg font-extrabold">You’ll be signed out soon</h2><p className="mt-2 text-sm leading-6 text-slate-600">Your session will end due to inactivity. Continue using the site to stay signed in.</p></div></div><div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={async () => { setIdleWarning(false); window.clearTimeout(idleWarningRef.current); window.clearTimeout(idleLogoutRef.current); try { await fetch("/api/auth/logout", { method: "POST", credentials: "include" }); } finally { window.location.assign("/login"); } }} className="min-h-11 rounded-xl border border-slate-300 px-4 font-semibold">Sign out</button><button type="button" onClick={() => idleResetRef.current?.()} className="min-h-11 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white">Stay signed in</button></div></div></div>}
+      {idleWarning && <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="idle-title"><div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl"><div className="flex gap-3"><Clock3 className="mt-1 text-amber-600" /><div><h2 id="idle-title" className="text-lg font-extrabold">You’ll be signed out soon</h2><p className="mt-2 text-sm leading-6 text-slate-600">Your session will end due to inactivity. Continue using the site to stay signed in.</p></div></div><div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={async () => { setIdleWarning(false); window.clearTimeout(idleWarningRef.current); window.clearTimeout(idleLogoutRef.current); try { await fetch("/api/auth/logout", { method: "POST", credentials: "include" }); } finally { window.location.assign(UTILITY_LOGIN_URL); } }} className="min-h-11 rounded-xl border border-slate-300 px-4 font-semibold">Sign out</button><button type="button" onClick={() => idleResetRef.current?.()} className="min-h-11 rounded-xl bg-[#0b3d4b] px-4 font-bold text-white">Stay signed in</button></div></div></div>}
     </main>
   );
 }

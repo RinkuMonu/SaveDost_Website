@@ -6,7 +6,11 @@ import ServiceGrid from "../../../components/ServiceGrid";
 import { Droplets, Lightbulb } from "lucide-react";
 import BillManagement from "../../../components/BillManagement";
 import Link from "next/link";
-import FAQ from "../../../components/Bike Insurance/FAQ";
+
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 
 function page() {
   const data = {
@@ -62,7 +66,7 @@ function page() {
                 {data.heading}
               </h2>
               <p className="mt-4 my-8 text-base text-[#5D5D5D] max-w-md">{data.description}</p>
-              <Link href="/signup" className="pan-hero-button">
+              <Link href={UTILITY_SIGNUP_URL} className="pan-hero-button">
                 Register now
               </Link>
             </div>

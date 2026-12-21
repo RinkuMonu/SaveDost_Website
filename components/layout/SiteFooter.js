@@ -128,10 +128,10 @@ export default function SiteFooter() {
             <Link href="/" className="inline-flex flex-col items-start gap-1.5" aria-label="finUnique home">
               <span className="flex items-center gap-2.5">
                 <Image
-                  src="/image/finunique logo without text.png"
+                  src="/logo.png"
                   width={44}
                   height={44}
-                  alt=""
+                  alt="Finunique"
                   className="h-[44px] w-[44px] object-contain"
                 />
                 <span className="text-2xl font-bold tracking-tight text-[#125d8a]">
