@@ -6,6 +6,7 @@ import ContactBanner from "../../../components/ContactBanner";
 import { IoMdDownload } from "react-icons/io";
 import RechargeInfo from "../../../components/RechargeInfo";
 import RechargeServicesSection from "../../../components/Rechargesbillpayments";
+import { ArrowRight, CheckCircle2, Clock3, ShieldCheck, XCircle } from "lucide-react";
 
 function page() {
   const data = {
@@ -119,6 +120,107 @@ function page() {
       <ServicesSection3 data={aepsData} />
 
       <RechargeInfo />
+
+      {/* Recharge & Bills Quick Hub + FAQs */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-12">
+          <div>
+            <div className="max-w-3xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Explore Recharge &amp; Bills
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Jump directly to the recharge or utility service you need
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-slate-600">
+                Supported services cover prepaid and postpaid mobile, television, highway tolls,
+                and everyday household utility bills inside one account.
+              </p>
+            </div>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Mobile Recharge", "Prepaid plans & postpaid bills for Jio, Airtel, Vi & BSNL.", "/service-payment/mobile"],
+                ["DTH Recharge", "Renew set-top boxes with your Subscriber / VC ID.", "/service-payment/dth"],
+                ["FASTag Recharge", "Add highway toll balance by issuer bank & vehicle no.", "/service-payment/fastag"],
+                ["Electricity Bill", "Fetch state DISCOM bills or check smart meters.", "/service-payment/electricity"],
+                ["Water Bill", "Clear municipal water & sewerage dues online.", "/service-payment/water"],
+                ["Piped Gas Bill", "Pay bi-monthly PNG invoices by BP number.", "/service-payment/piped-gas"],
+                ["Broadband / Landline", "Keep fiber, DSL, and landline accounts active.", "/service-payment/broadband"],
+                ["Book LPG Cylinder", "Place domestic refill requests with Indane, Bharat & HP.", "/service-payment/cylinder"],
+              ].map(([title, desc, href]) => (
+                <Link
+                  key={title}
+                  href={href}
+                  className="group rounded-2xl border border-[#d7e9ed] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#0289ad] hover:shadow-md"
+                >
+                  <h3 className="text-base font-extrabold text-[#0C3D4C]">{title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-slate-600">{desc}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0289ad]">
+                    Open service <ArrowRight size={13} aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <article className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-emerald-900">
+              <CheckCircle2 size={21} aria-hidden="true" />
+              <h3 className="mt-3 text-base font-extrabold">Successful Recharge</h3>
+              <p className="mt-1.5 text-sm leading-6 opacity-90">
+                Save your transaction ID and confirm the operator SMS showing updated validity,
+                balance, or bill settlement.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-amber-900">
+              <Clock3 size={21} aria-hidden="true" />
+              <h3 className="mt-3 text-base font-extrabold">Pending Status</h3>
+              <p className="mt-1.5 text-sm leading-6 opacity-90">
+                Avoid recharging twice immediately. Check{" "}
+                <Link href="/service-payment/recharge-history" className="font-bold underline">
+                  Recharge History
+                </Link>{" "}
+                until the bank/operator confirms final status.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-rose-200 bg-rose-50/70 p-5 text-rose-900">
+              <XCircle size={21} aria-hidden="true" />
+              <h3 className="mt-3 text-base font-extrabold">Failed After Debit</h3>
+              <p className="mt-1.5 text-sm leading-6 opacity-90">
+                Eligible failed debits are reversed to your original payment source per bank and
+                payment-network settlement timelines.
+              </p>
+            </article>
+          </div>
+
+          <div className="rounded-[28px] border border-[#d7e9ed] bg-white p-6 sm:p-10">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              <ShieldCheck size={16} aria-hidden="true" />
+              Recharge Hub FAQs (8)
+            </div>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C]">
+              Common questions about online recharges
+            </h2>
+            <div className="mt-6 grid gap-3">
+              {[
+                ["Which mobile operators are supported for prepaid and postpaid recharges?", "Supported mobile operators include Jio, Airtel, Vi, and BSNL for eligible prepaid plans and postpaid bill payments."],
+                ["Can I recharge DTH and FASTag from the same Recharge & Bills section?", "Yes. Choose DTH Recharge using your Subscriber/VC ID or FASTag Recharge using your vehicle registration number and issuer bank."],
+                ["How do I avoid selecting the wrong operator after porting my mobile number?", "Ported (MNP) numbers retain old prefixes—always select your current active telecom operator manually before paying."],
+                ["Where can I review past recharge transactions?", "Visit Recharge History under your account to view dates, operators, amounts, statuses, and unique transaction references."],
+                ["What should I check before confirming any recharge?", "Verify every digit of the mobile number, Subscriber ID, or vehicle number, the chosen operator/bank, and the exact plan or bill amount."],
+                ["What if money was deducted but my recharge shows Pending?", "Do not submit a second recharge right away. Wait for status settlement or contact support with your transaction ID."],
+                ["Can a completed recharge sent to the wrong account be reversed online?", "Generally no—once an operator applies credit to an active number or ID, reversal is typically unavailable. Double-check details before paying."],
+                ["Are live recharge prices or promotional offers fixed?", "No. Telecom, DTH, and utility plan availability and pricing are set by each respective provider and may change without notice."],
+              ].map(([q, a]) => (
+                <details key={q} className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-3.5 open:bg-white">
+                  <summary className="cursor-pointer font-bold text-[#0C3D4C]">{q}</summary>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <ContactBanner />
     </>
