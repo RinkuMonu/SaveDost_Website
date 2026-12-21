@@ -347,19 +347,16 @@ export default function SiteHeader() {
           href="/"
           onClick={startNavigation}
           className="relative z-10 flex shrink-0 items-center gap-2.5"
-          aria-label="finUnique home"
+          aria-label="Finunique home"
         >
           <Image
             src="/logo.png"
-            width={48}
-            height={48}
+            width={56}
+            height={56}
             alt="Finunique"
             priority
-            className="h-[48px] w-[48px] object-contain"
+            className="h-[40px] w-[40px] object-contain sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px]"
           />
-          <span className="text-2xl font-bold tracking-tight text-[#125d8a]">
-            fin<span className="text-[#0096d6]">Unique</span>
-          </span>
         </Link>
 
         <div className="flex items-center gap-1 lg:hidden">
