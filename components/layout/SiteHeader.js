@@ -19,9 +19,7 @@ import {
   Menu,
   Phone,
   ShieldCheck,
-  Truck,
   CreditCard,
-  FileText,
   X,
 } from "lucide-react";
 
@@ -84,9 +82,6 @@ const navGroups = [
       { label: "Identity & KYC", href: "/identity-kyc" },
       { label: "Credit Card", href: "/credit-card" },
       { label: "PAN Card", href: "/pan-card" },
-      { label: "Courier", href: "/courier", icon: Truck, description: "Send parcels anywhere in India" },
-      { label: "Payment Solutions", href: "/payment-solutions", icon: CreditCard, description: "QR, POS, Payment link, Gateway" },
-      { label: "My Applications", href: "/my-applications", icon: FileText, description: "Track your service applications" },
     ],
   },
   {
