@@ -212,15 +212,6 @@ export default function BillPaymentsPage() {
     }
   }, []);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    loadCategories(controller.signal);
-    return () => {
-      controller.abort();
-      cancelPrefetch();
-    };
-  }, [loadCategories, cancelPrefetch]);
-
   /* ---------- Prefetch ---------- */
   const prefetchBillers = useCallback((cat) => {
     if (prefetchTimeout.current) clearTimeout(prefetchTimeout.current);
@@ -240,6 +231,15 @@ export default function BillPaymentsPage() {
   const cancelPrefetch = useCallback(() => {
     if (prefetchTimeout.current) clearTimeout(prefetchTimeout.current);
   }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadCategories(controller.signal);
+    return () => {
+      controller.abort();
+      cancelPrefetch();
+    };
+  }, [loadCategories, cancelPrefetch]);
 
   const filtered = useMemo(() => {
     const q = String(categoryQuery || "").toLowerCase();

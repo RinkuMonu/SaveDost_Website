@@ -3,17 +3,10 @@ import { NextResponse } from "next/server";
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/profile",
-  "/contact-book",
   "/send-money",
-  "/money-transfer",
-  "/aeps/portal",
-  "/identity-checks",
-  "/rewards",
-  "/account",
-  "/admin",
-  "/notifications",
   "/service-payment/gift-card",
   "/service-payment/train-booking",
+  "/admin",
 ];
 
 const SERVICE_PREFIXES = [
@@ -104,15 +97,8 @@ const isService = SERVICE_PREFIXES.some(
     return NextResponse.next();
   }
 
-  // Service routes: redirect to external utility login if not authenticated
+  // Service routes: no login redirect; render the page normally
   if (isService) {
-    if (!token) {
-      return NextResponse.redirect(UTILITY_LOGIN_URL);
-    }
-    const user = await verifySession(token);
-    if (!user) {
-      return NextResponse.redirect(UTILITY_LOGIN_URL);
-    }
     return NextResponse.next();
   }
 

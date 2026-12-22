@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import PaymentAppModal from "../payments/PaymentAppModal";
+import { usePaymentQr } from "../payments/usePaymentQr";
 import { useRouter } from "next/navigation";
 import HotelSearchForm from "./HotelSearchForm";
 import HotelResults from "./HotelResults";
@@ -28,11 +29,11 @@ const INITIAL_BOOKING = {
 
 export default function HotelBookingFlow() {
   const router = useRouter();
+  const { qrOpen, openQr, closeQr } = usePaymentQr();
   const [step, setStep] = useState(0);
   const [maxStep, setMaxStep] = useState(0);
   const [booking, setBooking] = useState(INITIAL_BOOKING);
   const [paying, setPaying] = useState(false);
-  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [result, setResult] = useState(null);
 
   const goTo = (next) => {
@@ -77,7 +78,7 @@ export default function HotelBookingFlow() {
 
   const handlePayApp = () => {
     if (paying || step !== 4) return;
-    setShowPaymentApp(true);
+    openQr("Hotel Booking");
   };
 
   const resetFlow = () => {
@@ -102,11 +103,7 @@ export default function HotelBookingFlow() {
 
   return (
     <div className="w-full">
-      <PaymentAppModal
-        open={showPaymentApp}
-        onClose={() => setShowPaymentApp(false)}
-        service="Hotel Booking"
-      />
+      <PaymentAppModal open={qrOpen} onClose={closeQr} service="Hotel Booking" />
 
       <div className="mb-5 flex flex-wrap gap-2">
         {STEPS.map((label, i) => {
