@@ -53,6 +53,7 @@ export default function LoanEnquiryForm({
 
   const submit = async (event) => {
     event.preventDefault();
+    if (loading) return;
     if (
       !form.name.trim() ||
       !form.email.trim() ||
@@ -71,13 +72,15 @@ export default function LoanEnquiryForm({
     }
 
     setLoading(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const product = productLabels[form.product];
       const details = [
         `${mode === "eligibility" ? "Eligibility request" : "Loan enquiry"} for ${product}.`,
         `Employment: ${form.employment}.`,
-        form.monthlyIncome ? `Monthly income: ₹${form.monthlyIncome}.` : "",
-        `Requested amount: ₹${form.amount}.`,
+        form.monthlyIncome ? `Monthly income: INR ${form.monthlyIncome}.` : "",
+        `Requested amount: INR ${form.amount}.`,
         form.message ? `Message: ${form.message}` : "",
       ]
         .filter(Boolean)
@@ -86,6 +89,7 @@ export default function LoanEnquiryForm({
       const response = await fetch("/api/loan-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
@@ -123,13 +127,17 @@ export default function LoanEnquiryForm({
         terms: false,
       }));
     } catch (error) {
+      const isTimeout = error?.name === "AbortError";
       Swal.fire({
         icon: "error",
         title: "Unable to submit",
-        text: error?.message || "Please try again after a few moments.",
+        text: isTimeout
+          ? "The request took too long. Please check your connection and try again."
+          : (error?.message || "Please try again after a few moments."),
         confirmButtonColor: "#026381",
       });
     } finally {
+      clearTimeout(timeout);
       setLoading(false);
     }
   };
