@@ -125,22 +125,14 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-6 lg:pt-12 lg:pb-10">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr_1.15fr] lg:gap-0">
           <section className="lg:pr-8 pt-0">
-            <Link href="/" className="inline-flex flex-col items-start gap-1.5" aria-label="finUnique home">
-              <span className="flex items-center gap-2.5">
-                <Image
-                  src="/image/finunique logo without text.png"
-                  width={44}
-                  height={44}
-                  alt=""
-                  className="h-[44px] w-[44px] object-contain"
-                />
-                <span className="text-2xl font-bold tracking-tight text-[#125d8a]">
-                  fin<span className="text-[#0096d6]">Unique</span>
-                </span>
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#315f6d]">
-                Digital Payments &amp; Financial Services
-              </span>
+            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Finunique home">
+              <Image
+                src="/logo.png"
+                width={56}
+                height={56}
+                alt="Finunique"
+                className="h-[40px] w-[40px] object-contain sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px]"
+              />
             </Link>
             <p className="mt-3 max-w-xs text-xs leading-5 text-[#456b76]">
               Simplifying everyday digital payments, utility bills, and financial services with

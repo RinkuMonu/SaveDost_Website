@@ -1,5 +1,5 @@
 {
-  "name": "savedost_website",
+  "name": "finunique_website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -23,6 +23,7 @@
     "react-icons": "^5.5.0",
     "react-slick": "^0.31.0",
     "slick-carousel": "^1.8.1",
+    "sonner": "^2.0.8",
     "sweetalert2": "^11.26.18"
   },
   "devDependencies": {

@@ -25,7 +25,7 @@ export default function PaymentStatusScreen({ order, title, onCheckStatus, check
         ["Bill number", order?.billNumber || "—"],
         ["Date", formatPaymentDate(order?.createdAt)],
       ],
-      `savedost-receipt-${order?.referenceId || "payment"}.pdf`
+      `finunique-receipt-${order?.referenceId || "payment"}.pdf`
     );
   };
 

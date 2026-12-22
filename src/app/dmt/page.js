@@ -11,6 +11,10 @@ import ContactBanner from "../../../components/ContactBanner";
 import DmtWork from "../../../components/DmtWork";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 const StepCard = ({ number, title, text, icon }) => (
   <div className="bg-sky-100/50 border border-sky-200/60  p-6 relative overflow-hidden">
     <div className="shadow-md rounded bg-white w-fit px-6 py-3">
@@ -227,7 +231,7 @@ function page() {
                 </p>
               </div>
               <div className="mb-12">
-                <Link href="/signup" className=" text-white font-bold py-3 px-8 rounded-full transition-colors duration-300" style={{
+                <Link href={UTILITY_SIGNUP_URL} className=" text-white font-bold py-3 px-8 rounded-full transition-colors duration-300" style={{
                   background: "linear-gradient(90deg,#358EBA  0%, #24576C 100%)"
                 }}>
                   Register now

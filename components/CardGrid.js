@@ -8,6 +8,10 @@ import { ArrowRight, CheckCircle2, Download, LockKeyhole, X } from "lucide-react
 import { FaApple } from "react-icons/fa";
 import { getClientSession } from "./auth/sessionClient";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 const cards = [
   {
     id: 1,
@@ -206,8 +210,7 @@ export default function CardGrid() {
   const applyForCard = async (card) => {
     const session = await getClientSession({ force: true });
     if (!session?.authenticated) {
-      const returnTo = `/credit-card?apply=1&card=${card.id}#credit-cards`;
-      window.location.href = `/login?returnTo=${encodeURIComponent(returnTo)}`;
+      window.location.href = UTILITY_LOGIN_URL;
       return;
     }
     setShowDownload(true);

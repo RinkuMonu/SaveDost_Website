@@ -24,6 +24,10 @@ import { FaApple } from "react-icons/fa";
 import Link from "next/link";
 import { getClientSession } from "./auth/sessionClient";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 export default function PanCorrectionCard() {
   const [showDownload, setShowDownload] = useState(false);
 
@@ -55,7 +59,7 @@ export default function PanCorrectionCard() {
     const session = await getClientSession({ force: true });
     if (!session?.authenticated) {
       const returnTo = "/pan-card?panAmendment=1#pan-amendment";
-      window.location.href = `/login?returnTo=${encodeURIComponent(returnTo)}`;
+      window.location.href = UTILITY_LOGIN_URL;
       return;
     }
     setShowDownload(true);

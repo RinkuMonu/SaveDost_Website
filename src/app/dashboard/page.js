@@ -2,6 +2,10 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 export const metadata = {
   title: "Dashboard | finUnique",
   description: "finUnique dashboard.",
@@ -10,7 +14,7 @@ export const metadata = {
 export default async function DashboardPage() {
   const cookieStore = await cookies();
   const token = cookieStore.get("token")?.value;
-  if (!token) redirect("/login?returnTo=%2Fdashboard");
+  if (!token) redirect(UTILITY_LOGIN_URL);
 
   const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "");
   let user = null;
@@ -40,7 +44,7 @@ export default async function DashboardPage() {
     }
   }
 
-  if (!user) redirect("/login?returnTo=%2Fdashboard");
+  if (!user) redirect(UTILITY_LOGIN_URL);
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top_left,#eaf5f3,transparent_34%),radial-gradient(circle_at_bottom_right,#eef2fa,transparent_36%),#f8fafb] px-4 py-10">

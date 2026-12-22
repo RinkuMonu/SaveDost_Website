@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 const merchantTypes = [
   {
     id: "retailersection",
@@ -84,7 +88,7 @@ export default function Empowering() {
                   ))}
                 </ul>
                 <Link
-                  href="/signup"
+                  href={UTILITY_SIGNUP_URL}
                   className="group mt-7 inline-flex items-center gap-2 rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0C3D4C]"
                 >
                   Join finUnique{" "}

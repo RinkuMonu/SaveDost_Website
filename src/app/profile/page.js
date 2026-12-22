@@ -101,6 +101,10 @@ const paymentOptions = [
   },
 ];
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 export default function ProfilePage() {
   const router = useRouter();
   const [session, setSession] = useState(null);
@@ -111,7 +115,7 @@ export default function ProfilePage() {
     getClientSession({ force: true }).then((data) => {
       if (!active) return;
       if (!data.authenticated) {
-        router.replace("/login?returnTo=/profile");
+        window.location.assign(UTILITY_LOGIN_URL);
         return;
       }
       setSession(data);
@@ -137,8 +141,8 @@ export default function ProfilePage() {
         return;
       }
     };
-    window.addEventListener("savedost:kyc-status-updated", refreshKycStatus);
-    return () => window.removeEventListener("savedost:kyc-status-updated", refreshKycStatus);
+    window.addEventListener("finunique:kyc-status-updated", refreshKycStatus);
+    return () => window.removeEventListener("finunique:kyc-status-updated", refreshKycStatus);
   }, []);
 
   const logout = async () => {

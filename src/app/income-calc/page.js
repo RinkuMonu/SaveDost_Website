@@ -28,6 +28,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 const serviceIcons = {
   // aeps: <Fingerprint className="w-5 h-5" />,
   microAtm: <CreditCard className="w-5 h-5" />,
@@ -591,7 +595,7 @@ export default function IncomeCalculator() {
                 {/* CTA Button */}
                 <Link
                   className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#026381] py-3.5 font-bold text-white shadow-[0_9px_20px_rgba(2,99,129,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0C3D4C]"
-                  href="/signup"
+                  href={UTILITY_SIGNUP_URL}
                 >
                   Become a Partner
                   <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
