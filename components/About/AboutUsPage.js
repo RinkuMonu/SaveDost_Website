@@ -103,8 +103,8 @@ function PaymentVisual() {
       <div className="absolute left-1/2 top-1/2 w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-[32px] border-[7px] border-[#163d63] bg-white p-4 shadow-[0_25px_60px_rgba(12,61,76,.24)]">
         <div className="mx-auto h-1.5 w-16 rounded-full bg-[#163d63]" />
         <Image
-          src="/image/finunique logo without text.png"
-          alt="finUnique"
+          src="/logo.png"
+          alt="Finunique"
           width={52}
           height={52}
           className="mx-auto mt-5 h-12 w-12 object-contain"
@@ -703,7 +703,7 @@ function CtaSection() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/signup"
+                href={UTILITY_SIGNUP_URL}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#80bd48] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#6ba638] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Get Started <ArrowRight size={17} />
@@ -721,6 +721,10 @@ function CtaSection() {
     </section>
   );
 }
+
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
 
 export default function AboutUsPage() {
   return (

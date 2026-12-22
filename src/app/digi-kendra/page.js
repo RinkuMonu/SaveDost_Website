@@ -11,6 +11,10 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 export const metadata = {
   title: "Digi Kendra | finUnique",
   description:
@@ -99,7 +103,7 @@ export default function DigiKendraPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/signup"
+              href={UTILITY_SIGNUP_URL}
               className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#0C3D4C] shadow-sm hover:bg-white/90 transition"
             >
               Become a Digi Kendra

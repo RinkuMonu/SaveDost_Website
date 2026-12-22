@@ -2,7 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import FastagBannerSection from "../../../components/FastagBanner";
-import WhySaveDostFastag from "../../../components/WhyFastag";
+import WhyFinuniqueFastag from "../../../components/WhyFastag";
 import Process from "../../../components/Bike Insurance/Process";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import Link from "next/link";
@@ -82,7 +82,7 @@ function page() {
         </div>
       </section>
       <Process processdata={processdata} />
-      <WhySaveDostFastag />
+      <WhyFinuniqueFastag />
 
       {/* FASTag Status Guide & Highway Checklist */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8">

@@ -671,7 +671,7 @@ export default async function ServicePaymentPage({ params }) {
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { title: "All Major LPG Providers", desc: "Supports Indane (IndianOil), Bharat Gas (BPCL), and HP Gas across India." },
+                  { title: "All Major LPG Providers", desc: "Supports Indane (IndianOil), Bharat Gas, and HP Gas across India." },
                   { title: "Quick Consumer Lookup", desc: "Enter your Consumer ID or registered mobile number to fetch booking details." },
                   { title: "24x7 Instant Booking", desc: "Book your refill cylinder anytime without waiting on IVRS calls." },
                   { title: "Digital Receipt & Tracking", desc: "Get instant booking reference and pay securely via UPI, cards, or wallet." },

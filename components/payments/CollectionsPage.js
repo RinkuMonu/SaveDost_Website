@@ -213,7 +213,7 @@ export default function CollectionsPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={qr.image} alt="Static collection QR code" className="h-56 w-56 rounded-xl bg-white p-2" />
                     <p className="mt-3 break-all text-xs text-slate-600">{qr.upi}</p>
-                    <a href={qr.image} download="savedost-static-qr.png" className={`${secondaryButtonClass} mt-4`}><Download size={15} /> Download QR</a>
+                    <a href={qr.image} download="finunique-static-qr.png" className={`${secondaryButtonClass} mt-4`}><Download size={15} /> Download QR</a>
                   </div>
                 ) : (
                   <EmptyState title="Static QR hidden" description="The QR is hidden in finUnique. Previously downloaded copies may still work." />

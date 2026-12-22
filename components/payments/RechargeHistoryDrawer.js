@@ -247,10 +247,10 @@ export default function RechargeHistoryDrawer({ tx, detail, loading, error, rece
 
                 <div className="px-6 py-5">
                   <Image
-                    src="/image/SaveDost logo.png"
+                    src="/logo.png"
                     width={1686}
                     height={933}
-                    alt="finUnique"
+                    alt="Finunique"
                     className="block h-11 w-auto max-w-full object-contain [image-rendering:auto] sm:h-[52px]"
                     priority={false}
                   />

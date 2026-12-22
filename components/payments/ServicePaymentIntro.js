@@ -153,8 +153,8 @@ export default function ServicePaymentIntro({
             className="grid h-28 w-28 place-items-center overflow-hidden rounded-[30px] bg-transparent"
           >
             <Image
-              src="/image/finunique logo without text.png"
-              alt="finUnique"
+              src="/logo.png"
+              alt="Finunique"
               width={346}
               height={405}
               className="h-24 w-auto object-contain"

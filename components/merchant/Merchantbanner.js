@@ -4,6 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeIndianRupee, ShieldCheck, Users } from "lucide-react";
 
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 const highlights = [
   { icon: BadgeIndianRupee, label: "Multiple earning opportunities" },
   { icon: Users, label: "Retailer and distributor network" },
@@ -26,7 +30,7 @@ export default function MerchantBannerSection() {
             and utility services to customers in your area.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <Link href="/signup" className="pan-hero-button group gap-2">
+            <Link href={UTILITY_SIGNUP_URL} className="pan-hero-button group gap-2">
               Become a Merchant{" "}
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>

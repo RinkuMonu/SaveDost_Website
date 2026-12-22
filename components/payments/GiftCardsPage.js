@@ -31,6 +31,7 @@ import {
 } from "./WalletBillShared";
 import {
   clearIdempotencyKey,
+  cachedPaymentGet,
   formatMoney,
   formatPaymentDate,
   isTerminalPaymentStatus,
@@ -70,14 +71,16 @@ export default function GiftCardsPage() {
   const purchaseIdempotency = useRef({ referenceId: "", key: "" });
   const pendingPurchaseCheckout = useRef(null);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (signal) => {
+    const requestSignal = signal && typeof signal.aborted === "boolean" ? signal : null;
     setLoading(true);
     setError("");
     try {
       const [catalogResponse, historyResponse] = await Promise.all([
-        paymentApi("gift-cards/catalog"),
-        paymentApi("gift-cards/history"),
+        cachedPaymentGet("gift-cards/catalog"),
+        paymentApi("gift-cards/history", { signal: requestSignal }),
       ]);
+      if (requestSignal?.aborted) return;
       const brandCards = Array.isArray(catalogResponse?.data?.brands)
         ? catalogResponse.data.brands
         : [];
@@ -90,16 +93,19 @@ export default function GiftCardsPage() {
       ]);
       setHistory(Array.isArray(historyResponse?.data) ? historyResponse.data : []);
     } catch (requestError) {
+      if (requestSignal?.aborted) return;
       setError(mapPaymentError(requestError));
       setCatalog([]);
       setHistory([]);
     } finally {
-      setLoading(false);
+      if (!requestSignal?.aborted) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    loadData();
+    const controller = new AbortController();
+    loadData(controller.signal);
+    return () => controller.abort();
   }, [loadData]);
 
   const filteredCatalog = useMemo(

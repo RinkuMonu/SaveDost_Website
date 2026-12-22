@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+
+import { isPublicAppPath } from "../../lib/publicAppRoute";
 
 import { getClientSession } from "../auth/sessionClient";
 import { isIdempotencyKeyError } from "./walletBillApi";
@@ -103,7 +105,7 @@ export async function apiFetch(path, options = {}) {
     if (res.status === 401 || !session?.authenticated) {
       if (typeof window !== "undefined") {
         const returnTo = `${window.location.pathname}${window.location.search}`;
-        window.location.assign(`/login?returnTo=${encodeURIComponent(returnTo)}`);
+        if (!isPublicAppPath(window.location.pathname)) window.location.assign(`/login?returnTo=${encodeURIComponent(returnTo)}`);
       }
     }
   }

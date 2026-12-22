@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Wallet, User, Mail, IndianRupee, PlusCircle } from "lucide-react";
+import { Wallet } from "lucide-react";
 import WalletTopUpFlow from "./WalletTopUpFlow";
 import {
   fetchAllPages,
@@ -51,11 +51,19 @@ function DataTable({ columns, rows = [], latest, message }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b border-gray-200 bg-white">
-              {r.map((v, j) => <td key={j} className="px-4 py-4">{v ?? "—"}</td>)}
+          {rows.length === 0 ? (
+            <tr>
+              <td colSpan={columns.length} className="border-b border-gray-200 bg-white px-4 py-6 text-center text-sm text-gray-600">
+                No transactions found
+              </td>
             </tr>
-          ))}
+          ) : (
+            rows.map((r, i) => (
+              <tr key={i} className="border-b border-gray-200 bg-white">
+                {r.map((v, j) => <td key={j} className="px-4 py-4">{v ?? "—"}</td>)}
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
       {message && <p role="status" className="bg-white px-4 py-3 text-sm text-gray-600">{message}</p>}
@@ -83,6 +91,14 @@ function RadioOptions({ options, value, onChange, name }) {
   );
 }
 
+function NotAvailableNotice() {
+  return (
+    <div className="bg-white rounded-[4px] p-10 shadow-[0_2px_6px_#00000026] text-center">
+      <p className="text-gray-600 text-sm">This option is not available right now.</p>
+    </div>
+  );
+}
+
 export default function PartnerWalletPage() {
   const [tab, setTab] = useState("wm");
   const [mode, setMode] = useState("IMPS");
@@ -95,6 +111,10 @@ export default function PartnerWalletPage() {
   const [configError, setConfigError] = useState("");
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
+
+  const [summary, setSummary] = useState(null);
+  const [summaryLoading, setSummaryLoading] = useState(false);
+  const [summaryError, setSummaryError] = useState("");
 
   useEffect(() => {
     const sync = () => {
@@ -140,9 +160,23 @@ export default function PartnerWalletPage() {
     }
   }, []);
 
-  useEffect(() => { load(); loadConfig(); }, [load, loadConfig]);
+  const loadSummary = useCallback(async () => {
+    setSummaryLoading(true);
+    setSummaryError("");
+    setSummary(null);
+    try {
+      const response = await paymentApi("wallet/summary");
+      setSummary(response?.data || null);
+    } catch (err) {
+      setSummaryError(mapPaymentError(err));
+    } finally {
+      setSummaryLoading(false);
+    }
+  }, []);
 
-  const summary = rows.map((t) => [
+  useEffect(() => { load(); loadConfig(); loadSummary(); }, [load, loadConfig, loadSummary]);
+
+  const summaryRows = rows.map((t) => [
     ref(t), money(t.amount),
     formatPaymentDate(t.createdAt),
     t.payment_mode || "—",
@@ -159,6 +193,11 @@ export default function PartnerWalletPage() {
     String(t.status || "").toLowerCase() === "pending" &&
     (!query || String(ref(t)).toLowerCase().includes(query.toLowerCase()))
   );
+
+  const balanceValue = summary?.data?.balance ?? summary?.balance ?? 0;
+  const rewardWallet = summary?.data?.rewardWallet ?? summary?.rewardWallet ?? 0;
+  const settlementBalance = summary?.data?.settlementBalance ?? summary?.settlementBalance ?? 0;
+  const walletMode = summary?.data?.mode ?? summary?.mode ?? "—";
 
   return (
     <main className="min-h-screen bg-[#f2f2f2] text-[#0C3D4C]">
@@ -188,39 +227,36 @@ export default function PartnerWalletPage() {
         <div id="wallet-panel" role="tabpanel" className="space-y-6">
           {tab === "wm" && (
             <>
+              <div className={`${panel} grid gap-6 md:grid-cols-2`}>
+                <div className="bg-[#e7e7e7] p-6 rounded-[4px]">
+                  <p className="text-xs font-semibold text-gray-600 uppercase">Available Balance</p>
+                  <p className="mt-2 text-[24px] font-bold text-[#0C3D4C]">{money(balanceValue)}</p>
+                </div>
+                <div className="bg-[#e7e7e7] p-6 rounded-[4px]">
+                  <p className="text-xs font-semibold text-gray-600 uppercase">Reward Wallet</p>
+                  <p className="mt-2 text-[24px] font-bold text-[#0C3D4C]">{money(rewardWallet)}</p>
+                </div>
+                <div className="bg-[#e7e7e7] p-6 rounded-[4px]">
+                  <p className="text-xs font-semibold text-gray-600 uppercase">Settlement Balance</p>
+                  <p className="mt-2 text-[24px] font-bold text-[#0C3D4C]">{money(settlementBalance)}</p>
+                </div>
+                <div className="bg-[#e7e7e7] p-6 rounded-[4px]">
+                  <p className="text-xs font-semibold text-gray-600 uppercase">Mode</p>
+                  <p className="mt-2 text-[14px] font-semibold text-[#026381]">{walletMode}</p>
+                </div>
+              </div>
               <DataTable
                 columns={["Transaction ID","Amount","Date","Paymode","Status","Verification Status","Txn Type","Comments","Complain","Remarks"]}
-                rows={summary}
-                message={loading ? "Loading transactions..." : error ? error : ""}
+                rows={summaryRows}
+                message={loading ? "Loading transactions..." : summaryError ? summaryError : error || ""}
+                latest={() => { setQuery(""); setSearch(""); load(); loadSummary(); }}
               />
-              {error && <button className={button} onClick={load}>Retry</button>}
+              {(error || summaryError) && <button className={button} onClick={() => { load(); loadSummary(); }}>Retry</button>}
             </>
           )}
 
           {tab === "ws" && (
-            <>
-              <div className={`${panel} flex flex-wrap items-center justify-between gap-4 py-10`}>
-                <RadioOptions options={["IMPS","NEFT"]} value={mode} onChange={setMode} name="settlement-mode" />
-                <button className={button} disabled title="Settlement integration pending">Bank Details</button>
-              </div>
-
-              <div className="pt-5">
-                <DataTable columns={["A/c No","Name","Bank","IFSC Code","Amount","Delete Account","Action"]} />
-                <button disabled className="mt-2 ml-auto block text-[#026381]" aria-label="Add bank account">
-                  <PlusCircle size={22} />
-                </button>
-              </div>
-
-              <div className="bg-white shadow-md">
-                <div className="flex gap-5 bg-[#e7e7e7] p-3">
-                  <input disabled className={input} placeholder="Search by Transaction Id" />
-                  <button disabled className={button}>SEARCH</button>
-                </div>
-                <DataTable columns={["Transaction ID","Date","Amount","Bank RRN","Payment Mode","Status","Bank","A/c No","Remarks","Receipt","Complain","Check Status"]}
-                  message="Wallet settlement integration is pending." />
-                <button disabled className="w-full py-5 font-semibold text-[#026381]">View Latest Transactions</button>
-              </div>
-            </>
+            <NotAvailableNotice />
           )}
 
           {tab === "dm" && (
@@ -288,54 +324,15 @@ export default function PartnerWalletPage() {
           )}
 
           {tab === "wr" && (
-            <DataTable columns={["No.","Transaction ID","Date","Amount","Comments","Remarks","Action"]}
-              message="Withdrawal request integration is pending." />
+            <NotAvailableNotice />
           )}
 
           {tab === "ba" && (
-            <div className={`${panel} relative pb-14 pt-12`}>
-              <div className="grid gap-6 md:grid-cols-2">
-                <div className="relative">
-                  <IndianRupee size={16} className="absolute left-4 top-4 text-gray-500" />
-                  <input aria-label="Minimum balance amount" type="number" min="0" className={`${input} pl-10`} />
-                </div>
-                <div className="relative">
-                  <Mail size={16} className="absolute left-4 top-4 text-gray-500" />
-                  <input type="email" aria-label="Email address" placeholder="Enter Email Address" className={`${input} pl-10`} />
-                </div>
-              </div>
-              <p className="mt-3 text-center text-xs text-gray-500">Balance alert API integration pending.</p>
-              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2">
-                <button disabled className={`${button} min-h-14`}>UPDATE</button>
-              </div>
-            </div>
+            <NotAvailableNotice />
           )}
 
           {tab === "wt" && (
-            <>
-              <div className={`${panel} relative pb-14 pt-9`}>
-                <div className="grid gap-6 md:grid-cols-[2fr_1fr]">
-                  <div className="relative">
-                    <User size={16} className="absolute left-4 top-4 text-[#026381]" />
-                    <input aria-label="Recipient mobile or email" placeholder="Search By Mobile/Email" className={`${input} pl-10`} />
-                  </div>
-                  <div className="relative">
-                    <IndianRupee size={16} className="absolute left-4 top-4 text-gray-500" />
-                    <input type="number" min="1" step="0.01" aria-label="Transfer amount" placeholder="Transfer Amount" className={`${input} pl-10`} />
-                  </div>
-                </div>
-                <p className="mt-3 text-center text-xs text-gray-500">Wallet transfer API integration pending.</p>
-                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2">
-                  <button disabled className={`${button} min-h-14`}>VERIFY</button>
-                </div>
-              </div>
-              <div className="pt-5">
-                <div className="bg-white shadow-md">
-                  <DataTable columns={["Transaction ID","Amount","Date","Comp Code","Mobile Number","Payment Mode","RRN NO","Remarks"]} />
-                  <button disabled className="w-full py-5 font-semibold text-[#026381]">View Latest Transactions</button>
-                </div>
-              </div>
-            </>
+            <NotAvailableNotice />
           )}
         </div>
       </div>

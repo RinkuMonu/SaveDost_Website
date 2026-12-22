@@ -5,7 +5,7 @@ import Slider from "react-slick";
 
 const onboardingData = {
   User: {
-    image: ["/loan/generated/personal-loan-hero.png"],
+    image: ["/home/onboarding1.png"],
     steps: [
       {
         id: 1,
@@ -147,8 +147,9 @@ const HomeOnboarding = () => {
                       alt="onboarding"
                       width={560}
                       height={420}
-                      
                       className="w-full max-w-[520px] h-auto lg:h-[380px] rounded-2xl object-contain shadow-md"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 ))}

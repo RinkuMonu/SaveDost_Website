@@ -74,8 +74,8 @@ function WalletPage() {
   useEffect(() => { loadWallet(); }, [loadWallet]);
   useEffect(() => {
     const refreshKyc = () => { loadWallet(true); };
-    window.addEventListener("savedost:kyc-status-updated", refreshKyc);
-    return () => window.removeEventListener("savedost:kyc-status-updated", refreshKyc);
+    window.addEventListener("finunique:kyc-status-updated", refreshKyc);
+    return () => window.removeEventListener("finunique:kyc-status-updated", refreshKyc);
   }, [loadWallet]);
   useEffect(() => () => { if (pollRef.current) clearInterval(pollRef.current); }, []);
 

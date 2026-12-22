@@ -692,7 +692,7 @@ function Page() {
             <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
               {data.description}
             </p>
-            <Link href="/login" className="pan-hero-button mt-8">
+            <Link href="/service-payment/mobile-recharge" className="pan-hero-button mt-8">
               Start Booking
             </Link>
           </div>
