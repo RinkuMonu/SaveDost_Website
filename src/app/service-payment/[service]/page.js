@@ -406,8 +406,8 @@ export default async function ServicePaymentPage({ params }) {
   const { service } = await params;
   const activeService = services.find((item) => item.slug === service) || services[0];
 
-  if (service === "gift-card") redirect("/gift-cards");
-  if (service === "train-booking") return <TrainBookingPage />;
+  
+  
 
   return (
     <main className="min-h-[610px] bg-[linear-gradient(180deg,#f1f8fa_0%,#f4f7fb_28%,#f4f7fb_100%)]">
@@ -444,7 +444,7 @@ export default async function ServicePaymentPage({ params }) {
                 Search trains, select seats, add passengers, and pay securely from your wallet.
               </p>
             </div>
-            <TrainBookingFlow />
+            <><p className="mx-auto max-w-6xl p-4 text-sm text-slate-600">Availability and fares must be confirmed in the finUnique app. No ticket or payment is created here.</p><TrainBookingFlow /></>
           </div>
         ) : service === "flight-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
@@ -657,7 +657,7 @@ export default async function ServicePaymentPage({ params }) {
             </div>
           </div>
         )}
-        {service === "cylinder" && (
+{service === "cylinder" && (
           <div className="mt-8 space-y-8">
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
@@ -671,7 +671,7 @@ export default async function ServicePaymentPage({ params }) {
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { title: "All Major LPG Providers", desc: "Supports Indane (IndianOil), Bharat Gas (BPCL), and HP Gas across India." },
+                  { title: "All Major LPG Providers", desc: "Supports Indane (IndianOil), Bharat Gas, and HP Gas across India." },
                   { title: "Quick Consumer Lookup", desc: "Enter your Consumer ID or registered mobile number to fetch booking details." },
                   { title: "24x7 Instant Booking", desc: "Book your refill cylinder anytime without waiting on IVRS calls." },
                   { title: "Digital Receipt & Tracking", desc: "Get instant booking reference and pay securely via UPI, cards, or wallet." },

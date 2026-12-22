@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/profile",
+  "/contact-book",
   "/send-money",
   "/aeps/portal",
   "/identity-checks",
@@ -87,7 +88,7 @@ export async function middleware(request) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("token")?.value;
 
-  const isService = SERVICE_PREFIXES.some(
+const isService = SERVICE_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(p + "/")
   );
 
@@ -138,6 +139,7 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/profile/:path*",
+    "/contact-book/:path*",
     "/send-money/:path*",
     "/aeps/portal/:path*",
     "/identity-checks/:path*",
