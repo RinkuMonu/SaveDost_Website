@@ -1,3 +1,4 @@
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 import Link from "next/link";
 import { CreditCard, Sliders, ShieldCheck, BarChart3, RefreshCw, Lock, ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -40,7 +41,7 @@ const FEATURES = [
   },
 ];
 
-export default function ExpenseCardsPage() {
+function OriginalPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0C3D4C]">
       {/* Hero */}
@@ -170,5 +171,14 @@ export default function ExpenseCardsPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <OriginalPage />
+      <PaymentServiceGuide slug="expense-cards" />
+    </>
   );
 }

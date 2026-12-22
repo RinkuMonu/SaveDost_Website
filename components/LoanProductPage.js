@@ -78,6 +78,43 @@ export default function LoanProductPage({ product }) {
         </div>
       </section>
 
+      {product.overviewTitle && (
+        <section className="bg-[#f1f8fa] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
+            <ScrollReveal direction="left">
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0289ad]">
+                {product.overviewLabel}
+              </p>
+              <h2 className="mt-3 text-2xl font-extrabold text-[#0C3D4C] sm:text-4xl">
+                {product.overviewTitle}
+              </h2>
+              <p className="mt-4 leading-7 text-slate-600">{product.overviewText}</p>
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                {product.overviewPoints.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 rounded-xl border border-[#d8e9ed] bg-white p-4 text-sm font-semibold leading-6 text-slate-700"
+                  >
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#0289ad]" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+            <ScrollReveal direction="right">
+              <div className="relative h-[260px] overflow-hidden rounded-3xl border border-[#d8e9ed] bg-white shadow-[0_18px_45px_rgba(12,61,76,.12)] sm:h-[360px]">
+                <Image
+                  src={product.featureImage}
+                  fill
+                  alt={product.featureAlt}
+                  className="object-contain p-6"
+                />
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+      )}
+
       <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal className="mx-auto max-w-3xl text-center">
@@ -109,16 +146,16 @@ export default function LoanProductPage({ product }) {
         </div>
       </section>
 
-      {product.slug === "business" && (
+      {(product.slug === "business" || product.showCalculator) && (
         <LoanEMICalculator
-          loanType="Business"
-          initialAmount={3000000}
-          initialRate={9}
-          initialMonths={36}
-          amountMax={6000000}
-          exampleAmount={1000000}
-          exampleRate={12}
-          exampleMonths={36}
+          loanType={product.calculatorProps?.loanType || "Business"}
+          initialAmount={product.calculatorProps?.initialAmount || 3000000}
+          initialRate={product.calculatorProps?.initialRate || 9}
+          initialMonths={product.calculatorProps?.initialMonths || 36}
+          amountMax={product.calculatorProps?.amountMax || 6000000}
+          exampleAmount={product.calculatorProps?.exampleAmount || 1000000}
+          exampleRate={product.calculatorProps?.exampleRate || 12}
+          exampleMonths={product.calculatorProps?.exampleMonths || 36}
         />
       )}
 
@@ -275,6 +312,120 @@ export default function LoanProductPage({ product }) {
           ))}
         </div>
       </section> */}
+
+      {(product.comparisonTable || product.detailCards || product.tipsSection) && (
+        <section className="bg-[#f4f9fa] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-7xl space-y-10">
+            {product.comparisonTable && (
+              <div className="overflow-hidden rounded-[24px] border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
+                <div className="border-b border-[#d7e9ed] bg-[#eef8fa] px-6 py-5 sm:px-8">
+                  <h2 className="text-xl font-extrabold text-[#0C3D4C] sm:text-2xl">
+                    {product.comparisonTable.heading}
+                  </h2>
+                  {product.comparisonTable.subheading && (
+                    <p className="mt-1 text-sm text-slate-600">
+                      {product.comparisonTable.subheading}
+                    </p>
+                  )}
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[640px] text-left text-sm">
+                    <thead className="bg-[#0C3D4C] text-white">
+                      <tr>
+                        <th scope="col" className="px-6 py-3.5 font-semibold">Factor</th>
+                        {product.comparisonTable.columns.map((col) => (
+                          <th key={col} scope="col" className="px-6 py-3.5 font-semibold">
+                            {col}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#e3f0f3]">
+                      {product.comparisonTable.rows.map((row) => (
+                        <tr key={row.feature} className="hover:bg-[#f7fbfc]">
+                          <th scope="row" className="px-6 py-3.5 font-bold text-[#0C3D4C]">
+                            {row.feature}
+                          </th>
+                          {row.values.map((v, i) => (
+                            <td key={`${row.feature}-${i}`} className="px-6 py-3.5 text-slate-600">
+                              {v}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {product.detailCards && (
+              <div>
+                <div className="max-w-3xl">
+                  <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0289ad]">
+                    {product.detailCards.eyebrow}
+                  </p>
+                  <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                    {product.detailCards.heading}
+                  </h2>
+                </div>
+                <div className="mt-6 grid gap-5 md:grid-cols-3">
+                  {product.detailCards.items.map((item) => (
+                    <article
+                      key={item.title}
+                      className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm"
+                    >
+                      <h3 className="text-lg font-extrabold text-[#0C3D4C]">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {product.tipsSection && (
+              <div className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-sm sm:p-9">
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0289ad]">
+                      {product.tipsSection.eyebrow}
+                    </p>
+                    <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C]">
+                      {product.tipsSection.heading}
+                    </h2>
+                  </div>
+                  <Link
+                    href="/contact"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#026381] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0C3D4C]"
+                  >
+                    Ask for Guidance <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+                <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {product.tipsSection.tips.map((tip) => (
+                    <li
+                      key={tip}
+                      className="flex items-start gap-2.5 rounded-xl border border-[#e3f0f3] bg-[#f7fbfc] p-4 text-sm leading-6 text-slate-600"
+                    >
+                      <CheckCircle2
+                        size={17}
+                        className="mt-1 shrink-0 text-[#65ae31]"
+                        aria-hidden="true"
+                      />
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+                {product.disclaimerNote && (
+                  <p className="mt-5 rounded-xl border border-[#d7e9ed] bg-[#f3f9fb] px-4 py-3 text-xs leading-5 text-slate-600">
+                    {product.disclaimerNote}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <FAQ
         faqs={product.faqs}

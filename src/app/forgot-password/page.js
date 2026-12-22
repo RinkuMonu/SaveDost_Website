@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { Mail, Phone, ArrowLeft } from "lucide-react";
-import api from "../../lib/api";
+import api from "../../../lib/api";
 import { AuthErrorBox } from "../../../components/auth/AuthErrorBox";
 
 export default function ForgotPasswordPage() {

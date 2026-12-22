@@ -2,15 +2,20 @@ import Image from "next/image";
 import {
   ArrowDown,
   BadgeIndianRupee,
+  Briefcase,
   Check,
   CheckCircle2,
   Gift,
   IndianRupee,
   Link2,
+  Plane,
+  ReceiptText,
   ShieldCheck,
   Smartphone,
   Sparkles,
   UserCheck,
+  Users,
+  XCircle,
 } from "lucide-react";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import ReferAppButton from "../../../components/ReferAppButton";
@@ -49,6 +54,50 @@ const steps = [
   },
 ];
 
+const rewardMilestones = [
+  { friends: "1 friend", total: "₹99", note: "First verified referral" },
+  { friends: "5 friends", total: "₹495", note: "Great for sharing with family" },
+  { friends: "10 friends", total: "₹990", note: "Circle of regular bill payers" },
+  { friends: "20 friends", total: "₹1,980", note: "Illustrative verified milestone" },
+];
+
+const shareAudiences = [
+  {
+    icon: Users,
+    title: "Friends & Family",
+    text: "Help loved ones manage mobile recharges, DTH, electricity, and household bills from one app.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Everyday Bill Payers",
+    text: "Ideal for anyone who regularly pays utility bills, broadband, gas, or supported credit card bills.",
+  },
+  {
+    icon: Plane,
+    title: "Frequent Travellers",
+    text: "Share with colleagues or friends who book flights, buses, trains, hotels, or FASTag recharges.",
+  },
+  {
+    icon: Briefcase,
+    title: "Local Shopkeepers & Peers",
+    text: "Useful for neighbours and peers looking for simple digital payments, insurance guides, and gift cards.",
+  },
+];
+
+const qualifiesList = [
+  "Friend is brand new to finUnique with an unregistered mobile number and details",
+  "Signed up using your exact referral link or entered your code during registration",
+  "Completed any required verification and the qualifying activity shown in the app",
+  "Account passes standard genuine-user and fair-use verification checks",
+];
+
+const notEligibleList = [
+  "Self-referrals or multiple accounts created by the same person/device",
+  "Friends who already hold an existing finUnique account",
+  "Skipping the referral link/code or registering before tapping the invite",
+  "Incomplete verification, cancelled activity, or policy/fair-use violations",
+];
+
 const terms = [
   "Your friend must be a new and eligible finUnique user.",
   "Your referral code or link must be used during registration.",
@@ -83,6 +132,31 @@ const faqs = [
     question: "Why might a referral be ineligible?",
     answer:
       "Common reasons include an existing user, incomplete verification, incorrect tracking, duplicate details, or a missing qualifying activity.",
+  },
+  {
+    question: "Can I track whether my friend completed the qualifying steps?",
+    answer:
+      "Yes. Open Refer & Earn inside the finUnique app to check whether an invite is pending, under verification, or credited.",
+  },
+  {
+    question: "What if my friend forgot to use my referral code while signing up?",
+    answer:
+      "Referral attribution generally must happen at the time of registration through your link or code. Invites cannot usually be tagged retroactively once the account is created.",
+  },
+  {
+    question: "Is there a limit on how many friends I can refer?",
+    answer:
+      "Any monthly or overall referral limits, reward amounts, and offer windows are governed by the current programme terms displayed inside the finUnique app.",
+  },
+  {
+    question: "What should I do if a completed referral reward looks delayed?",
+    answer:
+      "First allow time for verification checks shown in the app. If the status remains unclear, visit the Contact Us page with your registered mobile number and referral details.",
+  },
+  {
+    question: "How should I share my referral link or code with friends?",
+    answer:
+      "Copy your unique invite link or code straight from Refer & Earn inside the app and share it directly via messaging apps, SMS, or email. Always remind friends to sign up through that link before installing or registering separately.",
   },
 ];
 
@@ -227,6 +301,179 @@ export default function ReferEarnPage() {
                 </article>
               </ScrollReveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <ScrollReveal className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#0289ad]">
+              Reward Potential
+            </p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              See how your invites add up
+            </h2>
+            <p className="mt-3 leading-7 text-slate-600">
+              Every verified, eligible referral unlocks ₹99. Here is an illustrative look at what a
+              growing circle can earn—subject to current in-app offer terms and caps.
+            </p>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {rewardMilestones.map((item, index) => (
+              <ScrollReveal key={item.friends} delay={index * 0.06} className="h-full">
+                <article className="h-full rounded-3xl border border-[#d8eaed] bg-[#f7fbfc] p-6 text-center shadow-[0_8px_24px_rgba(12,61,76,.05)]">
+                  <span className="inline-block rounded-full bg-[#dff3f7] px-3 py-1 text-xs font-extrabold uppercase tracking-[.12em] text-[#026381]">
+                    {item.friends}
+                  </span>
+                  <p className="mt-5 text-4xl font-black text-[#0C3D4C]">{item.total}</p>
+                  <p className="mt-2 text-xs font-semibold text-slate-500">{item.note}</p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-xs text-slate-500">
+            Illustrative calculation based on ₹99 per verified eligible referral. Actual rewards,
+            limits, and eligibility follow active in-app terms.
+          </p>
+        </div>
+      </section>
+
+      <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <ScrollReveal className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#0289ad]">
+              Who to invite
+            </p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              Share finUnique with people who&apos;ll love using it
+            </h2>
+            <p className="mt-3 leading-7 text-slate-600">
+              Referrals work best when your friends actually use everyday services—from recharges
+              and bill payments to bookings and insurance guides.
+            </p>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {shareAudiences.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="rounded-3xl border border-[#d8eaed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,.05)]"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf7f9] text-[#027f9f]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            <article className="rounded-[28px] border border-[#d8eaed] bg-white p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#ebf7e4] text-[#5c992c]">
+                  <CheckCircle2 size={22} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold text-[#0C3D4C]">What qualifies</h3>
+                  <p className="text-xs font-medium text-slate-500">
+                    Tips to make sure your referral tracks smoothly
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-5 grid gap-3">
+                {qualifiesList.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-3 text-sm leading-6 text-slate-600"
+                  >
+                    <CheckCircle2
+                      size={17}
+                      className="mt-1 shrink-0 text-[#67a532]"
+                      aria-hidden="true"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="rounded-[28px] border border-[#d8eaed] bg-white p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-rose-50 text-rose-600">
+                  <XCircle size={22} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold text-[#0C3D4C]">What does not qualify</h3>
+                  <p className="text-xs font-medium text-slate-500">
+                    Avoid these common reasons for skipped rewards
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-5 grid gap-3">
+                {notEligibleList.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-3 text-sm leading-6 text-slate-600"
+                  >
+                    <XCircle
+                      size={17}
+                      className="mt-1 shrink-0 text-rose-500"
+                      aria-hidden="true"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
+        <div className="mx-auto max-w-7xl space-y-6">
+          <div className="rounded-[28px] border border-[#d8eaed] bg-white p-6 shadow-[0_12px_32px_rgba(12,61,76,.06)] sm:p-9">
+            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#0289ad]">
+              Sharing &amp; Status Guide
+            </p>
+            <h2 className="mt-2 text-2xl font-black text-[#0C3D4C] sm:text-3xl">
+              How referral tracking &amp; reward statuses work
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
+              After copying your unique invite link or code from the finUnique app, share it
+              directly before your friend registers so tracking attaches accurately. You can monitor
+              each invite inside Refer &amp; Earn:
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {[
+                {
+                  badge: "Invited / Pending",
+                  tone: "border-amber-200 bg-amber-50/70 text-amber-900",
+                  text: "Your friend opened or registered with your invite, and is yet to complete the qualifying step shown in the app.",
+                },
+                {
+                  badge: "Under Verification",
+                  tone: "border-[#b8dfe7] bg-[#eef8fa] text-[#0C3D4C]",
+                  text: "Standard genuine-user, new-account, and fair-use checks are running before releasing the eligible reward.",
+                },
+                {
+                  badge: "Credited",
+                  tone: "border-emerald-200 bg-emerald-50/70 text-emerald-900",
+                  text: "All qualifying checks passed and your ₹99 reward has been credited as per active in-app programme terms.",
+                },
+              ].map((item) => (
+                <article key={item.badge} className={`rounded-2xl border p-5 ${item.tone}`}>
+                  <span className="inline-block rounded-full bg-white/80 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider">
+                    {item.badge}
+                  </span>
+                  <p className="mt-3 text-sm leading-6 opacity-90">{item.text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-5 text-slate-500">
+              Note: Reward values, payout timelines, qualifying actions, and any referral caps are
+              strictly governed by the active programme terms shown inside the finUnique app.
+            </p>
           </div>
         </div>
       </section>

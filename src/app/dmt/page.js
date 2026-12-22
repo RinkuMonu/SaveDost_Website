@@ -109,7 +109,22 @@ function page() {
     {
       question: "What happens if the transfer fails?",
       answer:
-        "Failed transfers are refunded automatically, or our support team assists immediately.",
+        "If money was debited on a failed transfer, eligible reversals return to your wallet or original payment source per bank and settlement timelines, or contact support with the reference ID.",
+    },
+    {
+      question: "What details are needed to add a new DMT beneficiary?",
+      answer:
+        "Provide the recipient's full name, bank name, account number, and valid 11-character IFSC code—double-check digits carefully before sending.",
+    },
+    {
+      question: "Do senders need to register before using Domestic Money Transfer?",
+      answer:
+        "Yes, sender registration (typically using an active mobile number and OTP/applicable KYC checks) is completed once before adding beneficiaries and transferring funds.",
+    },
+    {
+      question: "How do I track a completed DMT transaction?",
+      answer:
+        "Retain the receipt's Transaction ID and bank UTR number so the recipient or their bank branch can verify the credit status.",
     },
   ];
   return (
@@ -244,6 +259,98 @@ function page() {
 
       <DmtWork />
       <AdvantageDMT />
+
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="overflow-hidden rounded-3xl border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
+            <div className="border-b border-[#d7e9ed] bg-[#eef8fa] px-6 py-5 sm:px-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Remittance Essentials
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                DMT Transfer Modes: IMPS vs NEFT
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Understand how domestic remittance routes funds to bank accounts across India.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[620px] text-left text-sm">
+                <thead className="bg-[#0c3d4c] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">IMPS Remittance</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">NEFT Remittance</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Typical credit speed", "Near-instant (seconds to minutes)", "Half-hourly batch clearing (24x7)"],
+                    ["Required beneficiary info", "Account No., Bank Name & IFSC", "Account No., Bank Name & IFSC"],
+                    ["Availability", "Round the clock, incl. holidays", "Round the clock, incl. holidays"],
+                    ["Best use case", "Urgent family or shop-counter transfers", "Planned non-urgent transfers"],
+                  ].map(([f, imps, neft]) => (
+                    <tr key={f} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{f}</th>
+                      <td className="px-6 py-4 text-slate-600">{imps}</td>
+                      <td className="px-6 py-4 text-slate-600">{neft}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              [
+                "Sender Registration & KYC",
+                "Customers register once with a mobile number and applicable KYC/OTP verification before adding beneficiaries and initiating remittances.",
+              ],
+              [
+                "Status & UTR Tracking",
+                "Every remittance records Success, Pending, Failed, or Reversed status with a bank UTR number so senders and recipients can track credit.",
+              ],
+              [
+                "Charges & Limits Transparency",
+                "Applicable transfer slabs, daily/monthly caps, and service fees are displayed before confirming—never pay unstated extra fees.",
+              ],
+            ].map(([title, text]) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Who uses Domestic Money Transfer (DMT)?
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li><strong className="text-[#0C3D4C]">Individuals &amp; Families:</strong> Send money across cities to relatives without standing in bank-branch queues.</li>
+                <li><strong className="text-[#0C3D4C]">Retailers &amp; Assisted Counters:</strong> Serve walk-in customers who prefer guided cash-to-bank remittances with printed/digital receipts.</li>
+                <li><strong className="text-[#0C3D4C]">Local Businesses:</strong> Settle urgent supplier dues or worker payouts to verified bank accounts using IFSC routing.</li>
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Security, limits &amp; important service information
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li>Verify every digit of the recipient&apos;s account number and post-merger IFSC code before authorising a remittance.</li>
+                <li>Per-transaction, daily, and monthly caps plus applicable charges depend on sender KYC tier and active banking-partner rules.</li>
+                <li>Completed transfers to valid active accounts generally cannot be cancelled online—never transfer funds to unverified strangers.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* <ContactBanner /> */}
       <FAQ
         faqs={faqs}

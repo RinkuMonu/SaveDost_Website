@@ -78,7 +78,7 @@ export default function ResetPasswordPage({ searchParams }) {
     } finally {
       setLoading(false);
     }
-  }, [identifier, otp, newPassword, confirmPassword, loading]);
+  }, [identifier, otp, newPassword, confirmPassword]);
 
   return (
     <div className="max-w-md mx-auto py-10 px-4 sm:px-6 lg:px-8">

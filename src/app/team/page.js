@@ -4,13 +4,18 @@ import {
   ArrowRight,
   BriefcaseBusiness,
   Code2,
+  Compass,
   Handshake,
+  Headphones,
   Heart,
   Lightbulb,
+  LineChart,
+  Palette,
   ShieldCheck,
   Sparkles,
   Users,
 } from "lucide-react";
+import FAQ from "../../../components/Bike Insurance/FAQ";
 import ScrollReveal from "../../../components/ScrollReveal";
 
 export const metadata = {
@@ -82,6 +87,118 @@ const growthTeam = [
     role: "Growth & Engagement",
     designation: "Junior AI/ML Engineer",
     image: "/teams/sejal gupta.jpeg",
+  },
+];
+
+const departments = [
+  {
+    icon: Code2,
+    title: "Engineering & Infrastructure",
+    text: "Builds reliable web and backend services, monitors uptime, and keeps everyday payment journeys responsive and secure.",
+  },
+  {
+    icon: Palette,
+    title: "UI/UX & Product Design",
+    text: "Designs clean, readable screens and intuitive step-by-step flows so users can complete tasks with minimal effort.",
+  },
+  {
+    icon: LineChart,
+    title: "Growth, Content & Analytics",
+    text: "Publishes clear service guides, tracks user insights, improves discoverability, and keeps communication helpful and accurate.",
+  },
+  {
+    icon: Headphones,
+    title: "Operations & Support",
+    text: "Assists users with account, billing, and transaction queries while relaying real feedback back to product teams.",
+  },
+];
+
+const cultureHighlights = [
+  {
+    icon: Compass,
+    title: "Clear Ownership",
+    text: "Every team member understands how their work improves the experience for real users.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Continuous Learning",
+    text: "From interns to senior engineers, everyone learns through feedback, reviews, and hands-on building.",
+  },
+  {
+    icon: Handshake,
+    title: "Cross-Team Collaboration",
+    text: "Engineering, design, content, and support work closely rather than operating in silos.",
+  },
+  {
+    icon: Sparkles,
+    title: "Practical Craft",
+    text: "We prefer simple, dependable solutions over unnecessary complexity.",
+  },
+];
+
+const hiringSteps = [
+  {
+    step: "01",
+    title: "Share your profile",
+    text: "Tell us about your skills, portfolio, or projects and the role you're excited about.",
+  },
+  {
+    step: "02",
+    title: "Introductory conversation",
+    text: "Meet the team to discuss your background, interests, and how we work at finUnique.",
+  },
+  {
+    step: "03",
+    title: "Practical discussion",
+    text: "Walk through a realistic problem, design task, or campaign aligned to the role.",
+  },
+  {
+    step: "04",
+    title: "Welcome aboard",
+    text: "If there's a mutual fit, we align on expectations and get you started with the team.",
+  },
+];
+
+const teamFaqs = [
+  {
+    question: "Which teams work behind finUnique?",
+    answer:
+      "finUnique brings together backend and frontend engineers, server administrators, UI/UX designers, SEO and analytics specialists, content writers, AI/ML engineers, operations, and user support.",
+  },
+  {
+    question: "How can I apply for a role or internship at finUnique?",
+    answer:
+      "Use the See Opportunities link in the Careers section or reach out via the Contact Us page with your resume, portfolio, or GitHub profile and the area you are interested in.",
+  },
+  {
+    question: "Does finUnique welcome freshers and interns?",
+    answer:
+      "Yes—our teams include both experienced builders and interns/junior engineers who contribute directly to real product and growth work.",
+  },
+  {
+    question: "How do I reach the team for partnerships or feedback?",
+    answer:
+      "Visit the Contact Us page to send your partnership proposal, service feedback, or support query to the relevant team.",
+  },
+  {
+    question: "What does the Technical Team handle at finUnique?",
+    answer:
+      "Backend developers, frontend developers, server administrators, and UI/UX designers collaborate to build web flows, maintain uptime, secure APIs, and refine responsive layouts.",
+  },
+  {
+    question: "How does the Growth & Engagement team support users?",
+    answer:
+      "SEO, analytics, content, social media, and AI/ML team members publish clear guides, study real usage trends, and keep service information easy to discover and understand.",
+  },
+  {
+    question: "How does customer feedback reach the product team?",
+    answer:
+      "Support and operations teams review user messages received via Contact Us and share recurring issues or usability ideas directly with engineering and design.",
+  },
+  {
+    question: "Who leads the overall vision behind finUnique?",
+    answer:
+      "finUnique is led by founder Mr. Dinesh Kumar, focusing on simple, transparent, and accessible everyday digital finance experiences.",
   },
 ];
 
@@ -262,6 +379,39 @@ export default function TeamPage() {
         </div>
       </section>
 
+      <section className="bg-white px-5 pb-4 pt-12 sm:px-8 lg:pt-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 rounded-[28px] border border-[#dcebed] bg-[linear-gradient(135deg,#f7fbfc_0%,#eef8fa_100%)] p-6 shadow-[0_14px_34px_rgba(12,61,76,.06)] sm:p-8 lg:flex-row lg:p-10">
+          <div className="relative h-56 w-56 shrink-0 overflow-hidden rounded-2xl border border-white bg-white shadow-md">
+            <Image
+              src="/about/founder.jpeg"
+              alt="Mr. Dinesh Kumar, Founder of finUnique"
+              fill
+              sizes="224px"
+              className="object-cover object-top"
+            />
+          </div>
+          <div className="text-center lg:text-left">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Leadership
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+              Mr. Dinesh Kumar — Founder
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
+              Guided by the goal of making everyday digital payments and utility services easier to
+              access and understand, Mr. Dinesh Kumar leads the company&apos;s direction across
+              technology, service clarity, and user trust.
+            </p>
+            <Link
+              href="/about#leadership"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-[#026381] hover:underline"
+            >
+              Read more about our vision <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <TeamSection
         eyebrow="Technical Team"
         title="The people building our platform"
@@ -276,6 +426,88 @@ export default function TeamPage() {
         icon={Handshake}
         tone="green"
       />
+
+      <section className="bg-[#f5fafb] px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <ScrollReveal className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              How We Collaborate
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              What every function contributes
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Behind every smooth recharge, bill payment, or insurance guide is coordination across
+              focused, connected teams.
+            </p>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {departments.map(({ icon: Icon, title, text }, index) => (
+              <ScrollReveal key={title} delay={index * 0.06} className="h-full">
+                <article className="h-full rounded-2xl border border-[#dbe9ec] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,.05)]">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#eaf7f9] text-[#026381]">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <ScrollReveal className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Life at finUnique
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              A culture built on clarity and teamwork
+            </h2>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {cultureHighlights.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#dbe9ec] bg-[#f7fbfc] p-6"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e7f4dd] text-[#4f8c25]">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-12 rounded-[28px] border border-[#dbe9ec] bg-[#edf8fa] p-6 sm:p-8 lg:p-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+                Hiring Process
+              </p>
+              <h3 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Simple, transparent steps to join us
+              </h3>
+            </div>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {hiringSteps.map((item) => (
+                <article
+                  key={item.step}
+                  className="rounded-2xl border border-[#d6e8ec] bg-white p-5"
+                >
+                  <span className="text-xs font-black tracking-[.15em] text-[#82bf4f]">
+                    STEP {item.step}
+                  </span>
+                  <h4 className="mt-2 text-base font-extrabold text-[#0C3D4C]">{item.title}</h4>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-[#0C3D4C] px-5 py-16 text-white sm:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
@@ -355,6 +587,13 @@ export default function TeamPage() {
           </ScrollReveal>
         </div>
       </section>
+
+      <FAQ
+        faqs={teamFaqs}
+        label="Team & Careers"
+        title="Frequently Asked Questions"
+        subheading="Answers about the teams behind finUnique, internships, hiring, and partnership inquiries."
+      />
     </main>
   );
 }

@@ -224,10 +224,64 @@ export const loanProducts = {
       "Salary slips or business income proof",
       "Employment or business continuity proof if requested",
     ],
+    showCalculator: true,
+    calculatorProps: {
+      loanType: "Personal",
+      initialAmount: 300000,
+      initialRate: 14,
+      initialMonths: 36,
+      amountMax: 2000000,
+      exampleAmount: 200000,
+      exampleRate: 14,
+      exampleMonths: 24,
+    },
+    comparisonTable: {
+      heading: "Salaried vs Self-Employed Personal Loan Considerations",
+      subheading: "Key assessment and documentation differences depending on your income profile.",
+      columns: ["Salaried Applicants", "Self-Employed / Professionals"],
+      rows: [
+        { feature: "Primary income proof", values: ["Recent salary slips & Form 16", "ITR, profit & loss / business financials"] },
+        { feature: "Stability indicator", values: ["Employment tenure & employer profile", "Business vintage & bank-statement consistency"] },
+        { feature: "Bank statements reviewed", values: ["Salary account (commonly 3–6 months)", "Operating/current account (commonly 6–12 months)"] },
+        { feature: "Other checks", values: ["Existing EMIs & credit history", "Turnover, GST filings & credit history"] },
+      ],
+    },
+    detailCards: {
+      eyebrow: "Cost & Repayment Guide",
+      heading: "Understanding loan amount, tenure, fees & repayment",
+      items: [
+        {
+          title: "Loan Amount & Tenure Trade-off",
+          text: "Higher amounts and shorter tenures raise monthly EMI, while stretching tenure lowers monthly outflow but increases total interest paid over time.",
+        },
+        {
+          title: "Processing & Ancillary Charges",
+          text: "Review one-time processing fees (plus GST), stamp duty, NACH bounce penalties, and part-payment or foreclosure terms inside the Key Fact Statement.",
+        },
+        {
+          title: "Repayment Options",
+          text: "Repayments normally run via monthly auto-debit (eNACH / SI) on a fixed date—maintain sufficient account balance ahead of debit day.",
+        },
+      ],
+    },
+    tipsSection: {
+      eyebrow: "Responsible Borrowing",
+      heading: "Practical tips before taking a personal loan",
+      tips: [
+        "Borrow strictly for a defined priority—avoid taking unsecured debt for speculative trading or non-essential splurges.",
+        "Keep combined monthly EMIs (including existing loans/cards) comfortably manageable within your monthly take-home income.",
+        "Compare the effective APR and net disbursal amount across lenders rather than checking only headline monthly EMI.",
+        "Never apply simultaneously to many lenders—multiple hard credit inquiries can temporarily weigh on your credit score.",
+        "Ask about zero-or-low prepayment rules if you plan to close the loan early using annual bonuses or savings.",
+        "Keep an emergency cash buffer intact even after paying down an upfront expense.",
+      ],
+    },
+    disclaimerNote:
+      "Note: Any calculator value shown above is strictly illustrative. Actual eligible amount, interest rate, processing fee, tenure, and approval depend solely on the lending institution.",
     guidanceText: "Understand affordability, documents, and the lender’s final terms.",
     faqLabel: "Personal Loan Help",
     faqTitle: "Personal Loan Frequently Asked Questions",
-    faqIntro: "Clear answers about collateral, use, eligibility, EMI and charges.",
+    faqIntro: "Clear answers about collateral, use, eligibility, EMI, charges and repayment.",
     faqs: [
       {
         question: "Is collateral normally required?",
@@ -237,7 +291,7 @@ export const loanProducts = {
       {
         question: "Can I use it for different personal expenses?",
         answer:
-          "Many personal loans allow flexible end use, subject to exclusions and the terms specified by the lender.",
+          "Many personal loans allow flexible end use such as medical costs, education, wedding expenses, or home repairs, subject to exclusions and lender terms.",
       },
       {
         question: "What affects eligibility?",
@@ -247,7 +301,37 @@ export const loanProducts = {
       {
         question: "What should I compare?",
         answer:
-          "Compare the annual rate, processing fee, total repayment, EMI, tenure, prepayment terms, and late-payment charges.",
+          "Compare the annual interest rate (APR), processing fee, total repayment, EMI, tenure, prepayment terms, and late-payment charges.",
+      },
+      {
+        question: "Can self-employed individuals apply for a personal loan?",
+        answer:
+          "Yes, subject to lender criteria—self-employed applicants generally furnish ITRs, business continuity records, and recent bank statements instead of salary slips.",
+      },
+      {
+        question: "How does loan tenure affect total interest?",
+        answer:
+          "A longer tenure reduces the monthly EMI but keeps the principal outstanding longer, increasing total interest paid. A shorter tenure lowers overall interest cost.",
+      },
+      {
+        question: "What is a processing fee and when is it charged?",
+        answer:
+          "It is a one-time administrative fee (plus applicable GST) charged by the lender, typically deducted from the disbursed loan amount before crediting your account.",
+      },
+      {
+        question: "Can I prepay or foreclose a personal loan before tenure ends?",
+        answer:
+          "Many lenders allow part-prepayment or foreclosure after a specified lock-in period, though charges vary by lender and fixed/floating rate terms.",
+      },
+      {
+        question: "Does a personal loan affect my credit score?",
+        answer:
+          "On-time EMI payments help build positive credit history, while missed payments, high debt burden, or frequent hard inquiries can lower your score.",
+      },
+      {
+        question: "Does finUnique guarantee personal loan approval or a specific interest rate?",
+        answer:
+          "No. finUnique provides guidance and enquiry assistance; the participating lender alone evaluates documents, approves the loan, and sets final rates and terms.",
       },
     ],
   },
@@ -380,6 +464,16 @@ export const loanProducts = {
     heroImage: "/loan/generated/business-loan-hero.png",
     heroAlt: "Indian small business owners planning growth with a tablet",
     heroOverlay: "from-[#123c3c]/96 via-[#123c3c]/68 to-transparent",
+    overviewLabel: "What is a business loan?",
+    overviewTitle: "Dedicated capital for a specific business purpose",
+    overviewText:
+      "A business loan provides funding for eligible operating or growth needs, then repayment is made through regular instalments. The lender assesses the business, repayment capacity, credit profile, and the proposed use of funds rather than offering a one-size-fits-all facility.",
+    overviewPoints: [
+      "Keep daily operations and stock cycles moving",
+      "Fund expansion, technology, or equipment",
+      "Choose a tenure that matches business cash flow",
+      "Assess fees and total repayment before acceptance",
+    ],
     highlights: [
       { value: "Collateral-Free", label: "100% unsecured loan" },
       { value: "100% Digital", label: "Fast online approval" },
@@ -464,22 +558,67 @@ export const loanProducts = {
     ],
     eligibilityTitle: "Business-loan eligibility criteria",
     eligibility: [
-      "Self-employed individuals, micro-entrepreneurs, small business owners, and MSMEs",
-      "Applicant age between 21 and 60 years",
-      "Active business stability with consistent cash flow and profitability",
-      "Udyam registration preferred (assistance available if not yet registered)",
+      "Eligible proprietorship, partnership, company, or professional",
+      "Required business vintage under lender policy",
+      "Documented turnover, cash flow, and repayment capacity",
+      "Acceptable banking, tax, credit, and compliance profile",
+      "Udyam or MSME registration may be requested or eligible for a relevant scheme",
     ],
     documentsTitle: "Documents required (100% digital)",
     documents: [
-      "Identity & KYC: PAN Card, Aadhaar Card, and selfie verification",
-      "Address proof: Aadhaar or utility bill (Electricity, Gas, Broadband, Water, or Landline)",
-      "Financials: Last 3 months' bank statements or income documents",
-      "Canceled cheque (or supplementary relationship proof if utility bill is in a family member's name)",
+      "Promoter and business KYC documents",
+      "Bank statements and income-tax returns",
+      "GST returns and financial statements where applicable",
+      "Business registration, ownership, and purpose documents",
+      "Udyam registration certificate when applying for an MSME-linked facility",
     ],
-    guidanceText: "Minimal digital paperwork—no physical collateral or lengthy branch visits.",
+    comparisonTable: {
+      heading: "Working Capital vs Term / Expansion Loan vs MSME Facility",
+      subheading: "Match the financing structure to how your business earns and spends cash.",
+      columns: ["Working Capital Loan", "Expansion / Term Loan", "MSME / Small Business"],
+      rows: [
+        { feature: "Primary purpose", values: ["Day-to-day inventory, payroll & receivables", "New branch, machinery, tech or fit-out", "Eligible micro/small enterprise needs"] },
+        { feature: "Typical tenure horizon", values: ["Short to medium term", "Medium to longer term", "Depends on scheme & lender"] },
+        { feature: "Documentation focus", values: ["Bank conduct, GST & cash cycle", "Financials, project plan & cash flow", "KYC, business proof & Udyam (if applicable)"] },
+        { feature: "Collateral requirement", values: ["Varies (unsecured or secured)", "Depends on ticket size & policy", "Varies by lender/guarantee scheme"] },
+      ],
+    },
+    detailCards: {
+      eyebrow: "MSME & Repayment Planning",
+      heading: "Structuring business credit without straining cash flow",
+      items: [
+        {
+          title: "MSME & Udyam Considerations",
+          text: "Small businesses with valid Udyam registration may qualify to explore specific MSME-oriented lending programs—subject strictly to lender verification and policy.",
+        },
+        {
+          title: "EMI vs Seasonal Revenue",
+          text: "Model repayment against slow sales months rather than peak festive turnover so operating liquidity remains healthy year-round.",
+        },
+        {
+          title: "Separate Business & Personal Cash",
+          text: "Routing revenue and supplier payments cleanly through a dedicated current account makes banking conduct clearer during lender reviews.",
+        },
+      ],
+    },
+    tipsSection: {
+      eyebrow: "Business Financial Planning",
+      heading: "Smart checks before borrowing for your enterprise",
+      tips: [
+        "Tie every borrowed rupee to a measurable business use—inventory turn, capacity upgrade, or receivable bridge.",
+        "Keep GST filings, income-tax returns (ITRs), and bank statements accurate and up to date before applying.",
+        "Compare processing fees, renewal charges, penal interest, and prepayment clauses in the final sanction letter.",
+        "Stress-test your projected EMI against a temporary 15–20% dip in monthly sales or delayed customer invoices.",
+        "Maintain clean repayment records on existing business cards, overdrafts, and vendor credit.",
+        "Never pay advance 'approval charges' to unofficial agents promising guaranteed business funding.",
+      ],
+    },
+    disclaimerNote:
+      "Note: Business loan eligibility, Udyam/MSME scheme applicability, interest rates, collateral terms, and approval decisions rest entirely with the lending institution. Calculator values are illustrative only.",
+    guidanceText: "Prepare cash-flow, tax, banking, and business-purpose information.",
     faqLabel: "Business Loan Help",
     faqTitle: "Business Loan Frequently Asked Questions",
-    faqIntro: "Answers about collateral-free loans, interest rates, eligibility, and digital documents.",
+    faqIntro: "Answers about eligible entities, MSME loans, use of funds, assessment and records.",
     faqs: [
       {
         question: "Do I need to pledge collateral for a business loan?",
@@ -500,6 +639,36 @@ export const loanProducts = {
         question: "What documents are required to apply?",
         answer:
           "You only need minimal digital documents: PAN Card, Aadhaar Card, selfie verification, address proof (Aadhaar or recent utility bill), last 3 months' bank statements, and a canceled cheque.",
+      },
+      {
+        question: "Is Udyam registration compulsory for every business loan?",
+        answer:
+          "No. Udyam or MSME registration may be required or beneficial for a specific lender or scheme, but registration alone does not guarantee approval or a particular rate.",
+      },
+      {
+        question: "How much can a business borrow?",
+        answer:
+          "The eligible amount depends on turnover, banking activity, tax records, existing obligations, credit profile, loan purpose, and the lender’s policy.",
+      },
+      {
+        question: "What is the difference between working capital and expansion loans?",
+        answer:
+          "Working capital covers recurring short-term operations like stock, rent, or receivables, whereas expansion/term loans fund longer-term growth such as new branches or machinery.",
+      },
+      {
+        question: "Can newly started businesses qualify for a business loan?",
+        answer:
+          "Many standard unsecured business loans require a minimum operating vintage (often 1–3 years), though requirements vary by lender and secured/scheme options.",
+      },
+      {
+        question: "How should businesses pick the right loan tenure?",
+        answer:
+          "Match tenure to the payback period of the expense—avoid funding long-term equipment with very short-term debt, and avoid stretching short-term stock loans unnecessarily.",
+      },
+      {
+        question: "What charges should I inspect in a business-loan sanction letter?",
+        answer:
+          "Review the interest rate/APR, processing fee, stamp/documentation charges, prepayment/foreclosure penalties, bounce charges, and any annual renewal or covenant clauses.",
       },
     ],
   },

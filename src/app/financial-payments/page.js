@@ -3,16 +3,23 @@ import Link from "next/link";
 import {
   ArrowRight,
   BadgeIndianRupee,
+  Banknote,
   Building2,
+  CalendarDays,
+  CalendarClock,
   CalendarCheck2,
   CheckCircle2,
+  CircleDollarSign,
   CreditCard,
   FileCheck2,
   Landmark,
   LockKeyhole,
+  Repeat,
   ReceiptText,
   ShieldCheck,
   Sparkles,
+  UsersRound,
+  Wallet,
 } from "lucide-react";
 import ContactBanner from "../../../components/ContactBanner";
 import FAQ from "../../../components/Bike Insurance/FAQ";
@@ -135,6 +142,55 @@ const benefits = [
   },
 ];
 
+const paymentFeatures = [
+  {
+    icon: CreditCard,
+    title: "All payment modes",
+    text: "Choose IMPS, NEFT, RTGS, UPI or wallets to suit each payment.",
+  },
+  {
+    icon: Building2,
+    title: "Bulk transfers",
+    text: "Process multiple payments efficiently through one streamlined workflow.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Track and reconcile",
+    text: "Follow transaction status and payment history for easier reconciliation.",
+  },
+  {
+    icon: FileCheck2,
+    title: "Real-time insights",
+    text: "Review financial reports, transaction activity and cash-flow visibility.",
+  },
+];
+
+const verificationFeatures = [
+  {
+    icon: ShieldCheck,
+    text: "Streamlined verification process, ensuring secure and reliable transactions.",
+  },
+  { icon: Landmark, text: "Verify bank accounts or UPI VPA with ease." },
+  { icon: UsersRound, text: "Add beneficiaries and make immediate payouts." },
+  {
+    icon: Building2,
+    text: "Reduce failed or reversed transfers with bulk account verification.",
+  },
+];
+
+const scheduledPayoutFeatures = [
+  {
+    icon: CalendarCheck2,
+    text: "Schedule or cancel payouts via Dashboard, Excel, or API.",
+  },
+  { icon: Repeat, text: "Create daily, weekly, or monthly recurring payments." },
+  {
+    icon: Wallet,
+    text: "Debit is made at the time of actual payout to keep your cash flow healthy.",
+  },
+  { icon: Banknote, text: "Payouts can be set up for IMPS, NEFT, UPI and Wallet." },
+];
+
 const steps = [
   { title: "Choose a category", text: "Select the financial obligation you want to manage." },
   {
@@ -182,6 +238,21 @@ const faqs = [
     answer:
       "Avoid immediately repeating a pending transaction. Check its status first and contact support with the transaction reference if you need assistance.",
   },
+  {
+    question: "How do businesses reconcile financial payments efficiently?",
+    answer:
+      "Use transaction references, bank UTRs, status filters, and downloadable statements to match outbound payouts and inbound collections cleanly against monthly invoices.",
+  },
+  {
+    question: "Can I manage both single transfers and bulk business workflows?",
+    answer:
+      "Depending on active account eligibility, supported tools cover individual utility/bank payments as well as batch Payouts, Collections, and recurring mandates.",
+  },
+  {
+    question: "Are transfer limits and fees fixed across every payment service?",
+    answer:
+      "No. Applicable limits, processing charges, and settlement timings depend on the chosen rail (IMPS, NEFT, RTGS, UPI), KYC status, and active partner configuration.",
+  },
 ];
 
 export default function FinancialPaymentsPage() {
@@ -193,15 +264,31 @@ export default function FinancialPaymentsPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <ScrollReveal direction="left">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#bfe3e9] bg-white/85 px-4 py-2 text-xs font-extrabold tracking-widest text-[#0289ad] uppercase">
-              <Sparkles size={14} /> Financial Payments
+              <Sparkles size={14} /> Financial Payment Services
             </p>
             <h1 className="mt-6 max-w-3xl text-4xl leading-tight font-extrabold tracking-tight text-[#0c3d4c] sm:text-5xl lg:text-6xl">
-              Important payments, organised in one place.
+              Business payments, with clarity and control.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-              Find the right flow for eligible loan instalments, card bills, insurance premiums,
-              pension contributions, deposits and rent.
+              Simplify financial operations with flexible payment modes, efficient bulk transfers
+              and a clear view of every transaction.
             </p>
+            <div className="mt-7 grid max-w-2xl gap-3 sm:grid-cols-2">
+              {paymentFeatures.map(({ icon: Icon, title, text }) => (
+                <div
+                  key={title}
+                  className="flex items-start gap-3 rounded-2xl border border-[#d7e9ed] bg-white/80 p-4 shadow-sm"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e9f7fb] text-[#027f9f]">
+                    <Icon size={20} strokeWidth={1.8} />
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-extrabold text-[#0c3d4c]">{title}</h2>
+                    <p className="mt-1 text-xs leading-5 text-slate-600">{text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="#payment-categories" className="pan-hero-button group gap-2">
                 Explore Payments{" "}
@@ -210,13 +297,6 @@ export default function FinancialPaymentsPage() {
               <Link href="#how-it-works" className="pan-hero-button">
                 How it works
               </Link>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-600">
-              {["Guided forms", "Detail verification", "Transaction reference"].map((item) => (
-                <span key={item} className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#0297bd]" /> {item}
-                </span>
-              ))}
             </div>
           </ScrollReveal>
 
@@ -391,6 +471,293 @@ export default function FinancialPaymentsPage() {
           </div>
         </div>
       </section>
+
+      <section className="bg-[#f4f9fa] px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <ScrollReveal direction="left">
+            <p className="text-xs font-extrabold tracking-widest text-[#0289ad] uppercase">
+              Secure payments
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0c3d4c] sm:text-4xl">
+              Pay Right Every Time
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
+              Experience the ease today with payments just a link away. Send and receive money
+              effortlessly with us.
+            </p>
+            <ul className="mt-7 grid gap-4 sm:grid-cols-2">
+              {verificationFeatures.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-[#027f9f] shadow-sm ring-1 ring-[#d7e9ed]">
+                    <Icon size={18} strokeWidth={1.8} />
+                  </span>
+                  <span className="pt-1">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
+
+          <ScrollReveal direction="right" delay={0.1}>
+            <div
+              role="img"
+              aria-label="Illustration of secure bank and UPI verification before a money transfer"
+              className="relative mx-auto flex aspect-[4/3] w-full max-w-xl items-center justify-center overflow-hidden rounded-4xl bg-linear-to-br from-[#dff4f7] via-[#f2fbfc] to-[#e9f2ff] p-6 sm:p-10"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#70d2df]/25 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-16 -left-8 h-48 w-48 rounded-full bg-[#a7c7f5]/30 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="relative w-full max-w-sm rounded-3xl border border-white bg-white/90 p-5 shadow-xl shadow-[#0c3d4c]/10 sm:p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">
+                      Transfer security
+                    </p>
+                    <p className="mt-1 text-lg font-extrabold text-[#0c3d4c]">
+                      Verification complete
+                    </p>
+                  </div>
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#e8f7ef] text-emerald-600">
+                    <ShieldCheck size={23} />
+                  </span>
+                </div>
+                <div className="mt-5 space-y-3">
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#e4eff1] bg-[#f8fcfd] p-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e6f4f7] text-[#027f9f]">
+                      <Landmark size={19} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-bold text-[#0c3d4c]">Bank account</p>
+                      <p className="mt-0.5 text-xs text-slate-500">Account details verified</p>
+                    </div>
+                    <CheckCircle2 size={19} className="text-emerald-500" />
+                  </div>
+                  <div className="flex items-center gap-3 rounded-2xl border border-[#e4eff1] bg-[#f8fcfd] p-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#eef0ff] text-[#6258bd]">
+                      <BadgeIndianRupee size={19} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-bold text-[#0c3d4c]">UPI VPA</p>
+                      <p className="mt-0.5 text-xs text-slate-500">Recipient confirmed</p>
+                    </div>
+                    <CheckCircle2 size={19} className="text-emerald-500" />
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#0c3d4c] px-4 py-3 text-white">
+                  <div className="flex items-center gap-2">
+                    <CircleDollarSign size={19} className="text-[#63d4e8]" />
+                    <span className="text-xs font-bold">Ready to transfer</span>
+                  </div>
+                  <ArrowRight size={18} className="text-[#63d4e8]" />
+                </div>
+              </div>
+              <span
+                aria-hidden="true"
+                className="absolute right-5 top-6 grid h-12 w-12 place-items-center rounded-2xl border border-white bg-white/90 text-[#027f9f] shadow-lg sm:right-8 sm:top-10"
+              >
+                <LockKeyhole size={21} />
+              </span>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <section className="bg-white px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <ScrollReveal direction="left" className="order-2 lg:order-1">
+            <div
+              role="img"
+              aria-label="Illustration of a payment calendar with recurring transactions and automated payouts"
+              className="relative mx-auto flex aspect-[4/3] w-full max-w-xl items-center justify-center overflow-hidden rounded-4xl bg-linear-to-br from-[#e7f2ff] via-[#f3f8ff] to-[#e8f8f6] p-6 sm:p-10"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute -left-12 -top-12 h-48 w-48 rounded-full bg-[#9fc5f5]/25 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-14 -right-12 h-48 w-48 rounded-full bg-[#70d2df]/25 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="relative grid w-full max-w-sm gap-3 sm:grid-cols-[1.2fr_0.8fr]"
+              >
+                <div className="rounded-3xl border border-white bg-white/95 p-4 shadow-xl shadow-[#0c3d4c]/10 sm:p-5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">
+                        Payment calendar
+                      </p>
+                      <p className="mt-1 text-base font-extrabold text-[#0c3d4c]">
+                        Upcoming payouts
+                      </p>
+                    </div>
+                    <CalendarDays size={20} className="text-[#0289ad]" />
+                  </div>
+                  <div className="mt-4 grid grid-cols-7 gap-y-2 text-center text-[10px] font-semibold text-slate-400">
+                    {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
+                      <span key={`${day}-${index}`}>{day}</span>
+                    ))}
+                    {Array.from({ length: 28 }, (_, index) => (
+                      <span
+                        key={index}
+                        className={`mx-auto grid h-7 w-7 place-items-center rounded-full ${
+                          [7, 14, 21].includes(index + 1)
+                            ? "bg-[#026381] font-extrabold text-white"
+                            : "text-slate-600"
+                        }`}
+                      >
+                        {index + 1}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex items-center gap-2 rounded-xl bg-[#eff8fa] px-3 py-2">
+                    <span className="h-2 w-2 rounded-full bg-[#08a6bf]" />
+                    <span className="text-[11px] font-bold text-[#0c3d4c]">
+                      3 scheduled this month
+                    </span>
+                  </div>
+                </div>
+                <div className="flex flex-col justify-center gap-3">
+                  <div className="rounded-2xl border border-white bg-white/95 p-4 shadow-lg shadow-[#0c3d4c]/8">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e8f7ef] text-emerald-600">
+                      <Repeat size={18} />
+                    </span>
+                    <p className="mt-3 text-xs font-extrabold text-[#0c3d4c]">Recurring payout</p>
+                    <p className="mt-1 text-[11px] text-slate-500">Monthly · Automated</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#0c3d4c] p-4 text-white shadow-lg shadow-[#0c3d4c]/15">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold">Payout ready</span>
+                      <CalendarClock size={18} className="text-[#63d4e8]" />
+                    </div>
+                    <div className="mt-3 flex items-center gap-2 text-[11px] text-white/75">
+                      <Wallet size={16} className="text-[#63d4e8]" />
+                      Scheduled in advance
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal direction="right" delay={0.1} className="order-1 lg:order-2">
+            <p className="text-xs font-extrabold tracking-widest text-[#0289ad] uppercase">
+              Payment automation
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0c3d4c] sm:text-4xl">
+              Never Miss a Payment with Scheduled Payouts
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
+              Get a hassle-free way to make payments on time. Scheduled Payouts enable you to set up
+              payments in advance.
+            </p>
+            <ul className="mt-7 grid gap-4 sm:grid-cols-2">
+              {scheduledPayoutFeatures.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f0f8fa] text-[#027f9f]">
+                    <Icon size={18} strokeWidth={1.8} />
+                  </span>
+                  <span className="pt-1">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <ScrollReveal>
+        <section className="bg-[#f4f9fa] px-5 py-16 sm:px-8 lg:py-20">
+          <div className="mx-auto max-w-7xl space-y-10">
+            <div className="overflow-hidden rounded-3xl border border-[#d7e9ed] bg-white shadow-[0_12px_30px_rgba(12,61,76,0.06)]">
+              <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-5 sm:px-8">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                  Payment Modes Compared
+                </p>
+                <h2 className="mt-1 text-2xl font-extrabold text-[#0c3d4c] sm:text-3xl">
+                  IMPS vs NEFT vs RTGS vs UPI
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Choose the settlement rail that matches each payment&apos;s urgency, size, and
+                  recipient identifier.
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[720px] text-left text-sm">
+                  <thead className="bg-[#0c3d4c] text-white">
+                    <tr>
+                      <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
+                      <th scope="col" className="px-6 py-3.5 font-semibold">IMPS</th>
+                      <th scope="col" className="px-6 py-3.5 font-semibold">NEFT</th>
+                      <th scope="col" className="px-6 py-3.5 font-semibold">RTGS</th>
+                      <th scope="col" className="px-6 py-3.5 font-semibold">UPI</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#e3f0f3]">
+                    {[
+                      ["Settlement speed", "Near-instant", "Half-hourly batches", "Real-time", "Instant"],
+                      ["Availability", "24x7 digitally", "24x7 digitally", "24x7 digitally", "24x7 digitally"],
+                      ["Minimum / typical cap", "No min / up to ₹5L", "No min / high limits", "High-value (₹2L+)", "Small / up to ₹1L*"],
+                      ["Identifier needed", "Acct No. + IFSC", "Acct No. + IFSC", "Acct No. + IFSC", "UPI VPA / QR"],
+                      ["Common business use", "Urgent vendor payouts", "Batch salary/bills", "Large supplier settlements", "Everyday quick payments"],
+                    ].map(([feature, imps, neft, rtgs, upi]) => (
+                      <tr key={feature} className="hover:bg-[#f7fbfc]">
+                        <th scope="row" className="px-6 py-4 font-bold text-[#0c3d4c]">{feature}</th>
+                        <td className="px-6 py-4 text-slate-600">{imps}</td>
+                        <td className="px-6 py-4 text-slate-600">{neft}</td>
+                        <td className="px-6 py-4 text-slate-600">{rtgs}</td>
+                        <td className="px-6 py-4 text-slate-600">{upi}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="border-t border-[#e3f0f3] bg-[#f9fcfd] px-6 py-3 text-xs text-slate-500">
+                *Actual per-transaction limits depend on the issuing bank, NPCI guidelines, KYC
+                status, and active partner configuration.
+              </p>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {[
+                {
+                  icon: ReceiptText,
+                  title: "Transaction Reconciliation",
+                  text: "Match every outgoing EMI, vendor payout, or recurring bill against its unique UTR/reference ID and timestamped status inside your history.",
+                },
+                {
+                  icon: FileCheck2,
+                  title: "Financial Reporting Ready",
+                  text: "Keep structured categories—loans, insurance, rent, credit cards, and bulk transfers—organised so monthly accounting closes faster.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Status & Exception Clarity",
+                  text: "Quickly separate confirmed payments from Pending or Reversed attempts before re-initiating transfers to prevent duplicate debits.",
+                },
+              ].map(({ icon: Icon, title, text }) => (
+                <article
+                  key={title}
+                  className="rounded-3xl border border-[#d7e9ed] bg-white p-6 shadow-sm"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                    <Icon size={21} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 text-lg font-extrabold text-[#0c3d4c]">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
 
       <ScrollReveal>
         <FAQ

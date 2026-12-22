@@ -169,6 +169,59 @@ const faqs = [
     answer:
       "Review the annual interest rate, processing fee, other charges, EMI, repayment tenure, late-payment terms, and the lender’s complete agreement.",
   },
+  {
+    question: "Are instant loan interest rates fixed or variable?",
+    answer:
+      "Most short-to-medium term digital loans use fixed rates agreed at sanction, though exact terms depend on the lending institution—always verify the Key Fact Statement (KFS).",
+  },
+  {
+    question: "What is a processing fee on an instant loan?",
+    answer:
+      "Lenders may charge a one-time processing fee (plus applicable GST) to cover assessment and documentation; it is often deducted from the disbursed amount before payout.",
+  },
+  {
+    question: "Can checking loan options impact my credit score?",
+    answer:
+      "Basic eligibility checks may use soft inquiries with no score impact, whereas formal loan applications with multiple lenders create hard inquiries that can temporarily dip your score.",
+  },
+  {
+    question: "How do I spot an unsafe or fraudulent loan offer?",
+    answer:
+      "Be cautious of anyone asking for upfront 'clearance', 'insurance', or 'OTP verification' fees to a personal account, guaranteeing 100% approval, or pressuring you outside official lender documents.",
+  },
+  {
+    question: "What happens if an EMI payment is missed or delayed?",
+    answer:
+      "Missed EMIs may attract late-payment charges, bounce fees, and negative credit-bureau reporting. Contact the lender early if you anticipate temporary repayment difficulty.",
+  },
+  {
+    question: "Can I repay or foreclose an instant loan early?",
+    answer:
+      "Prepayment and foreclosure eligibility—and any applicable charges or lock-in windows—vary by lender and loan contract. Confirm them before signing.",
+  },
+];
+
+const emiFactors = [
+  {
+    icon: IndianRupee,
+    title: "Loan amount",
+    text: "A larger principal generally creates a higher EMI. Borrow only for a clear need and within a repayment range that fits your monthly budget.",
+  },
+  {
+    icon: Landmark,
+    title: "Interest rate",
+    text: "The lender-approved annual rate directly changes borrowing cost and monthly repayment, as well as the total interest paid.",
+  },
+  {
+    icon: Clock3,
+    title: "Loan tenure",
+    text: "A longer tenure lowers the EMI but usually increases total interest. A shorter tenure has a higher EMI and a lower overall interest cost.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Credit profile",
+    text: "Income stability, existing obligations, repayment history, and credit profile may affect eligibility and the rate offered by a lender.",
+  },
 ];
 
 export default function InstantLoanPage() {
@@ -282,6 +335,63 @@ export default function InstantLoanPage() {
         exampleRate={18}
         exampleMonths={12}
       />
+
+      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <ScrollReveal direction="left">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">
+                Understand your EMI
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
+                Know what determines instant loan repayment
+              </h2>
+              <p className="mt-4 leading-7 text-slate-600">
+                EMI is the fixed monthly amount used to repay the principal and interest over the
+                selected tenure. Adjusting the amount, rate, or tenure changes the estimate.
+              </p>
+
+              <div className="mt-7 overflow-hidden rounded-3xl border border-[#d6e9ed] bg-[#f2f9fb]">
+                <div className="relative h-[220px] sm:h-[260px]">
+                  <Image
+                    src="/loan/loan2.png"
+                    fill
+                    alt="Instant loan repayment planning illustration"
+                    className="object-contain p-5"
+                  />
+                </div>
+                <div className="border-t border-[#d6e9ed] bg-white px-5 py-5 sm:px-7">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0289ad]">
+                    Standard EMI formula
+                  </p>
+                  <p className="mt-3 break-words text-sm font-bold text-[#0C3D4C]">
+                    EMI = [P × R × (1 + R)<sup>N</sup>] ÷ [(1 + R)<sup>N</sup> − 1]
+                  </p>
+                  <p className="mt-3 text-xs leading-5 text-slate-500">
+                    P = principal, R = monthly interest rate, and N = number of monthly instalments.
+                    Calculator estimates exclude lender-specific fees and charges.
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {emiFactors.map(({ icon: Icon, title, text }) => (
+                <article
+                  key={title}
+                  className="group rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.07)] transition duration-300 hover:-translate-y-1.5 hover:border-[#8fd0dd] hover:shadow-[0_18px_38px_rgba(12,61,76,0.13)]"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e5f5f8] text-[#026381] transition duration-300 group-hover:rotate-6 group-hover:bg-[#026381] group-hover:text-white">
+                    <Icon size={21} />
+                  </span>
+                  <h3 className="mt-5 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-[#f4f9fa] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
@@ -537,6 +647,68 @@ export default function InstantLoanPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <article className="rounded-3xl border border-[#d7e9ed] bg-white p-7 shadow-sm sm:p-9">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                <IndianRupee size={21} aria-hidden="true" />
+              </span>
+              <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
+                Interest rates, processing fees &amp; repayment
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-slate-600">
+                Always compare the total cost of borrowing—not only the monthly EMI—inside the
+                lender&apos;s Key Fact Statement (KFS) and loan agreement.
+              </p>
+              <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
+                {[
+                  ["Annual Percentage Rate (APR):", "Combines interest rate with mandatory fees so you can compare offers on an apples-to-apples basis."],
+                  ["Processing & GST charges:", "Usually a one-time fee deducted at disbursal—verify net amount credited to your bank account."],
+                  ["Repayment & tenure:", "Shorter tenures mean higher EMIs but lower total interest; longer tenures ease monthly pressure but raise total cost."],
+                  ["Late-payment & bounce fees:", "Keep sufficient bank balance before your NACH/auto-debit date to protect your credit score."],
+                ].map(([lead, body]) => (
+                  <li key={lead} className="rounded-xl border border-[#e3f0f3] bg-[#f7fbfc] p-3.5">
+                    <strong className="text-[#0C3D4C]">{lead}</strong> {body}
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="rounded-3xl border border-[#d7e9ed] bg-[#f3f9fb] p-7 shadow-sm sm:p-9">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#0C3D4C] text-white">
+                <ShieldCheck size={21} aria-hidden="true" />
+              </span>
+              <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
+                Safety tips before applying online
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-slate-600">
+                Protecting your identity and verifying the lender helps you borrow safely.
+              </p>
+              <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
+                {[
+                  "Never transfer 'security deposit', 'GST', or 'processing fees' in advance to any personal UPI ID or savings account.",
+                  "Verify the lender's legal name, RBI-regulated status, grievance officer email, and written loan agreement before e-signing.",
+                  "Be wary of messages promising 'guaranteed approval' regardless of income or credit profile.",
+                  "Never share OTPs, banking passwords, or card CVVs with unknown callers claiming to expedite disbursal.",
+                  "Borrow only what serves a genuine need and comfortably fits alongside rent, bills, and emergency savings.",
+                ].map((tip) => (
+                  <li key={tip} className="flex items-start gap-2.5">
+                    <CheckCircle2 size={17} className="mt-1 shrink-0 text-[#65ae31]" aria-hidden="true" />
+                    <span>{tip}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+          <p className="rounded-2xl border border-[#d7e9ed] bg-white px-5 py-3.5 text-xs leading-5 text-slate-600">
+            Note: Any EMI example or calculator figure on this page is strictly illustrative. Final
+            eligibility, interest rate, charges, tenure, and disbursal decisions are determined
+            solely by the lending institution.
+          </p>
         </div>
       </section>
 

@@ -147,7 +147,7 @@ const HomeOnboarding = () => {
                       alt="onboarding"
                       width={560}
                       height={420}
-                      className="w-full max-w-[520px] rounded-2xl object-cover shadow-md"
+                      
                       className="w-full h-auto lg:h-[380px] object-contain"
                     />
                   </div>

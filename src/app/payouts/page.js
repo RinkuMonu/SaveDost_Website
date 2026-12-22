@@ -1,3 +1,4 @@
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 import Link from "next/link";
 import { Send, Zap, FileSpreadsheet, ShieldCheck, Clock, Code2, ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -47,7 +48,7 @@ const STEPS = [
   { step: "04", title: "Track & Reconcile", desc: "Get instant UTR numbers, status webhooks, and downloadable GST/ledger reports." },
 ];
 
-export default function PayoutsPage() {
+function OriginalPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0C3D4C]">
       {/* Hero */}
@@ -170,5 +171,14 @@ export default function PayoutsPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <OriginalPage />
+      <PaymentServiceGuide slug="payouts" />
+    </>
   );
 }

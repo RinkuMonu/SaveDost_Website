@@ -1,3 +1,4 @@
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 import Link from "next/link";
 import { CreditCard, ArrowRight } from "lucide-react";
 
@@ -29,7 +30,7 @@ const SOLUTIONS = [
   },
 ];
 
-export default function PaymentSolutionsPage() {
+function OriginalPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0C3D4C]">
       {/* Hero */}
@@ -184,5 +185,14 @@ export default function PaymentSolutionsPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <OriginalPage />
+      <PaymentServiceGuide slug="payment-solutions" />
+    </>
   );
 }

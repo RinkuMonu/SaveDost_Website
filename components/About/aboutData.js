@@ -1,23 +1,29 @@
 import {
   BadgeCheck,
   Bolt,
+  BriefcaseBusiness,
   CheckCircle2,
   CircleDollarSign,
   Clock3,
   CreditCard,
   Eye,
+  Gift,
   Headphones,
   Heart,
+  Home,
+  Landmark,
   Lightbulb,
   ListChecks,
   LockKeyhole,
   MonitorSmartphone,
+  Plane,
   RadioTower,
   ReceiptText,
   RefreshCcw,
   ShieldCheck,
   Smartphone,
   Sparkles,
+  Store,
   Target,
   Users,
   WalletCards,
@@ -67,6 +73,70 @@ export const services = [
     title: "Digital Payment Services",
     text: "Access reliable digital payment and transaction services.",
     href: "/financial-payments",
+  },
+  {
+    icon: Landmark,
+    title: "Loan Assistance",
+    text: "Explore personal, home, business, and vehicle loan guidance from supported partners.",
+    href: "/loan",
+  },
+  {
+    icon: Plane,
+    title: "Travel Bookings",
+    text: "Access convenient flight, bus, train, and hotel booking journeys.",
+    href: "/booking",
+  },
+  {
+    icon: Gift,
+    title: "Branded Gift Cards",
+    text: "Discover popular digital gift cards for personal use and gifting.",
+    href: "/gift-cards",
+  },
+];
+
+export const whoWeServe = [
+  {
+    icon: Users,
+    title: "Everyday Individuals",
+    text: "Handle mobile recharges, DTH, credit card bills, and personal bookings quickly from one place.",
+  },
+  {
+    icon: Home,
+    title: "Families & Households",
+    text: "Keep electricity, water, gas, broadband, and essential insurance renewals organised together.",
+  },
+  {
+    icon: Store,
+    title: "Small Businesses & Peers",
+    text: "Explore practical digital payment tools, commercial vehicle cover guides, and loan options.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "On-the-Go Travellers",
+    text: "Combine FASTag, travel bookings, and digital gift cards for smoother daily and intercity trips.",
+  },
+];
+
+export const governanceLinks = [
+  {
+    title: "Privacy Policy",
+    text: "How personal information, KYC details, and transaction records are handled responsibly.",
+    href: "/privacy-policy",
+  },
+  {
+    title: "Terms of Use",
+    text: "Clear platform terms, user responsibilities, and service-specific conditions.",
+    href: "/terms-of-use",
+  },
+  {
+    title: "Refund & Cancellation",
+    text: "How failed transactions, reversals, cancellations, and refunds are processed.",
+    href: "/refund-policy",
+  },
+  {
+    title: "Grievance Redressal",
+    text: "Structured support and escalation steps for complaints or transaction concerns.",
+    href: "/grievance-redressal-policy",
   },
 ];
 
@@ -175,6 +245,21 @@ export const faqs = [
     answer:
       "Visit the Contact Us page to find the current support details and send your question to the finUnique team.",
   },
+  {
+    question: "Does finUnique approve loans or settle insurance claims directly?",
+    answer:
+      "No. Depending on the service, finUnique acts as a technology platform or facilitator. Final loan approvals, interest rates, policy issuance, and insurance claim settlements rest with the respective regulated lenders or insurers.",
+  },
+  {
+    question: "Where can I read platform policies and grievance procedures?",
+    answer:
+      "You can review the Privacy Policy, Terms of Use, Refund & Cancellation Policy, Grievance Redressal Policy, and Legal / Regulatory Note directly from the footer or Governance section above.",
+  },
+  {
+    question: "Can I use finUnique on both mobile and desktop?",
+    answer:
+      "Yes. You can explore services and guides on the website and use the finUnique app for supported account, referral, and transaction journeys.",
+  },
 ];
 
 export const missionVision = [
@@ -189,6 +274,29 @@ export const missionVision = [
     eyebrow: "Our Vision",
     title: "Useful financial access for every user",
     text: "To become a trusted digital finance platform that makes essential financial services accessible to every user.",
+  },
+];
+
+export const problemsSolved = [
+  {
+    icon: ListChecks,
+    title: "Fragmented Everyday Apps",
+    text: "Users often juggle separate apps for mobile recharges, utility bills, travel, insurance guides, and gifting. finUnique brings these journeys into one organised place.",
+  },
+  {
+    icon: Eye,
+    title: "Unclear Service Details",
+    text: "Financial and bill-payment terms can feel confusing. We pair each category with clear step-by-step guides, checklists, and FAQs before you commit.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Scattered Payment Records",
+    text: "Paper slips and mixed SMS alerts make tracking tough. Digital confirmation references keep records simpler to review whenever support is needed.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Digital Accessibility",
+    text: "Clean layouts and guided inputs help both first-time digital users and everyday power users navigate mobile and desktop screens comfortably.",
   },
 ];
 

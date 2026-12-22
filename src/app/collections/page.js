@@ -1,3 +1,4 @@
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 import Link from "next/link";
 import { ArrowDownLeft, Zap, ShieldCheck, QrCode, Landmark, Code2, ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -40,7 +41,7 @@ const FEATURES = [
   },
 ];
 
-export default function CollectionsPage() {
+function OriginalPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0C3D4C]">
       {/* Hero */}
@@ -164,5 +165,14 @@ export default function CollectionsPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <OriginalPage />
+      <PaymentServiceGuide slug="collections" />
+    </>
   );
 }

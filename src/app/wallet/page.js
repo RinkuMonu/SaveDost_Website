@@ -1,3 +1,4 @@
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 import Link from "next/link";
 import { Wallet, PlusCircle, Send, ShieldCheck, History, ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -36,7 +37,7 @@ const STEPS = [
   { step: "04", title: "Track Everything", desc: "View instant passbook updates and settlement history." },
 ];
 
-export default function WalletPage() {
+function OriginalPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0C3D4C]">
       {/* Hero */}
@@ -153,5 +154,14 @@ export default function WalletPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <OriginalPage />
+      <PaymentServiceGuide slug="wallet" />
+    </>
   );
 }

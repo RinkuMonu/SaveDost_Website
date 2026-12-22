@@ -8,7 +8,16 @@ import { LeadFriendlyErrorBox } from "./LeadFriendlyError";
 import { StatusChip } from "./StatusChip";
 import { ApplicationDrawer } from "./ApplicationDrawer";
 
-const STATUS_OPTIONS = ["SUBMITTED", "VERIFIED", "SENT_TO_PARTNER", "IN_PROGRESS", "SCHEDULED", "COMPLETED", "REJECTED", "CANCELLED"];
+const STATUS_OPTIONS = [
+  "SUBMITTED",
+  "VERIFIED",
+  "SENT_TO_PARTNER",
+  "IN_PROGRESS",
+  "SCHEDULED",
+  "COMPLETED",
+  "REJECTED",
+  "CANCELLED",
+];
 const PRODUCT_OPTIONS = ["WIFI", "SOLAR", "BANKING", "PAYMENT_SOLUTIONS"];
 
 const PRODUCT_LABELS = {
@@ -40,17 +49,10 @@ export default function MyApplicationsPage() {
       if (!active) return;
       setSession(s);
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
-
-  useEffect(() => {
-    if (session === null) return;
-    if (!session?.authenticated) {
-      window.location.assign(`/login?returnTo=${encodeURIComponent(window.location.pathname)}`);
-      return;
-    }
-    loadApplications();
-  }, [session, page, limit, filterProduct, filterStatus, search]);
 
   const loadApplications = useCallback(async () => {
     setLoading(true);
@@ -73,14 +75,26 @@ export default function MyApplicationsPage() {
     }
   }, [page, limit, filterProduct, filterStatus, search]);
 
-  const handleSearchChange = useCallback((value) => {
-    setSearch(value);
-    setPage(1);
-    if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
-    searchDebounceRef.current = setTimeout(() => {
-      loadApplications();
-    }, 400);
-  }, [loadApplications]);
+  useEffect(() => {
+    if (session === null) return;
+    if (!session?.authenticated) {
+      window.location.assign(`/login?returnTo=${encodeURIComponent(window.location.pathname)}`);
+      return;
+    }
+    loadApplications();
+  }, [session, loadApplications]);
+
+  const handleSearchChange = useCallback(
+    (value) => {
+      setSearch(value);
+      setPage(1);
+      if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
+      searchDebounceRef.current = setTimeout(() => {
+        loadApplications();
+      }, 400);
+    },
+    [loadApplications]
+  );
 
   useEffect(() => {
     return () => {
@@ -123,7 +137,11 @@ export default function MyApplicationsPage() {
     return (
       <div className="min-h-screen bg-[#f1f8fa] p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-4xl">
-          <div className="space-y-3">{[1, 2, 3].map((i) => <Skeleton key={i} width="100%" height="56" rounded="xl" />)}</div>
+          <div className="space-y-3">
+            {[1, 2, 3].map((i) => (
+              <Skeleton key={i} width="100%" height="56" rounded="xl" />
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -133,7 +151,12 @@ export default function MyApplicationsPage() {
     return (
       <div className="min-h-screen bg-[#f1f8fa] p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-3xl">
-          <LeadFriendlyErrorBox title="Unable to load applications" error={error} onRetry={loadApplications} retryLabel="Try again" />
+          <LeadFriendlyErrorBox
+            title="Unable to load applications"
+            error={error}
+            onRetry={loadApplications}
+            retryLabel="Try again"
+          />
         </div>
       </div>
     );
@@ -143,7 +166,12 @@ export default function MyApplicationsPage() {
     return (
       <div className="min-h-screen bg-[#f1f8fa] p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-2xl">
-          <EmptyState title="No applications yet" description="You haven't submitted any service applications." actionLabel="Browse services" actionHref="/wifi" />
+          <EmptyState
+            title="No applications yet"
+            description="You haven't submitted any service applications."
+            actionLabel="Browse services"
+            actionHref="/wifi"
+          />
         </div>
       </div>
     );
@@ -158,7 +186,9 @@ export default function MyApplicationsPage() {
             <p className="text-sm text-slate-600">Track your service applications</p>
           </div>
           <div className="flex gap-2">
-            <Button onClick={loadApplications} size="sm">Refresh</Button>
+            <Button onClick={loadApplications} size="sm">
+              Refresh
+            </Button>
           </div>
         </div>
 
@@ -166,21 +196,31 @@ export default function MyApplicationsPage() {
           <select
             className="rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0C3D4C]"
             value={filterProduct}
-            onChange={(e) => { setFilterProduct(e.target.value); setPage(1); }}
+            onChange={(e) => {
+              setFilterProduct(e.target.value);
+              setPage(1);
+            }}
           >
             <option value="">All services</option>
             {PRODUCT_OPTIONS.map((p) => (
-              <option key={p} value={p}>{PRODUCT_LABELS[p]}</option>
+              <option key={p} value={p}>
+                {PRODUCT_LABELS[p]}
+              </option>
             ))}
           </select>
           <select
             className="rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0C3D4C]"
             value={filterStatus}
-            onChange={(e) => { setFilterStatus(e.target.value); setPage(1); }}
+            onChange={(e) => {
+              setFilterStatus(e.target.value);
+              setPage(1);
+            }}
           >
             <option value="">All statuses</option>
             {STATUS_OPTIONS.map((s) => (
-              <option key={s} value={s}>{s}</option>
+              <option key={s} value={s}>
+                {s}
+              </option>
             ))}
           </select>
           <input
@@ -189,7 +229,18 @@ export default function MyApplicationsPage() {
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
           />
-          <Button onClick={() => { setFilterProduct(""); setFilterStatus(""); setSearch(""); setPage(1); }} size="sm" variant="outline">Clear</Button>
+          <Button
+            onClick={() => {
+              setFilterProduct("");
+              setFilterStatus("");
+              setSearch("");
+              setPage(1);
+            }}
+            size="sm"
+            variant="outline"
+          >
+            Clear
+          </Button>
         </div>
 
         {typeof window !== "undefined" && window.innerWidth < 768 ? (
@@ -198,8 +249,12 @@ export default function MyApplicationsPage() {
               <Card key={app.id || app.reference} className="p-4">
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <p className="text-xs font-mono font-bold text-[#0C3D4C]">{app.reference || app.id || "—"}</p>
-                    <p className="text-sm text-slate-600">{PRODUCT_LABELS[app.productType] || app.productType || "—"}</p>
+                    <p className="text-xs font-mono font-bold text-[#0C3D4C]">
+                      {app.reference || app.id || "—"}
+                    </p>
+                    <p className="text-sm text-slate-600">
+                      {PRODUCT_LABELS[app.productType] || app.productType || "—"}
+                    </p>
                   </div>
                   <StatusChip status={app.status} />
                 </div>
@@ -208,9 +263,25 @@ export default function MyApplicationsPage() {
                   <span>Cashback: {cashbackLabel(app)}</span>
                 </div>
                 <div className="flex gap-2">
-                  <Button type="button" onClick={() => { setSelectedApp(app); setDrawerOpen(true); }} size="sm">View</Button>
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      setSelectedApp(app);
+                      setDrawerOpen(true);
+                    }}
+                    size="sm"
+                  >
+                    View
+                  </Button>
                   {(app.status === "SUBMITTED" || app.status === "VERIFIED") && (
-                    <Button type="button" onClick={() => handleCancel(app.id || app.reference)} size="sm" variant="outline">Cancel</Button>
+                    <Button
+                      type="button"
+                      onClick={() => handleCancel(app.id || app.reference)}
+                      size="sm"
+                      variant="outline"
+                    >
+                      Cancel
+                    </Button>
                   )}
                 </div>
               </Card>
@@ -231,16 +302,43 @@ export default function MyApplicationsPage() {
               </thead>
               <tbody className="divide-y divide-[#E2E8F0]">
                 {applications.map((app) => (
-                  <tr key={app.id || app.reference} className="hover:bg-[#F8FAFC] transition-colors">
+                  <tr
+                    key={app.id || app.reference}
+                    className="hover:bg-[#F8FAFC] transition-colors"
+                  >
                     <td className="py-3 text-xs text-slate-500">{dateLabel(app)}</td>
-                    <td className="py-3"><span className="font-mono text-xs text-slate-600">{app.reference || app.id || "—"}</span></td>
-                    <td className="py-3 text-sm text-slate-600">{PRODUCT_LABELS[app.productType] || app.productType || "—"}</td>
-                    <td className="py-3"><StatusChip status={app.status} /></td>
+                    <td className="py-3">
+                      <span className="font-mono text-xs text-slate-600">
+                        {app.reference || app.id || "—"}
+                      </span>
+                    </td>
+                    <td className="py-3 text-sm text-slate-600">
+                      {PRODUCT_LABELS[app.productType] || app.productType || "—"}
+                    </td>
+                    <td className="py-3">
+                      <StatusChip status={app.status} />
+                    </td>
                     <td className="py-3 text-xs text-slate-500">{cashbackLabel(app)}</td>
                     <td className="py-3 text-right">
-                      <Button type="button" onClick={() => { setSelectedApp(app); setDrawerOpen(true); }} size="sm">View</Button>
+                      <Button
+                        type="button"
+                        onClick={() => {
+                          setSelectedApp(app);
+                          setDrawerOpen(true);
+                        }}
+                        size="sm"
+                      >
+                        View
+                      </Button>
                       {(app.status === "SUBMITTED" || app.status === "VERIFIED") && (
-                        <Button type="button" onClick={() => handleCancel(app.id || app.reference)} size="sm" variant="outline">Cancel</Button>
+                        <Button
+                          type="button"
+                          onClick={() => handleCancel(app.id || app.reference)}
+                          size="sm"
+                          variant="outline"
+                        >
+                          Cancel
+                        </Button>
                       )}
                     </td>
                   </tr>
@@ -251,14 +349,35 @@ export default function MyApplicationsPage() {
         )}
 
         <div className="mt-6 flex items-center justify-between">
-          <p className="text-xs text-slate-600">Showing {applications.length} of {total} applications</p>
+          <p className="text-xs text-slate-600">
+            Showing {applications.length} of {total} applications
+          </p>
           <div className="flex gap-2">
-            <Button type="button" disabled={page === 1} onClick={() => setPage((p) => Math.max(1, p - 1))} size="sm">Prev</Button>
-            <Button type="button" disabled={(page * limit) >= total} onClick={() => setPage((p) => p + 1)} size="sm">Next</Button>
+            <Button
+              type="button"
+              disabled={page === 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              size="sm"
+            >
+              Prev
+            </Button>
+            <Button
+              type="button"
+              disabled={page * limit >= total}
+              onClick={() => setPage((p) => p + 1)}
+              size="sm"
+            >
+              Next
+            </Button>
           </div>
         </div>
 
-        <ApplicationDrawer open={drawerOpen} application={selectedApp} onClose={() => setDrawerOpen(false)} onCancel={handleCancelFromDrawer} />
+        <ApplicationDrawer
+          open={drawerOpen}
+          application={selectedApp}
+          onClose={() => setDrawerOpen(false)}
+          onCancel={handleCancelFromDrawer}
+        />
       </div>
     </div>
   );
