@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentAppModal from "./PaymentAppModal";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LoaderCircle, LockKeyhole } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
@@ -41,6 +43,7 @@ export default function Checkout({
   const [paymentMethod, setPaymentMethod] = useState(kind === "bill_payment" ? "wallet" : "upi");
   const [order, setOrder] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState("");
   const [pollTimedOut, setPollTimedOut] = useState(false);
@@ -144,6 +147,12 @@ export default function Checkout({
     }
   };
 
+  const beginCheckoutApp = (event) => {
+    event?.preventDefault();
+    if (busy || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return;
+    setShowPaymentApp(true);
+  };
+
   const simulate = async (status) => {
     if (!order?.referenceId || busyLock.current) return;
     busyLock.current = true;
@@ -203,7 +212,12 @@ export default function Checkout({
 
       {!order && resumeReference ? <div className="mt-4"><LoadingSkeleton rows={2} /></div> : null}
       {!order && !resumeReference ? (
-        <form onSubmit={beginCheckout} className="mt-4 space-y-4">
+        <form onSubmit={beginCheckoutApp} className="mt-4 space-y-4">
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Checkout"
+      />
           <fieldset disabled={busy || modeLoading || !config}>
             <legend className="mb-2 text-sm font-medium text-slate-600">Choose how you’d like to pay</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -215,7 +229,7 @@ export default function Checkout({
               ))}
             </div>
           </fieldset>
-          <button type="submit" disabled={busy || modeLoading || !config || !Number(amount) || checkoutUnavailable} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.2)] disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="submit" disabled={busy || !Number.isFinite(Number(amount)) || Number(amount) <= 0} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.2)] disabled:cursor-not-allowed disabled:opacity-60">
             {busy ? <LoaderCircle size={17} className="animate-spin" /> : null}
             {busy ? "Starting checkout…" : `Continue · ₹${checkoutAmount.toLocaleString("en-IN")}`}
           </button>

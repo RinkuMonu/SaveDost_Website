@@ -1,11 +1,12 @@
 "use client";
 
+import { FaAmazon as SiAmazon } from "react-icons/fa";
+
 import Image from "next/image";
 import { useState } from "react";
 import OperatorLogo from "./payments/OperatorLogo";
 import {
   SiAirbnb,
-  SiAmazon,
   SiApple,
   SiBookmyshow,
   SiFlipkart,
