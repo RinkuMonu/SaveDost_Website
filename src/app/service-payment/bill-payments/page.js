@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,6 +7,7 @@ import {
   Droplets,
   FileCheck2,
   Fuel,
+  Headphones,
   Lightbulb,
   ReceiptText,
   Router,
@@ -107,6 +109,18 @@ const billFaqs = [
     "Why can't I find a specific biller in the list?",
     "Biller availability depends on the active BBPS and partner directory. Double-check the state and exact registered name of your utility provider.",
   ],
+  [
+    "Can I pay bills for family members or rented properties?",
+    "Yes. Enter the registered consumer, CA, BP, or account ID for that connection, double-check the fetched holder name and due date, and save the receipt for reference.",
+  ],
+  [
+    "Which details should I keep handy before raising a bill-payment support query?",
+    "Share the transaction reference ID, biller name, consumer/account number, date, and amount debited so the team can verify bank and biller settlement logs quickly.",
+  ],
+  [
+    "Is paying utility bills online safer than keeping cash receipts?",
+    "Digital bill payments create permanent, timestamped records with unique reference IDs that are far easier to search for tax claims, tenant handovers, or billing disputes than faded paper slips.",
+  ],
 ];
 
 export default function Page() {
@@ -116,6 +130,70 @@ export default function Page() {
 
       <div className="bg-[#f1f8fa] px-4 pb-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl space-y-10">
+          {/* Overview Strip */}
+          <section className="grid items-center gap-8 rounded-[28px] border border-[#d7e9ed] bg-[linear-gradient(135deg,#eaf8fb_0%,#ffffff_70%,#f0f8ec_100%)] p-6 shadow-[0_14px_35px_rgba(12,61,76,0.06)] sm:p-10 lg:grid-cols-[1.15fr_.85fr]">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Bill Payments Overview
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Fetch, review &amp; settle household bills with confidence
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                Paying electricity, water, piped gas, broadband, DTH, and postpaid bills digitally
+                eliminates late-fee surprises and scattered paper slips. Whenever a participating
+                biller supports bill fetch, you can inspect the customer name, bill cycle, and
+                payable amount before authorising payment.
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {[
+                  "Review fetched name & due date first",
+                  "Track Success, Pending & Failed clearly",
+                  "Keep unique reference IDs for disputes",
+                  "Access BBPS-enabled utility categories",
+                ].map((point) => (
+                  <p key={point} className="flex items-center gap-2 text-xs font-bold text-[#0C3D4C]">
+                    <CheckCircle2 size={15} className="shrink-0 text-[#65ae31]" aria-hidden="true" />
+                    <span>{point}</span>
+                  </p>
+                ))}
+              </div>
+            </div>
+            <div className="relative mx-auto h-56 w-full max-w-sm overflow-hidden rounded-2xl bg-white/75 p-3 sm:h-64">
+              <Image
+                src="/bbps/billpayment.png"
+                alt="Online utility bill payments and digital receipt illustration"
+                fill
+                sizes="(max-width: 1024px) 90vw, 380px"
+                className="object-contain p-2"
+              />
+            </div>
+          </section>
+
+          {/* How It Works */}
+          <section className="rounded-[28px] border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:p-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              How It Works
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+              Pay any supported utility bill in 4 simple steps
+            </h2>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["STEP 01", "Pick Category & Biller", "Choose electricity, water, gas, broadband, or telecom and select your exact registered provider."],
+                ["STEP 02", "Enter Customer Identifier", "Type your Consumer No., CA No., BP No., K-No., or Account ID printed on your latest invoice."],
+                ["STEP 03", "Review Fetched Bill", "Confirm the account holder name, billing period, due date, and total payable amount before proceeding."],
+                ["STEP 04", "Pay & Save Receipt", "Complete payment and store the reference ID from your receipt or bill history for future tracking."],
+              ].map(([step, title, text]) => (
+                <article key={title} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+                  <span className="text-xs font-black tracking-[0.14em] text-[#91d05a]">{step}</span>
+                  <h3 className="mt-2.5 text-base font-extrabold text-white">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75">{text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
           {/* Categories Guide */}
           <section className="rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_14px_35px_rgba(12,61,76,0.06)] sm:p-10">
             <div className="max-w-3xl">
@@ -212,16 +290,35 @@ export default function Page() {
               ))}
             </div>
 
-            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-4 text-sm text-slate-600">
-              <ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
-              <p>
-                Always verify the fetched consumer name and due date before clicking Pay. Keep your
-                receipt from <Link href="/wallet/statement" className="font-bold text-[#026381] underline">Bill history / Statement</Link> or contact support with your reference ID for any unresolved query.
-              </p>
+            <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-5 text-sm text-slate-600 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-3">
+                <ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
+                <p>
+                  Always verify the fetched consumer name and due date before clicking Pay. Keep your
+                  receipt from <Link href="/wallet/statement" className="font-bold text-[#026381] underline">Bill history / Statement</Link> or contact support with your reference ID for any unresolved query.
+                </p>
+              </div>
+              <div className="flex shrink-0 gap-2.5">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#026381] px-4 py-2 text-xs font-bold text-white hover:bg-[#0C3D4C]"
+                >
+                  <Headphones size={14} aria-hidden="true" />
+                  Support
+                </Link>
+                <Link
+                  href="/refund-policy"
+                  className="inline-flex items-center rounded-xl border border-[#cfe5eb] bg-white px-4 py-2 text-xs font-bold text-[#0C3D4C] hover:border-[#0289ad]"
+                >
+                  Refund Policy
+                </Link>
+              </div>
             </div>
 
             <div className="mt-9">
-              <h3 className="text-xl font-extrabold text-[#0C3D4C]">Bill Payments FAQs</h3>
+              <h3 className="text-xl font-extrabold text-[#0C3D4C]">
+                Bill Payments FAQs ({billFaqs.length})
+              </h3>
               <div className="mt-4 grid gap-3">
                 {billFaqs.map(([q, a]) => (
                   <details

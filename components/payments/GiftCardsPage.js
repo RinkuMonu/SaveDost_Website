@@ -606,6 +606,31 @@ export default function GiftCardsPage() {
           </ol>
         </div>
 
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
+            <h3 className="text-base font-extrabold text-[#0C3D4C]">
+              Where &amp; how to redeem vouchers safely
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs leading-5 text-slate-600">
+              <li>• Always apply voucher codes only inside the official brand app, website, or participating store checkout.</li>
+              <li>• Check whether the card applies online-only, in-store-only, or both before purchasing for a recipient.</li>
+              <li>• Some e-commerce cards add value to a wallet balance, while others deduct directly during final payment.</li>
+              <li>• Keep your order reference ready if a code or PIN needs to be re-revealed from My vouchers.</li>
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+            <h3 className="text-base font-extrabold text-amber-900">
+              Important gifting &amp; scam-safety reminders
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs leading-5 text-amber-900/90">
+              <li>• Never share revealed gift card codes or PINs with unknown callers claiming prizes, KYC holds, or refunds.</li>
+              <li>• Confirm denomination limits and expiry date terms before purchasing multiple vouchers in one order.</li>
+              <li>• Issued digital vouchers are typically treated as cash equivalents—keep codes private until gifting.</li>
+              <li>• Review brand exclusions (for example, gold/coin purchases or utility bills) inside issuer terms.</li>
+            </ul>
+          </div>
+        </div>
+
         <div className="mt-5 grid gap-2 rounded-2xl bg-[#f3f9fa] p-4 text-sm text-slate-600">
           {[
             [
@@ -631,6 +656,18 @@ export default function GiftCardsPage() {
             [
               "How long are digital gift cards valid?",
               "Validity periods vary by brand or bank issuer (often 6 to 12 months from issuance). Always confirm the expiry date before gifting or redeeming.",
+            ],
+            [
+              "What is the difference between a Brand Card and a Bank Prepaid Card?",
+              "A brand card works only at that specific merchant or app, whereas a bank prepaid card works across a wider set of eligible merchants supported by the issuing card network.",
+            ],
+            [
+              "Can I combine two gift cards on the same purchase?",
+              "Stacking rules depend entirely on the redeeming brand—some e-commerce platforms allow combining multiple vouchers into one wallet, while retail stores may limit cards per bill.",
+            ],
+            [
+              "What should I do if a revealed voucher code shows invalid on the brand site?",
+              "Verify there are no extra spaces or look-alike characters (0 vs O, 1 vs I), confirm you are redeeming in the right category/region, and contact support with your order ID if the issue persists.",
             ],
           ].map(([question, answer]) => (
             <details
