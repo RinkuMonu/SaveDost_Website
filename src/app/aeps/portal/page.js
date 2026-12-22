@@ -1,4 +1,4 @@
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
+import PaymentServiceGuide from "../../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
   title: "AEPS Banking | finUnique",

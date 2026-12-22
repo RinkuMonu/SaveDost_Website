@@ -13,7 +13,7 @@ const quickLinks = [
 
 const navigationLinks = [
   {
-    title: "Recharge & Bills",
+    title: "Utility Bill",
     links: [
       ["Mobile Recharge", "/service-payment/mobile"],
       ["Bill Payments", "/service-payment/bill-payments"],
