@@ -5,6 +5,7 @@ import Image from "next/image";
 import ServiceGrid from "../../../components/ServiceGrid";
 import { Droplets, Lightbulb } from "lucide-react";
 import BillManagement from "../../../components/BillManagement";
+import FAQ from "../../../components/Bike Insurance/FAQ";
 import Link from "next/link";
 
 const UTILITY_SIGNUP_URL =
