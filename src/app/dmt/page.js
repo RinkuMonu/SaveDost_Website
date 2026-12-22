@@ -1,49 +1,330 @@
-import ServiceInfoPage from "../../../components/payments/ServiceInfoPage";
+"use client";
+import React from "react";
+import ServiceBanner from "../../../components/ServiceBanner";
+import ServicesSection2 from "../../../components/ServicesSection2";
+import ServicesSection3 from "../../../components/ServicesSection3";
+import BenefitsDMT from "../../../components/BenefitsDMT";
+import Link from "next/link";
+import Image from "next/image";
+import AdvantageDMT from "../../../components/AdvantageDMT";
+import ContactBanner from "../../../components/ContactBanner";
+import DmtWork from "../../../components/DmtWork";
+import FAQ from "../../../components/Bike Insurance/FAQ";
 
-export const metadata = {
-  title: "DMT / Money Transfer | finUnique",
-  description:
-    "Send domestic money transfers to bank accounts through the finUnique app.",
-};
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
 
-export default function Page() {
-  return (
-    <ServiceInfoPage
-      title="DMT / Money Transfer"
-      description="Send domestic money transfers to any Indian bank account using supported transfer rails in the finUnique app."
-      steps={[
-        {
-          number: "1",
-          title: "Add beneficiary",
-          text: "Enter the beneficiary name, account number and IFSC in the app.",
-        },
-        {
-          number: "2",
-          title: "Enter amount",
-          text: "Specify the amount you want to transfer.",
-        },
-        {
-          number: "3",
-          title: "Confirm transfer",
-          text: "Review and confirm the domestic money transfer.",
-        },
-      ]}
-      benefits={[
-        {
-          title: "Bank account transfers",
-          text: "Send money directly to a beneficiary bank account.",
-        },
-        {
-          title: "Fast domestic transfer",
-          text: "Transfers are processed through supported domestic rails.",
-        },
-        {
-          title: "Transfer tracking",
-          text: "Track each transfer and keep its reference in the app.",
-        },
-      ]}
-      buttonText="Send Money"
-      service="DMT / Money Transfer"
+const StepCard = ({ number, title, text, icon }) => (
+  <div className="bg-sky-100/50 border border-sky-200/60  p-6 relative overflow-hidden">
+    <div className="shadow-md rounded bg-white w-fit px-6 py-3">
+      <p className="font-bold text-[#24576C] text-3xl">{number}</p>
+    </div>
+    <div className="relative z-10">
+      <h3 className="font-semibold text-sky-800 text-lg my-3">{title}</h3>
+      <p className="text-gray-600 text-sm leading-relaxed">{text}</p>
+    </div>
+    <Image
+      src={icon}
+      width={80}
+      height={80}
+      alt="Happy professional with a tablet"
+      className="rounded-lg  absolute top-2 right-2"
     />
+  </div>
+);
+
+const steps = [
+  {
+    number: 1,
+    title: "Basic Detail Verification",
+    text: "Beginning with your basic details verification. This action will guarantee a trouble-free account establishment.",
+    icon: "/dmt/e1.png",
+  },
+  {
+    number: 2,
+    title: "Document Upload and Checking",
+    text: "Submit identity and address verification documents. We will review them promptly to confirm they meet our safety and compliance requirements.",
+    icon: "/dmt/e2.png",
+  },
+  {
+    number: 3,
+    title: "Video KYC",
+    text: "Authentication is simple and secure as you complete your Video KYC and verify your identity. This is to help secure your account and make certain it is authentic",
+    icon: "/dmt/e3.png",
+  },
+  {
+    number: 4,
+    title: "Select Plan",
+    text: "Select the plan that fits you well. We provide flexible packages that would allow you to commence providing services easily",
+    icon: "/dmt/e4.png",
+  },
+];
+
+function page() {
+  const data = {
+    id: 1,
+    subheading: "DMT",
+    heading: "Paisa pohchaaye, rishton ko jode",
+    description:
+      "Send money to your loved ones in any part of India. Our domestic money transfer service is safe and secure and will always keep the transactions quick and safe",
+    bgImage: "/dmt/dmtbg.png",
+    centerImage: "/dmt/Newdmt.png",
+  };
+
+  const section2data = {
+    img1: "/dmt/dmt.png",
+    img2: "/dmt/Newdmt1.png",
+    color: "#CDFFEF",
+  };
+
+  const faqs = [
+    {
+      question: "What is DMT?",
+      answer: "DMT lets you send money instantly to any Indian bank account safely and securely.",
+    },
+    {
+      question: "How fast is the transfer?",
+      answer: "Most transfers are instant; some may take a few minutes depending on the bank.",
+    },
+    {
+      question: "Is it safe to use finUnique for DMT?",
+      answer: "Yes, all transfers are encrypted and verified through bank IFSC codes.",
+    },
+    {
+      question: "Do I need an account to transfer money?",
+      answer:
+        "Yes, registering allows you to manage transfers, save beneficiaries, and track history.",
+    },
+    {
+      question: "Are there limits on transfers?",
+      answer:
+        "Yes, limits depend on your KYC and bank. They are displayed before confirming any transfer.",
+    },
+    {
+      question: "What happens if the transfer fails?",
+      answer:
+        "Failed transfers are refunded automatically, or our support team assists immediately.",
+    },
+  ];
+  return (
+    <>
+      <ServiceBanner data={data} />
+      <BenefitsDMT />
+      <section>
+        <div className="px-4 lg:px-0 py-16 relative">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 ">
+            <Image
+              src="/dmt/earnbg.png"
+              width={600}
+              height={500}
+              alt="Happy professional with a tablet"
+              className="rounded-lg absolute top-53 -left-10 object-contain  h-3/4"
+            />
+
+            <div className="relative md:col-span-3">
+              <div className="relative z-10 h-full">
+                <div className="max-w-xl">
+                  <h3 className="text-4xl sm:text-5xl font-bold text-gray-800 mb-4">
+                    Earn More, Grow More With Religare
+                  </h3>
+                  <p className="text-gray-500 mb-8 leading-relaxed">
+                    Collaborate with Religare and open new sources of income with our Domestic Money
+                    Transfer (DMT) services. You can also make commissions as a DMT retailer by
+                    assisting your customers in sending money in a safe and reliable manner.
+                  </p>
+                </div>
+                <div className=" max-w-md mx-auto lg:mx-0">
+                  <Image
+                    src="/dmt/earn.png"
+                    width={600}
+                    height={600}
+                    alt="Happy professional with a tablet"
+                    className="rounded-lg md:absolute bottom-10 left-0  flex align-bottom  items-baseline"
+                  />
+                  <div className="hidden  absolute top-1/3 right-40 w-16 h-16 bg-white rounded-lg shadow-lg md:flex items-center justify-center animate-bounce">
+                    {" "}
+                    <Image
+                      src="/icons/dmt1.png"
+                      width={70}
+                      height={70}
+                      alt="icons"
+                      className="pb-2"
+                    />
+                  </div>
+                  <div className="absolute top-1/2 right-20 w-16 h-16 bg-white rounded-lg shadow-lg hidden md:flex items-center justify-center animate-pulse">
+                    {" "}
+                    <Image
+                      src="/icons/dmt2.png"
+                      width={70}
+                      height={70}
+                      alt="icons"
+                      className="pb-2"
+                    />
+                  </div>
+                  <div className="absolute bottom-1/3 right-50 w-16 h-16 bg-white rounded-lg shadow-lg hidden md:flex  items-center justify-center animate-bounce">
+                    {" "}
+                    <Image
+                      src="/icons/dmt3.png"
+                      width={70}
+                      height={70}
+                      alt="icons"
+                      className="pb-2"
+                    />
+                  </div>
+                  <div className="absolute top-1/2 left-0 w-16 h-16 bg-white rounded-lg shadow-lg hidden md:flex  items-center justify-center animate-pulse">
+                    {" "}
+                    <Image
+                      src="/icons/dmt4.png"
+                      width={70}
+                      height={70}
+                      alt="icons"
+                      className="pb-2"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6 md:col-span-2 bg-white z-10 pb-10">
+              {steps.map((step) => (
+                <StepCard
+                  key={step.number}
+                  number={step.number}
+                  title={step.title}
+                  text={step.text}
+                  icon={step.icon}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <DmtWork />
+      <AdvantageDMT />
+
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="overflow-hidden rounded-3xl border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
+            <div className="border-b border-[#d7e9ed] bg-[#eef8fa] px-6 py-5 sm:px-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Remittance Essentials
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                DMT Transfer Modes: IMPS vs NEFT
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Understand how domestic remittance routes funds to bank accounts across India.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[620px] text-left text-sm">
+                <thead className="bg-[#0c3d4c] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">IMPS Remittance</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">NEFT Remittance</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Typical credit speed", "Near-instant (seconds to minutes)", "Half-hourly batch clearing (24x7)"],
+                    ["Required beneficiary info", "Account No., Bank Name & IFSC", "Account No., Bank Name & IFSC"],
+                    ["Availability", "Round the clock, incl. holidays", "Round the clock, incl. holidays"],
+                    ["Best use case", "Urgent family or shop-counter transfers", "Planned non-urgent transfers"],
+                  ].map(([f, imps, neft]) => (
+                    <tr key={f} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{f}</th>
+                      <td className="px-6 py-4 text-slate-600">{imps}</td>
+                      <td className="px-6 py-4 text-slate-600">{neft}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              [
+                "Sender Registration & KYC",
+                "Customers register once with a mobile number and applicable KYC/OTP verification before adding beneficiaries and initiating remittances.",
+              ],
+              [
+                "Status & UTR Tracking",
+                "Every remittance records Success, Pending, Failed, or Reversed status with a bank UTR number so senders and recipients can track credit.",
+              ],
+              [
+                "Charges & Limits Transparency",
+                "Applicable transfer slabs, daily/monthly caps, and service fees are displayed before confirming—never pay unstated extra fees.",
+              ],
+            ].map(([title, text]) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#F8FAFC] py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+              finUnique Domestic Money Transfer
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
+              Send Money to Any Bank Account in India — 24x7
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              Help walk-in customers and families remit funds safely via IMPS and NEFT with instant bank verification, UTR receipts, and attractive merchant commissions.
+            </p>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { title: "24x7 IMPS & NEFT", desc: "Transfer money round-the-clock, including Sundays and bank holidays." },
+                { title: "Instant Account Verification", desc: "Verify recipient account holder name before sending to prevent errors." },
+                { title: "OTP-Secured Transfers", desc: "Every remittance is protected with sender mobile OTP and encrypted APIs." },
+                { title: "Instant Merchant Commission", desc: "Earn steady income on every DMT transaction at your kirana or Digi Kendra." },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                  <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
+                  <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="text-xl font-bold text-[#0C3D4C]">How DMT Works on finUnique</h3>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { step: "01", title: "Enter Sender Mobile", desc: "Verify the sender's mobile number with a quick OTP." },
+                { step: "02", title: "Add & Verify Beneficiary", desc: "Enter bank account number and IFSC, then verify recipient name." },
+                { step: "03", title: "Choose Mode & Amount", desc: "Select IMPS for instant credit or NEFT, and confirm the amount." },
+                { step: "04", title: "Get Instant UTR Receipt", desc: "Share the printed or digital UTR receipt with your customer." },
+              ].map((s) => (
+                <div key={s.step} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                  <span className="text-xs font-bold text-[#0C3D4C]/60">STEP {s.step}</span>
+                  <h4 className="mt-1.5 text-sm font-semibold text-[#0C3D4C]">{s.title}</h4>
+                  <p className="mt-1 text-xs text-[#6B7280]">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FAQ
+        faqs={faqs}
+        subheading="Find answers to common questions about domestic money transfers and transaction support."
+      />
+    </>
   );
 }
+
+export default page;
