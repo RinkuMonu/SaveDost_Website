@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+<<<<<<< HEAD
 import {
   ArrowRight,
   CheckCircle2,
@@ -17,11 +18,14 @@ import {
   XCircle,
 } from "lucide-react";
 import BillPaymentsPage from "../../../../components/payments/BillPaymentsPage";
+=======
+import { ArrowLeft, CheckCircle2, Fuel, Lightbulb, Droplets, Router, Smartphone, Tv, ShieldCheck, FileText, Clock } from "lucide-react";
+>>>>>>> origin/main
 
 export const metadata = {
-  title: "Bill Payments | finUnique",
+  title: "Bill Payments | Finunique",
   description:
-    "Fetch and pay electricity, water, piped gas, broadband, postpaid mobile, DTH, FASTag, and recurring utility bills online with clear confirmation and transaction tracking.",
+    "Pay electricity, water, piped gas, broadband, postpaid mobile, DTH, FASTag, credit card, loan EMI, and recurring utility bills online with Finunique.",
 };
 
 const billCategories = [
@@ -29,82 +33,81 @@ const billCategories = [
     icon: Lightbulb,
     title: "Electricity & Prepaid Meters",
     text: "Clear state and private DISCOM invoices or recharge supported prepaid meters before due dates.",
-    href: "/service-payment/electricity",
   },
   {
     icon: Droplets,
     title: "Water Utility Bills",
     text: "Fetch metered or flat-rate municipal water and sewerage dues using your consumer ID.",
-    href: "/service-payment/water",
   },
   {
     icon: Fuel,
     title: "Piped Gas & LPG Refills",
     text: "Settle PNG consumption bills by BP number or place domestic LPG cylinder refill bookings.",
-    href: "/service-payment/piped-gas",
   },
   {
     icon: Router,
     title: "Broadband & Landline",
     text: "Pay fiber, DSL, and landline invoices before disconnection or speed-throttling cycles.",
-    href: "/service-payment/broadband",
   },
   {
     icon: Smartphone,
     title: "Mobile Postpaid & DTH",
     text: "Manage monthly telecom bills and renew television bouquets across supported operators.",
-    href: "/service-payment/mobile",
   },
   {
     icon: Tv,
     title: "Recurring & Civic Bills",
     text: "Explore FASTag, credit cards, loan EMIs, housing society charges, and municipal taxes.",
-    href: "/bbps",
   },
 ];
 
-const statusGuide = [
+const benefits = [
   {
     icon: CheckCircle2,
-    tone: "text-emerald-700 bg-emerald-50 border-emerald-200",
-    title: "Success — Bill Confirmed",
-    text: "Payment has been authorised and confirmed. Download or save the digital receipt and unique reference ID for your records.",
+    title: "Instant payment",
+    text: "Bills are confirmed quickly so your connection stays active without delays.",
   },
   {
-    icon: Clock3,
-    tone: "text-amber-700 bg-amber-50 border-amber-200",
-    title: "Pending — Awaiting Biller Update",
-    text: "Do NOT pay the same bill again right away. The bank or BBPS biller is confirming settlement; check your statement or bill history for status updates.",
+    icon: ShieldCheck,
+    title: "Secure transactions",
+    text: "Every payment is processed through protected, verified channels with a digital record.",
   },
   {
-    icon: XCircle,
-    tone: "text-rose-700 bg-rose-50 border-rose-200",
-    title: "Failed — Reversal Initiated",
-    text: "If money left your bank or wallet on a failed attempt, reversals are processed automatically per bank and payment-network settlement timelines.",
+    icon: FileText,
+    title: "All billers in one place",
+    text: "Electricity, water, gas, broadband, DTH, FASTag, credit cards, and loan EMIs—all managed from a single screen.",
+  },
+  {
+    icon: Clock,
+    title: "Payment receipt",
+    text: "Save your transaction reference and receipt for tax claims, tenant records, or biller verification.",
   },
 ];
 
-const billFaqs = [
+const steps = [
+  { title: "Pick your biller", text: "Choose the bill category you want to pay from the list above." },
+  { title: "Enter your details", text: "Provide your consumer, CA, BP, or account number so the bill can be fetched and reviewed." },
+  { title: "Confirm and pay", text: "Review the fetched customer name and due date, then complete the payment and save your receipt." },
+];
+
+const faqs = [
   [
     "How does online bill fetching work?",
     "Select your category and biller, then enter your consumer, CA, BP, or account number. If the biller supports fetch, the current due amount, customer name, and due date appear for review before you pay.",
   ],
   [
     "How soon do paid utility bills reflect with the provider?",
-    "Most BBPS-connected billers update instantly or within a few hours. Some municipal boards or non-instant billers may take 1–2 working days to post payments to their ledger.",
+    "Most connected billers update instantly or within a few hours. Some municipal boards or non-instant billers may take 1–2 working days to post payments.",
   ],
   [
     "Can I pay a bill after its due date?",
     "In many cases yes—however, the biller may include a late-payment surcharge in the fetched total or apply it on the next billing cycle.",
   ],
   [
-    "What if my payment shows pending for more than a few minutes?",
-    "Avoid making a second payment immediately. Save your transaction reference ID and check your bill history or wallet statement—if unresolved, share the reference with finUnique support.",
-  ],
-  [
     "Do I get a receipt for every successful bill payment?",
     "Yes. Successful transactions generate a reference number and receipt details you can retain for tax claims, tenant records, or biller verification.",
   ],
+<<<<<<< HEAD
   [
     "Why can't I find a specific biller in the list?",
     "Biller availability depends on the active BBPS and partner directory. Double-check the state and exact registered name of your utility provider.",
@@ -121,13 +124,25 @@ const billFaqs = [
     "Is paying utility bills online safer than keeping cash receipts?",
     "Digital bill payments create permanent, timestamped records with unique reference IDs that are far easier to search for tax claims, tenant handovers, or billing disputes than faded paper slips.",
   ],
+=======
+>>>>>>> origin/main
 ];
 
 export default function Page() {
   return (
-    <>
-      <BillPaymentsPage />
+    <div className="bg-[#f1f8fa] px-4 pb-16 pt-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[#d9e9ec] bg-white shadow-[0_18px_45px_rgba(12,61,76,.07)]">
+        {/* Back link */}
+        <section className="px-6 py-8 sm:px-10 lg:px-14">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#026381] hover:text-[#0C3D4C]"
+          >
+            <ArrowLeft size={17} /> Back
+          </Link>
+        </section>
 
+<<<<<<< HEAD
       <div className="bg-[#f1f8fa] px-4 pb-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl space-y-10">
           {/* Overview Strip */}
@@ -227,69 +242,83 @@ export default function Page() {
               ))}
             </div>
           </section>
+=======
+        {/* Intro */}
+        <section className="grid items-center gap-10 bg-[#eef8fa] px-6 py-12 sm:px-10 lg:grid-cols-[1.08fr_.92fr] lg:px-14 lg:py-16">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Utility &amp; recurring bills on Finunique
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Bill Payments
+            </h2>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600">
+              Pay electricity, water, piped gas, broadband, postpaid mobile, DTH, FASTag, credit
+              cards, loan EMIs, and recurring utility bills online with Finunique. Verify the fetched
+              customer name and due date before confirming, and keep every receipt in one place.
+            </p>
+          </div>
+        </section>
+>>>>>>> origin/main
 
-          {/* BBPS vs Direct Table */}
-          <section className="overflow-hidden rounded-[28px] border border-[#d7e9ed] bg-white shadow-[0_14px_35px_rgba(12,61,76,0.06)]">
-            <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-5 sm:px-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
-                How Settlement Works
-              </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-                BBPS-enabled vs direct biller payments
-              </h2>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="bg-[#0c3d4c] text-white">
-                  <tr>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">BBPS-Enabled Billers</th>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">Direct / Partner Billers</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#e3f0f3]">
-                  {[
-                    ["Standardised bill fetch & validation", "Available on supported categories", "Depends on partner integration"],
-                    ["Confirmation & digital receipt", "Standardised reference ID & receipt", "Partner confirmation reference"],
-                    ["Typical ledger posting time", "Instant to a few hours", "Instant to 1–2 working days"],
-                    ["Dispute & complaint tracking", "Structured BBPS complaint workflow", "Handled via partner/support ticket"],
-                  ].map(([feature, bbps, direct]) => (
-                    <tr key={feature} className="hover:bg-[#f7fbfc]">
-                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{feature}</th>
-                      <td className="px-6 py-4 text-slate-600">{bbps}</td>
-                      <td className="px-6 py-4 text-slate-600">{direct}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+        {/* Categories */}
+        <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Supported bill categories
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
+              Bills you can manage
+            </h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">
+              Each category is supported with clear details so you can review the amount before paying.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {billCategories.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="flex flex-col rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-5"
+              >
+                <span className="mb-3 w-max rounded-full bg-[#dff3f7] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#026381]">
+                  {title}
+                </span>
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#dff3f7] text-[#026381] shrink-0 mb-4">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <p className="text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-          {/* Status Tracking & FAQs */}
-          <section className="rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_14px_35px_rgba(12,61,76,0.06)] sm:p-10">
-            <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
-                <ReceiptText size={21} aria-hidden="true" />
-              </span>
-              <div>
-                <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                  Understanding payment statuses &amp; tracking
-                </h2>
-                <p className="text-sm text-slate-600">
-                  Know what each transaction status means before trying again.
-                </p>
-              </div>
-            </div>
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {statusGuide.map(({ icon: Icon, tone, title, text }) => (
-                <article key={title} className={`rounded-2xl border p-5 ${tone}`}>
-                  <Icon size={22} aria-hidden="true" />
-                  <h3 className="mt-3 text-base font-extrabold">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 opacity-90">{text}</p>
-                </article>
-              ))}
-            </div>
+        {/* Benefits */}
+        <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Why pay bills with Finunique
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
+              Key benefits
+            </h2>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {benefits.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="flex flex-col rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-5"
+              >
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#dff3f7] text-[#026381] shrink-0 mb-4">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <h3 className="text-base font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
+<<<<<<< HEAD
             <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-5 text-sm text-slate-600 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
                 <ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
@@ -333,8 +362,52 @@ export default function Page() {
             </div>
           </section>
         </div>
+=======
+        {/* Steps */}
+        <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
+            How it works
+          </p>
+          <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+            Simple steps to pay a bill
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(({ title, text }, index) => (
+              <article key={title} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+                <span className="text-xs font-black tracking-[.15em] text-[#91d05a]">
+                  STEP 0{index + 1}
+                </span>
+                <h3 className="mt-2.5 text-base font-extrabold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/75">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQs */}
+        <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+            Bill Payments FAQs
+          </p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
+            Common questions
+          </h2>
+          <div className="mt-6 grid gap-3">
+            {faqs.map(([q, a]) => (
+              <details
+                key={q}
+                className="rounded-2xl border border-[#d9edf2] bg-white px-5 py-4 open:shadow-[0_8px_22px_rgba(12,61,76,.05)]"
+              >
+                <summary className="cursor-pointer text-sm font-extrabold text-[#0C3D4C] sm:text-base">
+                  {q}
+                </summary>
+                <p className="mt-2.5 text-sm leading-6 text-slate-600">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+>>>>>>> origin/main
       </div>
-    </>
+    </div>
   );
 }
-

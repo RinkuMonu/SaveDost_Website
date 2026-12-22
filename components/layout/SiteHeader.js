@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { FaApple } from "react-icons/fa";
 import { motion } from "framer-motion";
@@ -123,7 +123,7 @@ const navGroups = [
   },
 ];
 
-function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMenu, startNavigation, pathname }) {
+function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMenu, startNavigation, pathname, router }) {
   const isOpen = activeMenu === group.label;
   const isLocked = lockMenu === group.label;
 
@@ -162,6 +162,8 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
             <Link
               key={link.href + link.label}
               href={link.href}
+              onMouseEnter={() => router.prefetch(link.href)}
+              onFocus={() => router.prefetch(link.href)}
               onClick={(event) => startNavigation(event, group.label)}
               className={`block whitespace-nowrap px-5 py-3 text-sm font-medium transition-colors rounded-md ${isMulti ? "text-left" : ""} ${linkActive ? "bg-[#eff8ff] text-[#003a80]" : "text-gray-700 hover:bg-[#eff8ff] hover:text-[#003a80]"}`}
             >
@@ -187,6 +189,7 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const [activeMenu, setActiveMenu] = useState(null);
   const [lockedMenu, setLockedMenu] = useState(null);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -375,6 +378,7 @@ aria-label="finUnique home"
         setLockMenu={setLockedMenu}
         startNavigation={startNavigation}
         pathname={pathname}
+        router={router}
       />
     ))}
   </div>
@@ -591,6 +595,8 @@ aria-label="finUnique home"
                                   <Link
                                     key={link.href + link.label}
                                     href={link.href}
+                                    onMouseEnter={() => router.prefetch(link.href)}
+                                    onFocus={() => router.prefetch(link.href)}
                                     onClick={(event) => {
                                       closeMobileMenu();
                                       startNavigation(event);
