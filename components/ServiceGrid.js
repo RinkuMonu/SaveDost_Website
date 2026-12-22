@@ -1,13 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-
-const UTILITY_LOGIN_URL =
-  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+import PaymentAppModal from "./payments/PaymentAppModal";
+import { usePaymentQr } from "./payments/usePaymentQr";
 
 const services = [
   {
@@ -207,84 +204,18 @@ const services = [
   },
 ];
 
-function LoginPopup({ open, onClose, onLogin }) {
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 px-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-        >
-          <motion.div
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.98 }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="w-100 flex justify-center">
-              <Image src={"/login.png"} width={300} height={300} alt="loginfirst" />
-            </div>
-            <h3 className="text-xl font-bold text-[#0C3D4C]">Please login first</h3>
-            <p className="mt-2 text-sm text-gray-600">You need to login to use this service.</p>
-
-            <div className="mt-6 flex items-center justify-end gap-3">
-              <button
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm"
-                onClick={onClose}
-              >
-                Cancel
-              </button>
-              <button
-                className="rounded-lg bg-[#0C3D4C] px-4 py-2 text-sm text-white"
-                onClick={onLogin}
-              >
-                Login
-              </button>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
 const ServiceGrid = () => {
   const [hoveredCard, setHoveredCard] = useState(null);
-
-  const [showLoginPopup, setShowLoginPopup] = useState(false);
-  const [pendingService, setPendingService] = useState(null);
-
-  const router = useRouter();
-
-  // TODO: replace with your real auth check (NextAuth / cookie / API)
-  const isLoggedIn = useMemo(() => false, []);
-
-  const openLoginPopup = (service) => {
-    setPendingService(service);
-    setShowLoginPopup(true);
-  };
+  const { qrOpen, openQr, closeQr } = usePaymentQr();
 
   const handleServiceClick = (service) => {
-    if (!isLoggedIn) {
-      openLoginPopup(service);
-      return;
-    }
-
-    // If logged in, navigate (customize per service)
-    router.push("/recharge");
-  };
-
-  const goToLogin = () => {
-    // Optional: include service name in query too
-    window.location.assign(UTILITY_LOGIN_URL);
+    openQr(service.title);
   };
 
   return (
     <>
+      <PaymentAppModal open={qrOpen} onClose={closeQr} service="Bill Payments" />
+
       <div className="max-w-6xl mx-auto px-4 pt-16 pb-10 space-y-8">
         <h3 className="text-3xl font-bold text-[#0C3D4C] sm:text-4xl">
           Bharat Bill Payment System - BBPS
@@ -387,15 +318,6 @@ const ServiceGrid = () => {
           </div>
         ))}
       </div>
-
-      <LoginPopup
-        open={showLoginPopup}
-        onClose={() => {
-          setShowLoginPopup(false);
-          setPendingService(null);
-        }}
-        onLogin={goToLogin}
-      />
     </>
   );
 };

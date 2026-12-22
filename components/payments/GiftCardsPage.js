@@ -10,6 +10,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import Checkout from "./Checkout";
+import PaymentAppModal from "./PaymentAppModal";
 import {
   Card,
   Field,
@@ -59,6 +60,7 @@ export default function GiftCardsPage() {
   const [amount, setAmount] = useState("500");
   const [quantity, setQuantity] = useState("1");
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [checkoutDraft, setCheckoutDraft] = useState(null);
   const [revealed, setRevealed] = useState({});
   const [busy, setBusy] = useState("");
@@ -142,9 +144,28 @@ export default function GiftCardsPage() {
     setConfirmOpen(true);
   };
 
+  const startPurchaseApp = () => {
+    if (!selection || !Number.isFinite(total) || total < minimum || total > maximum || Number(quantity) < 1 || Number(quantity) > 10) {
+      setError(`Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`);
+      return;
+    }
+    if (!Number.isSafeInteger(Number(quantity)) || !Number.isSafeInteger(Number(amount)) || Number(amount) <= 0) {
+      setError("Enter a valid amount and quantity.");
+      return;
+    }
+    setError("");
+    setConfirmOpen(true);
+  };
+
   const confirmPurchase = () => {
     setConfirmOpen(false);
     setCheckoutDraft({ ...selection, amount: Number(amount), quantity: Number(quantity), total });
+    setNotice("");
+  };
+
+  const confirmPurchaseApp = () => {
+    setConfirmOpen(false);
+    setShowPaymentApp(true);
     setNotice("");
   };
 
@@ -296,9 +317,9 @@ export default function GiftCardsPage() {
         <ServiceModeNotice
           mode={service.mode}
           active={service.active}
-          unavailableMessage={
+unavailableMessage={
             !canCheckout
-              ? "Checkout is unavailable for the current service configuration."
+              ? "Website checkout is unavailable. Continue in the finUnique app."
               : undefined
           }
         />
@@ -409,7 +430,7 @@ export default function GiftCardsPage() {
           )}
         </Card>
 
-        <Card
+<Card
           title="Order details"
           description="Checkout funding is added to your wallet before the voucher order is submitted."
         >
@@ -456,11 +477,11 @@ export default function GiftCardsPage() {
                 <span className="text-slate-600">Order total</span>
                 <strong className="text-[#0C3D4C]">{formatMoney(total)}</strong>
               </div>
-              <button
+<button
                 type="button"
                 className={`${buttonClass} w-full`}
-                onClick={startPurchase}
-                disabled={!canCheckout || modeLoading || busy === "purchase"}
+                onClick={canCheckout ? startPurchase : startPurchaseApp}
+                disabled={modeLoading || busy === "purchase"}
               >
                 Continue to checkout
               </button>
@@ -694,7 +715,12 @@ export default function GiftCardsPage() {
         confirmLabel="Continue"
         busy={busy === "purchase"}
         onCancel={() => setConfirmOpen(false)}
-        onConfirm={confirmPurchase}
+        onConfirm={canCheckout ? confirmPurchase : confirmPurchaseApp}
+      />
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Gift Cards"
       />
     </FeaturePage>
   );

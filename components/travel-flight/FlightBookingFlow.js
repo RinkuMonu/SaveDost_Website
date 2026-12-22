@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import PaymentAppModal from "../payments/PaymentAppModal";
+import { usePaymentQr } from "../payments/usePaymentQr";
 import { useRouter } from "next/navigation";
 import FlightSearchForm from "./FlightSearchForm";
 import FlightResults from "./FlightResults";
@@ -27,6 +29,7 @@ const INITIAL_BOOKING = {
 
 export default function FlightBookingFlow() {
   const router = useRouter();
+  const { qrOpen, openQr, closeQr } = usePaymentQr();
   const [step, setStep] = useState(0);
   const [maxStep, setMaxStep] = useState(0);
   const [booking, setBooking] = useState(INITIAL_BOOKING);
@@ -73,6 +76,11 @@ export default function FlightBookingFlow() {
     }
   };
 
+  const handlePayApp = () => {
+    if (paying || step !== 4) return;
+    openQr("Flight Booking");
+  };
+
   const resetFlow = () => {
     setStep(0);
     setMaxStep(0);
@@ -95,6 +103,8 @@ export default function FlightBookingFlow() {
 
   return (
     <div className="w-full">
+      <PaymentAppModal open={qrOpen} onClose={closeQr} service="Flight Booking" />
+
       <div className="mb-5 flex flex-wrap gap-2">
         {STEPS.map((label, i) => {
           const active = i === step;
@@ -146,7 +156,7 @@ export default function FlightBookingFlow() {
         <FlightBookingSummary
           booking={booking}
           onBack={() => !paying && setStep(3)}
-          onPay={handlePay}
+          onPay={handlePayApp}
           paying={paying}
         />
       )}
