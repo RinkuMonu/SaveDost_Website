@@ -47,7 +47,7 @@ const PUBLIC_PATHS = ["/", "/about", "/contact", "/blog"];
 
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL
@@ -106,11 +106,11 @@ const isService = SERVICE_PREFIXES.some(
   // Service routes: redirect to external utility login if not authenticated
   if (isService) {
     if (!token) {
-      return NextResponse.redirect(UTILITY_LOGIN_URL);
+      return NextResponse.redirect(new URL(UTILITY_LOGIN_URL, request.url));
     }
     const user = await verifySession(token);
     if (!user) {
-      return NextResponse.redirect(UTILITY_LOGIN_URL);
+      return NextResponse.redirect(new URL(UTILITY_LOGIN_URL, request.url));
     }
     return NextResponse.next();
   }
@@ -119,7 +119,7 @@ const isService = SERVICE_PREFIXES.some(
   const user = await verifySession(token);
 
   if (!user) {
-    return NextResponse.redirect(UTILITY_LOGIN_URL);
+    return NextResponse.redirect(new URL(UTILITY_LOGIN_URL, request.url));
   }
 
   if (

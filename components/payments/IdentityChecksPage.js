@@ -182,7 +182,7 @@ const VERIFICATION_SERVICES = [
 
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 
 function IdentityChecksPage() {
   const [profile, setProfile] = useState(null);

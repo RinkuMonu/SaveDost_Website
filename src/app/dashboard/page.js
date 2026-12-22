@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 
 export const metadata = {
   title: "Dashboard | finUnique",

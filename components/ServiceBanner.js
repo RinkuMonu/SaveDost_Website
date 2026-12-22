@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const UTILITY_SIGNUP_URL =
   process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
-  "https://utility.finuniques.in/signup";
+  "/signup";
 
 const ServiceBanner = ({ data }) => {
   return (

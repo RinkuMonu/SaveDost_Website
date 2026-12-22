@@ -10,7 +10,7 @@ import { getClientSession } from "./auth/sessionClient";
 
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 
 const cards = [
   {

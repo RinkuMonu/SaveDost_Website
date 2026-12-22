@@ -13,7 +13,7 @@ import {
 
 const UTILITY_SIGNUP_URL =
   process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
-  "https://utility.finuniques.in/signup";
+  "/signup";
 
 export const metadata = {
   title: "Digi Kendra | finUnique",

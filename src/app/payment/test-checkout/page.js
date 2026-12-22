@@ -10,7 +10,7 @@ import { useServiceMode } from "../../../../components/payments/useServiceMode";
 
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 
 function safeReturnTo(v) {
   const s = String(v || "").trim();

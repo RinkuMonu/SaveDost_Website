@@ -7,7 +7,7 @@ const IDEMPOTENCY_STORAGE_PREFIX = "savedost:idempotency:";
 const IDEMPOTENCY_ERROR_MESSAGE = "We couldn't securely confirm this request. Please try again.";
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 const fallbackIdempotencyKeys = new Map();
 
 function createIdempotencyValue() {

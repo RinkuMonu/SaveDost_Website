@@ -35,10 +35,10 @@ import { clearClientSession, getClientSession } from "./sessionClient";
 
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 const UTILITY_SIGNUP_URL =
   process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
-  "https://utility.finuniques.in/signup";
+  "/signup";
 
 const paymentServices = [
   { icon: Smartphone, label: "Recharge & Bills" },

@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 
 export async function GET(request) {
   const store = await cookies();

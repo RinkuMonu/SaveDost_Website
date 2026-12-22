@@ -6,7 +6,7 @@ import { ArrowRight, BadgeIndianRupee, ShieldCheck, Users } from "lucide-react";
 
 const UTILITY_SIGNUP_URL =
   process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
-  "https://utility.finuniques.in/signup";
+  "/signup";
 
 const highlights = [
   { icon: BadgeIndianRupee, label: "Multiple earning opportunities" },

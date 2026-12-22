@@ -103,7 +103,7 @@ const paymentOptions = [
 
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+  "/login";
 
 export default function ProfilePage() {
   const router = useRouter();

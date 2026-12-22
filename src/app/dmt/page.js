@@ -13,7 +13,7 @@ import FAQ from "../../../components/Bike Insurance/FAQ";
 
 const UTILITY_SIGNUP_URL =
   process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
-  "https://utility.finuniques.in/signup";
+  "/signup";
 
 const StepCard = ({ number, title, text, icon }) => (
   <div className="bg-sky-100/50 border border-sky-200/60  p-6 relative overflow-hidden">
