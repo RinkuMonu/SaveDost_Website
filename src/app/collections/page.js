@@ -1,4 +1,3 @@
-import CollectionsPage from "../../../components/payments/CollectionsPage";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
@@ -10,7 +9,6 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <CollectionsPage />
       <PaymentServiceGuide slug="collections" />
     </>
   );

@@ -1,5 +1,4 @@
-import AepsPortalPage from "../../../../components/payments/AepsPortalPage";
-import PaymentServiceGuide from "../../../../components/payments/PaymentServiceGuide";
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
   title: "AEPS Banking | finUnique",
@@ -10,7 +9,6 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <AepsPortalPage />
       <PaymentServiceGuide slug="aeps-portal" />
     </>
   );

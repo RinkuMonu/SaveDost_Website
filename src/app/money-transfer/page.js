@@ -1,4 +1,3 @@
-import MoneyTransferPage from "../../../components/payments/MoneyTransferPage";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
@@ -10,7 +9,6 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <MoneyTransferPage />
       <PaymentServiceGuide slug="money-transfer" />
     </>
   );

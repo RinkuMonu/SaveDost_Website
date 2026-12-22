@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import PaymentAppModal from "../payments/PaymentAppModal";
-
+import { usePaymentQr } from "../payments/usePaymentQr";
 import { useState } from "react";
 import { ArrowLeft, Loader2, AlertCircle, Wallet } from "lucide-react";
 import { formatINR } from "./busUtils";
@@ -10,8 +10,8 @@ const TAX_RATE = 0.05;
 
 export default function BusBookingSummary({ booking, onBack, onResult }) {
   const [paying, setPaying] = useState(false);
-  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [error, setError] = useState("");
+  const { qrOpen, openQr, closeQr } = usePaymentQr();
 
   const fare = Number(booking.totalFare || booking.selectedSeats.reduce((sum, s) => sum + (Number(s.fare) || Number(booking.trip?.fare) || 0), 0));
   const taxes = Math.round(fare * TAX_RATE);
@@ -41,16 +41,12 @@ export default function BusBookingSummary({ booking, onBack, onResult }) {
 
   const payApp = () => {
     if (paying) return;
-    setShowPaymentApp(true);
+    openQr("Bus Booking");
   };
 
   return (
     <div className="mt-6 space-y-5">
-      <PaymentAppModal
-        open={showPaymentApp}
-        onClose={() => setShowPaymentApp(false)}
-        service="Bus Booking"
-      />
+      <PaymentAppModal open={qrOpen} onClose={closeQr} service="Bus Booking" />
       <button type="button" onClick={onBack} disabled={paying} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#026381] hover:underline disabled:opacity-50"><ArrowLeft size={15} /> Back</button>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">

@@ -31,6 +31,7 @@ import {
   Skeleton,
 } from "../ui";
 import {
+  cachedPaymentGet,
   formatMoney,
   makeIdempotencyKey,
   mapPaymentError,
@@ -196,42 +197,27 @@ export default function BillPaymentsPage() {
   const [paymentResult, setPaymentResult] = useState(null);
 
   /* ---------- Loaders ---------- */
-  const loadCategories = useCallback(async () => {
+  const loadCategories = useCallback(async (signal) => {
+    const requestSignal = signal && typeof signal.aborted === "boolean" ? signal : null;
     try {
-      const cached = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("savedost:bill:categories") : null;
-      if (cached) {
-        const list = JSON.parse(cached);
-        setCategories(Array.isArray(list) && list.length
-          ? list : POPULAR.map(name => ({ name })));
-        setLoading(false);
-        return;
-      }
-      const res = await fetch("/api/backend/bill-payments/categories", {
-            credentials: "include"
-        }).then(r => r.ok ? r.json() : { data: [] });
+      const res = await cachedPaymentGet("bill-payments/categories", { signal: requestSignal });
       const data = Array.isArray(res && res.data) ? res.data : [];
-      if (typeof sessionStorage !== "undefined") {
-        sessionStorage.setItem("savedost:bill:categories", JSON.stringify(data));
-        sessionStorage.setItem("savedost:bill:categories:ts", String(Date.now()));
-      }
-      setCategories(data.length ? data : POPULAR.map(name => ({ name })));
-    } catch {
-      setCategories(POPULAR.map(name => ({ name })));
+      setCategories(data);
+      setPageError("");
+    } catch (err) {
+      if (requestSignal?.aborted) return;
+      setPageError("Could not load categories. Please try again.");
     } finally {
-      setLoading(false);
+      if (!requestSignal?.aborted) setLoading(false);
     }
   }, []);
-
-  useEffect(() => {
-    loadCategories();
-  }, [loadCategories]);
 
   /* ---------- Prefetch ---------- */
   const prefetchBillers = useCallback((cat) => {
     if (prefetchTimeout.current) clearTimeout(prefetchTimeout.current);
     prefetchTimeout.current = setTimeout(async () => {
       try {
-        const res = await paymentApi("bill-payments/billers?category=" + encodeURIComponent(cat));
+        const res = await cachedPaymentGet("bill-payments/billers?category=" + encodeURIComponent(cat));
         const data = Array.isArray(res && res.data) ? res.data : [];
         setBillers(data);
       } catch {
@@ -245,6 +231,15 @@ export default function BillPaymentsPage() {
   const cancelPrefetch = useCallback(() => {
     if (prefetchTimeout.current) clearTimeout(prefetchTimeout.current);
   }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadCategories(controller.signal);
+    return () => {
+      controller.abort();
+      cancelPrefetch();
+    };
+  }, [loadCategories, cancelPrefetch]);
 
   const filtered = useMemo(() => {
     const q = String(categoryQuery || "").toLowerCase();

@@ -19,13 +19,13 @@ import {
   Menu,
   Phone,
   ShieldCheck,
-  Truck,
-  Router,
   CreditCard,
-  Sun,
-  FileText,
   X,
 } from "lucide-react";
+
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
 
 const navGroups = [
   {
@@ -44,8 +44,6 @@ const navGroups = [
       { label: "Gift Cards", href: "/gift-cards" },
       { label: "Digital Gold & Silver", href: "/digital-gold-silver" },
       { label: "BBPS Services", href: "/bbps" },
-      { label: "Wi-Fi Connection", href: "/wifi", icon: Router, description: "Airtel/Jio broadband connection" },
-      { label: "Solar Installation", href: "/solar-installation", icon: Sun, description: "Home rooftop, Society, Commercial" },
     ],
   },
   {
@@ -84,9 +82,6 @@ const navGroups = [
       { label: "Identity & KYC", href: "/identity-kyc" },
       { label: "Credit Card", href: "/credit-card" },
       { label: "PAN Card", href: "/pan-card" },
-      { label: "Courier", href: "/courier", icon: Truck, description: "Send parcels anywhere in India" },
-      { label: "Payment Solutions", href: "/payment-solutions", icon: CreditCard, description: "QR, POS, Payment link, Gateway" },
-      { label: "My Applications", href: "/my-applications", icon: FileText, description: "Track your service applications" },
     ],
   },
   {
@@ -314,7 +309,7 @@ export default function SiteHeader() {
     setSession({ authenticated: false });
     setProfileOpen(false);
     closeMobileMenu();
-    window.location.href = "/login";
+    window.location.href = UTILITY_LOGIN_URL;
   };
 
   useEffect(() => {
@@ -347,19 +342,16 @@ export default function SiteHeader() {
           href="/"
           onClick={startNavigation}
           className="relative z-10 flex shrink-0 items-center gap-2.5"
-          aria-label="finUnique home"
+          aria-label="Finunique home"
         >
           <Image
-            src="/image/finunique logo without text.png"
-            width={48}
-            height={48}
-            alt="finUnique Logo"
+            src="/logo.png"
+            width={56}
+            height={56}
+            alt="Finunique"
             priority
-            className="h-[48px] w-[48px] object-contain"
+            className="h-[40px] w-[40px] object-contain sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px]"
           />
-          <span className="text-2xl font-bold tracking-tight text-[#125d8a]">
-            fin<span className="text-[#0096d6]">Unique</span>
-          </span>
         </Link>
 
         <div className="flex items-center gap-1 lg:hidden">
@@ -458,25 +450,18 @@ export default function SiteHeader() {
           </div>
         </div>
       </div>
-    ) : (
+    ) : session !== null ? (
       <div className="flex shrink-0 items-center gap-2">
-        <Link
-          href="/login"
-          onClick={startNavigation}
+        <button
+          type="button"
+          onClick={() => window.location.assign(UTILITY_LOGIN_URL)}
           className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#026381] bg-[#026381] px-3 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(2,99,129,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0C3D4C] hover:shadow-[0_6px_16px_rgba(2,99,129,0.25)] xl:gap-2 xl:px-3.5 xl:py-2.5 xl:text-sm"
         >
           <CircleUserRound size={17} strokeWidth={2} />
-          Sign In
-        </Link>
-        <Link
-          href="/signup"
-          onClick={startNavigation}
-          className="text-xs font-medium text-[#026381] hover:text-[#00a8e8] underline"
-        >
-          Create account
-        </Link>
+         Sign Up
+        </button>
       </div>
-    )}
+    ) : null}
   </div>
 </nav>
 
@@ -661,30 +646,20 @@ export default function SiteHeader() {
                   >
                     <LogOut size={18} /> Logout
                   </button>
-                ) : (
+                ) : session !== null ? (
                   <div className="flex flex-col gap-2">
-                    <Link
-                      href="/login"
-                      onClick={(event) => {
-                        closeMobileMenu();
-                        startNavigation(event);
-                      }}
-                      className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#026381] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(2,99,129,.2)]"
-                    >
-                      <CircleUserRound size={19} /> Sign In
-                    </Link>
-                    <Link
-                      href="/signup"
-                      onClick={(event) => {
-                        closeMobileMenu();
-                        startNavigation(event);
-                      }}
-                      className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl border border-[#026381] bg-white px-4 py-3 text-sm font-bold text-[#026381]"
-                    >
-                      Create account
-                    </Link>
-                  </div>
-                )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          closeMobileMenu();
+                          window.location.assign(UTILITY_LOGIN_URL);
+                        }}
+                        className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[#026381] bg-[#026381] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(2,99,129,.2)]"
+                      >
+                        <CircleUserRound size={19} /> Login / Sign up
+                      </button>
+                    </div>
+                  ) : null}
               </div>
             </motion.aside>
           </div>,

@@ -30,9 +30,7 @@ function page() {
   const data = {
     id: 1,
     subheading: "AEPS",
-    // heading: 'Angootha Lagao, Transaction Pao',
     heading: "Bas Angootha Lagao , Paise Turant Pao",
-    // description: 'Quickly transfer funds to your loved ones anytime, anywhere with our secure and reliable Domestic Money Transfer service.',
     description: "Withdraw cash, transfer money and check balance anytime, anywhere using Aadhaar.",
     bgImage: "/aeps/aepsbg.png",
     centerImage: "/aeps/aeps1.png",
@@ -131,30 +129,6 @@ function page() {
   return (
     <>
       <ServiceBanner data={data} />
-      {/* <div style={{ backgroundColor: section2data.color }}>
-                      <div className='max-w-7xl mx-auto lg:pt-8 px-4 lg:px-0'>
-                          <div className='grid grid-cols-1 sm:grid-cols-2'>
-                              <div className='flex items-center'>
-                                  <Image src={section2data.img1} width={400} height={0} alt=' logo' />
-                              </div>
-                              <div>
-                                  <Image src={section2data.img2} width={600} height={400} alt=' image' className=' ' />
-                              </div>
-                          </div>
-                      </div>
-                  </div> */}
-
-      {/* <section className='pt-10 px-0 max-w-7xl mx-auto '>
-        <div className="text-left pt-6">
-          <p className="text-sm font-semibold text-[#24576C] tracking-widest uppercase">
-            WHAT IS
-          </p>
-          <h3 className="mt-2 pb-6 text-3xl font-bold text-[#175369] sm:text-4xl">
-            Aadhaar Enabled Payment System
-          </h3>
-        </div>
-      </section> */}
-      {/* <ServicesSection3 data={aepsData} /> */}
       <AepsService />
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-6xl">
@@ -250,10 +224,6 @@ function page() {
       </section>
       <HowItWorks1 />
       <ComplianceSection />
-      {/* <AepsAdvantages /> */}
-      {/* <AepsFeatures /> */}
-      {/* <Aepskeyfeatures /> */}
-      {/* <EligibilityAeps data={aepsData}/> */}
       <EligibilityAeps data={aepsData2} />
 
       <Video />

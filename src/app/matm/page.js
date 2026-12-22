@@ -139,6 +139,8 @@ function Page() {
               {features.map((feature, index) => (
                 <CardMotion
                   key={feature.title}
+                  image={feature.image}
+                  imagePosition={feature.imagePosition}
                   className="matm-feature-card card-motion-card group h-full rounded-[16px] border border-[#dce9ee] bg-white p-5 shadow-[0_8px_24px_rgba(12,61,76,0.04)] sm:p-6"
                   style={{ transitionDelay: `${800 + index * 120}ms` }}
                 >
@@ -239,31 +241,67 @@ function Page() {
 
       <WhyMicroATM />
 
-      {/* finUnique mATM Services & Benefits */}
-      <section className="bg-[#F8FAFC] py-14 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
-              finUnique Micro ATM (mATM)
-            </p>
-            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
-              Turn Your Shop Into a Mini-ATM &amp; Earn Commission
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
-              Offer instant debit-card cash withdrawals and balance enquiries to customers in your neighborhood using a compact finUnique mATM device.
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl space-y-10">
+          <div className="overflow-hidden rounded-3xl border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
+            <div className="border-b border-[#d7e9ed] bg-[#eef8fa] px-6 py-5 sm:px-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Side-by-Side Comparison
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                mATM (Card + PIN) vs AePS (Aadhaar + Biometric)
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Offering both options helps your shop serve customers with or without debit cards.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[620px] text-left text-sm">
+                <thead className="bg-[#0c3d4c] text-white">
+                  <tr>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Micro ATM (mATM)</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">AePS Banking</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3f0f3]">
+                  {[
+                    ["Authentication method", "Debit / ATM Card (EMV/Magstripe) + PIN", "Aadhaar Number + Fingerprint Scan"],
+                    ["Required shop hardware", "Bluetooth/USB Micro ATM device", "RD-registered biometric scanner"],
+                    ["Card needed by customer", "Yes (RuPay / Visa / Mastercard debit*)", "No card needed"],
+                    ["Core services", "Cash withdrawal, balance enquiry, mini statement", "Cash withdrawal, balance enquiry, mini statement"],
+                    ["Best suited for", "Cardholders & busy ATM-gap areas", "Customers without cards or with Aadhaar-linked banks"],
+                  ].map(([f, matm, aeps]) => (
+                    <tr key={f} className="hover:bg-[#f7fbfc]">
+                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">{f}</th>
+                      <td className="px-6 py-4 text-slate-600">{matm}</td>
+                      <td className="px-6 py-4 text-slate-600">{aeps}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="border-t border-[#e3f0f3] bg-[#f9fcfd] px-6 py-3 text-xs text-slate-500">
+              *Supported card networks and withdrawal limits depend on the active mATM device
+              provider and issuing bank rules.
             </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: "All Debit Cards Supported", desc: "Accepts RuPay, Visa, and Mastercard debit cards from any Indian bank." },
-              { title: "Instant Cash Withdrawal", desc: "Customers can withdraw cash securely with chip & PIN verification in seconds." },
-              { title: "Balance Enquiry", desc: "Check bank account balance on the spot with instant digital/printed receipts." },
-              { title: "Attractive Merchant Earnings", desc: "Earn instant commission on every mATM transaction with fast wallet settlement." },
-            ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
-                <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
-                <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
-              </div>
+              ["STEP 01", "Pair mATM Device", "Connect the handheld card reader cleanly via Bluetooth/USB to the companion app."],
+              ["STEP 02", "Insert / Swipe Debit Card", "Choose Cash Withdrawal, Balance Enquiry, or Mini Statement and insert the customer's card."],
+              ["STEP 03", "Customer Enters PIN", "Let the customer enter their ATM PIN privately on the device keypad—never ask for it aloud."],
+              ["STEP 04", "Verify & Share Receipt", "Disburse cash only after Success displays, and provide the printed or digital RRN receipt."],
+            ].map(([step, title, text]) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-5 shadow-sm"
+              >
+                <span className="text-xs font-black tracking-[0.14em] text-[#0289ad]">{step}</span>
+                <h3 className="mt-2.5 text-base font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
             ))}
           </div>
         </div>
