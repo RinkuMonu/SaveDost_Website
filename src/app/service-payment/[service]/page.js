@@ -657,7 +657,7 @@ export default async function ServicePaymentPage({ params }) {
             </div>
           </div>
         )}
-{service === "cylinder" && (
+        {service === "cylinder" && (
           <div className="mt-8 space-y-8">
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">

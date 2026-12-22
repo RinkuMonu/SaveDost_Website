@@ -22,6 +22,7 @@ import {
   governanceLinks,
   journey,
   missionVision,
+  problemsSolved,
   securityPoints,
   services,
   statistics,
@@ -508,6 +509,36 @@ function SecuritySection() {
   );
 }
 
+function ProblemsSolvedSection() {
+  return (
+    <section className="bg-white px-5 py-20 sm:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <SectionHeading
+            label="What We Solve"
+            title="Removing friction from everyday digital finance"
+            text="SaveDost (powered by FINUNIQUE SMALL PRIVATE LIMITED) focuses on practical problems users face when managing routine payments, bills, bookings, and financial enquiries online."
+            centered
+          />
+        </Reveal>
+        <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {problemsSolved.map(({ icon: Icon, title, text }) => (
+            <Reveal key={title} className="h-full">
+              <article className="h-full rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-6 transition hover:-translate-y-1 hover:border-[#8bcbd6] hover:bg-white hover:shadow-[0_14px_30px_rgba(12,61,76,.08)]">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function WhoWeServeSection() {
   return (
     <section className="bg-[#f5fafb] px-5 py-20 sm:px-8 lg:py-24">
@@ -701,6 +732,7 @@ export default function AboutUsPage() {
       <HeroSection />
       <StatisticsSection />
       <StorySection />
+      <ProblemsSolvedSection />
       <LeadershipSection />
       <MissionVisionSection />
       <ServicesSection />

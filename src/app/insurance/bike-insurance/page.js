@@ -1303,7 +1303,7 @@ export default function page() {
                 </h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600">
                   Claim approval and settlement depend on the policy schedule, coverage selected,
-                  exclusions, deductibles, documents, and the insurer's assessment. The steps above
+                  exclusions, deductibles, documents, and the insurer&apos;s assessment. The steps above
                   are general guidance and do not guarantee claim approval. Always follow the
                   instructions and timelines communicated by your insurer.
                 </p>

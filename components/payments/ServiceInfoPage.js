@@ -7,6 +7,7 @@ import PaymentAppModal from "./PaymentAppModal";
 import { usePaymentQr } from "./usePaymentQr";
 
 export default function ServiceInfoPage({
+  embedded = false,
   title,
   description,
   steps = [],
@@ -16,14 +17,17 @@ export default function ServiceInfoPage({
 }) {
   const { qrOpen, openQr, closeQr } = usePaymentQr();
 
+  const Container = embedded ? "section" : "main";
+  const Heading = embedded ? "h2" : "h1";
+
   return (
-    <main className="min-h-screen bg-[#f1f8fa] px-4 py-6 sm:px-6 lg:px-8">
+    <Container className=" bg-[#f1f8fa] px-4 py-6 sm:px-6 lg:px-8">
       <PaymentAppModal open={qrOpen} onClose={closeQr} service={service} />
 
       <section className="mx-auto max-w-6xl">
         <div className="relative overflow-hidden rounded-2xl border border-[#026381] bg-[#026381] px-4 py-10 sm:px-6 sm:py-14 text-white">
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">{title}</h1>
-          <p className="mt-4 text-sm text-[#026381]/20 sm:text-base max-w-2xl">{description}</p>
+          <Heading className="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">{title}</Heading>
+          <p className="mt-4 text-sm text-white/85 sm:text-base max-w-2xl">{description}</p>
           <button
             type="button"
             onClick={() => openQr(service)}
@@ -104,6 +108,6 @@ export default function ServiceInfoPage({
           </div>
         </section>
       </section>
-    </main>
+    </Container>
   );
 }

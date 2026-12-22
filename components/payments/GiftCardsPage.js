@@ -317,11 +317,7 @@ export default function GiftCardsPage() {
         <ServiceModeNotice
           mode={service.mode}
           active={service.active}
-unavailableMessage={
-            !canCheckout
-              ? "Website checkout is unavailable. Continue in the finUnique app."
-              : undefined
-          }
+          unavailableMessage={!canCheckout ? "Website checkout is unavailable. Continue in the finUnique app." : undefined}
         />
       ) : null}
       {error ? <ErrorNotice onRetry={loadData}>{error}</ErrorNotice> : null}
@@ -430,16 +426,8 @@ unavailableMessage={
           )}
         </Card>
 
-<Card
-          title="Order details"
-          description="Checkout funding is added to your wallet before the voucher order is submitted."
-        >
-          {!selection ? (
-            <EmptyState
-              title="Choose a card"
-              description="Select a card from the catalog to review its order details."
-            />
-          ) : (
+        <Card title="Order details" description="Review your order details and continue in the finUnique app.">
+          {!selection ? <EmptyState title="Choose a card" description="Select a card from the catalog to review its order details." /> : (
             <div className="space-y-4">
               <div className="rounded-xl bg-[#f3f9fa] p-4">
                 <p className="text-xs font-bold uppercase text-slate-500">
@@ -477,12 +465,7 @@ unavailableMessage={
                 <span className="text-slate-600">Order total</span>
                 <strong className="text-[#0C3D4C]">{formatMoney(total)}</strong>
               </div>
-<button
-                type="button"
-                className={`${buttonClass} w-full`}
-                onClick={canCheckout ? startPurchase : startPurchaseApp}
-                disabled={modeLoading || busy === "purchase"}
-              >
+              <button type="button" className={`${buttonClass} w-full`} onClick={startPurchaseApp} disabled={busy === "purchase"}>
                 Continue to checkout
               </button>
             </div>
@@ -715,7 +698,7 @@ unavailableMessage={
         confirmLabel="Continue"
         busy={busy === "purchase"}
         onCancel={() => setConfirmOpen(false)}
-        onConfirm={canCheckout ? confirmPurchase : confirmPurchaseApp}
+        onConfirm={confirmPurchaseApp}
       />
       <PaymentAppModal
         open={showPaymentApp}

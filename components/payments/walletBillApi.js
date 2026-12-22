@@ -1,8 +1,9 @@
 "use client";
 
+import { isPublicAppPath } from "../../lib/publicAppRoute";
 import { getClientSession } from "../auth/sessionClient";
 
-const IDEMPOTENCY_STORAGE_PREFIX = "finunique:idempotency:";
+const IDEMPOTENCY_STORAGE_PREFIX = "savedost:idempotency:";
 const IDEMPOTENCY_ERROR_MESSAGE = "We couldn't securely confirm this request. Please try again.";
 const UTILITY_LOGIN_URL =
   process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
@@ -106,9 +107,9 @@ export function mapPaymentError(error) {
 }
 
 function redirectToLogin() {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || isPublicAppPath(window.location.pathname)) return;
   const returnTo = `${window.location.pathname}${window.location.search}`;
-  window.location.assign(UTILITY_LOGIN_URL);
+  window.location.assign(`/login?returnTo=${encodeURIComponent(returnTo)}`);
 }
 
 async function sendRequest(path, options) {

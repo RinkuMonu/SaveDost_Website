@@ -1,3 +1,4 @@
+import BankingServicesGuide from "../../../components/leads/BankingServicesGuide";
 import Link from "next/link";
 import { Landmark, Layers, Zap, FileCheck2, BarChart3, Code2, ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -40,7 +41,7 @@ const FEATURES = [
   },
 ];
 
-export default function BankingServicesPage() {
+function OriginalPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0C3D4C]">
       {/* Hero */}
@@ -145,5 +146,14 @@ export default function BankingServicesPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <OriginalPage />
+      <BankingServicesGuide />
+    </>
   );
 }
