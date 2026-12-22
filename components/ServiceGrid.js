@@ -3,7 +3,11 @@
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
 
 const services = [
   {
@@ -255,7 +259,6 @@ const ServiceGrid = () => {
   const [pendingService, setPendingService] = useState(null);
 
   const router = useRouter();
-  const pathname = usePathname();
 
   // TODO: replace with your real auth check (NextAuth / cookie / API)
   const isLoggedIn = useMemo(() => false, []);
@@ -277,8 +280,7 @@ const ServiceGrid = () => {
 
   const goToLogin = () => {
     // Optional: include service name in query too
-    const redirect = encodeURIComponent(pathname);
-    router.push("/login");
+    window.location.assign(UTILITY_LOGIN_URL);
   };
 
   return (

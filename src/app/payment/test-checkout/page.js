@@ -8,6 +8,10 @@ import { AlertTriangle, Banknote, ChevronDown, CheckCircle2, Clock3, Copy, Credi
 import { apiFetch, formatDate } from "../../../../components/payments/rechargeShared";
 import { useServiceMode } from "../../../../components/payments/useServiceMode";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 function safeReturnTo(v) {
   const s = String(v || "").trim();
   if (s.startsWith("/") && !s.startsWith("//")) return s;
@@ -138,7 +142,7 @@ function CheckoutConfirmationInner() {
       setTx(t);
     } catch (e) {
       if (cancelledRef?.current) return;
-      if (e?.status === 401) { router.replace(`/login?returnTo=${encodeURIComponent(`/payment/test-checkout?ref=${encodeURIComponent(ref)}&returnTo=${encodeURIComponent(returnTo)}`)}`); return; }
+      if (e?.status === 401) { window.location.assign(UTILITY_LOGIN_URL); return; }
       const info = friendlyError(e, "Unable to load payment details. Please try again.");
       if (info.kind === "unavailable" || isMockUnavailableError(e)) setMockUnavailable(true);
       setError(info.message); setErrorKind(info.kind);
@@ -183,7 +187,7 @@ function CheckoutConfirmationInner() {
         router.push(url);
       }, 1400);
     } catch (e) {
-      if (e?.status === 401) { router.replace(`/login?returnTo=${encodeURIComponent(`/payment/test-checkout?ref=${encodeURIComponent(ref)}&returnTo=${encodeURIComponent(returnTo)}`)}`); return; }
+      if (e?.status === 401) { window.location.assign(UTILITY_LOGIN_URL); return; }
       const info = friendlyError(e, "Something went wrong. Please try again.");
       if (info.kind === "unavailable" || isMockUnavailableError(e)) setMockUnavailable(true);
       if (info.kind === "expired") setRemaining(0);
@@ -218,7 +222,7 @@ function CheckoutConfirmationInner() {
       <div className="mx-auto w-full max-w-lg">
         {/* Header: logo centered */}
         <div className="flex flex-col items-center gap-4 text-center mb-6">
-          <Image src="/image/SaveDost logo.png" alt="finUnique Logo" width={1686} height={933} className="h-auto w-32 object-contain sm:w-40" priority />
+          <Image src="/logo.png" alt="Finunique" width={1686} height={933} className="h-auto w-32 object-contain sm:w-40" priority />
           <div className="flex items-center gap-1.5 text-xs text-slate-500">
             <Lock size={12} />
             <span>Secure checkout</span>

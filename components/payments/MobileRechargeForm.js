@@ -8,7 +8,11 @@ import { CircleUserRound, LockKeyhole, X } from "lucide-react";
 import { FaApple } from "react-icons/fa";
 import { getClientSession } from "../auth/sessionClient";
 import { MOBILE_OPERATOR_ORDER } from "./rechargeShared";
-import { makeIdempotencyKey } from "./walletBillApi";
+
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 
 export default function MobileRechargeForm({ slug }) {
   const [showDownload, setShowDownload] = useState(false);
@@ -199,12 +203,13 @@ export default function MobileRechargeForm({ slug }) {
                 Sign in with your registered mobile number before continuing with this payment
                 service.
               </p>
-              <Link
-                href={`/login?returnTo=/service-payment/${slug || "mobile"}`}
+              <button
+                type="button"
+                onClick={() => window.location.assign(UTILITY_LOGIN_URL)}
                 className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(90deg,#00a8e8,#026381)] px-5 py-3.5 text-sm font-bold text-white shadow-[0_9px_22px_rgba(2,99,129,.22)] transition hover:-translate-y-0.5 hover:shadow-xl"
               >
                 <LockKeyhole size={18} /> Sign In to Continue
-              </Link>
+              </button>
               <button
                 type="button"
                 onClick={() => setShowSignin(false)}

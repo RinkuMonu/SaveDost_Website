@@ -50,7 +50,7 @@ export function ReviewStep({ pd, selectedSubType, selectedPlan, formatINR: fmtIN
         <div className="flex items-start gap-2">
           <input id="lead-consent" type="checkbox" checked={!!form.consentAccepted} onChange={(e) => handleInput("consentAccepted", e.target.checked)} className="mt-0.5 rounded text-[#0C3D4C] focus:ring-[#0C3D4C]" />
           <label htmlFor="lead-consent" className="text-sm text-slate-600 leading-relaxed">
-            I consent to SaveDost sharing my details with verified partners to process this application. I understand I will be contacted by a partner for confirmation.
+            I consent to Finunique sharing my details with verified partners to process this application. I understand I will be contacted by a partner for confirmation.
           </label>
         </div>
         <p className="mt-2 text-xs text-[#6B7280]">No Aadhaar, PAN, bank or card details are requested at this stage.</p>

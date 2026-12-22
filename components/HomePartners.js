@@ -57,7 +57,7 @@ const HomePartners = () => {
     <div className="relative bg-[#E6F6FF]">
       <Link href="/">
         <Image
-          src="/image/finunique logo without text.png"
+          src="/logo.png"
           alt="finUnique Icon"
           width={48}
           height={48}

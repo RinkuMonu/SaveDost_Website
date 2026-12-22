@@ -311,7 +311,7 @@ export default function TrainBookingPage() {
     try {
       await downloadAuthenticatedFile(
         `trains/bookings/${encodeURIComponent(booking.pnr || booking.externalRef)}/pdf`,
-        `savedost-ticket-${booking.pnr || "booking"}.pdf`
+        `finunique-ticket-${booking.pnr || "booking"}.pdf`
       );
     } catch (requestError) {
       setError(mapPaymentError(requestError));

@@ -23,6 +23,10 @@ import {
   TrainFront,
 } from "lucide-react";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 const flightPlanningSteps = [
   {
     icon: MapPin,
@@ -692,7 +696,7 @@ function Page() {
             <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
               {data.description}
             </p>
-            <Link href="/login" className="pan-hero-button mt-8">
+            <Link href={UTILITY_LOGIN_URL} className="pan-hero-button mt-8">
               Start Booking
             </Link>
           </div>
