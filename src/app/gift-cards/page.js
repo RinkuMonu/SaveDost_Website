@@ -98,7 +98,7 @@ export default function Page() {
       </section>
 
       {/* Popular Brands */}
-      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 space-y-8">
         <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-bold sm:text-2xl">Popular Gift Card Brands</h2>
           <p className="mt-1 text-sm text-[#6B7280]">
@@ -111,6 +111,28 @@ export default function Page() {
                 className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#0C3D4C]"
               >
                 {brand}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-xl font-bold sm:text-2xl">Explore Gift Card Categories</h2>
+          <p className="mt-1 text-sm text-[#6B7280]">
+            Pick the perfect digital voucher across everyday lifestyle categories.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { title: "Shopping & E-Commerce", desc: "Amazon Pay, Flipkart, Myntra, and Croma vouchers for everyday shopping." },
+              { title: "Food & Dining", desc: "Swiggy, Zomato, and Dominos gift cards for meals and treats." },
+              { title: "Travel & Hotels", desc: "MakeMyTrip and Uber vouchers for flights, stays, and daily rides." },
+              { title: "Entertainment & OTT", desc: "BookMyShow and streaming vouchers for movies and shows." },
+              { title: "Beauty & Wellness", desc: "Nykaa and lifestyle vouchers for self-care and gifting." },
+              { title: "Grocery & Essentials", desc: "BigBasket vouchers for monthly household groceries." },
+            ].map((cat) => (
+              <div key={cat.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                <h3 className="text-sm font-semibold text-[#0C3D4C]">{cat.title}</h3>
+                <p className="mt-1 text-xs text-[#6B7280]">{cat.desc}</p>
               </div>
             ))}
           </div>

@@ -473,7 +473,7 @@ export default function BillPaymentsPage() {
             {/* Popular */}
             <section className="mt-4">
               <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-3">Popular</p>
-              <div className="flex gap-2 sm:flex-wrap">
+              <div className="flex w-full flex-wrap gap-4 py-1">
                 {POPULAR.map((name) => {
                   const cat = categories.find(function (c) { return c.name === name; });
                   return (
@@ -482,7 +482,9 @@ export default function BillPaymentsPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => {
-                        prefetchBillers(cat ? cat.name : name);
+                        const target = cat || { name };
+                        setStage("billers");
+                        prefetchBillers(target.name);
                       }}
                       className="whitespace-nowrap"
                     >

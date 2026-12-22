@@ -161,7 +161,7 @@ export default function ServiceDeepGuides({ slug }) {
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {guide.steps.map((step, index) => (
             <ScrollReveal key={step.title} delay={index * 0.06} className="h-full">
-              <article className="h-full rounded-2xl border border-white/12 bg-white/7 p-5">
+              <article className="h-full rounded-2xl border border-white/12 bg-white/7 p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#9de4ef]/50 hover:bg-white/12 hover:shadow-xl">
                 <span className="text-xs font-black tracking-[.16em] text-[#91d05a]">
                   STEP 0{index + 1}
                 </span>

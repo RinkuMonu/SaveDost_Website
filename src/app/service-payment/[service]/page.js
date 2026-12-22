@@ -702,6 +702,51 @@ export default async function ServicePaymentPage({ params }) {
             </div>
           </div>
         )}
+        {service === "piped-gas" && (
+          <div className="mt-8 space-y-8">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+                finUnique Piped Gas Payments
+              </p>
+              <h2 className="mt-1 text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+                Pay Your Piped Gas (PNG) Bill Online in Seconds
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+                Fetch and pay your monthly piped natural gas bill via Bharat Connect (BBPS) across leading city gas distributors in India.
+              </p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { title: "All Major Gas Providers", desc: "Supports IGL, Mahanagar Gas (MGL), Adani Total Gas, Gujarat Gas, and more." },
+                  { title: "Instant Bill Fetch", desc: "Enter your Consumer Number to view the exact due amount and due date." },
+                  { title: "24x7 Safe Checkout", desc: "Pay anytime using UPI, debit/credit cards, netbanking, or finUnique wallet." },
+                  { title: "Digital BBPS Receipt", desc: "Receive instant payment confirmation and downloadable receipts for your records." },
+                ].map((item) => (
+                  <div key={item.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h3 className="text-sm font-semibold text-[#0C3D4C]">{item.title}</h3>
+                    <p className="mt-1.5 text-xs text-[#6B7280]">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <h3 className="text-lg font-bold text-[#0C3D4C]">Piped Gas Bill FAQs</h3>
+              <div className="mt-4 grid gap-3 md:grid-cols-2">
+                {[
+                  { q: "Which piped gas providers are supported?", a: "You can pay bills for Indraprastha Gas (IGL), Mahanagar Gas (MGL), Adani Total Gas, Gujarat Gas, and other BBPS-listed distributors." },
+                  { q: "How do I fetch my piped gas bill?", a: "Select your gas provider, enter your Consumer Number and mobile number, and click Fetch Bill." },
+                  { q: "How long does it take for the payment to reflect?", a: "Payments via Bharat Connect (BBPS) are confirmed instantly and updated with your gas provider." },
+                  { q: "Can I download a payment receipt?", a: "Yes, a digital receipt with transaction reference is generated immediately after payment." },
+                ].map((faq) => (
+                  <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>
+                    <p className="mt-1 text-xs text-[#6B7280]">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );

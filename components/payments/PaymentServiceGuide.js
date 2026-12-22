@@ -119,7 +119,7 @@ export default function PaymentServiceGuide({ slug }) {
           <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">{guide.stepsTitle}</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {guide.steps.map((step, i) => (
-              <article key={step.title} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+              <article key={step.title} className="rounded-2xl border border-white/12 bg-white/7 p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#9de4ef]/50 hover:bg-white/12 hover:shadow-xl">
                 <span className="text-xs font-black tracking-[.15em] text-[#91d05a]">
                   STEP 0{i + 1}
                 </span>

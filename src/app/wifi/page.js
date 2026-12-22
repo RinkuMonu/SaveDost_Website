@@ -138,8 +138,31 @@ export default function WifiPage() {
 
       {/* FAQs */}
       <section className="border-t border-[#E2E8F0] bg-white py-14 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-2xl font-bold sm:text-3xl">Wi-Fi Connection FAQs</h2>
+        <div className="mx-auto max-w-6xl space-y-12">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8">
+            <h2 className="text-xl font-bold sm:text-2xl">Supported Fiber Partners &amp; Bundled OTTs</h2>
+            <p className="mt-1 text-sm text-[#6B7280]">
+              Get high-speed fiber broadband with optional OTT entertainment packs on eligible plans.
+            </p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                "Airtel Xstream Fiber",
+                "JioFiber Broadband",
+                "Netflix & Amazon Prime",
+                "Disney+ Hotstar & SonyLIV",
+              ].map((partner) => (
+                <div
+                  key={partner}
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#0C3D4C]"
+                >
+                  {partner}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-bold sm:text-3xl">Wi-Fi Connection FAQs</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {[
               { q: "Which broadband providers are available?", a: "You can apply for Airtel Xstream Fiber and JioFiber connections depending on pincode availability." },
@@ -155,6 +178,7 @@ export default function WifiPage() {
                 <p className="mt-2 text-sm text-[#6B7280]">{faq.a}</p>
               </div>
             ))}
+          </div>
           </div>
         </div>
       </section>
