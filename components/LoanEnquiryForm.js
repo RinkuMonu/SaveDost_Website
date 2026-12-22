@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import axios from "axios";
 import Swal from "sweetalert2";
 import {
   ArrowLeft,
@@ -84,29 +83,32 @@ export default function LoanEnquiryForm({
         .filter(Boolean)
         .join(" ");
 
-      const response = await axios.post(
-        "https://cms.sevenunique.com/apis/contact-query/set-contact-details.php",
-        {
-          name: form.name,
-          email: form.email,
+      const response = await fetch("/api/loan-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
           phone: form.phone,
           message: details,
           service: product,
-          website_id: 6,
-        },
-        {
-          headers: {
-            Authorization: "Bearer jibhfiugh84t3324fefei#*fef",
-            "Content-Type": "application/json",
-          },
-        }
-      );
+          product: form.product,
+          employment: form.employment,
+          monthlyIncome: form.monthlyIncome,
+          amount: form.amount,
+          mode,
+        }),
+      });
 
-      if (response.data.status !== "success") throw new Error("Submission failed");
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data?.success !== true) {
+        throw new Error(data?.message || "Unable to submit enquiry. Please try again.");
+      }
+
       await Swal.fire({
         icon: "success",
         title: "Request submitted",
-        text: "The finUnique team will review your details and follow up with the next steps.",
+        text: data?.message || "The finUnique team will review your details and follow up with the next steps.",
         confirmButtonColor: "#026381",
       });
       setForm((current) => ({
@@ -120,11 +122,11 @@ export default function LoanEnquiryForm({
         message: "",
         terms: false,
       }));
-    } catch {
+    } catch (error) {
       Swal.fire({
         icon: "error",
         title: "Unable to submit",
-        text: "Please try again after a few moments.",
+        text: error?.message || "Please try again after a few moments.",
         confirmButtonColor: "#026381",
       });
     } finally {

@@ -579,7 +579,7 @@ export default function TeamPage() {
               Tell us about your skills and the kind of work you want to do.
             </p>
             <Link
-              href="/coming-soon"
+              href="/contact"
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-[#123e62] transition hover:-translate-y-0.5 hover:bg-[#eef8fa]"
             >
               See Opportunities <ArrowRight size={17} />
