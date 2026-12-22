@@ -124,7 +124,30 @@ const bankingData = {
       ["Should I add a nominee when opening a savings account?", "Yes. Adding a nominee keeps account records complete and simplifies claim settlement for your family if needed."],
       ["Are UPI, IMPS, and NEFT available on every savings account?", "Most active digital savings accounts support UPI, NEFT, IMPS, and net banking once KYC is completed and mobile banking is activated."],
       ["How do I keep my savings account safe from online fraud?", "Enable instant transaction alerts, use biometric/app lock, avoid clicking unknown KYC-expiry SMS links, and never share OTPs, UPI PINs, or debit card CVVs."],
+      ["What happens if a savings account stays inactive for a long time?", "Accounts with no customer-initiated transactions for extended periods (typically 24 months under RBI rules) may become inoperative/dormant. Contact your bank with updated KYC to reactivate it safely."],
     ],
+    deepDive: {
+      eyebrow: "Account Management & Transactions",
+      heading: "Managing daily banking, transfers & dormant-account rules",
+      items: [
+        {
+          title: "NEFT, IMPS, RTGS & UPI Hygiene",
+          text: "Use UPI/IMPS for instant everyday payments, NEFT for routine batch transfers, and RTGS for large-value settlements—always verify beneficiary names and IFSC codes first.",
+        },
+        {
+          title: "Monthly Statement Checks",
+          text: "Review e-statements once a month to spot duplicate debits, unexpected bank charges, or forgotten recurring mandates (AutoPay/SI) early.",
+        },
+        {
+          title: "ATM & Debit Card Controls",
+          text: "Keep domestic/international online, tap-to-pay, and ATM withdrawal limits set to sensible amounts inside your bank's official mobile app.",
+        },
+        {
+          title: "Re-KYC & Keeping Accounts Active",
+          text: "Complete periodic Re-KYC requests directly inside official bank apps or branches—and make occasional genuine transactions to avoid dormant-account status.",
+        },
+      ],
+    },
   },
 
   "demat-account": {
@@ -221,7 +244,30 @@ const bankingData = {
       ["What happens if I only hold shares and stop trading?", "Your holdings stay safely recorded in the depository, though applicable AMC charges may still apply unless covered by BSDA or zero-AMC terms."],
       ["Can I open more than one Demat account?", "Yes, individuals may hold multiple Demat accounts across different Depository Participants, each linked to their PAN—just remember AMC and tracking apply separately."],
       ["How do I protect myself from unauthorised trades or scams?", "Verify contract notes and CAS statements regularly, avoid unofficial Telegram/WhatsApp 'guaranteed return' tips, enable 2FA, and never share passwords, OTPs, or TPINs."],
+      ["Can I apply for IPOs or transfer shares between Demat accounts?", "Yes. Eligible retail IPO applications use ASBA/UPI blocking linked to your bank and Demat BO ID, while transferring holdings between your own Demat accounts uses authorised DIS/CDSL Easiest flows."],
     ],
+    deepDive: {
+      eyebrow: "Charges & Securities Management",
+      heading: "Typical Demat cost heads & managing electronic holdings",
+      items: [
+        {
+          title: "Brokerage, AMC & DP Charges",
+          text: "Compare account-opening fee, annual maintenance charge (AMC), per-order brokerage, and DP debit fee charged when selling delivery shares.",
+        },
+        {
+          title: "Statutory Taxes & Levies",
+          text: "Exchange trades carry applicable statutory charges (such as STT, GST, exchange transaction fee, SEBI turnover fee, and stamp duty)—always check contract notes.",
+        },
+        {
+          title: "Corporate Actions & Dividends",
+          text: "Bonus shares and stock splits credit straight to your Demat BO ID, while eligible dividends credit to the bank account mapped to that Demat record.",
+        },
+        {
+          title: "CAS & Nomination Reviews",
+          text: "Cross-check monthly/quarterly Consolidated Account Statements (CAS) sent by NSDL/CDSL and keep your nominee details current for family protection.",
+        },
+      ],
+    },
   },
 
   "fixed-deposit": {
@@ -318,7 +364,30 @@ const bankingData = {
       ["Is it better to split one large FD into smaller deposits?", "FD laddering (splitting across multiple tenures or smaller receipts) improves liquidity so you only break a smaller deposit if urgent cash is needed."],
       ["Are bank Fixed Deposits insured?", "Eligible deposits held in DICGC-insured banks are covered up to the prevailing statutory deposit-insurance limit per depositor per bank (covering principal + interest)."],
       ["What is FD auto-renewal rate risk?", "When an FD auto-renews, it locks in the bank's current rate on that renewal date—always review prevailing rates before letting a deposit roll over automatically."],
+      ["What is the difference between a Callable and Non-Callable FD?", "A callable FD permits premature withdrawal (usually with a penalty), whereas a non-callable FD disallows early exit until maturity—often offered only on larger deposit tiers."],
     ],
+    deepDive: {
+      eyebrow: "Interest Math & Exit Rules",
+      heading: "How compounding, penalties & FD laddering work",
+      items: [
+        {
+          title: "Quarterly Compounding Formula",
+          text: "Most cumulative Indian bank FDs compound quarterly: A = P × (1 + r/4)^(4×t), where P is deposit, r is annual rate, and t is years. Effective yield slightly exceeds nominal rate.",
+        },
+        {
+          title: "Simple vs Cumulative Payout",
+          text: "Non-cumulative FDs pay simple/periodic interest to your savings account (monthly payouts are typically slightly discounted versus quarterly compounding).",
+        },
+        {
+          title: "Callable vs Non-Callable Exit",
+          text: "Breaking a callable FD early generally applies the lower held-period interest rate minus a bank-declared penalty. Check terms before locking emergency money.",
+        },
+        {
+          title: "FD Laddering Strategy",
+          text: "Splitting funds across staggered tenures (for example, 1-, 2-, and 3-year receipts) balances liquidity with predictable renewal windows.",
+        },
+      ],
+    },
   },
 };
 
@@ -588,6 +657,29 @@ export default function BankingServicesGuide() {
               </ul>
             </div>
           </div>
+
+          {/* Deep Dive Product-Specific Section */}
+          {current.deepDive && (
+            <div className="border-t border-[#e3f0f3] bg-white p-6 sm:p-10">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                {current.deepDive.eyebrow}
+              </p>
+              <h3 className="mt-1.5 text-xl font-extrabold text-[#0C3D4C] sm:text-2xl">
+                {current.deepDive.heading}
+              </h3>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {current.deepDive.items.map((item) => (
+                  <article
+                    key={item.title}
+                    className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-5 transition hover:border-[#8bcbd6] hover:bg-white hover:shadow-sm"
+                  >
+                    <h4 className="text-sm font-extrabold text-[#0C3D4C]">{item.title}</h4>
+                    <p className="mt-2 text-xs leading-5 text-slate-600">{item.text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Safety, Charges & Important Guidance */}
           <div className="border-t border-[#e3f0f3] bg-white p-6 sm:p-10">
