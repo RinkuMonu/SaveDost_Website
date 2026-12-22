@@ -12,7 +12,7 @@ const SHADOW_HOVER = "hover:shadow-[0_18px_40px_rgba(12,61,76,.10)]";
 const SERVICES = [
   {
     key: "recharge-bills",
-    label: "Recharge & Bills",
+    label: "Utility Bill",
     description: "Mobile, DTH, Electricity and more.",
     href: "/service-payment/mobile",
     image: "/home/Recharge%20%26%20Bills.jpg",

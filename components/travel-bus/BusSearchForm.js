@@ -1,9 +1,10 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { MapPin, CalendarDays, Search, AlertCircle, Loader2, ArrowLeftRight } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CalendarDays, Search, Loader2, ArrowLeftRight } from "lucide-react";
 import CitySelect from "./CitySelect";
 import { BUS_API, normalizeCities, todayISO } from "./busUtils";
+import { travelCache } from "../travel-cache";
 
 const SAMPLE_CITIES = [
   { id: "delhi", name: "Delhi" },
@@ -18,14 +19,23 @@ const SAMPLE_CITIES = [
   { id: "chandigarh", name: "Chandigarh" },
 ];
 
+const FETCH_TIMEOUT_MS = 4000;
+
+function fetchWithTimeout(url, opts, ms = FETCH_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  const promise = fetch(url, { ...opts, signal: controller.signal });
+  return promise.finally(() => clearTimeout(timer));
+}
+
 export default function BusSearchForm({ onSearch, loading, initialSearch = null }) {
   const [cities, setCities] = useState(SAMPLE_CITIES);
   const [citiesLoading, setCitiesLoading] = useState(false);
-  const [citiesError, setCitiesError] = useState("");
   const [from, setFrom] = useState(initialSearch?.from || null);
   const [to, setTo] = useState(initialSearch?.to || null);
   const [date, setDate] = useState(initialSearch?.date || todayISO());
   const [errors, setErrors] = useState({});
+  const mountedRef = useRef(true);
 
   useEffect(() => {
     if (!initialSearch) return;
@@ -34,27 +44,39 @@ export default function BusSearchForm({ onSearch, loading, initialSearch = null 
     setDate(initialSearch.date || todayISO());
   }, [initialSearch]);
 
+  const loadCities = () => {
+    setCitiesLoading(true);
+    const fetcher = async () => {
+      const res = await fetchWithTimeout(`${BUS_API}/source`, {
+        credentials: "include",
+        cache: "no-store",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.message || "Unable to load cities");
+      const list = normalizeCities(data);
+      if (!list.length) throw new Error("No cities returned");
+      return list;
+    };
+    travelCache.getOrFetch("bus:cities", fetcher).then((list) => {
+      if (!mountedRef.current) return;
+      setCities(list);
+      setCitiesLoading(false);
+    }).catch(() => {
+      if (!mountedRef.current) return;
+      setCitiesLoading(false);
+    });
+  };
+
   useEffect(() => {
-    let mounted = true;
-    (async () => {
-      setCitiesLoading(true); setCitiesError("");
-      try {
-        const res = await fetch(`${BUS_API}/source`, { credentials: "include", cache: "no-store" });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data?.message || "Unable to load cities");
-        const list = normalizeCities(data);
-        if (mounted && list.length > 0) setCities(list);
-      } catch {
-        if (mounted) setCities(SAMPLE_CITIES);
-      } finally { if (mounted) setCitiesLoading(false); }
-    })();
-    return () => { mounted = false; };
+    mountedRef.current = true;
+    loadCities();
+    return () => { mountedRef.current = false; };
   }, []);
 
   const minDate = useMemo(() => todayISO(), []);
   const sameCity = Boolean(from?.id && to?.id && from.id === to.id);
   const dateInvalid = !date || date < minDate;
-  const canSearch = Boolean(from?.id && to?.id && date && !sameCity && !dateInvalid && !loading && !citiesLoading);
+  const canSearch = Boolean(from?.id && to?.id && date && !sameCity && !dateInvalid && !loading);
 
   const updateFrom = (city) => {
     setFrom(city);
@@ -97,13 +119,16 @@ export default function BusSearchForm({ onSearch, loading, initialSearch = null 
 
   return (
     <form onSubmit={submit} className="mt-5 rounded-2xl border border-gray-200 px-5 py-5 sm:px-7">
-      {citiesError && (
-        <div className="mb-4 flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
-          <AlertCircle size={14} /> {citiesError}
-        </div>
-      )}
       <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_.9fr_auto]">
-        <CitySelect label="From" value={from} onChange={updateFrom} cities={cities} loading={citiesLoading} placeholder="Departure city" error={errors.from} />
+        <CitySelect
+          label="From"
+          value={from}
+          onChange={updateFrom}
+          cities={cities}
+          loading={citiesLoading && cities.length === 0}
+          placeholder="Departure city"
+          error={errors.from}
+        />
         <div className="flex items-end justify-center md:col-span-2 xl:col-span-1 xl:pb-0.5">
           <button
             type="button"
@@ -114,7 +139,15 @@ export default function BusSearchForm({ onSearch, loading, initialSearch = null 
             <ArrowLeftRight size={18} />
           </button>
         </div>
-        <CitySelect label="To" value={to} onChange={updateTo} cities={cities} loading={citiesLoading} placeholder="Destination city" error={errors.to || (sameCity ? "From and To must be different" : "")} />
+        <CitySelect
+          label="To"
+          value={to}
+          onChange={updateTo}
+          cities={cities}
+          loading={citiesLoading && cities.length === 0}
+          placeholder="Destination city"
+          error={errors.to || (sameCity ? "From and To must be different" : "")}
+        />
         <label className="block">
           <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500"><CalendarDays size={14} /> Travel Date</span>
           <input

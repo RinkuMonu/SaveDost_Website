@@ -703,7 +703,7 @@ export const serviceGuidesData = {
       "Remember that advertised speeds are up to Mbps on wired LAN—real-world Wi-Fi speed depends on 2.4GHz vs 5GHz bands, walls, and router placement.",
       "Review GST invoice line items annually to remove optional add-ons (like static IP or unused OTT packs) you no longer need.",
       "If your connection remains paused after clearing an overdue bill, restart your router/ONT once after 10 minutes.",
-      "Want a brand-new Airtel or Jio broadband connection instead of paying a bill? Visit the Wi-Fi Connection page in the Recharge & Bills menu.",
+      "Want a brand-new Airtel or Jio broadband connection instead of paying a bill? Visit the Wi-Fi Connection page in the Utility Bill menu.",
       "Check annual/semi-annual ISP billing discounts if you plan to stay at the same address.",
       "Pay at least a day before the due date to avoid automated late-payment penalties or service pauses during workdays.",
     ],
