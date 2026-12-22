@@ -284,7 +284,7 @@ function Coin({ size = 40 }) {
   useEffect(() => { if (!exportOpen) return; const onDoc = (e) => { if (exportRef.current && !exportRef.current.contains(e.target)) setExportOpen(false); }; document.addEventListener("mousedown", onDoc); return () => document.removeEventListener("mousedown", onDoc); }, [exportOpen]);
 
   const handleAuth = useCallback(async (err) => {
-    if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); router.push("/login?returnTo=/service-payment/recharge-history"); return true; }
+    if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); return true; }
     return false;
   }, [router]);
 

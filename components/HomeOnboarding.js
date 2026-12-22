@@ -5,12 +5,7 @@ import Slider from "react-slick";
 
 const onboardingData = {
   User: {
-    image: [
-      "/home/download1.png",
-      "/home/create2.png",
-      "/home/link3.png",
-      "/home/transacting4.png",
-    ],
+    image: ["/home/onboarding1.png"],
     steps: [
       {
         id: 1,
@@ -36,7 +31,7 @@ const onboardingData = {
     ],
   },
   Retailer: {
-    image: ["/home/ret1.png", "/home/verify2.png", "/home/ret3.png", "/home/serve4.png"],
+    image: ["/image/onboarding-retailer.jpg"],
     steps: [
       {
         id: 1,
@@ -53,7 +48,7 @@ const onboardingData = {
     ],
   },
   Distributor: {
-    image: ["/home/dis3d1.png", "/home/dis3d3.png", "/home/dis3d2.png", "/home/dis3d4.png"],
+    image: ["/image/onboarding-distributor.jpg"],
     steps: [
       {
         id: 1,
@@ -66,7 +61,7 @@ const onboardingData = {
     ],
   },
   WhiteLabel: {
-    image: ["/home/dis1.png", "/home/dis2.png", "/home/dis3.png", "/home/dis4.png"],
+    image: ["/image/onboarding-whitelabel.jpg"],
     steps: [
       { id: 1, title: "Initial Consultation", description: "Connect with our representative." },
       { id: 2, title: "Requirement Analysis", description: "Panel demo & requirement analysis." },
@@ -150,9 +145,11 @@ const HomeOnboarding = () => {
                     <Image
                       src={img}
                       alt="onboarding"
-                      width={350}
-                      height={380}
-                      className="w-full h-auto lg:h-[380px] object-contain"
+                      width={560}
+                      height={420}
+                      className="w-full max-w-[520px] h-auto lg:h-[380px] rounded-2xl object-contain shadow-md"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 ))}

@@ -80,7 +80,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const STATIC_METADATA_PATHS = new Set(["/login", "/signup"]);
+const STATIC_METADATA_PATHS = new Set([]);
 const seoCache = new Map();
 
 const DynamicSeo = () => {

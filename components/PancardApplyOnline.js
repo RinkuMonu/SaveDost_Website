@@ -7,6 +7,10 @@ import { ArrowRight, LockKeyhole, X } from "lucide-react";
 import { FaApple } from "react-icons/fa";
 import { getClientSession } from "./auth/sessionClient";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 const PancardApplyOnline = () => {
   const [showDownload, setShowDownload] = useState(false);
 
@@ -35,7 +39,7 @@ const PancardApplyOnline = () => {
   const startApplication = async () => {
     const session = await getClientSession({ force: true });
     if (!session?.authenticated) {
-      window.location.href = `/login?returnTo=${encodeURIComponent("/pan-card?panApply=1#pan-apply")}`;
+      window.location.href = UTILITY_LOGIN_URL;
       return;
     }
     setShowDownload(true);

@@ -33,6 +33,13 @@ import {
 } from "lucide-react";
 import { clearClientSession, getClientSession } from "./sessionClient";
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+const UTILITY_SIGNUP_URL =
+  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
+  "https://utility.finuniques.in/signup";
+
 const paymentServices = [
   { icon: Smartphone, label: "Recharge & Bills" },
   { icon: Zap, label: "Fast Payments" },
@@ -48,9 +55,31 @@ const reasons = [
   { icon: LockKeyhole, text: "Secure and private transactions" },
 ];
 
+function getLocalDateString(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function isValidDateOfBirth(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+  if (!match) return false;
+
+  const date = new Date(`${value}T00:00:00`);
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.getFullYear() === Number(match[1]) &&
+    date.getMonth() + 1 === Number(match[2]) &&
+    date.getDate() === Number(match[3]) &&
+    value <= getLocalDateString()
+  );
+}
+
 export default function MultiStepAuthForm({ mode }) {
   const isSignup = mode === "signup";
   const router = useRouter();
+  const signupRequestInProgress = useRef(false);
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [signupStep, setSignupStep] = useState(1);
@@ -137,6 +166,15 @@ export default function MultiStepAuthForm({ mode }) {
     sessionStorage.setItem("finunique_signup_progress", signupProgressSnapshot);
   }, [isSignup, progressLoaded, signupProgressSnapshot]);
 
+  useEffect(() => {
+    if (isSignup) return;
+    if (new URLSearchParams(window.location.search).get("registered") === "1") {
+      setMessage(
+        "Registration submitted successfully. Your verification is under review. You can sign in once your account is approved."
+      );
+    }
+  }, [isSignup]);
+
   const updateSignupData = (field) => (event) => {
     const value = field === "pan" ? event.target.value.toUpperCase() : event.target.value;
     if (field === "mobile") {
@@ -167,11 +205,11 @@ export default function MultiStepAuthForm({ mode }) {
       const response = await fetch("/api/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // body: JSON.stringify({ mobileNumber: signupData.mobile }),
+        credentials: "same-origin",
         body: JSON.stringify({
-  mobileNumber: signupData.mobile,
-  purpose: "verification",
-}),
+          mobileNumber: signupData.mobile.trim(),
+          purpose: "verification",
+        }),
       });
       const data = await response.json();
 
@@ -190,36 +228,43 @@ export default function MultiStepAuthForm({ mode }) {
   };
 
   const ensureSignupUser = async () => {
+    if (signupRequestInProgress.current) return "";
     if (!mobileVerified) {
       throw new Error("Verify your mobile number first.");
     }
 
+    if (!isValidDateOfBirth(signupData.dob)) {
+      throw new Error("Enter a valid date of birth that is not in the future.");
+    }
+
+    signupRequestInProgress.current = true;
     setRegisteringUser(true);
 
     try {
       const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify({
-          mobileNumber: signupData.mobile,
-          name: signupData.fullName,
-          email: signupData.email,
+          mobileNumber: signupData.mobile.trim(),
+          name: signupData.fullName.trim(),
+          email: signupData.email.trim(),
           password: signupData.password,
           confirmPassword: signupData.confirmPassword,
           dateOfBirth: signupData.dob,
           gender: signupData.gender,
           occupation: signupData.occupation,
-          pinCode: signupData.pincode,
+          pinCode: signupData.pincode.trim(),
           address: {
-            fullAddress: signupData.address,
-            city: signupData.city,
-            state: signupData.state,
+            fullAddress: signupData.address.trim(),
+            city: signupData.city.trim(),
+            state: signupData.state.trim(),
             country: signupData.country
           }
         })
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok || data.success !== true || !data.userId) {
         throw new Error(data.message || "Account details could not be saved.");
@@ -228,6 +273,7 @@ export default function MultiStepAuthForm({ mode }) {
       setSignupUserId(String(data.userId));
       return String(data.userId);
     } finally {
+      signupRequestInProgress.current = false;
       setRegisteringUser(false);
     }
   };
@@ -240,8 +286,9 @@ export default function MultiStepAuthForm({ mode }) {
       const response = await fetch("/api/auth/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify({
-          mobileNumber: signupData.mobile,
+          mobileNumber: signupData.mobile.trim(),
           otp: signupData.mobileOtp,
           purpose: "verification"
         })
@@ -536,6 +583,7 @@ export default function MultiStepAuthForm({ mode }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (signupCompleted) return;
+    if (signupRequestInProgress.current) return;
     if (!isSignup) {
       await verifyLoginOtp();
       return;
@@ -554,7 +602,8 @@ export default function MultiStepAuthForm({ mode }) {
         return;
       }
       try {
-        await ensureSignupUser();
+        const userId = await ensureSignupUser();
+        if (!userId) return;
         setMessage("");
         setSignupStep(3);
       } catch (error) {
@@ -589,12 +638,14 @@ export default function MultiStepAuthForm({ mode }) {
       return;
     }
 
+    signupRequestInProgress.current = true;
     setRegisteringUser(true);
 
     try {
       const response = await fetch("/api/kyc/complete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify({
           termsAccepted: true,
           verificationConsent: true
@@ -609,13 +660,11 @@ export default function MultiStepAuthForm({ mode }) {
 
       sessionStorage.removeItem("finunique_signup_progress");
       setSignupCompleted(true);
-      setMessage(
-        "Account submitted successfully. Your verification is under review."
-      );
-
+      window.location.assign(UTILITY_LOGIN_URL);
     } catch (error) {
       setMessage(error.message);
     } finally {
+      signupRequestInProgress.current = false;
       setRegisteringUser(false);
     }
   };
@@ -809,7 +858,7 @@ export default function MultiStepAuthForm({ mode }) {
                   This mobile number is not registered. Please create an account first.
                 </p>
                 <Link
-                  href="/signup"
+                  href={UTILITY_SIGNUP_URL}
                   className="shrink-0 rounded-lg bg-[#026381] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#0C3D4C]"
                 >
                   Sign Up
@@ -833,7 +882,7 @@ export default function MultiStepAuthForm({ mode }) {
             <p className="mt-3 text-center text-sm text-slate-600">
               {isSignup ? "Already have an account?" : "Don’t have an account?"}{" "}
               <Link
-                href={isSignup ? "/login" : "/signup"}
+                href={isSignup ? UTILITY_LOGIN_URL : UTILITY_SIGNUP_URL}
                 className="font-bold text-[#026381] hover:text-[#00a8e8] hover:underline"
               >
                 {isSignup ? "Login" : "Sign Up"}
@@ -1067,6 +1116,7 @@ function SignupStepFields({
                 name="dateOfBirth"
                 required
                 type="date"
+                max={getLocalDateString()}
                 autoComplete="bday"
                 value={data.dob}
                 onChange={update("dob")}
@@ -1359,8 +1409,8 @@ function Brand() {
       aria-label="Go to finUnique home page"
     >
       <Image
-        src="/image/finunique logo without text.png"
-        alt="finUnique"
+        src="/logo.png"
+        alt="Finunique"
         width={40}
         height={40}
         className="h-9 w-9 shrink-0 object-contain"
@@ -1465,7 +1515,7 @@ function GoogleSocialOptions({ googleLoading, onSuccess, onError, onNonOAuthErro
 function MissingGoogleSocialOptions({ loggedRef }) {
   useEffect(() => {
     if (!loggedRef.current) {
-      console.error("NEXT_PUBLIC_GOOGLE_CLIENT_ID is missing");
+      console.warn("NEXT_PUBLIC_GOOGLE_CLIENT_ID is missing");
       loggedRef.current = true;
     }
   }, [loggedRef]);
@@ -1502,7 +1552,7 @@ function LoginVisual() {
         <div className="relative h-56 w-36 overflow-hidden rounded-[30px] border-[7px] border-[#354d6c] bg-white shadow-2xl">
           <span className="absolute left-1/2 top-1 h-3 w-14 -translate-x-1/2 rounded-full bg-[#1c293a]" />
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <Image src="/image/finunique logo without text.png" alt="" width={42} height={49} />
+            <Image src="/logo.png" alt="Finunique" width={42} height={49} />
             <ShieldCheck size={56} className="mt-5 text-[#00a8e8]" fill="#e8f7fb" />
             <span className="mt-3 text-[9px] font-bold text-[#12396d]">
               Safe &amp; Simple Payments

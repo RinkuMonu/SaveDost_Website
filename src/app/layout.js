@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import DynamicSeo from "../../components/SEO/DynamicSeo";
+import ApiToaster from "./api-toaster";
 import SiteLayout from "../../components/layout/SiteLayout";
 import GoogleAuthProvider from "../../components/auth/GoogleAuthProvider";
 
@@ -33,8 +34,8 @@ export const metadata = {
     url: "/",
     images: [
       {
-        url: "/image/finunique logo without text.png",
-        alt: "finUnique",
+        url: "/logo.png",
+        alt: "Finunique",
       },
     ],
   },
@@ -43,10 +44,10 @@ export const metadata = {
     title: "finUnique | Payments, Recharge and Financial Services",
     description:
       "Recharge, pay bills, explore insurance, booking, PAN card, credit and loan services with finUnique.",
-    images: ["/image/finunique logo without text.png"],
+    images: ["/logo.png"],
   },
-  icons: {
-    icon: "/image/finunique logo without text.png",
+    icons: {
+      icon: "/logo.png",
   },
 };
 
@@ -91,7 +92,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        <link rel="icon" type="image/png" href="/image/finunique logo without text.png" />
+        <link rel="icon" type="image/png" href="/logo.png" />
 
         {/* Google Tag Manager */}
         <Script id="google-tag-manager" strategy="afterInteractive">
@@ -126,6 +127,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <GoogleAuthProvider>
           <SiteLayout>{children}</SiteLayout>
         </GoogleAuthProvider>
+
+        <ApiToaster />
       </body>
     </html>
   );

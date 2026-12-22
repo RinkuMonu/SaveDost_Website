@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PaymentAppModal from "./PaymentAppModal";
 import {
   useCallback,
   useEffect,
@@ -30,6 +31,7 @@ import {
   Skeleton,
 } from "../ui";
 import {
+  cachedPaymentGet,
   formatMoney,
   makeIdempotencyKey,
   mapPaymentError,
@@ -179,6 +181,7 @@ export default function BillPaymentsPage() {
   const [billers, setBillers] = useState([]);
   const [billersLoading, setBillersLoading] = useState(false);
   const prefetchTimeout = useRef(null);
+  const appCategoryRequest = useRef(0);
 
   /* ---------- Bill flow state ---------- */
   const [stage, setStage] = useState("categories");
@@ -188,43 +191,33 @@ export default function BillPaymentsPage() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [fetchResult, setFetchResult] = useState(null);
   const [payBusy, setPayBusy] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [payError, setPayError] = useState("");
   const pollTimer = useRef(null);
   const [paymentResult, setPaymentResult] = useState(null);
 
   /* ---------- Loaders ---------- */
-  const loadCategories = useCallback(async () => {
+  const loadCategories = useCallback(async (signal) => {
+    const requestSignal = signal && typeof signal.aborted === "boolean" ? signal : null;
     try {
-      const cached = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("savedost:bill:categories") : null;
-      if (cached) {
-        setCategories(JSON.parse(cached));
-        setLoading(false);
-        return;
-      }
-      const res = await paymentApi("bill-payments/categories");
+      const res = await cachedPaymentGet("bill-payments/categories", { signal: requestSignal });
       const data = Array.isArray(res && res.data) ? res.data : [];
-      if (typeof sessionStorage !== "undefined") {
-        sessionStorage.setItem("savedost:bill:categories", JSON.stringify(data));
-        sessionStorage.setItem("savedost:bill:categories:ts", String(Date.now()));
-      }
       setCategories(data);
-    } catch {
+      setPageError("");
+    } catch (err) {
+      if (requestSignal?.aborted) return;
       setPageError("Could not load categories. Please try again.");
     } finally {
-      setLoading(false);
+      if (!requestSignal?.aborted) setLoading(false);
     }
   }, []);
-
-  useEffect(() => {
-    loadCategories();
-  }, [loadCategories]);
 
   /* ---------- Prefetch ---------- */
   const prefetchBillers = useCallback((cat) => {
     if (prefetchTimeout.current) clearTimeout(prefetchTimeout.current);
     prefetchTimeout.current = setTimeout(async () => {
       try {
-        const res = await paymentApi("bill-payments/billers?category=" + encodeURIComponent(cat));
+        const res = await cachedPaymentGet("bill-payments/billers?category=" + encodeURIComponent(cat));
         const data = Array.isArray(res && res.data) ? res.data : [];
         setBillers(data);
       } catch {
@@ -239,12 +232,94 @@ export default function BillPaymentsPage() {
     if (prefetchTimeout.current) clearTimeout(prefetchTimeout.current);
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    loadCategories(controller.signal);
+    return () => {
+      controller.abort();
+      cancelPrefetch();
+    };
+  }, [loadCategories, cancelPrefetch]);
+
   const filtered = useMemo(() => {
     const q = String(categoryQuery || "").toLowerCase();
     return categories.filter(function (c) {
       return String(c && c.name || "").toLowerCase().includes(q);
     });
   }, [categories, categoryQuery]);
+
+
+  /* FINUNIQUE_PUBLIC_BILL_HANDOFF */
+
+  const openAppCategory = async (category) => {
+    const request = ++appCategoryRequest.current;
+    const cat = typeof category === "string"
+      ? { name: category } : category;
+
+    if (!cat?.name) return;
+
+    setSelectedBiller(cat);
+    setConsumerNumber("");
+    setFormValues({});
+    setFieldErrors({});
+    setPayError("");
+    setFetchResult(null);
+    setBillers([]);
+    setBillersLoading(true);
+    setStage("billers");
+
+    try {
+      const response = await fetch(
+        "/api/backend/bill-payments/billers?category=" +
+        encodeURIComponent(cat.name),
+        { credentials: "include" }
+      );
+
+      const result = response.ok
+        ? await response.json() : null;
+
+      if (request !== appCategoryRequest.current) return;
+
+      if (Array.isArray(result?.data) && result.data.length) {
+        setBillers(result.data);
+        return;
+      }
+    } catch {
+      if (request !== appCategoryRequest.current) return;
+    } finally {
+      if (request === appCategoryRequest.current)
+        setBillersLoading(false);
+    }
+
+    setSelectedBiller({
+      name: cat.name,
+      appCategoryOnly: true,
+      inputFields: [{
+        key: "providerName",
+        label: "Biller / Provider",
+        placeholder: "Enter biller name"
+      }]
+    });
+
+    setStage("details");
+  };
+
+  const sendFetchApp = () => {
+    const errors = validateForm(selectedBiller?.inputFields || []);
+
+    if (!consumerNumber.trim()) {
+      errors.consumerNumber = "Enter your customer or account number.";
+    }
+
+    if (Object.keys(errors).length) {
+      setFieldErrors(errors);
+      return;
+    }
+
+    setFieldErrors({});
+    setPayError("");
+    setStage("app-review");
+  };
 
   /* ---------- Bill flow actions ---------- */
   const handleFormChange = (key, value) => {
@@ -482,7 +557,7 @@ export default function BillPaymentsPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => {
-                        prefetchBillers(cat ? cat.name : name);
+                        openAppCategory(cat || name);
                       }}
                       className="whitespace-nowrap"
                     >
@@ -509,12 +584,7 @@ export default function BillPaymentsPage() {
                     key={cat.name}
                     padded={false}
                     className="cursor-pointer hover:shadow-md transition-shadow group border-2 border-transparent hover:border-[#0C3D4C] hover:rounded-2xl"
-                    onMouseEnter={() => prefetchBillers(cat.name)}
-                    onMouseLeave={cancelPrefetch}
-                    onClick={() => {
-                      setSelectedBiller(cat);
-                      prefetchBillers(cat.name);
-                    }}
+                    onClick={() => openAppCategory(cat)}
                   >
                     <div className="p-5 sm:p-6">
                       <div className="flex items-center justify-between mb-3">
@@ -551,7 +621,14 @@ export default function BillPaymentsPage() {
                 </div>
               ) : (
                 billers.map((biller) => (
-                  <Card key={biller.code || biller.name} padded={false} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setStage("details")}>
+                  <Card key={biller.code || biller.name} padded={false} className="cursor-pointer hover:shadow-md transition-shadow"
+        onClick={() => {
+          setSelectedBiller(biller);
+          setConsumerNumber("");
+          setFormValues({});
+          setFieldErrors({});
+          setStage("details");
+        }}>
                     <div className="p-5 sm:p-6">
                       <div className="flex items-start justify-between mb-3">
                         <div className="p-3 rounded-xl bg-[#F1F5F9] text-[#0C3D4C]">
@@ -576,12 +653,12 @@ export default function BillPaymentsPage() {
         {/* ================= DETAILS (input fields) ================= */}
         {stage === "details" && selectedBiller && (
           <>
-            <PageHeader title={selectedBiller.name} subtitle="Enter the details to fetch your bill." />
+            <PageHeader title={selectedBiller.name} subtitle="Enter details before continuing in the finUnique app." />
             {pageError ? (
               <ErrorState title="Unable to load biller" description={pageError} onRetry={loadCategories} retryLabel="Try again" />
             ) : null}
             <Card title="Bill details" className="mt-4 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6">
-              <form onSubmit={(e) => { e.preventDefault(); sendFetch(); }} className="space-y-4">
+              <form onSubmit={(e) => { e.preventDefault(); sendFetchApp(); }} className="space-y-4">
                 <Input
                   id="consumer-number"
                   label="Customer / Account Number"
@@ -615,14 +692,52 @@ export default function BillPaymentsPage() {
                     Back
                   </Button>
                   <Button type="submit" disabled={payBusy || !consumerNumber.trim()} fullWidth>
-                    {payBusy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ArrowRight size={16} />}{" Fetch bill"}
+                    {payBusy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ArrowRight size={16} />}{" Review details"}
                   </Button>
                 </div>
               </form>
             </Card>
             {payError ? (
-              <ErrorState title="Could not fetch bill" description={payError} onRetry={sendFetch} retryLabel="Retry" />
+              <ErrorState title="Could not review details" description={payError} onRetry={sendFetchApp} retryLabel="Retry" />
             ) : null}
+          </>
+        )}
+
+        {stage === "app-review" && selectedBiller && (
+          <>
+            <PageHeader
+              title="Confirm bill"
+              subtitle="Review your details before continuing."
+            />
+
+            <Card className="mt-4 rounded-xl p-5">
+              <p className="font-semibold">
+                {selectedBiller.appCategoryOnly
+                  ? formValues.providerName
+                  : selectedBiller.name}
+              </p>
+
+              <p className="mt-2">
+                Account: ****{consumerNumber.trim().slice(-4)}
+              </p>
+
+              <p className="mt-4 text-sm text-slate-600">
+                Bill amount and due date will be verified in the finUnique app.
+                Enter your details again there. No website payment is initiated.
+              </p>
+
+              <div className="mt-6 flex justify-between gap-3">
+                <Button type="button" variant="outline"
+                  onClick={() => setStage("details")}>
+                  Change details
+                </Button>
+
+                <Button type="button"
+                  onClick={() => setShowPaymentApp(true)}>
+                  Pay Now
+                </Button>
+              </div>
+            </Card>
           </>
         )}
 
@@ -666,7 +781,7 @@ export default function BillPaymentsPage() {
                 <Button variant="outline" onClick={() => setStage("details")} disabled={payBusy}>
                   Change details
                 </Button>
-                <Button type="button" onClick={payBill} disabled={payBusy} className="w-full sm:w-auto">
+                <Button type="button" onClick={() => { if (fetchResult) setShowPaymentApp(true); }} disabled={payBusy} className="w-full sm:w-auto">
                   {payBusy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ArrowRight size={16} />}{" Pay now"}
                 </Button>
               </div>
@@ -723,7 +838,7 @@ export default function BillPaymentsPage() {
                 <h2 className="text-2xl font-bold text-[#0C3D4C]">Payment failed</h2>
                 <p className="mt-2 text-sm text-[#6B7280]">{payError || "The payment could not be completed."}</p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-2">
-                  <Button onClick={payBill} fullWidth>Try again</Button>
+                  <Button onClick={() => { if (fetchResult) setShowPaymentApp(true); }} fullWidth>Try again</Button>
                   <Button variant="outline" onClick={() => { setStage("categories"); setFetchResult(null); setPaymentResult(null); setPayError(""); }} fullWidth>
                     Cancel
                   </Button>
@@ -732,6 +847,117 @@ export default function BillPaymentsPage() {
             )}
           </>
         )}
+
+        {/* Business Utility Bill Payment Solution (BBPS / Bharat Connect) */}
+        <section className="mt-10 border-t border-[#E2E8F0] pt-8">
+          <div className="mb-5">
+            <Badge variant="outline" className="mb-2 border-[#0C3D4C]/20 text-[#0C3D4C]">
+              Business Utility Solution
+            </Badge>
+            <h2 className="text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+              Utility Bill Payment Solution for Businesses
+            </h2>
+            <p className="mt-1 text-sm text-[#6B7280]">
+              Streamline recurring corporate utility expenses—electricity, water, gas, broadband, FASTag, and municipal taxes—through BBPS / Bharat Connect.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Card className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold text-[#0C3D4C]">Unified Dashboard & Automation</h3>
+              <p className="mt-1.5 text-sm text-[#6B7280]">
+                Manage, track, and clear recurring utility expenditures across branches and offices from a single corporate interface.
+              </p>
+            </Card>
+            <Card className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold text-[#0C3D4C]">BBPS / Bharat Connect Interoperability</h3>
+              <p className="mt-1.5 text-sm text-[#6B7280]">
+                Centralized, secure biller network with real-time bill fetch, instant payment confirmation, and automated reconciliation.
+              </p>
+            </Card>
+            <Card className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold text-[#0C3D4C]">API & ERP Integration</h3>
+              <p className="mt-1.5 text-sm text-[#6B7280]">
+                Embed or automate utility bill payment workflows directly into your existing ERP, accounting, or internal software systems.
+              </p>
+            </Card>
+            <Card className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold text-[#0C3D4C]">Expense & Cash Flow Management</h3>
+              <p className="mt-1.5 text-sm text-[#6B7280]">
+                Eliminate administrative friction, avoid late-payment penalties, and maintain clear digital receipts for auditing and tax compliance.
+              </p>
+            </Card>
+          </div>
+        </section>
+
+        {/* Supported Bill Categories & FAQs */}
+        <section className="mt-10 space-y-8 border-t border-[#E2E8F0] pt-8">
+          <div>
+            <h2 className="text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+              Supported Utility &amp; Bill Categories
+            </h2>
+            <p className="mt-1 text-sm text-[#6B7280]">
+              Pay all your household and business bills in one place via Bharat Connect (BBPS).
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {[
+                "Electricity Bills",
+                "Water Supply",
+                "Piped Gas & LPG",
+                "Broadband & Landline",
+                "DTH Recharge",
+                "FASTag Recharge",
+                "Loan EMI",
+                "Credit Card Bills",
+                "Municipal Taxes",
+                "Insurance Premiums",
+              ].map((cat) => (
+                <div
+                  key={cat}
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-medium text-[#0C3D4C] shadow-sm"
+                >
+                  {cat}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+              Bill Payment FAQs
+            </h2>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              {[
+                {
+                  q: "How do I fetch and pay my bill on finUnique?",
+                  a: "Select your bill category and biller, enter your consumer or account number to fetch the due amount, and pay via UPI, card, or wallet.",
+                },
+                {
+                  q: "Are bill payments processed through BBPS?",
+                  a: "Yes, finUnique uses the Bharat Bill Payment System (Bharat Connect) for secure, instant bill fetch and confirmation.",
+                },
+                {
+                  q: "Where can I see my past bill receipts?",
+                  a: "Click on 'Bill history' at the top right of this page to view and download all your past payment receipts.",
+                },
+                {
+                  q: "What if a bill payment is pending?",
+                  a: "Pending transactions are automatically reconciled with the biller, and you receive an instant status update once confirmed.",
+                },
+              ].map((faq) => (
+                <Card key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+                  <h3 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h3>
+                  <p className="mt-1.5 text-xs text-[#6B7280]">{faq.a}</p>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Bill Payment"
+      />
       </div>
     );
   }

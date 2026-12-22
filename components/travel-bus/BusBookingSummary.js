@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import PaymentAppModal from "../payments/PaymentAppModal";
+import { usePaymentQr } from "../payments/usePaymentQr";
 import { useState } from "react";
 import { ArrowLeft, Loader2, AlertCircle, Wallet } from "lucide-react";
 import { formatINR } from "./busUtils";
@@ -9,6 +11,7 @@ const TAX_RATE = 0.05;
 export default function BusBookingSummary({ booking, onBack, onResult }) {
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState("");
+  const { qrOpen, openQr, closeQr } = usePaymentQr();
 
   const fare = Number(booking.totalFare || booking.selectedSeats.reduce((sum, s) => sum + (Number(s.fare) || Number(booking.trip?.fare) || 0), 0));
   const taxes = Math.round(fare * TAX_RATE);
@@ -36,8 +39,14 @@ export default function BusBookingSummary({ booking, onBack, onResult }) {
     }
   };
 
+  const payApp = () => {
+    if (paying) return;
+    openQr("Bus Booking");
+  };
+
   return (
     <div className="mt-6 space-y-5">
+      <PaymentAppModal open={qrOpen} onClose={closeQr} service="Bus Booking" />
       <button type="button" onClick={onBack} disabled={paying} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#026381] hover:underline disabled:opacity-50"><ArrowLeft size={15} /> Back</button>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
@@ -79,16 +88,16 @@ export default function BusBookingSummary({ booking, onBack, onResult }) {
           </div>
 
           <div className="mt-4 rounded-xl bg-[#f7fafb] p-3 text-sm text-slate-600">
-            <div className="flex items-center gap-1.5"><Wallet size={15} className="text-[#026381]" /> <span>Pay securely to confirm your booking.</span></div>
+            <div className="flex items-center gap-1.5"><Wallet size={15} className="text-[#026381]" /> <span>Continue in the finUnique app to complete your booking.</span></div>
           </div>
 
           {error && <p className="mt-3 flex items-center gap-1.5 text-xs text-red-600"><AlertCircle size={13} /> {error}</p>}
 
-          <button onClick={pay} disabled={paying}
+          <button onClick={payApp} disabled={paying}
             className="mt-4 w-full rounded-xl bg-[#00a8e8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#026381] disabled:cursor-not-allowed disabled:opacity-60">
             {paying ? <span className="inline-flex items-center gap-2"><Loader2 size={16} className="animate-spin" /> Processing...</span> : `Pay ${formatINR(total)}`}
           </button>
-          <p className="mt-2 text-center text-[11px] text-slate-400">Payment is processed once. Do not refresh during payment.</p>
+          <p className="mt-2 text-center text-[11px] text-slate-400">No payment is processed on this website.</p>
         </div>
       </div>
     </div>

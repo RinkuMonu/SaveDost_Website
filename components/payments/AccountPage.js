@@ -103,8 +103,8 @@ export default function AccountPage() {
 
   useEffect(() => { loadData(); }, [loadData]);
   useEffect(() => {
-    window.addEventListener("savedost:kyc-status-updated", loadData);
-    return () => window.removeEventListener("savedost:kyc-status-updated", loadData);
+    window.addEventListener("finunique:kyc-status-updated", loadData);
+    return () => window.removeEventListener("finunique:kyc-status-updated", loadData);
   }, [loadData]);
 
   const visibleStatement = useMemo(() => statement.filter((row) => {
@@ -250,7 +250,7 @@ export default function AccountPage() {
     try {
       await downloadAuthenticatedFile(
         `account/invoices/${encodeURIComponent(invoice._id)}/pdf`,
-        `savedost-invoice-${invoice.month}.pdf`
+        `finunique-invoice-${invoice.month}.pdf`
       );
     } catch (requestError) {
       setError(mapPaymentError(requestError));

@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentAppModal from "./PaymentAppModal";
+
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -32,6 +34,7 @@ function WalletPage() {
   const [amount, setAmount] = useState("");
   const [selectedPreset, setSelectedPreset] = useState(PRESETS[0]);
   const [topUpBusy, setTopUpBusy] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [topUpError, setTopUpError] = useState("");
   const [topUpApiError, setTopUpApiError] = useState(null);
   const [topUpConfig, setTopUpConfig] = useState(null);
@@ -71,8 +74,8 @@ function WalletPage() {
   useEffect(() => { loadWallet(); }, [loadWallet]);
   useEffect(() => {
     const refreshKyc = () => { loadWallet(true); };
-    window.addEventListener("savedost:kyc-status-updated", refreshKyc);
-    return () => window.removeEventListener("savedost:kyc-status-updated", refreshKyc);
+    window.addEventListener("finunique:kyc-status-updated", refreshKyc);
+    return () => window.removeEventListener("finunique:kyc-status-updated", refreshKyc);
   }, [loadWallet]);
   useEffect(() => () => { if (pollRef.current) clearInterval(pollRef.current); }, []);
 
@@ -171,6 +174,20 @@ function WalletPage() {
     finally { setTopUpBusy(false); createLockRef.current = false; }
   };
 
+  const createTopUpApp = (event) => {
+    event?.preventDefault();
+    const value = Number(amount);
+    const min = Number(topUpConfig?.minimumAmount || 10);
+    const max = Number(topUpConfig?.maximumAmount || 2000);
+    if (topUpBusy) return;
+    if (!Number.isSafeInteger(value) || value < min || value > max) {
+      setTopUpError(`Enter an amount between ${min} and ${max}.`);
+      return;
+    }
+    setTopUpError("");
+    setShowPaymentApp(true);
+  };
+
   const retryTopUpStatus = async () => {
     if (!order?.orderId) return;
     setTopUpApiError(null);
@@ -209,6 +226,11 @@ function WalletPage() {
 
   return (
     <ToastProvider>
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Wallet Add Money"
+      />
       <main className="wallet-shell min-h-screen bg-[#f4f9fc] px-4 py-6 pb-24 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-5">
           <header className="flex flex-wrap items-center justify-between gap-4">
@@ -253,9 +275,9 @@ function WalletPage() {
       </main>
 
       <Drawer open={showAddMoney} onClose={() => setShowAddMoney(false)} title="Add money to wallet" className="max-w-lg">
-        {topUpApiError ? <div className="mb-4"><ErrorState title={topUpApiError?.data?.code === "SERVICE_NOT_CONFIGURED" ? "Add money is being set up. Please try again later" : "Could not start add money"} description={topUpApiError?.data?.message || topUpApiError?.message || mapPaymentError(topUpApiError)} error={[topUpApiError?.data?.code, topUpApiError?.data?.requestId].filter(Boolean).join(" · ")} onRetry={() => createTopUp()} retryLabel="Try again" /><button type="button" onClick={() => setTopUpApiError(null)} className="mt-2 w-full text-sm font-semibold text-slate-600">Dismiss</button></div> : null}
-        {topUpConfig?.active === false ? <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{topUpConfig.reason || "Add money is being set up. Please try again later"}</p> : null}
-        <form onSubmit={createTopUp} className="space-y-5"><div><p className="mb-3 text-sm font-semibold text-slate-700">Amount</p><div className="flex flex-wrap gap-2">{PRESETS.filter((preset) => preset >= Number(topUpConfig?.minimumAmount || 10) && preset <= Number(topUpConfig?.maximumAmount || 2000)).map((preset) => <button key={preset} type="button" onClick={() => { setSelectedPreset(preset); setAmount(String(preset)); setTopUpError(""); setTopUpApiError(null); }} className={`min-h-11 flex-1 basis-[30%] rounded-xl border px-3 text-sm font-semibold ${selectedPreset === preset ? "border-[#087695] bg-sky-50 text-[#075b78]" : "border-slate-200 text-slate-700"}`}>{formatINR(preset)}</button>)}</div><Input id="topup-amount" label="Custom amount" value={amount} onChange={(event) => { setAmount(event.target.value.replace(/[^0-9.]/g, "")); setSelectedPreset(null); setTopUpError(""); setTopUpApiError(null); }} placeholder="0" inputMode="decimal" className="mt-4" />{topUpError && <p className="mt-2 text-sm text-rose-600">{topUpError}</p>}</div><div className="flex justify-between border-t pt-4 font-bold"><span>Total</span><span>{formatINR(amountNumber)}</span></div><Button type="submit" disabled={topUpBusy || amountNumber <= 0 || topUpConfig?.active === false} fullWidth>{topUpBusy ? <RefreshCw size={17} className="animate-spin" /> : <Check size={17} />} Continue securely</Button></form>
+        {topUpApiError ? <div className="mb-4"><ErrorState title={topUpApiError?.data?.code === "SERVICE_NOT_CONFIGURED" ? "Add money is being set up. Please try again later" : "Could not start add money"} description={topUpApiError?.data?.message || topUpApiError?.message || mapPaymentError(topUpApiError)} error={[topUpApiError?.data?.code, topUpApiError?.data?.requestId].filter(Boolean).join(" · ")} onRetry={() => createTopUpApp()} retryLabel="Try again" /><button type="button" onClick={() => setTopUpApiError(null)} className="mt-2 w-full text-sm font-semibold text-slate-600">Dismiss</button></div> : null}
+        {topUpConfig?.active === false ? <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{"Website payments are unavailable. Continue in the finUnique app."}</p> : null}
+        <form onSubmit={createTopUpApp} className="space-y-5"><div><p className="mb-3 text-sm font-semibold text-slate-700">Amount</p><div className="flex flex-wrap gap-2">{PRESETS.filter((preset) => preset >= Number(topUpConfig?.minimumAmount || 10) && preset <= Number(topUpConfig?.maximumAmount || 2000)).map((preset) => <button key={preset} type="button" onClick={() => { setSelectedPreset(preset); setAmount(String(preset)); setTopUpError(""); setTopUpApiError(null); }} className={`min-h-11 flex-1 basis-[30%] rounded-xl border px-3 text-sm font-semibold ${selectedPreset === preset ? "border-[#087695] bg-sky-50 text-[#075b78]" : "border-slate-200 text-slate-700"}`}>{formatINR(preset)}</button>)}</div><Input id="topup-amount" label="Custom amount" value={amount} onChange={(event) => { setAmount(event.target.value.replace(/[^0-9.]/g, "")); setSelectedPreset(null); setTopUpError(""); setTopUpApiError(null); }} placeholder="0" inputMode="decimal" className="mt-4" />{topUpError && <p className="mt-2 text-sm text-rose-600">{topUpError}</p>}</div><div className="flex justify-between border-t pt-4 font-bold"><span>Total</span><span>{formatINR(amountNumber)}</span></div><Button type="submit" disabled={topUpBusy || !Number.isFinite(amountNumber) || amountNumber <= 0} fullWidth>{topUpBusy ? <RefreshCw size={17} className="animate-spin" /> : <Check size={17} />} Continue securely</Button></form>
       </Drawer>
       {paymentResult && <Drawer open onClose={() => { setPaymentResult(null); setOrder(null); setTopUpError(""); setTopUpApiError(null); }} title={paymentResult === "success" ? "Payment successful" : paymentResult === "pending" ? "Payment in progress" : "Payment failed"} className="max-w-md"><div className="space-y-4 text-center">{topUpApiError ? <ErrorState title={topUpApiError?.data?.code === "SERVICE_NOT_CONFIGURED" ? "Add money is being set up. Please try again later" : "Payment status unavailable"} description={topUpApiError?.data?.message || topUpApiError?.message || mapPaymentError(topUpApiError)} error={[topUpApiError?.data?.code, topUpApiError?.data?.requestId].filter(Boolean).join(" · ")} onRetry={retryTopUpStatus} /> : null}<p className="text-slate-700">{paymentResult === "success" ? `${formatINR(amountNumber)} added to your wallet.` : paymentResult === "pending" ? topUpError || "We are confirming your payment. Check your statement for updates." : topUpError || "Payment failed."}</p>{order && <p className="break-all text-xs text-slate-500">Reference: {order.externalRef || order.orderId || "—"}</p>}<Button fullWidth onClick={() => { setPaymentResult(null); setOrder(null); setShowAddMoney(false); setTopUpError(""); setTopUpApiError(null); }}>Done</Button></div></Drawer>}
       <style jsx global>{`@keyframes walletFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } .wallet-shell { animation: walletFade .35s ease-out both; } @media (prefers-reduced-motion: reduce) { .wallet-shell, .wallet-card { animation: none !important; transition: none !important; } } @media print { .wallet-shell header, .wallet-shell button { display: none !important; } }`}</style>
