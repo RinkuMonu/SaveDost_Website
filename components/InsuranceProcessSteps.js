@@ -50,13 +50,13 @@ export default function InsuranceProcessSteps() {
           {steps.map((step) => (
             <article
               key={step.number}
-              className="relative rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 text-center"
+              className="group relative rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0289ad]/50 hover:bg-white hover:shadow-xl"
             >
               <span className="absolute left-5 top-5 text-xs font-extrabold text-[#0289ad]">
                 STEP {step.number}
               </span>
               <div className="relative mx-auto mt-5 h-36 w-36">
-                <Image src={step.image} alt="" fill className="object-contain" />
+                <Image src={step.image} alt="" fill className="object-contain transition-transform duration-300 group-hover:scale-105" />
               </div>
               <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">{step.title}</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">{step.text}</p>

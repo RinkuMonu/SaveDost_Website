@@ -52,7 +52,7 @@ export default function InsuranceDocumentsSection() {
           {documents.map(({ icon: Icon, title, text }) => (
             <article
               key={title}
-              className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.06)]"
+              className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#027f9f]/40 hover:shadow-[0_14px_30px_rgba(12,61,76,0.12)]"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
                 <Icon size={22} />
