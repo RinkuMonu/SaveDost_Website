@@ -98,6 +98,28 @@ export default function BankingServicesPage() {
             );
           })}
         </div>
+
+        {/* 4-Step Connected Banking Workflow */}
+        <div className="mt-10 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-xl font-bold sm:text-2xl">How Connected Banking Works</h2>
+          <p className="mt-1 text-sm text-[#6B7280]">
+            Go live in minutes with your existing business bank accounts.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { step: "01", title: "Link Bank Accounts", desc: "Connect your existing current accounts across partner banks securely." },
+              { step: "02", title: "Assign Virtual Accounts", desc: "Create unique VBAs for customers, orders, or branches." },
+              { step: "03", title: "Automate Payouts", desc: "Trigger single or bulk IMPS, NEFT, and RTGS transfers." },
+              { step: "04", title: "Reconcile in Real Time", desc: "Sync statements and UTRs with your ERP or accounting software." },
+            ].map((s) => (
+              <div key={s.step} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                <span className="text-xs font-bold text-[#0C3D4C]/60">STEP {s.step}</span>
+                <h3 className="mt-1.5 text-sm font-semibold text-[#0C3D4C]">{s.title}</h3>
+                <p className="mt-1 text-xs text-[#6B7280]">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* FAQs */}

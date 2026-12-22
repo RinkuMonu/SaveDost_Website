@@ -149,6 +149,29 @@ export default function PayoutsPage() {
         </div>
       </section>
 
+      {/* Supported Payout Modes */}
+      <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-xl font-bold sm:text-2xl">Supported Payout Modes</h2>
+          <p className="mt-1 text-sm text-[#6B7280]">
+            Choose the right transfer rail for every disbursement speed and ticket size.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { mode: "IMPS", desc: "Instant 24x7 bank transfers up to ₹5 Lakh per transaction." },
+              { mode: "UPI", desc: "Instant transfers to any VPA/UPI ID with zero bank-detail friction." },
+              { mode: "NEFT", desc: "Reliable batch settlements for vendor invoices and payroll." },
+              { mode: "RTGS", desc: "High-value real-time settlements for ₹2 Lakh+ corporate transfers." },
+            ].map((item) => (
+              <div key={item.mode} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                <h3 className="text-base font-bold text-[#0C3D4C]">{item.mode}</h3>
+                <p className="mt-1.5 text-xs text-[#6B7280]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQs */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <h2 className="text-2xl font-bold sm:text-3xl">Payouts FAQs</h2>
