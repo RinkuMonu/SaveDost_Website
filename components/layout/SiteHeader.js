@@ -347,7 +347,7 @@ export default function SiteHeader() {
           href="/"
           onClick={startNavigation}
           className="relative z-10 flex shrink-0 items-center gap-2.5"
-          aria-label="Finunique home"
+aria-label="finUnique home"
         >
           <Image
             src="/logo.png"

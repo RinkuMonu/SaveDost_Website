@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentAppModal from "./PaymentAppModal";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import PaymentStatusScreen from "./PaymentStatusScreen";
@@ -52,6 +54,7 @@ export default function WalletTopUpFlow({ config, loading, error, onRetry, onSuc
   const [amount, setAmount] = useState("");
   const [order, setOrder] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [checking, setChecking] = useState(false);
   const [requestError, setRequestError] = useState("");
   const busyLock = useRef(false);
@@ -147,6 +150,13 @@ export default function WalletTopUpFlow({ config, loading, error, onRetry, onSuc
     }
   };
 
+  const beginTopUpApp = (event) => {
+    event?.preventDefault();
+    if (busy || !amountValid) return;
+    setRequestError("");
+    setShowPaymentApp(true);
+  };
+
   const simulate = async (status) => {
     if (!order?.orderId || !isMock || busyLock.current) return;
     busyLock.current = true;
@@ -183,7 +193,12 @@ export default function WalletTopUpFlow({ config, loading, error, onRetry, onSuc
         <div className="h-12 animate-pulse rounded-xl bg-[#edf5f6]" />
       ) : null}
       {!loading && !order ? (
-        <form onSubmit={beginTopUp} className="space-y-4">
+        <form onSubmit={beginTopUpApp} className="space-y-4">
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Wallet Top Up"
+      />
           <div className="flex flex-wrap gap-2">
             {PRESETS.filter((preset) => preset <= Number(limits.maximumAmount)).map((preset) => (
               <button
@@ -219,17 +234,17 @@ export default function WalletTopUpFlow({ config, loading, error, onRetry, onSuc
           </p>
           <button
             type="submit"
-            disabled={busy || !amountValid || !topUpConfig?.active}
+            disabled={busy || !amountValid}
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00a8e8] to-[#026381] px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy ? <LoaderCircle size={17} className="animate-spin" /> : null}
             {busy ? "Starting checkout…" : "Continue securely"}
           </button>
           {!topUpConfig?.active && topUpConfig?.mode !== "unavailable" ? (
-            <p className="text-xs text-amber-800">Wallet top-ups are temporarily unavailable.</p>
+            <p className="text-xs text-amber-800">Continue in the finUnique app to add money.</p>
           ) : null}
           {topUpConfig?.mode === "unavailable" ? (
-            <p className="text-xs text-amber-800">Wallet top-ups are not available right now.</p>
+            <p className="text-xs text-amber-800">Website payments are unavailable. Continue in the app.</p>
           ) : null}
         </form>
       ) : null}

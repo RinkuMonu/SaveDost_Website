@@ -1,4 +1,5 @@
 "use client";
+import PaymentAppModal from "./PaymentAppModal";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Checkout from "./Checkout";
@@ -48,6 +49,8 @@ const formatJourneyDate = (value) => {
 };
 
 export default function TrainBookingPage() {
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
+
   const { config, loading: modeLoading, error: modeError } = useServiceMode();
   const service = config?.services?.train_booking;
   const gateway = config?.paymentGateway;
@@ -203,6 +206,21 @@ export default function TrainBookingPage() {
     });
     setBookingResult(null);
     setNotice("");
+  };
+
+
+  const beginCheckoutApp = () => {
+    if (!selectedTrain || !selectedFare || !journeyDate ||
+        passengers.some((passenger) =>
+          !passenger.name.trim() ||
+          !Number.isInteger(Number(passenger.age)) ||
+          Number(passenger.age) < 1 ||
+          Number(passenger.age) > 120)) {
+      setError("Choose a fare class and complete every passenger detail.");
+      return;
+    }
+    setError("");
+    setShowPaymentApp(true);
   };
 
   const finishBooking = async (checkoutOrder) => {
@@ -596,14 +614,19 @@ export default function TrainBookingPage() {
                         Total {formatMoney(payableTotal)}
                       </p>
                     </div>
-                    <button
+<button
                       type="button"
                       className={buttonClass}
-                      onClick={beginCheckout}
-                      disabled={!canBook || !journeyDate || busy === "booking"}
+                      onClick={canBook ? beginCheckout : beginCheckoutApp}
+                      disabled={!journeyDate || busy === "booking"}
                     >
                       Continue to checkout
                     </button>
+                    <PaymentAppModal
+                      open={showPaymentApp}
+                      onClose={() => setShowPaymentApp(false)}
+                      service="Train Booking"
+                    />
                   </div>
                 </div>
               ) : null}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PaymentAppModal from "./PaymentAppModal";
 import {
   useCallback,
   useEffect,
@@ -180,6 +181,7 @@ export default function BillPaymentsPage() {
   const [billers, setBillers] = useState([]);
   const [billersLoading, setBillersLoading] = useState(false);
   const prefetchTimeout = useRef(null);
+  const appCategoryRequest = useRef(0);
 
   /* ---------- Bill flow state ---------- */
   const [stage, setStage] = useState("categories");
@@ -189,6 +191,7 @@ export default function BillPaymentsPage() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [fetchResult, setFetchResult] = useState(null);
   const [payBusy, setPayBusy] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [payError, setPayError] = useState("");
   const pollTimer = useRef(null);
   const [paymentResult, setPaymentResult] = useState(null);
@@ -244,6 +247,79 @@ export default function BillPaymentsPage() {
       return String(c && c.name || "").toLowerCase().includes(q);
     });
   }, [categories, categoryQuery]);
+
+
+  /* FINUNIQUE_PUBLIC_BILL_HANDOFF */
+
+  const openAppCategory = async (category) => {
+    const request = ++appCategoryRequest.current;
+    const cat = typeof category === "string"
+      ? { name: category } : category;
+
+    if (!cat?.name) return;
+
+    setSelectedBiller(cat);
+    setConsumerNumber("");
+    setFormValues({});
+    setFieldErrors({});
+    setPayError("");
+    setFetchResult(null);
+    setBillers([]);
+    setBillersLoading(true);
+    setStage("billers");
+
+    try {
+      const response = await fetch(
+        "/api/backend/bill-payments/billers?category=" +
+        encodeURIComponent(cat.name),
+        { credentials: "include" }
+      );
+
+      const result = response.ok
+        ? await response.json() : null;
+
+      if (request !== appCategoryRequest.current) return;
+
+      if (Array.isArray(result?.data) && result.data.length) {
+        setBillers(result.data);
+        return;
+      }
+    } catch {
+      if (request !== appCategoryRequest.current) return;
+    } finally {
+      if (request === appCategoryRequest.current)
+        setBillersLoading(false);
+    }
+
+    setSelectedBiller({
+      name: cat.name,
+      appCategoryOnly: true,
+      inputFields: [{
+        key: "providerName",
+        label: "Biller / Provider",
+        placeholder: "Enter biller name"
+      }]
+    });
+
+    setStage("details");
+  };
+
+  const sendFetchApp = () => {
+    const errors = validateForm(selectedBiller?.inputFields || []);
+
+    if (!consumerNumber.trim()) {
+      errors.consumerNumber = "Enter your customer or account number.";
+    }
+
+    if (Object.keys(errors).length) {
+      setFieldErrors(errors);
+      return;
+    }
+
+    setFieldErrors({});
+    setPayError("");
+    setStage("app-review");
+  };
 
   /* ---------- Bill flow actions ---------- */
   const handleFormChange = (key, value) => {
@@ -481,7 +557,7 @@ export default function BillPaymentsPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => {
-                        prefetchBillers(cat ? cat.name : name);
+                        openAppCategory(cat || name);
                       }}
                       className="whitespace-nowrap"
                     >
@@ -508,12 +584,7 @@ export default function BillPaymentsPage() {
                     key={cat.name}
                     padded={false}
                     className="cursor-pointer hover:shadow-md transition-shadow group border-2 border-transparent hover:border-[#0C3D4C] hover:rounded-2xl"
-                    onMouseEnter={() => prefetchBillers(cat.name)}
-                    onMouseLeave={cancelPrefetch}
-                    onClick={() => {
-                      setSelectedBiller(cat);
-                      prefetchBillers(cat.name);
-                    }}
+                    onClick={() => openAppCategory(cat)}
                   >
                     <div className="p-5 sm:p-6">
                       <div className="flex items-center justify-between mb-3">
@@ -550,7 +621,14 @@ export default function BillPaymentsPage() {
                 </div>
               ) : (
                 billers.map((biller) => (
-                  <Card key={biller.code || biller.name} padded={false} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setStage("details")}>
+                  <Card key={biller.code || biller.name} padded={false} className="cursor-pointer hover:shadow-md transition-shadow"
+        onClick={() => {
+          setSelectedBiller(biller);
+          setConsumerNumber("");
+          setFormValues({});
+          setFieldErrors({});
+          setStage("details");
+        }}>
                     <div className="p-5 sm:p-6">
                       <div className="flex items-start justify-between mb-3">
                         <div className="p-3 rounded-xl bg-[#F1F5F9] text-[#0C3D4C]">
@@ -575,12 +653,12 @@ export default function BillPaymentsPage() {
         {/* ================= DETAILS (input fields) ================= */}
         {stage === "details" && selectedBiller && (
           <>
-            <PageHeader title={selectedBiller.name} subtitle="Enter the details to fetch your bill." />
+            <PageHeader title={selectedBiller.name} subtitle="Enter details before continuing in the finUnique app." />
             {pageError ? (
               <ErrorState title="Unable to load biller" description={pageError} onRetry={loadCategories} retryLabel="Try again" />
             ) : null}
             <Card title="Bill details" className="mt-4 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6">
-              <form onSubmit={(e) => { e.preventDefault(); sendFetch(); }} className="space-y-4">
+              <form onSubmit={(e) => { e.preventDefault(); sendFetchApp(); }} className="space-y-4">
                 <Input
                   id="consumer-number"
                   label="Customer / Account Number"
@@ -614,14 +692,52 @@ export default function BillPaymentsPage() {
                     Back
                   </Button>
                   <Button type="submit" disabled={payBusy || !consumerNumber.trim()} fullWidth>
-                    {payBusy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ArrowRight size={16} />}{" Fetch bill"}
+                    {payBusy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ArrowRight size={16} />}{" Review details"}
                   </Button>
                 </div>
               </form>
             </Card>
             {payError ? (
-              <ErrorState title="Could not fetch bill" description={payError} onRetry={sendFetch} retryLabel="Retry" />
+              <ErrorState title="Could not review details" description={payError} onRetry={sendFetchApp} retryLabel="Retry" />
             ) : null}
+          </>
+        )}
+
+        {stage === "app-review" && selectedBiller && (
+          <>
+            <PageHeader
+              title="Confirm bill"
+              subtitle="Review your details before continuing."
+            />
+
+            <Card className="mt-4 rounded-xl p-5">
+              <p className="font-semibold">
+                {selectedBiller.appCategoryOnly
+                  ? formValues.providerName
+                  : selectedBiller.name}
+              </p>
+
+              <p className="mt-2">
+                Account: ****{consumerNumber.trim().slice(-4)}
+              </p>
+
+              <p className="mt-4 text-sm text-slate-600">
+                Bill amount and due date will be verified in the finUnique app.
+                Enter your details again there. No website payment is initiated.
+              </p>
+
+              <div className="mt-6 flex justify-between gap-3">
+                <Button type="button" variant="outline"
+                  onClick={() => setStage("details")}>
+                  Change details
+                </Button>
+
+                <Button type="button"
+                  onClick={() => setShowPaymentApp(true)}>
+                  Pay Now
+                </Button>
+              </div>
+            </Card>
           </>
         )}
 
@@ -665,7 +781,7 @@ export default function BillPaymentsPage() {
                 <Button variant="outline" onClick={() => setStage("details")} disabled={payBusy}>
                   Change details
                 </Button>
-                <Button type="button" onClick={payBill} disabled={payBusy} className="w-full sm:w-auto">
+                <Button type="button" onClick={() => { if (fetchResult) setShowPaymentApp(true); }} disabled={payBusy} className="w-full sm:w-auto">
                   {payBusy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ArrowRight size={16} />}{" Pay now"}
                 </Button>
               </div>
@@ -722,7 +838,7 @@ export default function BillPaymentsPage() {
                 <h2 className="text-2xl font-bold text-[#0C3D4C]">Payment failed</h2>
                 <p className="mt-2 text-sm text-[#6B7280]">{payError || "The payment could not be completed."}</p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-2">
-                  <Button onClick={payBill} fullWidth>Try again</Button>
+                  <Button onClick={() => { if (fetchResult) setShowPaymentApp(true); }} fullWidth>Try again</Button>
                   <Button variant="outline" onClick={() => { setStage("categories"); setFetchResult(null); setPaymentResult(null); setPayError(""); }} fullWidth>
                     Cancel
                   </Button>
@@ -836,6 +952,12 @@ export default function BillPaymentsPage() {
             </div>
           </div>
         </section>
+
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Bill Payment"
+      />
       </div>
     );
   }

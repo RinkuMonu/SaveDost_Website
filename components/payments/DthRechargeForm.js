@@ -83,7 +83,6 @@ export default function DthRechargeForm({ slug }) {
               aria-label="Subscriber ID"
               value={subscriberId}
               onChange={(event) => setSubscriberId(event.target.value)}
-              onFocus={() => subscriberId === "" && requireSignin()}
               className="h-12 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] px-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"
             />
           </label>
@@ -96,7 +95,6 @@ export default function DthRechargeForm({ slug }) {
               aria-label="DTH Operator"
               value={operator}
               onChange={(event) => setOperator(event.target.value)}
-              onFocus={() => operator === "" && requireSignin()}
               className="h-12 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] px-[14px] text-sm text-slate-700 outline-none transition focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"
             >
               {DTH_OPERATOR_ORDER.map((item) => (
@@ -125,7 +123,6 @@ export default function DthRechargeForm({ slug }) {
                 aria-label="Amount"
                 value={amount}
                 onChange={(event) => setAmount(event.target.value)}
-                onFocus={() => amount === "" && requireSignin()}
                 className="h-12 w-full rounded-xl border border-[#cfe5eb] bg-[#f7fafb] pl-9 pr-[14px] text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#00a8e8] focus:ring-[#00a8e8]/15"
               />
             </div>

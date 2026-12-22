@@ -139,8 +139,6 @@ function Page() {
               {features.map((feature, index) => (
                 <CardMotion
                   key={feature.title}
-                  image={feature.image}
-                  imagePosition={feature.imagePosition}
                   className="matm-feature-card card-motion-card group h-full rounded-[16px] border border-[#dce9ee] bg-white p-5 shadow-[0_8px_24px_rgba(12,61,76,0.04)] sm:p-6"
                   style={{ transitionDelay: `${800 + index * 120}ms` }}
                 >
@@ -241,7 +239,7 @@ function Page() {
 
       <WhyMicroATM />
 
-      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+<section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-6xl space-y-10">
           <div className="overflow-hidden rounded-3xl border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
             <div className="border-b border-[#d7e9ed] bg-[#eef8fa] px-6 py-5 sm:px-8">
