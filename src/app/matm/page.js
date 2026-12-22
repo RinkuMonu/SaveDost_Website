@@ -77,12 +77,15 @@ function Page() {
   ];
 
   const faqs = [
-    { question: "What is M.ATM?", answer: "M.ATM allows you to perform banking services like cash withdrawal, balance enquiry, and fund transfers through a mini ATM device." },
-    { question: " Do I need a bank account?", answer: "Yes, you need an Aadhaar-linked bank account to use M.ATM services." },
-    { question: "Is it safe to use M.ATM?", answer: "Yes, all transactions are secure and authenticated using Aadhaar or biometric verification." },
-    { question: "Can I transfer money using M.ATM?", answer: "Yes, you can transfer funds to other Aadhaar-linked bank accounts instantly." },
-    { question: "What are the transaction limits?", answer: "Transaction limits depend on your bank and KYC details; they are displayed before you confirm any operation." },
-    { question: "What if a transaction fails?", answer: "Failed transactions are refunded automatically, or our support team will help resolve it quickly." },
+    { question: "What is mATM (Micro ATM)?", answer: "Micro ATM is a compact handheld card-reading terminal used by local service counters to offer debit-card-based cash withdrawal, balance enquiry, and mini statements." },
+    { question: "What do customers need for an mATM transaction?", answer: "Customers need an active debit/ATM card linked to a bank account and must enter their private 4-digit card PIN directly on the device keypad." },
+    { question: "How is mATM different from AePS?", answer: "mATM uses a physical debit/ATM card and PIN on a card reader, whereas AePS uses an Aadhaar number and biometric fingerprint scanner." },
+    { question: "Is it safe to use mATM?", answer: "Yes, eligible transactions use EMV chip/card authentication and encrypted PIN entry. Never hand over your written PIN or let anyone view you entering it." },
+    { question: "What are the transaction limits?", answer: "Withdrawal limits depend on the customer's issuing bank card, daily ATM cap, merchant cash availability, and active partner configuration." },
+    { question: "What if a transaction fails after debit?", answer: "Do not hand over cash on Failed or Pending statuses. Save the RRN/receipt—eligible debits generally reverse per bank settlement timelines." },
+    { question: "Which services can retailers offer with an mATM device?", answer: "Supported terminals typically enable cash withdrawal, balance enquiry, and mini statements with digital/printed transaction receipts." },
+    { question: "Does a retailer need internet connectivity to run mATM?", answer: "Yes, a stable mobile data or Wi-Fi connection paired via Bluetooth/USB to the companion app is required for live bank authorisation." },
+    { question: "Why should customers always ask for an mATM receipt?", answer: "The receipt records the date, masked card digits, amount, status, and RRN reference needed to track or dispute any delayed debit." },
   ];
 
   return (
@@ -303,6 +306,29 @@ function Page() {
                 <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
               </article>
             ))}
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Practical mATM use cases
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li><strong className="text-[#0C3D4C]">Cardholding Customers:</strong> Withdraw cash or check balances using a debit/ATM card close to home when ATMs are distant or empty.</li>
+                <li><strong className="text-[#0C3D4C]">Retail Shop Owners:</strong> Offer card-based micro-ATM withdrawals alongside daily goods and bill-payment services.</li>
+                <li><strong className="text-[#0C3D4C]">Small Businesses:</strong> Keep digital transaction receipts with bank RRNs for clear cash-drawer reconciliation.</li>
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Card-PIN safety, statuses &amp; limitations
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li>Customers should always enter their 4-digit ATM PIN privately on the terminal keypad—never disclose PINs aloud.</li>
+                <li>Do NOT dispense cash on Pending, Timeout, or Failed statuses; share the RRN receipt so customers can track bank reversal.</li>
+                <li>Daily withdrawal caps depend on the customer&apos;s issuing bank card limits, cash availability, and active partner configuration.</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>

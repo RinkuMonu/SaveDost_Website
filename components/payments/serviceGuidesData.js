@@ -1913,6 +1913,28 @@ export const serviceGuidesData = {
       "Check applicable daily/monthly limits and any disclosed service charges before confirming.",
       "Save the transaction reference ID from both the UPI app and counter receipt for easy reconciliation.",
     ],
+    highlights: {
+      eyebrow: "Retailer & User Guidance",
+      heading: "Safe assisted cash withdrawal without a debit card",
+      subheading: "Key usage checks for smartphone customers and participating local counters.",
+      items: [
+        { title: "Customers With UPI Only", text: "Helpful when travelling without a physical ATM card or when nearby ATMs are out of cash." },
+        { title: "Retail Counter Readiness", text: "Merchants confirm available cash drawer balance before accepting a UPI Cashpoint request." },
+        { title: "Two-Sided Reference Trail", text: "Both the customer's UPI app and merchant transaction log capture a trackable reference ID." },
+      ],
+    },
+    paymentGuidance: {
+      heading: "UPI Cashpoint Status & Handover Rules",
+      subheading: "Verify live settlement status before dispensing or receiving cash.",
+      success: "Payment confirmed as Success inside the counter portal—safe to hand over the exact cash amount and share the receipt.",
+      pending: "Do NOT release cash on a Pending status or screenshot. Wait for bank/UPI confirmation.",
+      failed: "Declined or timed out; any debited amount reverses per NPCI/bank timelines.",
+      importantNotes: [
+        "UPI PIN authorises outgoing debit only—never enter it to receive a refund.",
+        "Daily withdrawal limits and fees (if any) follow active partner and bank policies.",
+      ],
+    },
+    faqsTitle: "Common questions about UPI Cashpoint",
     faqs: [
       {
         question: "Do I need an ATM card for UPI Cashpoint?",
@@ -1938,6 +1960,26 @@ export const serviceGuidesData = {
         question: "What details should I verify before entering my UPI PIN?",
         answer:
           "Always confirm the displayed merchant name, exact withdrawal amount, and transaction reference before approving.",
+      },
+      {
+        question: "Can a retailer give cash based on a customer's UPI SMS screenshot?",
+        answer:
+          "No. Always verify live Success status inside the authenticated portal or bank statement before handing over cash.",
+      },
+      {
+        question: "Which UPI apps can customers use?",
+        answer:
+          "Any eligible interoperable UPI-enabled app or mobile banking app linked to an active bank account may be used subject to bank limits.",
+      },
+      {
+        question: "Why should I keep the UPI reference number?",
+        answer:
+          "The 12-digit UPI reference / UTR lets both you and your bank trace the exact withdrawal attempt in case of delayed confirmation or reversal.",
+      },
+      {
+        question: "Are there any disclosed charges before confirming?",
+        answer:
+          "Any applicable service charge, limit, or slab depends on the participating partner configuration and must be checked before confirming.",
       },
     ],
   },
@@ -2012,6 +2054,28 @@ export const serviceGuidesData = {
       "For Pending transfers, check the UTR status before retrying so you do not send money twice.",
       "Keep GST invoices or payment notes paired with the UTR number for clean monthly reconciliation.",
     ],
+    highlights: {
+      eyebrow: "Business & Personal Use Cases",
+      heading: "Reliable domestic bank-to-bank settlement",
+      subheading: "Key checks for vendor invoices, family remittances, and high-value transfers.",
+      items: [
+        { title: "Vendor & Invoice Payments", text: "Tag invoice numbers in narration fields so suppliers match receipts quickly during reconciliation." },
+        { title: "Family & Education Transfers", text: "Send funds nationwide to verified bank accounts without needing branch visits." },
+        { title: "High-Value RTGS Readiness", text: "Confirm daily bank transfer caps and beneficiary details twice before initiating large-value RTGS transfers." },
+      ],
+    },
+    paymentGuidance: {
+      heading: "Bank Transfer Status & UTR Tracking",
+      subheading: "How to track IMPS, NEFT, and RTGS transfers safely.",
+      success: "Accepted by the banking rail with a bank UTR reference you can share with the recipient.",
+      pending: "Do not resend right away—check UTR status while the bank completes clearing.",
+      failed: "Declined or returned by recipient bank (e.g. closed account or invalid IFSC); eligible debits reverse per settlement timelines.",
+      importantNotes: [
+        "Verify both account number and 11-character IFSC independently before transferring.",
+        "Available limits and charges follow your KYC tier, chosen rail, and partner banking rules.",
+      ],
+    },
+    faqsTitle: "Common questions about bank transfers",
     faqs: [
       {
         question: "What is an IFSC code and why is it required?",
@@ -2037,6 +2101,26 @@ export const serviceGuidesData = {
         question: "Are transfers available after bank hours?",
         answer:
           "Yes—IMPS, NEFT, and RTGS operate 24x7 digitally, though occasional scheduled bank downtime may temporarily queue requests.",
+      },
+      {
+        question: "When should I choose RTGS instead of IMPS?",
+        answer:
+          "RTGS is built for large-value real-time settlements (typically ₹2 lakh and above), whereas IMPS fits urgent smaller-to-medium transfers subject to bank caps.",
+      },
+      {
+        question: "Why do NEFT transfers sometimes take slightly longer than IMPS?",
+        answer:
+          "NEFT clears in half-hourly settlement batches rather than individual real-time pushes, so credit arrives in the next scheduled batch window.",
+      },
+      {
+        question: "What if a bank merged and my recipient shared an old IFSC?",
+        answer:
+          "Transfers using retired IFSC codes can fail or bounce back—always confirm the updated post-merger IFSC code before sending.",
+      },
+      {
+        question: "Should I verify the beneficiary name on first-time large transfers?",
+        answer:
+          "Yes—always confirm account details over a trusted call or verify the account holder name where supported before releasing a large sum.",
       },
     ],
   },
@@ -2111,6 +2195,28 @@ export const serviceGuidesData = {
       "For high-value orders, prefer dynamic QRs tied to invoice IDs so end-of-day tallying stays effortless.",
       "Display the exact legal/shop name near the QR so customers can verify the payee confidently before paying.",
     ],
+    highlights: {
+      eyebrow: "Counter & Merchant Use Cases",
+      heading: "Fast contactless UPI acceptance with clean records",
+      subheading: "How shops, clinics, and billing counters reduce cash-handling errors.",
+      items: [
+        { title: "No Loose-Change Delays", text: "Exact rupee-and-paisa digital payments keep retail queues moving smoothly." },
+        { title: "Invoice-Locked Dynamic QRs", text: "Tie each generated QR to an order reference so end-of-day matching takes minutes." },
+        { title: "Visual Name Verification", text: "Customers see your registered merchant/business name inside their UPI app prior to approving." },
+      ],
+    },
+    paymentGuidance: {
+      heading: "UPI QR Status & Settlement Checks",
+      subheading: "Protect your counter against fake screenshots and pending timeouts.",
+      success: "Credit confirmed inside your dashboard or bank feed—release goods or issue the bill receipt.",
+      pending: "Ask for the 12-digit UPI UTR and keep the order on hold until live confirmation settles.",
+      failed: "Customer's bank declined or timed out; prompt them to retry once their app confirms reversal.",
+      importantNotes: [
+        "Check printed counter QR standees daily for tampering or pasted stickers.",
+        "Never scan someone's QR code expecting to receive money—UPI PIN always authorises outgoing payment.",
+      ],
+    },
+    faqsTitle: "Common questions about UPI QR payments",
     faqs: [
       {
         question: "Do customers need a specific app to scan my UPI QR?",
@@ -2136,6 +2242,26 @@ export const serviceGuidesData = {
         question: "Are UPI QR payments instant?",
         answer:
           "Most UPI QR transactions confirm within seconds, though occasional bank-server delays can hold a payment temporarily in Pending state.",
+      },
+      {
+        question: "Can I use one printed QR at a busy shop counter?",
+        answer:
+          "Yes—static standees work well for walk-in counters, while dynamic QRs on a screen are stronger when tying exact amounts to formal invoices.",
+      },
+      {
+        question: "How do I protect my printed QR standee from tampering?",
+        answer:
+          "Inspect the standee daily to ensure no unauthorised sticker has been placed over your code, and verify the payee name shown on customer scans.",
+      },
+      {
+        question: "Are UPI screenshots safe to accept as payment proof?",
+        answer:
+          "No. Fake payment screenshots exist—always confirm live Success inside your dashboard, bank alert, or Soundbox notification.",
+      },
+      {
+        question: "When do QR payments reflect in my bank statement?",
+        answer:
+          "Direct UPI VPAs generally credit quickly, while merchant-aggregated QR settlements follow the active partner settlement cycle.",
       },
     ],
   },
@@ -2210,6 +2336,28 @@ export const serviceGuidesData = {
       "Pause or revoke a mandate at least 24–48 hours before a scheduled debit if you have cancelled the service.",
       "Keep your mandate reference/UMRN handy whenever raising cancellation or dispute queries with a biller or bank.",
     ],
+    highlights: {
+      eyebrow: "Control & Convenience",
+      heading: "Predictable recurring payments under your approval",
+      subheading: "Useful safeguards for EMIs, subscriptions, and B2B recurring billing.",
+      items: [
+        { title: "One-Time Consent With Cap", text: "You approve the maximum amount, frequency, and validity date upfront before any recurring debit runs." },
+        { title: "Advance Pre-Debit Alerts", text: "Helps avoid surprise deductions or low-balance bounce charges on EMI dates." },
+        { title: "Simple Pause or Cancel", text: "Manage active mandates directly inside your UPI app or linked bank eNACH portal." },
+      ],
+    },
+    paymentGuidance: {
+      heading: "Mandate Activation & Debit Statuses",
+      subheading: "Track mandate approval separately from individual scheduled debits.",
+      success: "Mandate active and recorded with a reference/UMRN—future debits trigger per the agreed schedule.",
+      pending: "Awaiting bank/NPCI authentication—do not register duplicate mandates for the same loan or bill.",
+      failed: "Registration or scheduled debit failed (insufficient balance, bank downtime, or wrong IFSC); check before retrying.",
+      importantNotes: [
+        "Never authorise an open-ended mandate cap higher than your agreed bill or EMI.",
+        "Pause/revoke unwanted subscriptions at least 24–48 hours before the next scheduled debit date.",
+      ],
+    },
+    faqsTitle: "Common questions about UPI AutoPay & eNACH",
     faqs: [
       {
         question: "Will money be deducted immediately when I approve a mandate?",
@@ -2235,6 +2383,26 @@ export const serviceGuidesData = {
         question: "Can a merchant deduct more than the approved mandate cap?",
         answer:
           "No. Automated debits cannot exceed the maximum amount you authorised when creating the mandate.",
+      },
+      {
+        question: "Do I get notified before a recurring debit runs?",
+        answer:
+          "For eligible regulated recurring mandates, banks/UPI apps send pre-debit notifications ahead of scheduled execution so you can review or cancel.",
+      },
+      {
+        question: "Should I cancel my mandate after cancelling a subscription app?",
+        answer:
+          "Yes—cancelling inside the merchant app AND verifying the mandate is revoked inside your UPI/bank app prevents accidental renewals.",
+      },
+      {
+        question: "What is the difference between pausing and revoking a mandate?",
+        answer:
+          "Pausing temporarily halts upcoming debits so you can resume later; revoking permanently terminates the mandate and requires a new registration to restart.",
+      },
+      {
+        question: "Can businesses use eNACH for larger EMI or B2B collections?",
+        answer:
+          "Yes—eNACH is commonly chosen for higher-value scheduled collections (like EMIs, insurance, or recurring invoices) subject to partner bank eligibility.",
       },
     ],
   },

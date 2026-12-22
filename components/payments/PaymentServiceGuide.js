@@ -1,5 +1,15 @@
 import Image from "next/image";
-import { CheckCircle2, Info, Minus } from "lucide-react";
+import Link from "next/link";
+import {
+  Briefcase,
+  CheckCircle2,
+  Clock3,
+  Headphones,
+  Info,
+  Minus,
+  ShieldCheck,
+  XCircle,
+} from "lucide-react";
 import { paymentGuidesData } from "./paymentGuidesData";
 
 export default function PaymentServiceGuide({ slug }) {
@@ -166,10 +176,102 @@ export default function PaymentServiceGuide({ slug }) {
           </div>
         </section>
 
+        {/* Optional Use Cases */}
+        {guide.useCases?.length > 0 && (
+          <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+            <div className="max-w-3xl">
+              <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+                Who Benefits
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                {guide.useCasesTitle || "Practical use cases across users & businesses"}
+              </h2>
+            </div>
+            <div className="mt-7 grid gap-4 md:grid-cols-3">
+              {guide.useCases.map((uc) => (
+                <article
+                  key={uc.title}
+                  className="rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-5"
+                >
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                    <Briefcase size={18} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-3.5 text-base font-extrabold text-[#0C3D4C]">{uc.title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">{uc.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Optional Status & Important Information */}
+        {guide.statusInfo && (
+          <section className="border-t border-[#dcebed] bg-[#f3f9fb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+            <div className="max-w-3xl">
+              <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+                Status &amp; Verification
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                {guide.statusInfo.heading}
+              </h2>
+            </div>
+            <div className="mt-7 grid gap-4 md:grid-cols-3">
+              <article className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-emerald-900">
+                <CheckCircle2 size={20} aria-hidden="true" />
+                <h3 className="mt-2.5 text-sm font-extrabold">Success / Active</h3>
+                <p className="mt-1.5 text-xs leading-5 opacity-90">{guide.statusInfo.success}</p>
+              </article>
+              <article className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-amber-900">
+                <Clock3 size={20} aria-hidden="true" />
+                <h3 className="mt-2.5 text-sm font-extrabold">Pending / In Progress</h3>
+                <p className="mt-1.5 text-xs leading-5 opacity-90">{guide.statusInfo.pending}</p>
+              </article>
+              <article className="rounded-2xl border border-rose-200 bg-rose-50/70 p-5 text-rose-900">
+                <XCircle size={20} aria-hidden="true" />
+                <h3 className="mt-2.5 text-sm font-extrabold">Failed / Reversed</h3>
+                <p className="mt-1.5 text-xs leading-5 opacity-90">{guide.statusInfo.failed}</p>
+              </article>
+            </div>
+            {guide.statusInfo.notes?.length > 0 && (
+              <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#d7e9ed] bg-white p-5 sm:flex-row sm:items-start">
+                <div>
+                  <h3 className="flex items-center gap-2 text-sm font-extrabold text-[#0C3D4C]">
+                    <ShieldCheck size={17} className="text-[#0289ad]" aria-hidden="true" />
+                    Important terms, limits &amp; safety notes
+                  </h3>
+                  <ul className="mt-2.5 space-y-1.5 text-xs leading-5 text-slate-600">
+                    {guide.statusInfo.notes.map((n) => (
+                      <li key={n} className="flex items-start gap-2">
+                        <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" />
+                        <span>{n}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#026381] px-4 py-2 text-xs font-bold text-white hover:bg-[#0C3D4C]"
+                  >
+                    <Headphones size={13} aria-hidden="true" />
+                    Support
+                  </Link>
+                  <Link
+                    href="/refund-policy"
+                    className="inline-flex items-center justify-center rounded-xl border border-[#cfe5eb] bg-white px-4 py-2 text-xs font-bold text-[#0C3D4C] hover:border-[#0289ad]"
+                  >
+                    Refund Policy
+                  </Link>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
         {/* FAQs */}
         <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-            Helpful Answers
+            Helpful Answers ({guide.faqs.length})
           </p>
           <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
             Frequently Asked Questions

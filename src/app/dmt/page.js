@@ -113,7 +113,22 @@ function page() {
     {
       question: "What happens if the transfer fails?",
       answer:
-        "Failed transfers are refunded automatically, or our support team assists immediately.",
+        "If money was debited on a failed transfer, eligible reversals return to your wallet or original payment source per bank and settlement timelines, or contact support with the reference ID.",
+    },
+    {
+      question: "What details are needed to add a new DMT beneficiary?",
+      answer:
+        "Provide the recipient's full name, bank name, account number, and valid 11-character IFSC code—double-check digits carefully before sending.",
+    },
+    {
+      question: "Do senders need to register before using Domestic Money Transfer?",
+      answer:
+        "Yes, sender registration (typically using an active mobile number and OTP/applicable KYC checks) is completed once before adding beneficiaries and transferring funds.",
+    },
+    {
+      question: "How do I track a completed DMT transaction?",
+      answer:
+        "Retain the receipt's Transaction ID and bank UTR number so the recipient or their bank branch can verify the credit status.",
     },
   ];
   return (
@@ -313,6 +328,29 @@ function page() {
                 <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
               </article>
             ))}
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Who uses Domestic Money Transfer (DMT)?
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li><strong className="text-[#0C3D4C]">Individuals &amp; Families:</strong> Send money across cities to relatives without standing in bank-branch queues.</li>
+                <li><strong className="text-[#0C3D4C]">Retailers &amp; Assisted Counters:</strong> Serve walk-in customers who prefer guided cash-to-bank remittances with printed/digital receipts.</li>
+                <li><strong className="text-[#0C3D4C]">Local Businesses:</strong> Settle urgent supplier dues or worker payouts to verified bank accounts using IFSC routing.</li>
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                Security, limits &amp; important service information
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
+                <li>Verify every digit of the recipient&apos;s account number and post-merger IFSC code before authorising a remittance.</li>
+                <li>Per-transaction, daily, and monthly caps plus applicable charges depend on sender KYC tier and active banking-partner rules.</li>
+                <li>Completed transfers to valid active accounts generally cannot be cancelled online—never transfer funds to unverified strangers.</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>

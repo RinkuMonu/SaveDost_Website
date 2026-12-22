@@ -238,6 +238,21 @@ const faqs = [
     answer:
       "Avoid immediately repeating a pending transaction. Check its status first and contact support with the transaction reference if you need assistance.",
   },
+  {
+    question: "How do businesses reconcile financial payments efficiently?",
+    answer:
+      "Use transaction references, bank UTRs, status filters, and downloadable statements to match outbound payouts and inbound collections cleanly against monthly invoices.",
+  },
+  {
+    question: "Can I manage both single transfers and bulk business workflows?",
+    answer:
+      "Depending on active account eligibility, supported tools cover individual utility/bank payments as well as batch Payouts, Collections, and recurring mandates.",
+  },
+  {
+    question: "Are transfer limits and fees fixed across every payment service?",
+    answer:
+      "No. Applicable limits, processing charges, and settlement timings depend on the chosen rail (IMPS, NEFT, RTGS, UPI), KYC status, and active partner configuration.",
+  },
 ];
 
 export default function FinancialPaymentsPage() {

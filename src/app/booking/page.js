@@ -626,22 +626,22 @@ function Page() {
     {
       question: "What should I check before confirming a flight booking?",
       answer:
-        "Review the travel dates, airports, passenger names, baggage allowance, and the fare's change or cancellation conditions before completing your booking.",
+        "Review the travel dates, airport codes, passenger names matching ID/passport, baggage allowance, and the fare's change or cancellation conditions before paying.",
     },
     {
-      question: "Are baggage and cancellation rules the same for every flight?",
+      question: "What should I keep in mind when booking an intercity bus?",
       answer:
-        "No. Baggage allowance and change or cancellation conditions vary by airline and fare type. Check the rules shown for your selected itinerary.",
+        "Compare AC Sleeper vs Seater options, confirm exact pickup/drop landmarks, carry original photo ID, and reach the boarding point 15–30 minutes early.",
     },
     {
-      question: "Can flight fares or seat availability change?",
+      question: "How do I check train PNR status or download my Ticket PDF?",
       answer:
-        "Fares and availability can change as you plan. Review the final itinerary and total shown before confirming your booking.",
+        "Open Train Booking, switch to the My bookings tab, and use Check PNR status or Ticket PDF next to your recorded reservation.",
     },
     {
-      question: "Can I book a flight for an international destination?",
+      question: "What do hotel meal-plan codes EP, CP, MAP, and AP mean?",
       answer:
-        "Available destinations depend on the flight options for your route. Select flight booking to check the current options for your trip.",
+        "EP is Room Only, CP includes Breakfast, MAP includes Breakfast and Dinner, and AP covers Breakfast, Lunch, and Dinner.",
     },
   ];
   return (
@@ -1023,6 +1023,130 @@ function Page() {
         </div>
       </section>
       <BookingServicesSection />
+
+      {/* Dedicated 4-Mode Visual Guide */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              All Four Travel Services
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
+              Quick planning highlights for every journey type
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600">
+              Jump straight into the mode you need—each booking page includes its own step-by-step
+              guide, comparison table, travel tips, and FAQs.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            {[
+              {
+                title: "Bus Booking",
+                tag: "Road Travel",
+                image: "/booking/bus1.png",
+                href: "/service-payment/bus-booking",
+                summary:
+                  "Browse intercity AC Sleeper, AC Seater, Volvo, and Non-AC routes with live seat selection, pickup landmarks, and m-ticket confirmation.",
+                points: ["Lower & upper sleeper layout checks", "Exact pickup & drop landmarks", "Operator cancellation slab visibility"],
+              },
+              {
+                title: "Train Booking",
+                tag: "Rail Travel",
+                image: "/booking/train1.png",
+                href: "/service-payment/train-booking",
+                summary:
+                  "Search stations, compare Sleeper and AC coach classes, add up to 6 passengers, track PNR confirmation status, and download Ticket PDFs.",
+                points: ["CNF / RAC / WL guidance", "Up to 6 passengers per booking", "Estimated refund preview on cancel"],
+              },
+              {
+                title: "Flight Booking",
+                tag: "Air Travel",
+                image: "/booking/air1.png",
+                href: "/service-payment/flight-booking",
+                summary:
+                  "Compare domestic and international flights across Saver, Flexi, and Business fares with baggage rules, layover times, and web check-in tips.",
+                points: ["Airport code & ID-name checks", "Cabin vs check-in weight clarity", "24–48 hr web check-in reminder"],
+              },
+              {
+                title: "Hotel Booking",
+                tag: "Stays & Rooms",
+                image: "/booking/hotel1.png",
+                href: "/service-payment/hotel-booking",
+                summary:
+                  "Compare budget rooms, family suites, and resorts with EP/CP/MAP/AP meal plans, tax clarity, check-in ID rules, and cancellation deadlines.",
+                points: ["Meal plan code breakdown", "Local-ID & check-in hour checks", "Offline voucher PDF storage"],
+              },
+            ].map((item) => (
+              <article
+                key={item.title}
+                className="flex flex-col gap-5 rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 transition hover:border-[#8bcbd6] hover:bg-white hover:shadow-[0_14px_30px_rgba(12,61,76,0.08)] sm:flex-row sm:items-center"
+              >
+                <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-2xl bg-white p-3 sm:h-40 sm:w-40">
+                  <Image
+                    src={item.image}
+                    alt={`${item.title} illustration`}
+                    fill
+                    sizes="160px"
+                    className="object-contain p-2"
+                  />
+                </div>
+                <div className="flex-1">
+                  <span className="inline-block rounded-full bg-[#dff3f7] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#026381]">
+                    {item.tag}
+                  </span>
+                  <h3 className="mt-2 text-xl font-extrabold text-[#0C3D4C]">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-slate-600">{item.summary}</p>
+                  <ul className="mt-3 space-y-1 text-xs font-semibold text-[#315a67]">
+                    {item.points.map((pt) => (
+                      <li key={pt} className="flex items-center gap-1.5">
+                        <ShieldCheck size={13} className="shrink-0 text-[#65ae31]" aria-hidden="true" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={item.href}
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#026381] hover:underline"
+                  >
+                    Open {item.title} →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Support & Payment Safety Bar */}
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:flex-row sm:items-center sm:p-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#9de4ef]">
+                Booking Support &amp; Refund Guidance
+              </p>
+              <h3 className="mt-1.5 text-xl font-extrabold">
+                Pending confirmation or need help with a cancellation?
+              </h3>
+              <p className="mt-1.5 text-sm leading-6 text-white/75">
+                Avoid booking the same ticket or room twice while a payment shows Pending. Keep your
+                booking reference ID or PNR handy and reach support Monday to Saturday, 9:30 AM – 6:30 PM.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2.5">
+              <Link
+                href="/contact"
+                className="rounded-xl bg-white px-5 py-2.5 text-xs font-extrabold text-[#0C3D4C] transition hover:bg-[#e7f7fb]"
+              >
+                Contact Support
+              </Link>
+              <Link
+                href="/refund-policy"
+                className="rounded-xl border border-white/25 px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-white/10"
+              >
+                Refund Policy
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Travel Mode Comparison, ID Checklist & Refund Guidance */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">

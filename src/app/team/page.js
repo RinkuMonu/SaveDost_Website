@@ -180,6 +180,26 @@ const teamFaqs = [
     answer:
       "Visit the Contact Us page to send your partnership proposal, service feedback, or support query to the relevant team.",
   },
+  {
+    question: "What does the Technical Team handle at finUnique?",
+    answer:
+      "Backend developers, frontend developers, server administrators, and UI/UX designers collaborate to build web flows, maintain uptime, secure APIs, and refine responsive layouts.",
+  },
+  {
+    question: "How does the Growth & Engagement team support users?",
+    answer:
+      "SEO, analytics, content, social media, and AI/ML team members publish clear guides, study real usage trends, and keep service information easy to discover and understand.",
+  },
+  {
+    question: "How does customer feedback reach the product team?",
+    answer:
+      "Support and operations teams review user messages received via Contact Us and share recurring issues or usability ideas directly with engineering and design.",
+  },
+  {
+    question: "Who leads the overall vision behind finUnique?",
+    answer:
+      "finUnique is led by founder Mr. Dinesh Kumar, focusing on simple, transparent, and accessible everyday digital finance experiences.",
+  },
 ];
 
 const values = [
@@ -356,6 +376,39 @@ export default function TeamPage() {
               </div>
             </ScrollReveal>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-white px-5 pb-4 pt-12 sm:px-8 lg:pt-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 rounded-[28px] border border-[#dcebed] bg-[linear-gradient(135deg,#f7fbfc_0%,#eef8fa_100%)] p-6 shadow-[0_14px_34px_rgba(12,61,76,.06)] sm:p-8 lg:flex-row lg:p-10">
+          <div className="relative h-56 w-56 shrink-0 overflow-hidden rounded-2xl border border-white bg-white shadow-md">
+            <Image
+              src="/about/founder.jpeg"
+              alt="Mr. Dinesh Kumar, Founder of finUnique"
+              fill
+              sizes="224px"
+              className="object-cover object-top"
+            />
+          </div>
+          <div className="text-center lg:text-left">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Leadership
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+              Mr. Dinesh Kumar — Founder
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
+              Guided by the goal of making everyday digital payments and utility services easier to
+              access and understand, Mr. Dinesh Kumar leads the company&apos;s direction across
+              technology, service clarity, and user trust.
+            </p>
+            <Link
+              href="/about#leadership"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-[#026381] hover:underline"
+            >
+              Read more about our vision <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
