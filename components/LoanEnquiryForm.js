@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import axios from "axios";
 import Swal from "sweetalert2";
 import {
   ArrowLeft,
@@ -54,6 +53,7 @@ export default function LoanEnquiryForm({
 
   const submit = async (event) => {
     event.preventDefault();
+    if (loading) return;
     if (
       !form.name.trim() ||
       !form.email.trim() ||
@@ -72,41 +72,47 @@ export default function LoanEnquiryForm({
     }
 
     setLoading(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const product = productLabels[form.product];
       const details = [
         `${mode === "eligibility" ? "Eligibility request" : "Loan enquiry"} for ${product}.`,
         `Employment: ${form.employment}.`,
-        form.monthlyIncome ? `Monthly income: ₹${form.monthlyIncome}.` : "",
-        `Requested amount: ₹${form.amount}.`,
+        form.monthlyIncome ? `Monthly income: INR ${form.monthlyIncome}.` : "",
+        `Requested amount: INR ${form.amount}.`,
         form.message ? `Message: ${form.message}` : "",
       ]
         .filter(Boolean)
         .join(" ");
 
-      const response = await axios.post(
-        "https://cms.sevenunique.com/apis/contact-query/set-contact-details.php",
-        {
-          name: form.name,
-          email: form.email,
+      const response = await fetch("/api/loan-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
           phone: form.phone,
           message: details,
           service: product,
-          website_id: 6,
-        },
-        {
-          headers: {
-            Authorization: "Bearer jibhfiugh84t3324fefei#*fef",
-            "Content-Type": "application/json",
-          },
-        }
-      );
+          product: form.product,
+          employment: form.employment,
+          monthlyIncome: form.monthlyIncome,
+          amount: form.amount,
+          mode,
+        }),
+      });
 
-      if (response.data.status !== "success") throw new Error("Submission failed");
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data?.success !== true) {
+        throw new Error(data?.message || "Unable to submit enquiry. Please try again.");
+      }
+
       await Swal.fire({
         icon: "success",
         title: "Request submitted",
-        text: "The finUnique team will review your details and follow up with the next steps.",
+        text: data?.message || "The finUnique team will review your details and follow up with the next steps.",
         confirmButtonColor: "#026381",
       });
       setForm((current) => ({
@@ -120,14 +126,18 @@ export default function LoanEnquiryForm({
         message: "",
         terms: false,
       }));
-    } catch {
+    } catch (error) {
+      const isTimeout = error?.name === "AbortError";
       Swal.fire({
         icon: "error",
         title: "Unable to submit",
-        text: "Please try again after a few moments.",
+        text: isTimeout
+          ? "The request took too long. Please check your connection and try again."
+          : (error?.message || "Please try again after a few moments."),
         confirmButtonColor: "#026381",
       });
     } finally {
+      clearTimeout(timeout);
       setLoading(false);
     }
   };

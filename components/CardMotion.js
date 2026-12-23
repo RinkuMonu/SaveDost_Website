@@ -7,6 +7,8 @@ export default function CardMotion({
   className = "",
   children,
   burst = true,
+  image,
+  imagePosition,
   ...props
 }) {
   const [active, setActive] = useState(false);

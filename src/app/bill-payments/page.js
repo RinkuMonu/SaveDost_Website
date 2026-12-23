@@ -1,17 +1,12 @@
-"use client";
-import React from "react";
-import ServiceBanner from "../../../components/ServiceBanner";
-import Image from "next/image";
-import ServiceGrid from "../../../components/ServiceGrid";
-import { Droplets, Lightbulb } from "lucide-react";
-import BillManagement from "../../../components/BillManagement";
-import FAQ from "../../../components/Bike Insurance/FAQ";
-import Link from "next/link";
+import BillPaymentsInfo from "../../../components/payments/BillPaymentsInfo";
 
-const UTILITY_SIGNUP_URL =
-  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
-  "https://utility.finuniques.in/signup";
+export const metadata = {
+  title: "Bill Payments | Finunique",
+  description:
+    "Pay electricity, water, piped gas, broadband, postpaid mobile, DTH, FASTag, credit card, loan EMI, and recurring utility bills online with Finunique.",
+};
 
+<<<<<<< HEAD
 
 function page() {
   const data = {
@@ -195,6 +190,8 @@ function page() {
       />
     </>
   );
+=======
+export default function Page() {
+  return <BillPaymentsInfo />;
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 }
-
-export default page;

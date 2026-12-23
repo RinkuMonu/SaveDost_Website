@@ -13,7 +13,7 @@ const quickLinks = [
 
 const navigationLinks = [
   {
-    title: "Recharge & Bills",
+    title: "Utility Bill",
     links: [
       ["Mobile Recharge", "/service-payment/mobile"],
       ["Bill Payments", "/service-payment/bill-payments"],
@@ -49,7 +49,6 @@ const navigationLinks = [
       ["Rewards", "/rewards"],
       ["Account", "/account"],
       ["Notifications", "/notifications"],
-      ["Bill Payments", "/service-payment/bill-payments"],
       ["DMT / Money Transfer", "/dmt"],
       ["AePS", "/aeps"],
       ["Identity & KYC", "/identity-kyc"],

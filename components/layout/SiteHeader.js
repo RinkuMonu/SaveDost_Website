@@ -29,7 +29,7 @@ import {
 
 const navGroups = [
   {
-    label: "Recharge & Bills",
+    label: "Utility Bill",
     links: [
       { label: "Mobile Recharge", href: "/service-payment/mobile" },
       { label: "Bill Payments", href: "/service-payment/bill-payments" },
@@ -73,7 +73,6 @@ const navGroups = [
       { label: "Rewards", href: "/rewards" },
       { label: "Account", href: "/account" },
       { label: "Notifications", href: "/notifications" },
-      { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DMT / Money Transfer", href: "/dmt" },
       { label: "AePS", href: "/aeps" },
       { label: "mATM", href: "/matm" },

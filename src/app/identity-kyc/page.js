@@ -98,7 +98,10 @@ export default function Page() {
           </div>
           <div className="mt-8 rounded-2xl border border-[#d7e9ed] bg-[#eff9fb] p-5 text-sm text-slate-600 flex gap-3"><LockKeyhole className="shrink-0 text-[#026381]" size={20} /><p>*Some checks may require explicit consent, legal eligibility, and authorized provider access. Displayed as frontend service capability information.</p></div>
 
+<<<<<<< HEAD
           {/* Use-case comparison & onboarding workflow */}
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           <div className="mt-12 overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
             <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
               <h3 className="text-xl font-extrabold text-[#0C3D4C]">

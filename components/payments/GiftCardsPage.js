@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BadgePercent,
+<<<<<<< HEAD
   Briefcase,
   Building2,
   CalendarClock,
@@ -13,6 +14,12 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+=======
+  Building2,
+  Gift,
+  HeartHandshake,
+  ShieldCheck,
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
   UsersRound,
 } from "lucide-react";
 import Checkout from "./Checkout";
@@ -151,6 +158,7 @@ export default function GiftCardsPage() {
   };
 
   const startPurchaseApp = () => {
+<<<<<<< HEAD
     if (
       !selection ||
       !Number.isFinite(total) ||
@@ -162,6 +170,14 @@ export default function GiftCardsPage() {
       setError(
         `Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`
       );
+=======
+    if (!selection || !Number.isFinite(total) || total < minimum || total > maximum || Number(quantity) < 1 || Number(quantity) > 10) {
+      setError(`Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`);
+      return;
+    }
+    if (!Number.isSafeInteger(Number(quantity)) || !Number.isSafeInteger(Number(amount)) || Number(amount) <= 0) {
+      setError("Enter a valid amount and quantity.");
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       return;
     }
     setError("");
@@ -328,9 +344,15 @@ export default function GiftCardsPage() {
         <ServiceModeNotice
           mode={service.mode}
           active={service.active}
+<<<<<<< HEAD
           unavailableMessage={
             !canCheckout
               ? "Checkout is unavailable for the current service configuration."
+=======
+unavailableMessage={
+            !canCheckout
+              ? "Website checkout is unavailable. Continue in the finUnique app."
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
               : undefined
           }
         />
@@ -441,7 +463,11 @@ export default function GiftCardsPage() {
           )}
         </Card>
 
+<<<<<<< HEAD
         <Card
+=======
+<Card
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           title="Order details"
           description="Checkout funding is added to your wallet before the voucher order is submitted."
         >
@@ -488,7 +514,11 @@ export default function GiftCardsPage() {
                 <span className="text-slate-600">Order total</span>
                 <strong className="text-[#0C3D4C]">{formatMoney(total)}</strong>
               </div>
+<<<<<<< HEAD
               <button
+=======
+<button
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
                 type="button"
                 className={`${buttonClass} w-full`}
                 onClick={canCheckout ? startPurchase : startPurchaseApp}
@@ -541,6 +571,7 @@ export default function GiftCardsPage() {
 
       <Card
         title="Gift card guidance"
+<<<<<<< HEAD
         description="Everything you need to know about selecting, gifting, redeeming, and protecting digital vouchers."
       >
         {/* Dedicated Digital Gift Cards Introduction */}
@@ -603,6 +634,10 @@ export default function GiftCardsPage() {
           </article>
         </div>
 
+=======
+        description="Keep your order and voucher details accurate and easy to manage."
+      >
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
@@ -704,6 +739,7 @@ export default function GiftCardsPage() {
           </ol>
         </div>
 
+<<<<<<< HEAD
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border border-[#d9edf2] bg-white p-5 shadow-sm">
             <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0C3D4C]">
@@ -799,6 +835,8 @@ export default function GiftCardsPage() {
           </div>
         </div>
 
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
         <div className="mt-5 grid gap-2 rounded-2xl bg-[#f3f9fa] p-4 text-sm text-slate-600">
           {[
             [
@@ -825,6 +863,7 @@ export default function GiftCardsPage() {
               "How long are digital gift cards valid?",
               "Validity periods vary by brand or bank issuer (often 6 to 12 months from issuance). Always confirm the expiry date before gifting or redeeming.",
             ],
+<<<<<<< HEAD
             [
               "What is the difference between a Brand Card and a Bank Prepaid Card?",
               "A brand card works only at that specific merchant or app, whereas a bank prepaid card works across a wider set of eligible merchants supported by the issuing card network.",
@@ -841,6 +880,8 @@ export default function GiftCardsPage() {
               "Can gift cards be used for corporate or team gifting orders?",
               "Yes—you can select between 1 and 10 cards per order within configured total limits, making it convenient for small team rewards, client thank-you gifts, or festive bonuses. Check the catalog above for active options.",
             ],
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           ].map(([question, answer]) => (
             <details
               key={question}

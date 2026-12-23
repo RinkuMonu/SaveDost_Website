@@ -169,6 +169,7 @@ const faqs = [
     answer:
       "Review the annual interest rate, processing fee, other charges, EMI, repayment tenure, late-payment terms, and the lender’s complete agreement.",
   },
+<<<<<<< HEAD
   {
     question: "Are instant loan interest rates fixed or variable?",
     answer:
@@ -222,6 +223,8 @@ const emiFactors = [
     title: "Credit profile",
     text: "Income stability, existing obligations, repayment history, and credit profile may affect eligibility and the rate offered by a lender.",
   },
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 ];
 
 export default function InstantLoanPage() {
@@ -335,63 +338,6 @@ export default function InstantLoanPage() {
         exampleRate={18}
         exampleMonths={12}
       />
-
-      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <ScrollReveal direction="left">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">
-                Understand your EMI
-              </p>
-              <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
-                Know what determines instant loan repayment
-              </h2>
-              <p className="mt-4 leading-7 text-slate-600">
-                EMI is the fixed monthly amount used to repay the principal and interest over the
-                selected tenure. Adjusting the amount, rate, or tenure changes the estimate.
-              </p>
-
-              <div className="mt-7 overflow-hidden rounded-3xl border border-[#d6e9ed] bg-[#f2f9fb]">
-                <div className="relative h-[220px] sm:h-[260px]">
-                  <Image
-                    src="/loan/loan2.png"
-                    fill
-                    alt="Instant loan repayment planning illustration"
-                    className="object-contain p-5"
-                  />
-                </div>
-                <div className="border-t border-[#d6e9ed] bg-white px-5 py-5 sm:px-7">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0289ad]">
-                    Standard EMI formula
-                  </p>
-                  <p className="mt-3 break-words text-sm font-bold text-[#0C3D4C]">
-                    EMI = [P × R × (1 + R)<sup>N</sup>] ÷ [(1 + R)<sup>N</sup> − 1]
-                  </p>
-                  <p className="mt-3 text-xs leading-5 text-slate-500">
-                    P = principal, R = monthly interest rate, and N = number of monthly instalments.
-                    Calculator estimates exclude lender-specific fees and charges.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {emiFactors.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="group rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.07)] transition duration-300 hover:-translate-y-1.5 hover:border-[#8fd0dd] hover:shadow-[0_18px_38px_rgba(12,61,76,0.13)]"
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e5f5f8] text-[#026381] transition duration-300 group-hover:rotate-6 group-hover:bg-[#026381] group-hover:text-white">
-                    <Icon size={21} />
-                  </span>
-                  <h3 className="mt-5 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="bg-[#f4f9fa] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
@@ -620,6 +566,7 @@ export default function InstantLoanPage() {
         </div>
       </section>
 
+<<<<<<< HEAD
       <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-8">
           <div className="grid gap-6 lg:grid-cols-2">
@@ -679,6 +626,35 @@ export default function InstantLoanPage() {
             eligibility, interest rate, charges, tenure, and disbursal decisions are determined
             solely by the lending institution.
           </p>
+=======
+      {/* finUnique Instant Loan Highlights */}
+      <section className="bg-[#F8FAFC] py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+              finUnique Instant Loan
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
+              Quick, Paperless Credit for Everyday &amp; Urgent Needs
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              Whether it is a medical emergency, home repair, education fee, or short-term cash flow gap, get transparent digital loan assistance with finUnique.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "100% Digital Journey", desc: "Apply online in minutes with mobile OTP and paperless KYC—no branch visits." },
+              { title: "Minimal Documentation", desc: "Keep your PAN Card, Aadhaar Card, and recent bank statements ready." },
+              { title: "Flexible EMI Tenures", desc: "Choose repayment tenures that fit your monthly budget and income cycle." },
+              { title: "Salaried & Self-Employed", desc: "Available for salaried professionals, business owners, and finUnique merchants." },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
+                <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
         </div>
       </section>
 

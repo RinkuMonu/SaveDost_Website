@@ -347,11 +347,64 @@ function page() {
                 <li>Completed transfers to valid active accounts generally cannot be cancelled online—never transfer funds to unverified strangers.</li>
               </ul>
             </article>
+<<<<<<< HEAD
+=======
           </div>
         </div>
       </section>
 
+      <section className="bg-[#F8FAFC] py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+              finUnique Domestic Money Transfer
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
+              Send Money to Any Bank Account in India — 24x7
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              Help walk-in customers and families remit funds safely via IMPS and NEFT with instant bank verification, UTR receipts, and attractive merchant commissions.
+            </p>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { title: "24x7 IMPS & NEFT", desc: "Transfer money round-the-clock, including Sundays and bank holidays." },
+                { title: "Instant Account Verification", desc: "Verify recipient account holder name before sending to prevent errors." },
+                { title: "OTP-Secured Transfers", desc: "Every remittance is protected with sender mobile OTP and encrypted APIs." },
+                { title: "Instant Merchant Commission", desc: "Earn steady income on every DMT transaction at your kirana or Digi Kendra." },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                  <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>
+                  <p className="mt-2 text-sm text-[#6B7280]">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="text-xl font-bold text-[#0C3D4C]">How DMT Works on finUnique</h3>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { step: "01", title: "Enter Sender Mobile", desc: "Verify the sender's mobile number with a quick OTP." },
+                { step: "02", title: "Add & Verify Beneficiary", desc: "Enter bank account number and IFSC, then verify recipient name." },
+                { step: "03", title: "Choose Mode & Amount", desc: "Select IMPS for instant credit or NEFT, and confirm the amount." },
+                { step: "04", title: "Get Instant UTR Receipt", desc: "Share the printed or digital UTR receipt with your customer." },
+              ].map((s) => (
+                <div key={s.step} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                  <span className="text-xs font-bold text-[#0C3D4C]/60">STEP {s.step}</span>
+                  <h4 className="mt-1.5 text-sm font-semibold text-[#0C3D4C]">{s.title}</h4>
+                  <p className="mt-1 text-xs text-[#6B7280]">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
+          </div>
+        </div>
+      </section>
+
+<<<<<<< HEAD
       {/* <ContactBanner /> */}
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       <FAQ
         faqs={faqs}
         subheading="Find answers to common questions about domestic money transfers and transaction support."

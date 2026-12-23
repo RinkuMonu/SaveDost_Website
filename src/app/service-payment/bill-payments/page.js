@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -97,11 +98,80 @@ const problemRows = [
 ];
 
 const billFaqs = [
+=======
+﻿import Link from "next/link";
+import { ArrowLeft, CheckCircle2, Fuel, Lightbulb, Droplets, Router, Smartphone, Tv, ShieldCheck, FileText, Clock } from "lucide-react";
+
+const billCategories = [
+  {
+    icon: Lightbulb,
+    title: "Electricity & Prepaid Meters",
+    text: "Clear state and private DISCOM invoices or recharge supported prepaid meters before due dates.",
+  },
+  {
+    icon: Droplets,
+    title: "Water Utility Bills",
+    text: "Fetch metered or flat-rate municipal water and sewerage dues using your consumer ID.",
+  },
+  {
+    icon: Fuel,
+    title: "Piped Gas & LPG Refills",
+    text: "Settle PNG consumption bills by BP number or place domestic LPG cylinder refill bookings.",
+  },
+  {
+    icon: Router,
+    title: "Broadband & Landline",
+    text: "Pay fiber, DSL, and landline invoices before disconnection or speed-throttling cycles.",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile Postpaid & DTH",
+    text: "Manage monthly telecom bills and renew television bouquets across supported operators.",
+  },
+  {
+    icon: Tv,
+    title: "Recurring & Civic Bills",
+    text: "Explore FASTag, credit cards, loan EMIs, housing society charges, and municipal taxes.",
+  },
+];
+
+const benefits = [
+  {
+    icon: CheckCircle2,
+    title: "Instant payment",
+    text: "Bills are confirmed quickly so your connection stays active without delays.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Secure transactions",
+    text: "Every payment is processed through protected, verified channels with a digital record.",
+  },
+  {
+    icon: FileText,
+    title: "All billers in one place",
+    text: "Electricity, water, gas, broadband, DTH, FASTag, credit cards, and loan EMIsâ€”all managed from a single screen.",
+  },
+  {
+    icon: Clock,
+    title: "Payment receipt",
+    text: "Save your transaction reference and receipt for tax claims, tenant records, or biller verification.",
+  },
+];
+
+const steps = [
+  { title: "Pick your biller", text: "Choose the bill category you want to pay from the list above." },
+  { title: "Enter your details", text: "Provide your consumer, CA, BP, or account number so the bill can be fetched and reviewed." },
+  { title: "Confirm and pay", text: "Review the fetched customer name and due date, then complete the payment and save your receipt." },
+];
+
+const faqs = [
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
   [
     "What is the difference between bill fetch and manual amount entry?",
     "Bill fetch pulls your live customer name, billing period, due date, and payable total straight from participating billers. Where a biller does not support fetch, verify the exact figure from your official invoice before paying.",
   ],
   [
+<<<<<<< HEAD
     "Why is my piped gas bill not showing under LPG cylinder booking?",
     "Piped Natural Gas (PNG) is a metered utility billed periodically using a BP or Customer ID. LPG cylinder booking is a separate domestic refill request tied to your gas distributor and 17-digit LPG ID.",
   ],
@@ -112,11 +182,20 @@ const billFaqs = [
   [
     "Does a fetched bill total already include late-payment charges?",
     "Some billers include applicable surcharges directly in the fetched payable amount after the due date, while others carry them over to the next billing cycle.",
+=======
+    "How soon do paid utility bills reflect with the provider?",
+    "Most connected billers update instantly or within a few hours. Some municipal boards or non-instant billers may take 1â€“2 working days to post payments.",
+  ],
+  [
+    "Can I pay a bill after its due date?",
+    "In many cases yesâ€”however, the biller may include a late-payment surcharge in the fetched total or apply it on the next billing cycle.",
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
   ],
   [
     "How do I pay a postpaid mobile bill if I ported my number (MNP)?",
     "Select your current telecom operator manually rather than relying on the original number prefix, and verify the fetched subscriber details before paying.",
   ],
+<<<<<<< HEAD
   [
     "Can I pay bills for a rented house or parents living in another city?",
     "Yes. Enter the registered consumer, CA, BP, or account number for that connection, confirm the fetched holder name matches the intended property, and retain the receipt.",
@@ -137,10 +216,13 @@ const billFaqs = [
     "Which details should I share if I raise a payment-support query?",
     "Share your transaction reference ID, biller name, consumer/account ID, date, and debited amount. Never share OTPs, UPI PINs, passwords, or full card details.",
   ],
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 ];
 
 export default function Page() {
   return (
+<<<<<<< HEAD
     <>
       <BillPaymentsPage />
 
@@ -761,5 +843,138 @@ export default function Page() {
         </div>
       </div>
     </>
+=======
+    <div className="bg-[#f1f8fa] px-4 pb-16 pt-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[#d9e9ec] bg-white shadow-[0_18px_45px_rgba(12,61,76,.07)]">
+        {/* Back link */}
+        <section className="px-6 py-8 sm:px-10 lg:px-14">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#026381] hover:text-[#0C3D4C]"
+          >
+            <ArrowLeft size={17} /> Back
+          </Link>
+        </section>
+
+        {/* Intro */}
+        <section className="grid items-center gap-10 bg-[#eef8fa] px-6 py-12 sm:px-10 lg:grid-cols-[1.08fr_.92fr] lg:px-14 lg:py-16">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Utility &amp; recurring bills on Finunique
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Bill Payments
+            </h2>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600">
+              Pay electricity, water, piped gas, broadband, postpaid mobile, DTH, FASTag, credit
+              cards, loan EMIs, and recurring utility bills online with Finunique. Verify the fetched
+              customer name and due date before confirming, and keep every receipt in one place.
+            </p>
+          </div>
+        </section>
+
+        {/* Categories */}
+        <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Supported bill categories
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
+              Bills you can manage
+            </h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">
+              Each category is supported with clear details so you can review the amount before paying.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {billCategories.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="flex flex-col rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-5"
+              >
+                <span className="mb-3 w-max rounded-full bg-[#dff3f7] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#026381]">
+                  {title}
+                </span>
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#dff3f7] text-[#026381] shrink-0 mb-4">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <p className="text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Benefits */}
+        <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Why pay bills with Finunique
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
+              Key benefits
+            </h2>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {benefits.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="flex flex-col rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-5"
+              >
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#dff3f7] text-[#026381] shrink-0 mb-4">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <h3 className="text-base font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Steps */}
+        <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
+            How it works
+          </p>
+          <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+            Simple steps to pay a bill
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(({ title, text }, index) => (
+              <article key={title} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+                <span className="text-xs font-black tracking-[.15em] text-[#91d05a]">
+                  STEP 0{index + 1}
+                </span>
+                <h3 className="mt-2.5 text-base font-extrabold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/75">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQs */}
+        <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+            Bill Payments FAQs
+          </p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
+            Common questions
+          </h2>
+          <div className="mt-6 grid gap-3">
+            {faqs.map(([q, a]) => (
+              <details
+                key={q}
+                className="rounded-2xl border border-[#d9edf2] bg-white px-5 py-4 open:shadow-[0_8px_22px_rgba(12,61,76,.05)]"
+              >
+                <summary className="cursor-pointer text-sm font-extrabold text-[#0C3D4C] sm:text-base">
+                  {q}
+                </summary>
+                <p className="mt-2.5 text-sm leading-6 text-slate-600">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
   );
 }

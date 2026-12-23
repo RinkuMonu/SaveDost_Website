@@ -1,3 +1,4 @@
+
 import React from "react";
 import Link from "next/link";
 import Herobanner from "../../../../components/Bike Insurance/Herobanner";
@@ -263,6 +264,211 @@ const claimSteps = [
   },
 ];
 
+/* Additional content: vehicle categories */
+const vehicleUsageTypes = [
+  {
+    icon: Car,
+    title: "Daily City Commuter Cars",
+    description:
+      "Cars used for office travel, shopping, school runs, and everyday city journeys may benefit from a policy that balances own-damage protection with third-party liability. Frequent traffic exposure makes accidental damage, minor collisions, and timely roadside assistance important considerations.",
+    points: [
+      "Review comprehensive cover for regular city driving.",
+      "Check the availability of nearby cashless network garages.",
+      "Consider roadside assistance if the car is used every day.",
+    ],
+  },
+  {
+    icon: Building2,
+    title: "Long-Distance and Highway Cars",
+    description:
+      "Vehicles regularly used for intercity travel may face different risks, including long hours on highways, breakdowns in unfamiliar locations, and exposure to changing weather conditions. Review assistance services and claim support across your usual travel routes.",
+    points: [
+      "Check towing distance and roadside assistance conditions.",
+      "Review engine protection and consumables add-ons where suitable.",
+      "Keep emergency contacts and policy details accessible.",
+    ],
+  },
+  {
+    icon: Users,
+    title: "Family and Multi-Passenger Cars",
+    description:
+      "Family vehicles often carry multiple passengers and luggage. Owners should review applicable personal accident protection, passenger-related covers, and the vehicle's permitted seating capacity. Never exceed the approved seating capacity.",
+    points: [
+      "Understand owner-driver and passenger PA cover separately.",
+      "Check child-seat and seat-belt arrangements.",
+      "Keep vehicle registration and insurance details updated.",
+    ],
+  },
+  {
+    icon: Sparkles,
+    title: "Electric Vehicles",
+    description:
+      "Electric car owners should review how the policy treats the battery, electric motor, charging equipment, and accessories. Some insurers may offer EV-specific protection or separate conditions for battery-related damage.",
+    points: [
+      "Confirm battery and motor coverage in the policy wording.",
+      "Check whether a home or portable charger is covered.",
+      "Disclose accessories and modifications accurately.",
+    ],
+  },
+  {
+    icon: Wrench,
+    title: "CNG and LPG Cars",
+    description:
+      "Cars fitted with factory-installed or approved external CNG/LPG kits need accurate fuel-type and kit details in the insurance records. Owners should confirm that the relevant kit is properly endorsed and that registration records match the vehicle configuration.",
+    points: [
+      "Declare the fitted fuel kit to the insurer.",
+      "Confirm the kit details appear correctly in the policy.",
+      "Maintain required inspection and safety records.",
+    ],
+  },
+  {
+    icon: Award,
+    title: "Premium and High-Value Cars",
+    description:
+      "High-value vehicles may have expensive parts, specialised repair requirements, and higher replacement costs. Review the IDV carefully and check whether the insurer has suitable authorised workshops and add-ons for your specific model.",
+    points: [
+      "Compare IDV and total-loss settlement conditions.",
+      "Check authorised workshop availability.",
+      "Review zero depreciation and return-to-invoice eligibility.",
+    ],
+  },
+];
+
+/* Additional content: policy selection checklist */
+const policySelectionFactors = [
+  {
+    title: "Compare the cover, not only the premium",
+    text: "A lower quote may have a different IDV, deductible, add-on selection, or coverage limit. Compare the same vehicle details and similar cover options across quotes before making a decision.",
+  },
+  {
+    title: "Check the Insured Declared Value",
+    text: "IDV is an important factor in determining the maximum payable amount for theft or total loss under an eligible own-damage claim. Select a realistic value based on the vehicle's age and applicable insurer calculation.",
+  },
+  {
+    title: "Review the compulsory and voluntary deductibles",
+    text: "A deductible is the amount you may need to contribute towards an eligible claim. A voluntary deductible can reduce the premium, but it also increases your out-of-pocket expense when you make a claim.",
+  },
+  {
+    title: "Understand the add-on conditions",
+    text: "Do not select every available add-on automatically. Review the car's age, usage, location, repair costs, claim limits, and exclusions to decide which optional covers are useful.",
+  },
+  {
+    title: "Check cashless garage availability",
+    text: "Look for network workshops near your home, workplace, and regular travel routes. Confirm that the garage can service your car's make and model and ask the insurer about the current cashless process.",
+  },
+  {
+    title: "Read exclusions and claim conditions",
+    text: "Review policy wording for exclusions, waiting conditions, deductibles, claim reporting requirements, and repair approval procedures. These details can affect the amount payable during a claim.",
+  },
+];
+
+/* Additional content: safe driving and vehicle care */
+const vehicleCareTips = [
+  {
+    icon: CheckCircle,
+    title: "Inspect tyres regularly",
+    text: "Check tyre pressure, tread depth, and visible damage at regular intervals. Correct tyre pressure supports better handling and braking, while worn tyres can increase the risk of skidding, especially on wet roads.",
+  },
+  {
+    icon: Wrench,
+    title: "Follow the service schedule",
+    text: "Get your car serviced according to the manufacturer's recommendations. Timely inspection of brakes, suspension, engine oil, coolant, battery, and other essential parts can help identify problems before they become serious.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Use seat belts and child restraints",
+    text: "Ensure the driver and every passenger use the appropriate seat belt. Children should travel in suitable child restraints based on their age, height, and weight. Follow the vehicle manufacturer's safety guidance.",
+  },
+  {
+    icon: Droplets,
+    title: "Take care during heavy rain",
+    text: "Reduce speed on wet roads, maintain a safe distance, and avoid driving through deep or unknown water. Water entering the engine can cause serious damage and may not be covered under a standard policy.",
+  },
+  {
+    icon: Clock,
+    title: "Avoid distracted and tired driving",
+    text: "Do not use a handheld phone while driving. Take breaks on long journeys and avoid driving when tired. Follow speed limits and keep enough distance from the vehicle ahead.",
+  },
+  {
+    icon: KeyRound,
+    title: "Protect your vehicle from theft",
+    text: "Lock the car, avoid leaving valuables in plain sight, and park in secure, well-lit areas where possible. Keep spare keys safe and use the vehicle's available security features.",
+  },
+];
+
+/* Additional content: documents and compliance */
+const vehicleDocuments = [
+  {
+    title: "Registration Certificate (RC)",
+    text: "Keep the vehicle's registration details available and ensure that the registration number, owner information, fuel type, and vehicle particulars match the insurance policy.",
+  },
+  {
+    title: "Valid Motor Insurance Policy",
+    text: "Carry or maintain access to a valid insurance policy. Check the policy period, vehicle registration number, coverage type, and insured details after purchase or renewal.",
+  },
+  {
+    title: "Driving Licence",
+    text: "The person driving the vehicle should hold a valid driving licence appropriate for the vehicle class. Check the licence validity and applicable restrictions before driving.",
+  },
+  {
+    title: "Pollution Under Control Certificate",
+    text: "Maintain a valid Pollution Under Control (PUC) certificate wherever required. Follow the applicable testing and renewal requirements for your vehicle.",
+  },
+  {
+    title: "Fitness and Permit Records",
+    text: "For vehicles where fitness certification or permits apply, keep the relevant documents valid and updated. Requirements can differ depending on vehicle category and use.",
+  },
+  {
+    title: "Fuel Kit and Modification Records",
+    text: "For approved CNG/LPG kits, EV-related changes, or other permitted modifications, keep supporting records and ensure that relevant changes are reflected in official and insurance records.",
+  },
+];
+
+/* Additional content: accident response guide */
+const accidentResponse = [
+  {
+    number: "01",
+    title: "Stop and secure the location",
+    text: "Stop the vehicle safely and switch on hazard lights where appropriate. Move away from immediate danger if it is safe to do so. Do not create additional risks for other road users.",
+  },
+  {
+    number: "02",
+    title: "Check for injuries and seek help",
+    text: "Check whether anyone needs medical assistance. Contact emergency services when required and cooperate with the relevant authorities. Safety and medical attention should always come before vehicle repairs.",
+  },
+  {
+    number: "03",
+    title: "Record accurate incident details",
+    text: "When safe, note the date, time, location, vehicle details, and what happened. Take clear photographs of the vehicles, visible damage, and surroundings without putting yourself or others at risk.",
+  },
+  {
+    number: "04",
+    title: "Inform the insurer promptly",
+    text: "Use the insurer's official claim helpline, website, or app to report the incident. Share accurate information and keep the claim reference number and communication records.",
+  },
+  {
+    number: "05",
+    title: "Follow inspection and repair instructions",
+    text: "Ask the insurer whether a survey or inspection is required before repairs. Use an appropriate workshop and retain estimates, invoices, receipts, and other requested documents.",
+  },
+  {
+    number: "06",
+    title: "Track the claim until closure",
+    text: "Respond to requests for additional information and review the claim settlement details. Keep a copy of the final approval, settlement statement, and repair documents for your records.",
+  },
+];
+
+const claimMistakes = [
+  "Delaying claim notification without a valid reason or missing the insurer's reporting requirements.",
+  "Starting major repairs before checking whether insurer inspection or approval is required.",
+  "Providing incomplete or inaccurate incident details in the claim form.",
+  "Not keeping photographs, repair estimates, original bills, or payment receipts.",
+  "Assuming every repair item, accessory, or mechanical issue is automatically covered.",
+  "Ignoring deductibles, depreciation, sub-limits, and other policy conditions.",
+  "Driving the vehicle when it may be unsafe or continuing to drive after serious damage.",
+  "Not checking whether the repair workshop follows the insurer's cashless process.",
+];
+
 export default function page() {
   const aboutData = {
     badge: "About Us",
@@ -459,6 +665,7 @@ export default function page() {
         "Prioritise safety, notify your insurer promptly with your policy number and incident details, and follow its inspection instructions before beginning repairs. Submit the requested records (such as RC, driving licence, photos, estimates, and bills) to proceed with a cashless or reimbursement claim.",
     },
   ];
+
   const headers = [
     { key: "rep", label: "Sales Rep" },
     { key: "dealId", label: "Deal ID" },
@@ -466,6 +673,7 @@ export default function page() {
     { key: "payout", label: "Payout" },
     { key: "status", label: "Status" },
   ];
+
   const rows = [
     {
       id: 1,
@@ -510,13 +718,14 @@ export default function page() {
   ];
 
   return (
-    // REDESIGN SCOPE: Presentation wrapper only; component data and behavior remain unchanged.
     <main className="overflow-hidden bg-gradient-to-b from-[#f7fcfd] via-white to-[#f4fafb] text-[#0c3d4c]">
       <CarInsuranceBannerSection />
       <AboutSection aboutData={aboutData} />
       {/* <Features data={featuresData} /> */}
 
       <WhyChooseUs whydata={whydata} />
+
+      {/* Existing Section: Coverage Options */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -531,6 +740,7 @@ export default function page() {
               and insurer determine what is covered for your vehicle.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {coverageOptions.map(({ icon: Icon, title, description }) => (
               <article
@@ -555,6 +765,7 @@ export default function page() {
                 A quick side-by-side view of how standard private car policies differ.
               </p>
             </div>
+
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] text-left text-sm">
                 <thead className="bg-[#0c3d4c] text-white">
@@ -573,6 +784,7 @@ export default function page() {
                     </th>
                   </tr>
                 </thead>
+
                 <tbody className="divide-y divide-[#e3f0f3]">
                   {coverageComparison.map((row) => {
                     const renderCell = (value) => {
@@ -584,6 +796,7 @@ export default function page() {
                           </span>
                         );
                       }
+
                       if (value === false) {
                         return (
                           <span className="inline-flex items-center gap-1.5 font-medium text-slate-400">
@@ -592,6 +805,7 @@ export default function page() {
                           </span>
                         );
                       }
+
                       return <span className="text-slate-600">{value}</span>;
                     };
 
@@ -613,6 +827,7 @@ export default function page() {
         </div>
       </section>
 
+      {/* Existing Section: Inclusions and Exclusions */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -627,6 +842,7 @@ export default function page() {
               exclusions always follow your issued policy wording.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.05)] sm:p-8">
               <div className="flex items-center gap-3">
@@ -640,6 +856,7 @@ export default function page() {
                   </p>
                 </div>
               </div>
+
               <ul className="mt-5 grid gap-3">
                 {typicalInclusions.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
@@ -666,6 +883,7 @@ export default function page() {
                   </p>
                 </div>
               </div>
+
               <ul className="mt-5 grid gap-3">
                 {typicalExclusions.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
@@ -683,6 +901,7 @@ export default function page() {
         </div>
       </section>
 
+      {/* Existing Section: Add-on Covers */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -697,6 +916,7 @@ export default function page() {
               an additional premium. Availability varies by car age and insurer.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {addOnCovers.map(({ icon: Icon, title, text }) => (
               <article
@@ -711,6 +931,7 @@ export default function page() {
               </article>
             ))}
           </div>
+
           <p className="mt-5 flex items-start gap-2 rounded-xl border border-[#d7e9ed] bg-[#f3f9fb] px-4 py-3 text-xs leading-5 text-slate-600">
             <Info size={16} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
             <span>
@@ -724,6 +945,7 @@ export default function page() {
 
       <Process processdata={processdata} />
 
+      {/* Existing Section: Premium and Renewal */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2">
           <article className="rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-8">
@@ -774,6 +996,7 @@ export default function page() {
                 </li>
               ))}
             </ul>
+
             <Link
               href="/service-payment/car-insurance"
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0C3D4C]"
@@ -785,6 +1008,7 @@ export default function page() {
         </div>
       </section>
 
+      {/* Existing Section: NCB and Buying Guide */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -799,6 +1023,7 @@ export default function page() {
               choices help you balance premium and real-world protection.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
             <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-8">
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
@@ -811,6 +1036,7 @@ export default function page() {
                 For every consecutive claim-free year on an eligible own-damage policy, you may earn
                 a renewal discount on the own-damage portion of your premium:
               </p>
+
               <div className="mt-5 overflow-hidden rounded-xl border border-[#d7e9ed] bg-[#f7fbfc]">
                 {ncbSchedule.map((item) => (
                   <div
@@ -824,6 +1050,7 @@ export default function page() {
                   </div>
                 ))}
               </div>
+
               <p className="mt-4 text-xs leading-5 text-slate-500">
                 NCB applies only to the own-damage premium component, not third-party liability or
                 add-ons. Eligibility may reset after an own-damage claim (unless protected by an NCB
@@ -838,6 +1065,7 @@ export default function page() {
               <h3 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
                 Practical tips before you buy or renew
               </h3>
+
               <ul className="mt-5 grid gap-4">
                 {keyTermsAndTips.map((tip) => (
                   <li
@@ -854,6 +1082,281 @@ export default function page() {
         </div>
       </section>
 
+      {/* NEW SECTION 1: Insurance by Vehicle and Usage Type */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Insurance for Every Car
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Find car insurance based on your vehicle and driving needs
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Every vehicle has a different purpose, usage pattern, and maintenance requirement.
+              Understanding how you use your car can help you select suitable insurance protection
+              and optional covers.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {vehicleUsageTypes.map(({ icon: Icon, title, description, points }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 shadow-[0_8px_22px_rgba(12,61,76,0.04)] transition hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(12,61,76,0.08)]"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                  <Icon size={23} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+
+                <ul className="mt-4 grid gap-2.5 border-t border-[#d7e9ed] pt-4">
+                  {points.map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-sm leading-6 text-slate-600">
+                      <CheckCircle
+                        size={16}
+                        className="mt-1 shrink-0 text-[#0289ad]"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-[#bfe2e9] bg-[#f0fafc] p-5 sm:p-6">
+            <div className="flex items-start gap-3">
+              <Info size={21} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
+              <div>
+                <h3 className="font-extrabold text-[#0C3D4C]">
+                  Select cover according to actual vehicle usage
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-slate-600">
+                  Always provide correct information about the vehicle's registration category,
+                  fuel type, modifications, and intended usage. A private car policy may not cover
+                  unauthorised commercial use. Confirm the permitted usage and applicable terms
+                  directly in the policy schedule.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 2: Policy Selection Guide */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Smart Policy Selection
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              How to choose the right car insurance policy
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Choosing a suitable policy is about more than finding the lowest premium. Consider
+              your vehicle's value, driving habits, repair costs, and the support available when
+              you need to make a claim.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {policySelectionFactors.map((factor, index) => (
+              <article
+                key={factor.title}
+                className="flex gap-4 rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.04)]"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-sm font-extrabold text-[#027f9f]">
+                  0{index + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-extrabold text-[#0C3D4C]">{factor.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{factor.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white">
+            <div className="bg-[#0c3d4c] px-6 py-5 text-white">
+              <h3 className="text-xl font-extrabold">A quick policy comparison checklist</h3>
+              <p className="mt-1 text-sm text-white/80">
+                Review these details before confirming your car insurance purchase.
+              </p>
+            </div>
+
+            <div className="grid gap-0 divide-y divide-[#e3f0f3] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              <div className="p-6">
+                <h4 className="font-bold text-[#0C3D4C]">Vehicle and coverage details</h4>
+                <ul className="mt-4 grid gap-3">
+                  {[
+                    "Correct registration number and vehicle variant",
+                    "Accurate IDV and selected policy type",
+                    "Declared fuel type and accessories",
+                    "Suitable add-ons and deductible options",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm leading-6 text-slate-600">
+                      <CheckCircle size={16} className="mt-1 shrink-0 text-[#0289ad]" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-6">
+                <h4 className="font-bold text-[#0C3D4C]">Insurer and claim support</h4>
+                <ul className="mt-4 grid gap-3">
+                  {[
+                    "Network garages near your location",
+                    "Claim reporting and inspection procedure",
+                    "Policy exclusions and settlement conditions",
+                    "Customer support and roadside assistance terms",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm leading-6 text-slate-600">
+                      <CheckCircle size={16} className="mt-1 shrink-0 text-[#0289ad]" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 3: Vehicle Safety and Maintenance */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Drive Safe, Stay Protected
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Essential car safety and maintenance tips
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Responsible driving and regular vehicle maintenance can help reduce avoidable risks.
+              A well-maintained car also makes everyday journeys more comfortable and reliable.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {vehicleCareTips.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+            <article className="rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-6 sm:p-7">
+              <h3 className="flex items-center gap-2 text-lg font-extrabold text-[#0C3D4C]">
+                <ShieldCheck size={21} className="text-[#0289ad]" />
+                Before starting your journey
+              </h3>
+              <ul className="mt-4 grid gap-3">
+                {[
+                  "Check mirrors, lights, indicators, and windscreen visibility.",
+                  "Confirm that tyres are properly inflated and visibly undamaged.",
+                  "Ensure that seat belts are working and passengers are seated safely.",
+                  "Keep your driving licence, RC, insurance, and required documents accessible.",
+                  "Plan your route and check weather or traffic conditions for longer journeys.",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
+                    <CheckCircle size={16} className="mt-1 shrink-0 text-[#0289ad]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-6 sm:p-7">
+              <h3 className="flex items-center gap-2 text-lg font-extrabold text-[#0C3D4C]">
+                <Wrench size={21} className="text-[#0289ad]" />
+                During regular vehicle maintenance
+              </h3>
+              <ul className="mt-4 grid gap-3">
+                {[
+                  "Follow the service intervals recommended by the manufacturer.",
+                  "Check engine oil, coolant, brake fluid, and other essential fluids.",
+                  "Get unusual sounds, warning lights, and vibrations inspected promptly.",
+                  "Maintain service invoices and repair records for future reference.",
+                  "Check battery health, air conditioning, and essential safety equipment.",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
+                    <CheckCircle size={16} className="mt-1 shrink-0 text-[#0289ad]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 4: Vehicle Documents and Compliance */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Documents &amp; Compliance
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Important documents every car owner should maintain
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Keeping vehicle documents updated helps you stay organised while driving, renewing
+              insurance, and handling an unexpected incident. Requirements may vary by vehicle
+              category and applicable rules.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {vehicleDocuments.map((document) => (
+              <article
+                key={document.title}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.04)]"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                  <FileText size={21} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{document.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{document.text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-[#bfe2e9] bg-white p-6 sm:p-8">
+            <div className="flex items-start gap-3">
+              <Info size={22} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
+              <div>
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                  Keep your insurance information accurate
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  If you change your address, install an approved fuel kit, modify the vehicle, or
+                  update ownership details, check whether the insurer needs to be informed. Keep
+                  your policy schedule consistent with the vehicle's valid registration records.
+                  Incorrect or incomplete information can create difficulties during policy
+                  servicing or claim assessment.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Existing Section: Claim Process */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -868,6 +1371,7 @@ export default function page() {
               claim-specific instructions and deadlines.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {claimSteps.map((step, index) => (
               <article
@@ -898,6 +1402,7 @@ export default function page() {
                     <p className="text-xs font-medium text-slate-500">{subtitle}</p>
                   </div>
                 </div>
+
                 <ul className="mt-4 grid gap-2.5">
                   {points.map((point) => (
                     <li
@@ -925,6 +1430,7 @@ export default function page() {
               Requirements vary by insurer and incident type. Keep these common records ready when
               reporting a claim:
             </p>
+
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {claimDocuments.map((doc) => (
                 <li key={doc} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
@@ -937,6 +1443,7 @@ export default function page() {
                 </li>
               ))}
             </ul>
+
             <p className="mt-4 text-xs leading-5 text-slate-500">
               This is a general checklist. Additional forms or supporting records may be required
               depending on your policy wording and the nature of the incident.
@@ -945,10 +1452,116 @@ export default function page() {
         </div>
       </section>
 
+      {/* NEW SECTION 5: Accident Response and Claim Mistakes */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Accident Support Guide
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              What should you do after a car accident?
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              An accident can be stressful, but following a clear process can help protect
+              everyone involved and make it easier to provide accurate information when reporting
+              an insurance claim.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {accidentResponse.map((step) => (
+              <article
+                key={step.number}
+                className="flex gap-4 rounded-2xl border border-[#d7e9ed] bg-white p-6"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-sm font-extrabold text-[#027f9f]">
+                  {step.number}
+                </span>
+                <div>
+                  <h3 className="text-lg font-extrabold text-[#0C3D4C]">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{step.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            <article className="rounded-2xl border border-emerald-200 bg-white p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <CheckCircle size={22} aria-hidden="true" />
+                </span>
+                <h3 className="text-xl font-extrabold text-[#0C3D4C]">
+                  Things you should do
+                </h3>
+              </div>
+
+              <ul className="mt-5 grid gap-3">
+                {[
+                  "Prioritise personal safety and medical assistance.",
+                  "Contact the insurer through its official claim channel.",
+                  "Record accurate details and take photographs when safe.",
+                  "Keep the claim reference number and all communication records.",
+                  "Follow surveyor instructions and retain repair documents.",
+                  "Cooperate with the insurer and authorities when required.",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
+                    <CheckCircle size={17} className="mt-1 shrink-0 text-emerald-600" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="rounded-2xl border border-rose-200 bg-white p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-rose-50 text-rose-600">
+                  <AlertTriangle size={22} aria-hidden="true" />
+                </span>
+                <h3 className="text-xl font-extrabold text-[#0C3D4C]">
+                  Common mistakes to avoid
+                </h3>
+              </div>
+
+              <ul className="mt-5 grid gap-3">
+                {claimMistakes.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
+                    <XCircle size={17} className="mt-1 shrink-0 text-rose-500" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-[#bfe2e9] bg-white p-6 sm:p-8">
+            <div className="flex items-start gap-3">
+              <Info size={22} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
+              <div>
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                  Important information about claim approval
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Reporting an accident does not automatically guarantee claim approval. The
+                  insurer assesses the incident, policy validity, coverage, exclusions, documents,
+                  and applicable conditions. Always provide truthful information and follow the
+                  insurer's official claim procedure. In case of injury, danger, or a serious
+                  incident, seek appropriate emergency assistance first.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Existing FAQ */}
       <FAQ
         faqs={faqs}
         subheading="Answers to common questions about car insurance plans, add-ons, NCB, renewals, EV/CNG policies, and claims. Exact terms depend on the insurer and policy."
       />
+
+      {/* Existing Components */}
       <DynamicTable headers={headers} rows={rows} />
       <ContactBanner />
     </main>

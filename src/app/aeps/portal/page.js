@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import AepsPortalPage from "../../../../components/payments/AepsPortalPage";
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 import PaymentServiceGuide from "../../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
@@ -10,7 +13,10 @@ export const metadata = {
 export default function Page() {
   return (
     <>
+<<<<<<< HEAD
       <AepsPortalPage />
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       <PaymentServiceGuide slug="aeps-portal" />
     </>
   );

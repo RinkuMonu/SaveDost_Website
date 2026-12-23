@@ -31,6 +31,26 @@ export function ServiceDetailsStep({ productType, planRequired, plans, selectedP
           </div>
         </div>
       )}
+      {productType === "solar" && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-semibold text-[#374151]">Property type <span className="text-[#EF4444] ml-0.5">*</span></label>
+            <Select id="lead-property-type" value={form.propertyType} onChange={(v) => handleInput("propertyType", typeof v === "string" ? v : v?.value || "")} options={[{ value: "owned", label: "Owned" }, { value: "rented", label: "Rented" }]} />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-semibold text-[#374151]">Monthly electricity bill (\u20B9)</label>
+            <Input type="number" value={form.monthlyBill} onChange={(e) => handleInput("monthlyBill", e.target.value)} placeholder="0" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-semibold text-[#374151]">Roof area (sq ft)</label>
+            <Input type="number" value={form.roofArea} onChange={(e) => handleInput("roofArea", e.target.value)} placeholder="0" />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-semibold text-[#374151]">System size (kW)</label>
+            <Input type="number" step="0.1" value={form.systemSize} onChange={(e) => handleInput("systemSize", e.target.value)} placeholder="0" />
+          </div>
+        </div>
+      )}
       {productType === "banking" && (
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -53,6 +73,12 @@ export function ServiceDetailsStep({ productType, planRequired, plans, selectedP
             <label className="text-sm font-semibold text-[#374151]">Expected monthly volume (\u20B9) <span className="text-[#EF4444] ml-0.5">*</span></label>
             <Input type="number" value={form.monthlyVolume} onChange={(e) => handleInput("monthlyVolume", e.target.value)} placeholder="0" />
           </div>
+        </div>
+      )}
+      {productType === "wifi" && (
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-semibold text-[#374151]">Preferred installation time <span className="text-[#EF4444] ml-0.5">*</span></label>
+          <Select id="lead-installation-time" value={form.installationTime} onChange={(v) => handleInput("installationTime", typeof v === "string" ? v : v?.value || "")} options={[{ value: "morning", label: "Morning (9am-12pm)" }, { value: "afternoon", label: "Afternoon (12pm-5pm)" }, { value: "evening", label: "Evening (5pm-8pm)" }]} />
         </div>
       )}
       <div className="flex flex-col gap-1.5">
