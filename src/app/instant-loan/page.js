@@ -171,29 +171,6 @@ const faqs = [
   },
 ];
 
-const emiFactors = [
-  {
-    icon: IndianRupee,
-    title: "Loan amount",
-    text: "A larger principal generally creates a higher EMI. Borrow only for a clear need and within a repayment range that fits your monthly budget.",
-  },
-  {
-    icon: Landmark,
-    title: "Interest rate",
-    text: "The lender-approved annual rate directly changes borrowing cost and monthly repayment, as well as the total interest paid.",
-  },
-  {
-    icon: Clock3,
-    title: "Loan tenure",
-    text: "A longer tenure lowers the EMI but usually increases total interest. A shorter tenure has a higher EMI and a lower overall interest cost.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Credit profile",
-    text: "Income stability, existing obligations, repayment history, and credit profile may affect eligibility and the rate offered by a lender.",
-  },
-];
-
 export default function InstantLoanPage() {
   return (
     <>
@@ -305,63 +282,6 @@ export default function InstantLoanPage() {
         exampleRate={18}
         exampleMonths={12}
       />
-
-      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <ScrollReveal direction="left">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">
-                Understand your EMI
-              </p>
-              <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
-                Know what determines instant loan repayment
-              </h2>
-              <p className="mt-4 leading-7 text-slate-600">
-                EMI is the fixed monthly amount used to repay the principal and interest over the
-                selected tenure. Adjusting the amount, rate, or tenure changes the estimate.
-              </p>
-
-              <div className="mt-7 overflow-hidden rounded-3xl border border-[#d6e9ed] bg-[#f2f9fb]">
-                <div className="relative h-[220px] sm:h-[260px]">
-                  <Image
-                    src="/loan/loan2.png"
-                    fill
-                    alt="Instant loan repayment planning illustration"
-                    className="object-contain p-5"
-                  />
-                </div>
-                <div className="border-t border-[#d6e9ed] bg-white px-5 py-5 sm:px-7">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0289ad]">
-                    Standard EMI formula
-                  </p>
-                  <p className="mt-3 break-words text-sm font-bold text-[#0C3D4C]">
-                    EMI = [P × R × (1 + R)<sup>N</sup>] ÷ [(1 + R)<sup>N</sup> − 1]
-                  </p>
-                  <p className="mt-3 text-xs leading-5 text-slate-500">
-                    P = principal, R = monthly interest rate, and N = number of monthly instalments.
-                    Calculator estimates exclude lender-specific fees and charges.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {emiFactors.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="group rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.07)] transition duration-300 hover:-translate-y-1.5 hover:border-[#8fd0dd] hover:shadow-[0_18px_38px_rgba(12,61,76,0.13)]"
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e5f5f8] text-[#026381] transition duration-300 group-hover:rotate-6 group-hover:bg-[#026381] group-hover:text-white">
-                    <Icon size={21} />
-                  </span>
-                  <h3 className="mt-5 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="bg-[#f4f9fa] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">

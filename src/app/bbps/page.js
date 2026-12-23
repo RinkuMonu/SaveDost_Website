@@ -283,6 +283,37 @@ function page() {
             </div>
           </div>
 
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                icon: ShieldCheck,
+                title: "Standardised Bill Verification",
+                text: "Verify the registered consumer name, bill cycle, and payable total on fetch-enabled BBPS billers before confirming payment.",
+              },
+              {
+                icon: ReceiptText,
+                title: "Traceable Digital Receipts",
+                text: "Every confirmed payment produces a unique reference ID stored in history for tax claims, audits, tenant proof, or biller follow-up.",
+              },
+              {
+                icon: FileSearch,
+                title: "Pending Transaction Safety",
+                text: "If a bill shows Pending, avoid paying twice immediately—track settlement status first or raise a reference-linked query.",
+              },
+            ].map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                  <Icon size={21} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+
           <div className="grid gap-6 lg:grid-cols-2">
             <article className="rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-8">
               <div className="flex items-center gap-3">

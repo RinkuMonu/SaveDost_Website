@@ -59,10 +59,6 @@ const INITIAL_FORM = {
   websiteLink: "",
 };
 
-const UTILITY_LOGIN_URL =
-  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
-
 export default function LeadServicePage({ productType }) {
   const { toast } = useToast();
   const [session, setSession] = useState(null);
@@ -89,7 +85,7 @@ export default function LeadServicePage({ productType }) {
       if (!active) return;
       setSession(s);
       if (!s?.authenticated) {
-        window.location.assign(UTILITY_LOGIN_URL);
+        window.location.assign(`/login?returnTo=${encodeURIComponent(window.location.pathname)}`);
       }
     });
     setMounted(true);

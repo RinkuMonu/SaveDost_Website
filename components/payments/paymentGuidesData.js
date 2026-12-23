@@ -55,12 +55,32 @@ export const paymentGuidesData = {
       "Never share your login password, OTP, or registered device PIN with anyone claiming to be wallet support.",
       "Always log out after accessing your account on a shared office computer or public browser.",
     ],
+    useCasesTitle: "How different users rely on the Wallet",
+    useCases: [
+      { title: "Individuals & Families", text: "Keep ready funds for frequent mobile recharges, DTH renewals, and monthly utility bills without repeating card/UPI entries." },
+      { title: "Retailers & Assisted Counters", text: "Maintain operational balance to serve walk-in customer bill payments, recharges, and bookings smoothly." },
+      { title: "Small Businesses", text: "Fund recurring payouts and everyday expenses while reviewing every credit, debit, and refund on one statement." },
+    ],
+    statusInfo: {
+      heading: "Wallet Top-Up Statuses & Important Notes",
+      success: "Balance has updated immediately and appears in your Wallet Statement with a unique reference ID.",
+      pending: "Do not repeat the top-up right away. Wait for gateway/bank confirmation so you avoid double funding.",
+      failed: "If your bank debited funds on a failed load, eligible reversals return per bank/payment-provider timelines.",
+      notes: [
+        "SaveDost/finUnique does not claim to be an RBI-authorised PPI wallet issuer; wallet features run via applicable partner arrangements.",
+        "Minimum/maximum load caps depend on your KYC status and active service configuration.",
+        "Wallet balances do not earn bank savings interest and are intended for supported transactions.",
+      ],
+    },
     faqs: [
       ["How soon does added money reflect in my wallet?", "Most successful add-money transactions reflect quickly once confirmed by the payment gateway or bank. Occasionally pending confirmations may take a short settlement window."],
       ["What if my bank was debited but wallet balance did not increase?", "Avoid repeating the top-up immediately. Check your transaction history for a Pending status—failed attempts generally auto-reverse back to your bank source."],
       ["Are there limits on how much I can add to the wallet?", "Minimum and maximum load limits depend on your account verification/KYC status and the active service configuration displayed on screen."],
       ["Can I view past wallet credits and debits?", "Yes. Open your Wallet Statement to inspect chronological debits, credits, reversals, amounts, and transaction references."],
       ["Is interest paid on wallet balance?", "No. Wallet balances are operational funding balances for supported transactions and do not earn bank savings interest."],
+      ["Which payment methods can I use to add money?", "Available add-money options depend on your active account configuration and payment gateway support displayed during top-up."],
+      ["How do refunds for failed recharges or bills appear?", "Eligible reversals or refunds are tracked in your Wallet Statement or returned to the original payment source per applicable service rules."],
+      ["What happens if I suspect unauthorised wallet activity?", "Change your password immediately, review recent statement entries, and contact support with the transaction reference ID right away."],
     ],
   },
 
@@ -120,13 +140,157 @@ export const paymentGuidesData = {
       "Keep UPI VPAs exact—one wrong character before '@' can route money to a completely different account.",
       "Periodically prune inactive contractors or former staff accounts from your saved beneficiary list.",
     ],
+    useCasesTitle: "Who benefits most from a clean Contact Book",
+    useCases: [
+      { title: "Personal Senders", text: "Save family bank accounts or UPI IDs once to avoid mistyping digits on urgent transfers." },
+      { title: "Retailers & Agents", text: "Quickly pull up frequent customer/supplier records during busy counter hours with clear labels." },
+      { title: "Businesses & Finance Teams", text: "Maintain organised vendor, contractor, and landlord profiles for repeatable Payouts and reconciliation." },
+    ],
+    statusInfo: {
+      heading: "Beneficiary Verification & Directory Notes",
+      success: "Beneficiary details match your intended recipient and are ready for quick selection across supported flows.",
+      pending: "Verification checks may wait briefly on bank downtime—recheck before sending large payouts.",
+      failed: "Recheck the account number, updated IFSC (especially after bank mergers), or UPI VPA spelling and retry.",
+      notes: [
+        "Confirm bank-account changes directly with the vendor via a trusted phone call—never rely solely on unverified chat messages.",
+        "Removing a contact stops future quick selection only; past transaction records stay intact.",
+      ],
+    },
     faqs: [
       ["What details are stored for a bank beneficiary?", "Typically the account holder's name, bank account number, IFSC code, and optional mobile/email reference for payment notifications."],
       ["Can one contact store both a bank account and a UPI ID?", "Depending on the active form fields, you can maintain bank, UPI, and mobile contact details cleanly in your directory."],
       ["Why should I verify a beneficiary before transferring a large sum?", "Verification helps confirm the account number and IFSC are active and belong to the intended person or business, reducing failed or misdirected transfers."],
       ["What if a vendor changes their bank account?", "Update the contact details carefully and re-verify the new account before scheduling any payout or bulk transfer."],
       ["Does deleting a contact erase past transaction receipts?", "No. Removing a beneficiary from your Contact Book only stops future quick selection; historical transaction records remain intact."],
+      ["How can I avoid mixing up two contacts with similar names?", "Add clear nicknames or business tags—such as city, shop name, or last 4 digits—when creating each contact profile."],
+      ["Why did an old bank IFSC code stop working?", "Following public-sector bank mergers, many legacy branch IFSC codes changed. Always confirm the recipient's current active IFSC code."],
+      ["Is it safe to store beneficiary bank details in Contact Book?", "Yes, details stay inside your authenticated account—protect access with a strong password and never share OTPs."],
     ],
+    extraSections: [
+      {
+        eyebrow: "Funding Your Wallet",
+        heading: "1. Wallet Top-Up & Add Money Channels",
+        intro:
+          "Choose the funding method that best fits your transaction size and speed needs. Always verify the reference ID after every top-up.",
+        cards: [
+          {
+            title: "UPI Apps & QR",
+            text: "Instant wallet credit using any UPI-enabled app. Ideal for quick daily top-ups and bill payments.",
+          },
+          {
+            title: "Net Banking",
+            text: "Transfer directly from supported retail or corporate bank accounts for higher single-transaction loads.",
+          },
+          {
+            title: "Failed Debit Handling",
+            text: "If your bank is debited but the wallet balance does not update, wait 15–30 minutes for status sync before retrying.",
+          },
+        ],
+      },
+      {
+        eyebrow: "KYC & Thresholds",
+        heading: "2. Wallet Limits, KYC Tiers & Compliance",
+        intro:
+          "Your wallet balance cap and monthly load limits depend on your completed KYC level.",
+        cards: [
+          {
+            title: "Minimum KYC Wallet",
+            text: "Great for getting started with basic recharges and utility bills, with standard monthly load caps.",
+          },
+          {
+            title: "Full KYC Wallet",
+            text: "Unlocks higher wallet balance limits, higher monthly transaction caps, and bank settlement features.",
+          },
+          {
+            title: "Keep PAN & Aadhaar Updated",
+            text: "Ensure your KYC details match your bank account to avoid settlement holds or verification delays.",
+          },
+        ],
+      },
+      {
+        eyebrow: "Bank Payouts",
+        heading: "3. Settlements & Bank Transfers",
+        intro:
+          "Move funds from your digital wallet to your verified bank account and track every transfer with its UTR.",
+        cards: [
+          {
+            title: "IMPS Transfers",
+            text: "Typically processed within seconds to a few minutes 24x7 for supported bank accounts.",
+          },
+          {
+            title: "NEFT Batches",
+            text: "Cleared in half-hourly banking batches—suitable for larger or non-urgent settlements.",
+          },
+          {
+            title: "UTR Tracking",
+            text: "Every completed bank payout generates a Unique Transaction Reference (UTR) for bank-side verification.",
+          },
+        ],
+      },
+      {
+        eyebrow: "Account Safety",
+        heading: "4. Wallet Security & Fraud Prevention",
+        intro:
+          "Protect your wallet balance with simple, everyday security habits.",
+        cards: [
+          {
+            title: "Never Share OTPs or PINs",
+            text: "Support teams never ask for your password, OTP, UPI PIN, or remote screen-sharing access.",
+          },
+          {
+            title: "Verify Before Sending",
+            text: "Double-check recipient account numbers, IFSC codes, and amounts before confirming any transfer.",
+          },
+          {
+            title: "Report Suspicious Activity",
+            text: "If you spot an unrecognized login or debit, change your password immediately and contact support.",
+          },
+        ],
+      },
+    ],
+    exploreMore: {
+      eyebrow: "Explore More",
+      heading: "Detailed Wallet Guides & Resources",
+      subheading:
+        "Learn more about adding money, KYC tiers, bank settlements, account security, and reconciling your wallet statements.",
+      items: [
+        {
+          badge: "Top-Up",
+          title: "Wallet Top-Up & Add Money Guide",
+          description:
+            "Understand supported funding methods (UPI, net banking, cards), processing times, and failed-debit handling.",
+          href: "/wallet/add-money-guide",
+        },
+        {
+          badge: "KYC & Limits",
+          title: "Wallet Limits, KYC & Tiers",
+          description:
+            "Compare minimum vs full KYC wallet limits, monthly load caps, and how verification unlocks higher thresholds.",
+          href: "/wallet/kyc-limits",
+        },
+        {
+          badge: "Settlements",
+          title: "Settlements & Bank Transfers",
+          description:
+            "Learn how wallet-to-bank payouts work, IMPS/NEFT timelines, and how to track UTR references.",
+          href: "/wallet/settlements-guide",
+        },
+        {
+          badge: "Security",
+          title: "Wallet Security & Fraud Prevention",
+          description:
+            "Practical habits to protect your wallet balance, spot phishing attempts, and respond to unauthorized activity.",
+          href: "/wallet/security-guide",
+        },
+        {
+          badge: "Statements",
+          title: "Reconciliation & Statements",
+          description:
+            "How to read opening/closing balances, filter transaction logs, and export records for accounting or tax.",
+          href: "/wallet/statements-guide",
+        },
+      ],
+    },
   },
 
   payouts: {
@@ -185,12 +349,32 @@ export const paymentGuidesData = {
       "Review scheduled payout queues a day ahead to ensure sufficient wallet balance is available when debit triggers.",
       "Remember that payout availability, limits, and fees follow your active account mode and partner banking rules.",
     ],
+    useCasesTitle: "Common single, bulk & scheduled payout workflows",
+    useCases: [
+      { title: "Scheduled Supplier & Rent Runs", text: "Queue upcoming invoice settlements or monthly rent on planned dates so recurring commitments are paid on time without last-minute rushing." },
+      { title: "Bulk Staff & Partner Payouts", text: "Disburse commissions, incentives, or contractor payments cleanly in a batch rather than sending one manual transfer at a time." },
+      { title: "Customer Refunds via Links", text: "Issue payout links when returning funds to customers whose verified bank account or UPI ID isn't saved yet." },
+    ],
+    statusInfo: {
+      heading: "Payout Lifecycle Statuses & Controls",
+      success: "Transferred to the banking rail and marked Processed/Settled with a bank UTR reference.",
+      pending: "Queued or awaiting bank confirmation—do not re-trigger the payout until final status settles.",
+      failed: "Rejected or reversed (closed account, invalid IFSC, or timeout); debited amounts return per banking timelines.",
+      notes: [
+        "Double-check wallet/funding balance a day before any scheduled payout run triggers.",
+        "Once dispatched onto IMPS/NEFT/UPI/RTGS rails, processed payouts cannot be recalled online.",
+        "Available rails, fees, and transaction caps follow your active service configuration and partner terms.",
+      ],
+    },
     faqs: [
       ["What does 'Reversed' mean on a payout record?", "A payout initiated cleanly may later be reversed if the recipient's bank rejects it (e.g. closed account, wrong IFSC, or name mismatch). Funds return per bank timelines."],
       ["Can I cancel a scheduled payout?", "Scheduled payouts can generally be cancelled before the execution cutoff window triggers. Once dispatched to the banking rail, transfers cannot be recalled."],
       ["What is a UTR number?", "Unique Transaction Reference (UTR) is the bank-assigned tracking ID recipients can share with their bank branch to trace a settled credit."],
       ["When should I use a payout link?", "Payout links are ideal for refunds or vendor reimbursements when you don't yet have the recipient's verified bank account or UPI details."],
       ["Are payouts available on weekends and bank holidays?", "IMPS, UPI, NEFT, and RTGS operate 24x7 digitally, though occasional bank maintenance windows or partner limits may temporarily queue requests."],
+      ["How do scheduled payouts help businesses stay on time?", "Scheduling lets you prepare supplier, rent, or partner payouts in advance so timely payments happen reliably while preserving clear approval and audit trails."],
+      ["What should I check before uploading a bulk payout batch?", "Verify every row's account number, IFSC/UPI ID, amount, narration, and ensure total funding balance covers the entire batch plus any applicable fees."],
+      ["Why might one payout inside a batch fail while others succeed?", "Each transfer settles independently with the recipient's bank—an invalid IFSC, closed account, or recipient-bank outage affects only that individual line."],
     ],
   },
 
@@ -250,12 +434,32 @@ export const paymentGuidesData = {
       "If a transfer shows Pending, hold off on resending until the final bank status updates in your history.",
       "Keep the UTR reference ready when checking with either bank about a delayed credit.",
     ],
+    useCasesTitle: "Everyday domestic transfer use cases",
+    useCases: [
+      { title: "Family & Household Support", text: "Send funds across cities to family bank accounts with clear tracking and downloadable reference receipts." },
+      { title: "Freelancers & Service Providers", text: "Pay consultants, technicians, or local vendors promptly via supported domestic transfer rails." },
+      { title: "Retailers & Assisted Counters", text: "Help walk-in customers complete eligible domestic bank transfers with verified beneficiary details." },
+    ],
+    statusInfo: {
+      heading: "Transfer Status & Safety Reminders",
+      success: "Accepted by the banking network with a transaction reference/UTR for recipient tracking.",
+      pending: "Do not resend the transfer—wait for the bank to confirm final credit or reversal.",
+      failed: "Rejected by the issuing or recipient bank; eligible debits return per settlement timelines.",
+      notes: [
+        "Always confirm account number and IFSC directly with the recipient before transferring.",
+        "Transfer limits and charges (if any) follow your KYC tier, active mode, and banking partner rules.",
+        "Never send money to strangers claiming prize unlocks, refunds, or fake verification deposits.",
+      ],
+    },
     faqs: [
       ["How fast do domestic transfers settle?", "IMPS and UPI transfers usually reflect within seconds, while NEFT settles in half-hourly batches round the clock—occasionally bank maintenance can add short delays."],
       ["Can I reverse a transfer sent to the wrong account number?", "Once processed by the banking network, successful transfers cannot be cancelled online. Contact support immediately with the UTR, though recovery depends on recipient-bank consent."],
       ["What determines my transfer limit?", "Limits depend on your KYC verification tier, partner banking rules, and the chosen rail (IMPS/NEFT/UPI). Displayed caps apply before confirmation."],
       ["What if a transfer fails after debit?", "Failed transfers are generally reversed back to your wallet or source bank account according to settlement timelines."],
       ["Do I need the recipient's branch address?", "Usually only the bank name, account number, and valid IFSC code are needed—the IFSC uniquely identifies the branch."],
+      ["Can I reuse a beneficiary saved earlier?", "Yes. Pick any verified payee from your Contact Book or saved beneficiary list instead of typing bank details again."],
+      ["What is the difference between UTR and internal Transaction ID?", "The internal Transaction ID tracks your request inside finUnique, while the UTR is the bank-network reference the recipient's bank uses to trace the credit."],
+      ["What should I do if the recipient says money hasn't arrived after Success?", "Share the UTR reference so the recipient can check with their bank branch—some banks experience brief posting delays during maintenance windows."],
     ],
   },
 
@@ -315,12 +519,32 @@ export const paymentGuidesData = {
       "Keep your RD Service app updated and ensure clean USB/OTG connection to avoid frequent device-not-ready errors.",
       "Maintain clear physical/digital cash-out logs matching your daily AEPS portal activity for smooth audits.",
     ],
+    useCasesTitle: "How the AEPS Portal serves local banking counters",
+    useCases: [
+      { title: "Assisted Rural & Semi-Urban Counters", text: "Provide Aadhaar-based cash withdrawals and balance checks where ATMs or bank branches are far away." },
+      { title: "Kirana & Digital Service Points", text: "Offer cardless basic banking alongside recharges and bill payments for returning local customers." },
+      { title: "Daily Reconciliation Teams", text: "Review RRN logs, statuses, and settlement activity across shifts using built-in portal filters and CSV exports." },
+    ],
+    statusInfo: {
+      heading: "AEPS Portal Status Handling & Compliance",
+      success: "Approved by the customer's bank with an RRN. Only NOW hand over cash and provide the receipt.",
+      pending: "Do NOT hand over cash on Pending/Timeout—record the RRN and advise the customer to check bank balance after reconciliation.",
+      failed: "Declined due to biometric mismatch, bank downtime, insufficient funds, or unlinked Aadhaar.",
+      notes: [
+        "Complete required daily merchant 2FA authentication and KYC before processing AEPS requests.",
+        "Never store, photograph, or write down customer Aadhaar numbers or biometric inputs.",
+        "Withdrawal caps, device rules (L0/L1 RD), and fee/commission structures follow active partner & NPCI guidelines.",
+      ],
+    },
     faqs: [
       ["Which biometric devices work with AEPS?", "Only UIDAI-approved, RD-service-registered fingerprint devices (L0/L1 as mandated by current NPCI/partner guidelines) are compatible."],
       ["Why might a customer's AEPS transaction fail?", "Common causes include Aadhaar not linked to the chosen bank, insufficient balance, fingerprint mismatch, bank server downtime, or daily limit exhaustion."],
       ["What is an RRN number?", "Retrieval Reference Number (RRN) is the unique network tracking ID generated for each banking attempt—essential for resolving timeout disputes."],
       ["Does a customer pay a fee for balance enquiry?", "Service fees, if any, depend on applicable partner/issuer terms. Cash withdrawals follow displayed limits and commission structures."],
       ["What should I do if a timed-out transaction debited the customer?", "Record the RRN and timestamp immediately—timed-out debits generally auto-reverse via NPCI/bank settlement cycles, or raise a ticket with support."],
+      ["How is AEPS Banking Portal different from the /aeps overview page?", "The /aeps page introduces Aadhaar-enabled banking services for visitors, while /aeps/portal is the authenticated agent workspace for live transactions, bank lists, and activity logs."],
+      ["Can I export daily AEPS activity for bookkeeping?", "Yes—verified agents can filter report records by status, type, and duration and download CSV summaries inside the portal."],
+      ["Why does biometric verification ask for merchant 2FA login daily?", "Periodic agent biometric verification helps confirm only the authorised retailer is operating the AEPS counter."],
     ],
   },
 
@@ -380,12 +604,32 @@ export const paymentGuidesData = {
       "Include clear invoice references in collection orders to make GST and monthly accounting effortless.",
       "Respond promptly to any chargeback/dispute notifications with invoice copies and delivery proofs.",
     ],
+    useCasesTitle: "Business collection workflows supported",
+    useCases: [
+      { title: "Retail Shops & Walk-In Counters", text: "Display a static counter QR so customers pay quickly without counting cash or making exact change." },
+      { title: "Delivery & Field Sales Teams", text: "Generate specific collection orders tied to invoice IDs so drivers collect verified digital payments." },
+      { title: "Wholesale & Remote Sellers", text: "Share payment requests remotely and reconcile gross receipts vs bank settlements inside one dashboard." },
+    ],
+    statusInfo: {
+      heading: "Collection Statuses & Settlement Verification",
+      success: "Order marked Paid/Success inside your dashboard—safe to release goods and issue the receipt.",
+      pending: "Customer's bank/UPI app has not confirmed final credit yet. Do not hand over goods based on screenshots.",
+      failed: "Payment was declined or expired before completion; ask the customer to retry a fresh request.",
+      notes: [
+        "Inspect physical counter QR stickers periodically against tampering or pasted overlays.",
+        "Net settlement credits may differ from gross collection totals if applicable MDR, GST, or holds apply.",
+        "Retain customer invoices and delivery proofs in case of any bank chargeback or dispute.",
+      ],
+    },
     faqs: [
       ["When do collected funds settle into my bank account?", "Settlement timelines (same-day, T+1, or scheduled) depend on your active partner agreement, payment mode, and bank clearing holidays."],
       ["Can I check why a collection order stayed Pending?", "Pending means the customer's bank or UPI app hasn't confirmed final debit/credit yet. Avoid marking an order paid until status turns Success."],
       ["Are screenshots reliable proof of payment?", "No. Always confirm the credit directly inside your Collections dashboard or bank feed before releasing orders."],
       ["What if I need to change my settlement bank account?", "Submit updated account details through the verified settlement-account section; changes may require verification before taking effect."],
       ["How do collection reports help with accounting?", "Order logs group timestamps, payer info, status, gross amount, and references so you can reconcile receipts accurately."],
+      ["What is the difference between a Static QR and a Dynamic Collection Order?", "Static QR lets customers type any amount at a physical counter, while a Dynamic Order locks a specific invoice amount and reference ID."],
+      ["Can customers use any UPI app to pay a collection QR?", "Yes—standard interoperable UPI QRs work across participating Indian UPI apps subject to customer bank limits."],
+      ["How should I handle a customer claiming they were charged twice?", "Verify both references in your Collections log; only one order normally shows Success, while failed attempts auto-reverse per bank timelines."],
     ],
   },
 
@@ -445,12 +689,31 @@ export const paymentGuidesData = {
       "Review declined transaction alerts—repeated declines can highlight either a tight limit or an unauthorised attempt.",
       "Archive GST invoices alongside transaction dates for clean corporate tax filings.",
     ],
+    useCasesTitle: "How teams use Expense Cards responsibly",
+    useCases: [
+      { title: "Field & Travel Teams", text: "Cap daily fuel, transit, and meal budgets per cardholder instead of processing stacks of cash advances." },
+      { title: "Operations & Branch Managers", text: "Separate store utilities, courier costs, and office supplies from personal bank accounts." },
+      { title: "Finance & Admin Teams", text: "Track live spends, adjust caps quickly, and archive merchant statements for smooth month-end closing." },
+    ],
+    statusInfo: {
+      heading: "Card Transaction Statuses & Controls",
+      success: "Authorised and posted within card limits—attach the matching GST bill/memo for clean bookkeeping.",
+      pending: "Temporary merchant pre-authorisation or awaiting settlement—monitor final posted value.",
+      failed: "Declined due to cap exceeded, disabled channel (e.g. online/POS), expired card, or issuer checks.",
+      notes: [
+        "Card eligibility, spending channels, fees, and ATM access depend on the issuing partner's terms.",
+        "Freeze any misplaced card immediately and never share card numbers, CVVs, or OTPs.",
+      ],
+    },
     faqs: [
       ["Can I temporarily freeze an expense card?", "Where card controls are enabled, you can pause or freeze a card temporarily and unfreeze it once safe—or permanently block it if lost."],
       ["Are expense cards the same as personal credit cards?", "No. Expense cards are managed spend instruments configured with specific budgets, limits, and transaction visibility governed by the active card issuer."],
       ["What happens if a purchase exceeds the card limit?", "The transaction is automatically declined to prevent unapproved overspending."],
       ["How do I dispute an unrecognised card transaction?", "Freeze the card immediately and contact support with the transaction date, amount, merchant name, and reference ID."],
       ["Can employees withdraw cash with expense cards?", "ATM cash access depends on the specific card product rules and configured permissions—always check issuer terms."],
+      ["Can I enable online payments only when needed?", "Where supported by card controls, keeping online or contactless channels off until needed adds an extra layer of spend protection."],
+      ["How do expense cards simplify GST accounting?", "Digital merchant feeds pair exact dates and amounts with uploaded supplier invoices, avoiding lost petty-cash slips."],
+      ["What should we do when an employee exits the team?", "Review pending spends, collect any physical card, and permanently block or reassign access promptly."],
     ],
   },
 
@@ -510,12 +773,32 @@ export const paymentGuidesData = {
       "Protect sensitive customer records strictly; avoid forwarding raw ID photos over unsecured chat groups.",
       "Follow applicable Indian data-protection rules and retention policies when storing KYC outcomes.",
     ],
+    useCasesTitle: "Where digital identity checks add confidence",
+    useCases: [
+      { title: "Customer Onboarding", text: "Validate submitted personal details quickly before activating eligible services." },
+      { title: "Retail & Partner Verification", text: "Confirm business ownership, bank accounts, and PAN records cleanly with consent." },
+      { title: "Fraud-Prevention Reviews", text: "Spot mismatched names or inactive documents early before payouts or disbursements run." },
+    ],
+    statusInfo: {
+      heading: "Verification Outcomes & Compliance Notes",
+      success: "Submitted record matched the participating verification source. Save the reference ID for audit records.",
+      pending: "Verification source may be experiencing brief downtime—check the log before submitting again.",
+      failed: "Mismatch or invalid format found; inspect spelling, initials, or ID digits carefully before retrying.",
+      notes: [
+        "Always obtain informed customer consent before running any identity, PAN, or bank lookup.",
+        "Never share raw customer ID photos over unsecured public messaging groups.",
+        "Passing a verification check does not guarantee loan, credit, or partner onboarding approval.",
+      ],
+    },
     faqs: [
       ["Why did a verification return 'Mismatch'?", "Differences between the submitted name (e.g. middle name, initials, or marriage update) and the official record commonly trigger a mismatch status."],
       ["Is user consent required before running an identity check?", "Yes. All identity and KYC verification requests must only be performed with the individual's or entity's informed consent for a lawful purpose."],
       ["What if a check stays Pending or times out?", "Provider networks occasionally experience downtime. Check the verification result log before re-running to avoid duplicate requests."],
       ["Are verification charges refundable on a failed lookup?", "Billing rules depend on the verification type and active provider terms—check whether a check returned a technical failure vs a valid mismatch."],
       ["Does passing a basic check guarantee loan or service approval?", "No. Identity verification confirms submitted records; final approvals depend on each partner's broader underwriting and policy criteria."],
+      ["What common mistakes cause avoidable verification failures?", "Typos in PAN letters/digits, using nicknames instead of legal document names, expired IDs, or entering outdated IFSC codes."],
+      ["Can identity checks replace full regulated entity KYC?", "No. Basic checks assist onboarding, while regulated lenders, banks, or insurers apply their own mandatory KYC/AML procedures."],
+      ["How long should verification records be handled securely?", "Follow applicable Indian data-protection laws, partner rules, and internal retention policies—restrict access only to authorised staff."],
     ],
   },
 
@@ -575,12 +858,32 @@ export const paymentGuidesData = {
       "Check whether promo codes must be applied prior to checkout—most offers cannot be applied retroactively.",
       "Keep screenshots of active campaign rules only for reference; live in-app terms govern final eligibility.",
     ],
+    useCasesTitle: "How users benefit from tracking Rewards",
+    useCases: [
+      { title: "Regular Bill & Recharge Users", text: "Check active eligibility terms before routine payments so valid rewards aren't missed." },
+      { title: "Referral Participants", text: "Monitor pending and credited referral entries alongside other platform perks." },
+      { title: "Voucher Collectors", text: "Track validity dates cleanly and redeem earned balances before expiry windows close." },
+    ],
+    statusInfo: {
+      heading: "Reward Credit Statuses & Fair-Use Rules",
+      success: "Verified and moved into Available balance or redeemable voucher state.",
+      pending: "Awaiting transaction confirmation, verification check, or return/cancellation window closure.",
+      failed: "Ineligible, expired, or reversed due to a cancelled/refunded qualifying transaction.",
+      notes: [
+        "Reward values, caps, and offer availability are governed strictly by active in-app terms.",
+        "Duplicate, self-referred, or non-genuine activity forfeits eligibility.",
+        "No unverified cashback or guaranteed reward promises apply outside displayed active offers.",
+      ],
+    },
     faqs: [
       ["Why is my reward still showing Pending?", "Rewards generally stay pending until the underlying payment or referral passes verification and any return/cancellation window closes."],
       ["Can reward points be transferred to someone else?", "Reward points are tied to your registered account and are generally non-transferable unless a feature explicitly supports sharing."],
       ["Do rewards expire?", "Many promotional points and vouchers carry a validity period displayed in your Rewards view. Redeem eligible benefits before expiry."],
       ["What happens to cashback if my order is refunded?", "When a qualifying transaction fails or is refunded, the corresponding cashback or points are normally reversed."],
       ["Why didn't my payment earn a reward?", "Common reasons include falling below minimum transaction value, using an excluded category/payment mode, or hitting a campaign cap."],
+      ["Can two promotional offers be combined on one transaction?", "Stacking depends on the individual offer rules shown before checkout—most campaigns allow one active benefit per qualifying action."],
+      ["Where can I check past redeemed rewards?", "Open your Rewards history/ledger inside the dashboard to view earned, redeemed, expired, and reversed entries."],
+      ["What should I do if a verified reward appears missing?", "Allow time for the verification window shown in the offer terms, then contact support with the transaction reference ID."],
     ],
   },
 
@@ -640,12 +943,32 @@ export const paymentGuidesData = {
       "Never share OTPs, MPINs, or session links with anyone claiming to assist with KYC or account upgrades.",
       "Keep GST/business billing details accurate so newly generated invoices carry the right tax information.",
     ],
+    useCasesTitle: "How Account tools serve every user type",
+    useCases: [
+      { title: "Individual Users", text: "Keep phone/email updated, check profile verification, and download past payment receipts anytime." },
+      { title: "Retailers & Partners", text: "Monitor settlement summaries, KYC status, and dispute updates from a single organised panel." },
+      { title: "Business Finance Teams", text: "Download GST-ready invoices and review transaction preferences cleanly during monthly closing." },
+    ],
+    statusInfo: {
+      heading: "Account Verification & Record Notes",
+      success: "Profile and KYC records are verified, enabling full eligible service and settlement access.",
+      pending: "Verification update or contact change is awaiting OTP/document review.",
+      failed: "Document mismatch or incomplete field found—update details carefully and resubmit.",
+      notes: [
+        "Use a strong, unique password and always log out on shared devices.",
+        "Security-sensitive profile edits require OTP/verification checks to prevent account takeover.",
+        "Contact support immediately if you notice any unrecognised sign-in or dispute notice.",
+      ],
+    },
     faqs: [
       ["How do I update my registered mobile number or email?", "Open Profile settings to request updates—security changes typically require OTP or verification confirmation to protect your account."],
       ["Where can I find past invoices and settlement summaries?", "Check the Invoices and Settlements tabs inside your Account page to view or download available historical records."],
       ["What if I notice an unauthorised transaction?", "Change your password immediately, contact finUnique support with the transaction reference, and alert your bank or payment provider."],
       ["Why are some features restricted on my account?", "Certain financial, payout, or lead services require completed KYC verification, partner activation, or specific account roles."],
       ["How do I track a dispute I raised?", "Open the Disputes section in your Account hub to inspect status updates and share any requested supporting documents."],
+      ["Should I keep my GST or business billing address updated?", "Yes—keeping billing info current ensures newly issued invoices carry accurate tax details for accounting."],
+      ["Can I use one account across desktop and mobile?", "Yes, sign in with your registered credentials to access consistent profile, history, and invoice records on either device."],
+      ["What should I do before handing over a shared shop computer?", "Always sign out fully from your finUnique session and avoid saving account passwords in public browser autofill."],
     ],
   },
 
@@ -704,12 +1027,31 @@ export const paymentGuidesData = {
       "If you receive a login alert you don't recognise, change your password immediately and contact support.",
       "Regularly review unread notices if you manage payouts or collections so failed attempts are resolved quickly.",
     ],
+    useCasesTitle: "How alerts help across everyday workflows",
+    useCases: [
+      { title: "Personal Account Holders", text: "Receive instant peace-of-mind updates for recharges, bills, logins, and password changes." },
+      { title: "Active Retailers", text: "Spot failed or pending customer requests fast so issues get resolved before customers leave the counter." },
+      { title: "Business Operators", text: "Track payout execution, UTR arrivals, and bank settlement credits without refreshing dashboards constantly." },
+    ],
+    statusInfo: {
+      heading: "Notification Reliability & Security Notes",
+      success: "Transactional/security alert logged inside your Notifications feed and dispatched to eligible active channels.",
+      pending: "Carrier SMS/email delivery may lag slightly during peak traffic—always trust the live in-app transaction ledger.",
+      failed: "Check spam/junk folders, registered contact info, and carrier DND settings if external alerts fail to arrive.",
+      notes: [
+        "Never act on suspicious SMS/email links demanding OTPs, UPI PINs, or urgent account transfers.",
+        "Always confirm live Success status inside your dashboard or statement before releasing goods or cash.",
+      ],
+    },
     faqs: [
       ["Why am I not receiving email or SMS alerts?", "Check spam/junk folders, verify your registered mobile/email inside Account settings, and confirm carrier DND isn't blocking transactional messages."],
       ["Can I rely on a notification alone to release goods?", "Use notifications as a prompt—always open the linked transaction or Collections dashboard to verify Success status before fulfilling orders."],
       ["How long do notifications stay in my feed?", "Recent account and transaction alerts remain visible inside your Notifications history, while permanent financial records stay in your Wallet Statement."],
       ["What if I get an alert for a transaction I didn't make?", "Secure your account password immediately and report the alert reference to finUnique support right away."],
       ["Do marketing notifications affect critical security alerts?", "No. Transactional and security notifications are treated separately from promotional updates to protect account safety."],
+      ["How can I tell an official alert apart from a phishing message?", "Official messages never request OTPs, PINs, CVVs, or remote-access apps—always verify alert details directly after logging into the official finUnique portal."],
+      ["Will I be notified when a scheduled payout executes or fails?", "Yes, eligible payout status changes generate activity updates so you can review UTRs or resolve rejected beneficiaries promptly."],
+      ["Why should I review unread notifications regularly?", "Clearing unread items quickly ensures high-priority security alerts or pending KYC requests never get buried under routine updates."],
     ],
   },
 
@@ -769,12 +1111,32 @@ export const paymentGuidesData = {
       "Include an invoice or declaration slip inside commercial shipments to avoid hub/state-border holds.",
       "Double-check the recipient's phone number and pincode so deliveries don't return as RTO (Return to Origin).",
     ],
+    useCasesTitle: "Who uses domestic Courier services",
+    useCases: [
+      { title: "Personal Senders", text: "Send documents, gifts, or personal belongings safely to family across serviceable pincodes." },
+      { title: "Small Sellers & Boutiques", text: "Compare surface vs air options and dispatch customer orders using saved address books." },
+      { title: "Offices & Retailers", text: "Ship spare parts, samples, or stock transfers with AWB tracking and clear weight-slab checks." },
+    ],
+    statusInfo: {
+      heading: "Shipment Status & Delivery Notes",
+      success: "Delivered milestone recorded against the AWB tracking number with recipient handover confirmation.",
+      pending: "In Transit or Out for Delivery—monitor courier scans and keep the recipient phone reachable.",
+      failed: "Delivery Attempt Failed / RTO triggered (unreachable recipient, incorrect pincode, or refused parcel).",
+      notes: [
+        "Freight bills whichever is higher between actual packed weight and volumetric weight.",
+        "Prohibited items (flammables, aerosols, loose batteries, cash) must not be shipped.",
+        "Keep photos of sealed packed parcels and printed labels to resolve weight discrepancies.",
+      ],
+    },
     faqs: [
       ["What is volumetric weight?", "Volumetric weight measures how much space a parcel occupies in a vehicle or plane—typically calculated as (Length × Breadth × Height in cm) ÷ 5000. Couriers bill whichever is higher between actual and volumetric weight."],
       ["What does RTO mean in courier tracking?", "Return to Origin (RTO) occurs when a parcel cannot be delivered after repeated attempts (wrong address, unreachable recipient, or refusal) and is returned to the sender."],
       ["Can I send fragile or liquid items?", "Fragile items require proper bubble-wrap and 'Fragile' labelling, while liquids, batteries, and perishables are strictly restricted on many couriers—check carrier rules before booking."],
       ["Where do I track my booked shipment?", "Use the generated Air Waybill (AWB) tracking number inside your shipment history to follow live scan updates."],
       ["How do I avoid extra weight charges after pickup?", "Measure the sealed outer box dimensions and total packed weight accurately before booking—not just the unwrapped product weight."],
+      ["What documents should accompany a commercial parcel?", "Include a clear invoice or shipment declaration listing contents and declared value so parcels clear transit checks smoothly."],
+      ["Should I choose Surface or Air courier?", "Choose Surface for heavier, non-urgent parcels on a budget, and Air Express for urgent, lightweight shipments between major cities."],
+      ["What if a pickup does not arrive during the scheduled slot?", "Verify pickup address, phone reachability, and AWB status inside shipment history, then contact support with the booking ID."],
     ],
   },
 
@@ -834,12 +1196,32 @@ export const paymentGuidesData = {
       "Never accept third-party payments on behalf of unknown entities—merchant accounts are restricted to declared business activity.",
       "Display clear refund, shipping, and privacy policies on websites applying for online payment gateways.",
     ],
+    useCasesTitle: "Merchant acceptance solutions across business types",
+    useCases: [
+      { title: "Kirana, Cafés & Local Shops", text: "Deploy UPI QR and voice Soundbox alerts for speedy, zero-hassle counter checkout." },
+      { title: "Showrooms, Clinics & Services", text: "Add POS card terminals for debit, credit, and tap-to-pay customer convenience." },
+      { title: "Online, WhatsApp & B2B Sellers", text: "Collect invoices remotely via Payment Links or integrate a website Payment Gateway." },
+    ],
+    statusInfo: {
+      heading: "Merchant Onboarding & Settlement Statuses",
+      success: "Merchant KYC verified and live checkout active—settlements follow your partner schedule.",
+      pending: "Document review, MCC check, or bank verification in progress—keep contact details reachable.",
+      failed: "Incomplete KYC, mismatched bank name, or missing website policies (for gateways); fix and resubmit.",
+      notes: [
+        "Verify MDR, rental/deposit fees, GST, and settlement timelines directly with the partner provider.",
+        "Display refund, shipping, and privacy policies clearly on websites applying for online gateways.",
+        "Merchant accounts must be used only for the declared business activity.",
+      ],
+    },
     faqs: [
       ["Do I need a website to accept online payments from customers?", "No. Payment Links let you collect remote payments via WhatsApp, SMS, or email without building a website."],
       ["What documents are typically required for merchant onboarding?", "Commonly proprietor/entity PAN, Aadhaar/ID proof, active current or eligible bank account details, business proof, and GST/website policies (for online gateways)."],
       ["How fast do merchant settlements arrive?", "Settlement cycles (instant, T+1, or T+2) depend on the payment method, risk category, and partner bank/aggregator terms."],
       ["What is MDR?", "Merchant Discount Rate (MDR) is the applicable transaction processing fee charged on eligible card/gateway payments per active pricing schedules."],
       ["Can one business use both QR/Soundbox and a POS machine?", "Yes—many retail stores combine UPI QR for fast small bills with a POS terminal for debit/credit card customers."],
+      ["Why might an online payment gateway application be delayed?", "Common reasons include missing refund/privacy policy pages, unclear product listings, or bank-name mismatch on submitted KYC documents."],
+      ["Should I keep invoices for card and gateway payments?", "Yes—retaining invoices and delivery proofs protects your business during any customer dispute or bank chargeback inquiry."],
+      ["Does applying for a payment solution guarantee approval?", "No. Final onboarding, pricing, risk checks, and settlement eligibility rest with the participating bank or payment aggregator."],
     ],
   },
 
@@ -899,12 +1281,32 @@ export const paymentGuidesData = {
       "Ensure your email and mobile notifications are active so update alerts don't get missed.",
       "Keep closed/completed application IDs saved for warranty, installation, or onboarding follow-ups.",
     ],
+    useCasesTitle: "How My Applications keeps service requests organised",
+    useCases: [
+      { title: "Homeowners & Families", text: "Monitor Wi-Fi broadband or rooftop solar installation requests from submission through partner callback." },
+      { title: "Merchants & Retailers", text: "Track QR, POS, or Payment Gateway onboarding progress without juggling repeated phone calls." },
+      { title: "Banking & Card Applicants", text: "Review submitted lead IDs and status timestamps cleanly before reaching out to support." },
+    ],
+    statusInfo: {
+      heading: "Application Tracking & Approval Notes",
+      success: "Application finalised/completed—retain the reference ID for warranty or post-activation support.",
+      pending: "Submitted, Under Review, or Assigned to Partner—keep your mobile reachable for verification calls.",
+      failed: "Rejected, Cancelled, or Service Unavailable in your pincode/profile per partner eligibility.",
+      notes: [
+        "Avoid submitting duplicate applications for the same request and address.",
+        "Never pay unverified cash fees to anyone promising faster application approval.",
+        "Final feasibility, approval, and onboarding decisions rest solely with the participating partner.",
+      ],
+    },
     faqs: [
       ["Which applications appear inside My Applications?", "Eligible lead and service requests submitted under your signed-in finUnique account (such as Wi-Fi, Solar, or Payment Solutions) appear here."],
       ["Why hasn't my application status changed yet?", "Verification and partner callbacks typically occur on business days and depend on local serviceability and queue volume."],
       ["Can I submit more than one type of service application?", "Yes—you can apply for different services independently and track each under its own Application ID."],
       ["What should I do if a partner hasn't contacted me?", "Check that your mobile number is correct, allow standard working-day review time, and contact support with your Application ID."],
       ["Does submitting an application guarantee service approval?", "No. Final feasibility, installation availability, underwriting, and onboarding approval rest with the respective partner or provider."],
+      ["Can I update incorrect contact info after submitting?", "Reach out to support quickly with your Application ID and the corrected details so the team can advise the best next step."],
+      ["What information should I keep ready for partner callbacks?", "Keep your Application ID, basic KYC documents, address proof, or utility bill handy depending on the service requested."],
+      ["Why was an application marked unavailable for my area?", "Certain services (like fiber Wi-Fi, POS pickup, or solar installers) depend on local pincode coverage and partner network availability."],
     ],
   },
 };

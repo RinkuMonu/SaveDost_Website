@@ -57,6 +57,18 @@ const wifiFaqs = [
     "Do I need society or landlord permission for fiber cabling?",
     "In gated apartments or rented homes, check with your society office or landlord before technicians drill entry points or route external cables.",
   ],
+  [
+    "Can I keep my existing Wi-Fi connection if I shift to a new house?",
+    "Most providers offer connection relocation/shifting requests to a new pincode if their network is feasible at the new address—ask about shifting fees and notice periods upfront.",
+  ],
+  [
+    "How can I eliminate dead Wi-Fi zones in a multi-room home?",
+    "Place the main router centrally at waist-to-shoulder height away from metal cupboards, microwaves, or thick walls, and consider adding a dual-band mesh node or wired access point for distant rooms.",
+  ],
+  [
+    "How do I pay my broadband bills once the connection is installed?",
+    "Once your account activates and your first bill generates, pay monthly invoices directly through the Broadband / Landline bill-payment page under Recharge & Bills.",
+  ],
 ];
 
 export default function WifiPage() {
@@ -155,6 +167,30 @@ export default function WifiPage() {
             </div>
           </section>
 
+          <section className="rounded-[28px] border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:p-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              Installation Journey
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+              From inquiry to active home or office Wi-Fi
+            </h2>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["01 · Check Feasibility", "Submit your pincode and address so partner teams verify Fiber or AirFiber availability."],
+                ["02 · Select Plan & eKYC", "Confirm speed tier, billing cycle, deposit/router terms, and complete digital ID verification."],
+                ["03 · Wiring & Setup", "Technician routes the fiber cable or outdoor AirFiber unit, mounts the router, and checks speed."],
+                ["04 · Password & Billing", "Set a strong WPA2/WPA3 Wi-Fi password and track future monthly bills digitally."],
+              ].map(([title, text]) => (
+                <article key={title} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+                  <p className="text-xs font-black uppercase tracking-[0.12em] text-[#91d05a]">
+                    {title}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-6 text-white/75">{text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
           <section className="grid gap-5 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_14px_35px_rgba(12,61,76,0.06)] sm:p-10 lg:grid-cols-2">
             <div>
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
@@ -188,7 +224,7 @@ export default function WifiPage() {
                 <Wifi size={20} aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                Quick Wi-Fi Connection FAQs
+                Wi-Fi Connection FAQs ({wifiFaqs.length})
               </h3>
               <div className="mt-4 grid gap-2.5">
                 {wifiFaqs.map(([q, a]) => (
