@@ -66,16 +66,36 @@ export default function AllServices() {
               </Link>
             </div>
 
-            <div className="relative flex min-h-[350px] items-center justify-center overflow-hidden rounded-[26px] bg-[#eaf6f9] sm:min-h-[430px]">
-              <span className="absolute left-[12%] top-[18%] h-24 w-24 rounded-3xl bg-[#cfeaf0]" />
-              <span className="absolute bottom-[15%] right-[12%] h-28 w-28 rounded-full bg-[#d8f1f5]" />
-              <div className="relative z-10 w-[220px] rounded-[32px] border-[6px] border-[#0C3D4C] bg-[#0C3D4C] p-1 shadow-[0_24px_55px_rgba(12,61,76,0.22)] sm:w-[250px]">
+            <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[26px] border border-[#d7e9ed] bg-gradient-to-br from-[#eaf6f9] via-[#f4fafb] to-[#dff3f7] p-6 shadow-[0_12px_32px_rgba(12,61,76,0.06)] sm:min-h-[430px]">
+              {/* Soft ambient glow behind the phone */}
+              <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#0289ad]/15 blur-3xl" />
+
+              {/* Sleek Mobile Mockup Frame */}
+              <div className="relative z-10 w-[250px] rounded-[42px] border-[8px] border-[#0a2f3b] bg-[#0a2f3b] p-[3px] shadow-[0_32px_70px_rgba(12,61,76,0.32)] ring-1 ring-white/40 transition duration-300 hover:-translate-y-1.5 sm:w-[290px]">
+                {/* Side hardware buttons */}
+                <span className="absolute -left-[10px] top-24 h-8 w-[3px] rounded-l bg-[#0a2f3b]" />
+                <span className="absolute -left-[10px] top-36 h-12 w-[3px] rounded-l bg-[#0a2f3b]" />
+                <span className="absolute -right-[10px] top-28 h-14 w-[3px] rounded-r bg-[#0a2f3b]" />
+
+                {/* Finunique Logo replacing the circular app icon next to Balance on Recharges screen */}
+                {index === 0 && (
+                  <div className="absolute left-[14px] top-[33px] z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white p-1.5 shadow-sm sm:left-[16px] sm:top-[37px] sm:h-10 sm:w-10">
+                    <Image
+                      src="/bbps/finunique-logo.png"
+                      alt="Finunique"
+                      width={32}
+                      height={32}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                )}
                 <Image
                   src={service.image}
                   alt={`${service.title} service screen`}
                   width={500}
                   height={850}
-                  className="h-[330px] w-full rounded-[24px] bg-white object-cover object-top sm:h-[380px]"
+                  quality={100}
+                  className="h-[390px] w-full rounded-[32px] bg-white object-cover object-top sm:h-[460px]"
                 />
               </div>
             </div>
