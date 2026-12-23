@@ -108,7 +108,7 @@ function CheckoutConfirmationInner() {
   const [mockUnavailable, setMockUnavailable] = useState(false);
   const busyRef = useRef(false);
   const expired = remaining <= 0 && !result;
-  const supportEmail = "help@savedost.com";
+  const supportEmail = "Help@finuniques.in";
   const supportPhone = "8503886688";
 
   useEffect(() => {

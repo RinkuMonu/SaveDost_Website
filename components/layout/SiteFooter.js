@@ -142,6 +142,12 @@ export default function SiteFooter() {
               >
                 <Mail size={14} /> support@finuniques.in
               </a>
+              <a
+                href="mailto:Help@finuniques.in"
+                className="flex items-center gap-2 transition hover:text-[#00a8e8]"
+              >
+                <Mail size={14} /> Help@finuniques.in
+              </a>
             </div>
           </section>
 
