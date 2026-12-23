@@ -26,6 +26,7 @@ import HowItWorks from "../../../components/bbps/HowItWorks";
 import BBPSFeatures from "../../../components/bbps/BBPSFeatures";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import AllServices from "../../../components/bbps/AllServices";
+import BBPSExtendedSections from "../../../components/bbps/BBPSExtendedSections";
 import ContactBanner from "../../../components/ContactBanner";
 
 function page() {
@@ -357,6 +358,8 @@ function page() {
           </div>
         </div>
       </section>
+
+      <BBPSExtendedSections />
 
       <div className="w-full bg-[#f3f9fb]">
         <FAQ
