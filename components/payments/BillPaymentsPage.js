@@ -107,6 +107,7 @@ function DefaultIcon() {
 const CATEGORY_ICONS = {
   electricity: PowerIcon,
   mobile: MobileIcon,
+  mobilepostpaid: MobileIcon,
   dth: TVIcon,
   broadband: BroadbandIcon,
   fastag: FastagIcon,
@@ -123,6 +124,7 @@ function getIcon(name) {
 }
 
 const POPULAR = ["Electricity", "Mobile Postpaid", "DTH", "Broadband", "FASTag", "Gas", "Water", "Credit Card", "Loan EMI"];
+const FALLBACK_CATEGORIES = POPULAR.map((name) => ({ name, state: "Available in finUnique app" }));
 
 /* ---------- Illustrations ---------- */
 function EmptyIllustration() {
@@ -191,16 +193,27 @@ export default function BillPaymentsPage() {
   const [paymentResult, setPaymentResult] = useState(null);
 
   /* ---------- Loaders ---------- */
+  const [liveDirectoryOffline, setLiveDirectoryOffline] = useState(false);
+
   const loadCategories = useCallback(async (signal) => {
     const requestSignal = signal && typeof signal.aborted === "boolean" ? signal : null;
+    if (!requestSignal) setLoading(true);
     try {
       const res = await cachedPaymentGet("bill-payments/categories", { signal: requestSignal });
       const data = Array.isArray(res && res.data) ? res.data : [];
-      setCategories(data);
+      if (data.length > 0) {
+        setCategories(data);
+        setLiveDirectoryOffline(false);
+      } else {
+        setCategories(FALLBACK_CATEGORIES);
+        setLiveDirectoryOffline(true);
+      }
       setPageError("");
-    } catch (err) {
+    } catch {
       if (requestSignal?.aborted) return;
-      setPageError("Could not load categories. Please try again.");
+      setCategories(FALLBACK_CATEGORIES);
+      setLiveDirectoryOffline(true);
+      setPageError("");
     } finally {
       if (!requestSignal?.aborted) setLoading(false);
     }
@@ -456,15 +469,32 @@ export default function BillPaymentsPage() {
               subtitle="Fetch and pay your household bills."
               actions={
                 <div className="flex flex-col sm:flex-row gap-2">
-                  <Link href="/wallet/statement" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#cfe5eb] bg-white px-4 text-sm font-semibold text-[#026381] hover:bg-[#f1fafb]">
+                  <Link href="/service-payment/bill-history" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#cfe5eb] bg-white px-4 text-sm font-semibold text-[#026381] hover:bg-[#f1fafb]">
                     Bill history <ArrowRight size={14} />
                   </Link>
                 </div>
               }
             />
 
-            {pageError ? (
-              <ErrorState title="Unable to load categories" description={pageError} onRetry={loadCategories} retryLabel="Try again" />
+            {liveDirectoryOffline ? (
+              <div
+                role="status"
+                className="mb-4 flex flex-col justify-between gap-2 rounded-2xl border border-[#cfe5eb] bg-[#eaf6f9] px-5 py-3 text-xs text-[#0C3D4C] sm:flex-row sm:items-center"
+              >
+                <p>
+                  Showing quick bill categories — live biller lookup connects when the backend API is running.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => loadCategories()}
+                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-[#b7dce6] bg-white px-3 py-1.5 font-bold text-[#026381] transition hover:bg-[#f4fbfd] sm:self-auto"
+                >
+                  <RefreshCw size={13} />
+                  Retry live list
+                </button>
+              </div>
+            ) : pageError ? (
+              <ErrorState title="Unable to load categories" description={pageError} onRetry={() => loadCategories()} retryLabel="Try again" />
             ) : null}
 
             {/* Hero search */}
@@ -504,7 +534,7 @@ export default function BillPaymentsPage() {
             {/* Popular */}
             <section className="mt-4">
               <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-3">Popular</p>
-              <div className="flex gap-2 sm:flex-wrap">
+              <div className="flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
                 {POPULAR.map((name) => {
                   const cat = categories.find(function (c) { return c.name === name; });
                   return (
@@ -515,7 +545,7 @@ export default function BillPaymentsPage() {
                       onClick={() => {
                         openAppCategory(cat || name);
                       }}
-                      className="whitespace-nowrap"
+                      className="whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0289ad] active:scale-[0.97]"
                     >
                       {name}
                     </Button>
@@ -525,7 +555,7 @@ export default function BillPaymentsPage() {
             </section>
 
             {/* All categories grid */}
-            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
               {loading ? (
                 SKELETON_CARDS.map((_, i) => (
                   <Skeleton key={i} width="100%" height="140" rounded="xl" />
@@ -539,15 +569,15 @@ export default function BillPaymentsPage() {
                   <Card
                     key={cat.name}
                     padded={false}
-                    className="cursor-pointer hover:shadow-md transition-shadow group border-2 border-transparent hover:border-[#0C3D4C] hover:rounded-2xl"
+                    className="group cursor-pointer rounded-2xl border border-[#e3edf0] transition-all duration-300 hover:-translate-y-1 hover:border-[#0289ad] hover:shadow-[0_14px_28px_rgba(12,61,76,0.12)] active:scale-[0.99]"
                     onClick={() => openAppCategory(cat)}
                   >
                     <div className="p-5 sm:p-6">
                       <div className="flex items-center justify-between mb-3">
-                        <div className="p-3 rounded-xl bg-[#F1F5F9] text-[#0C3D4C]">
+                        <div className="p-3 rounded-xl bg-[#F1F5F9] text-[#0C3D4C] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#dff3f7]">
                           {getIcon(cat.name)}
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#CBD5E1] group-hover:text-[#0C3D4C] transition-transform duration-200 group-hover:translate-x-1" />
+                        <ArrowRight className="w-4 h-4 text-[#CBD5E1] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#0289ad]" />
                       </div>
                       <p className="font-semibold text-[#111827] leading-tight">{cat.name}</p>
                       <p className="text-xs text-[#6B7280] mt-1">{cat.state || "All states"}</p>

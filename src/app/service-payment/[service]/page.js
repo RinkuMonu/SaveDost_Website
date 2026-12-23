@@ -563,7 +563,7 @@ export default async function ServicePaymentPage({ params }) {
         {service === "dth" ? (
           <DthRechargeOverviewGuide />
         ) : service === "fastag" ? (
-          <section className="mt-12 space-y-10" aria-labelledby="fastag-intro-heading">
+          <section className="mt-12 space-y-10 fastagGuide" aria-labelledby="fastag-intro-heading">
             {/* 1. Introduction to FASTag & Its Purpose */}
             <article
               id="fastag-intro"
@@ -578,7 +578,7 @@ export default async function ServicePaymentPage({ params }) {
                     id="fastag-intro-heading"
                     className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl"
                   >
-                    1. Introduction to FASTag &amp; Its Purpose
+                    Introduction to FASTag &amp; Its Purpose
                   </h2>
                   <p className="mt-3 text-sm leading-7 text-slate-600">
                     FASTag is a passive Radio Frequency Identification (RFID) sticker affixed to a
@@ -618,7 +618,7 @@ export default async function ServicePaymentPage({ params }) {
                     At the Toll Plaza
                   </p>
                   <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                    2. How FASTag Works at Toll Plazas
+                    How FASTag Works at Toll Plazas
                   </h2>
                 </div>
               </div>
@@ -633,8 +633,8 @@ export default async function ServicePaymentPage({ params }) {
                   ["Vehicle-Class Fare", "The applicable toll rate is calculated using your vehicle category and journey type."],
                   ["Auto Debit & SMS", "Balance is deducted from your issuer wallet, the boom barrier lifts, and an SMS alert arrives."],
                 ].map(([title, desc], i) => (
-                  <article key={title} className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
-                    <span className="text-xs font-black tracking-[0.14em] text-[#0289ad]">
+                  <article key={title} className="group rounded-2xl border border-[#d9edf2] border-l-4 border-l-transparent bg-[#f7fbfc] p-5 transition-all duration-300 hover:translate-x-1 hover:border-l-[#0289ad] hover:bg-white hover:shadow-[0_10px_24px_rgba(2,99,129,0.09)]">
+                    <span className="inline-block text-xs font-black tracking-[0.14em] text-[#0289ad] transition-transform duration-300 group-hover:translate-x-0.5">
                       STAGE 0{i + 1}
                     </span>
                     <h3 className="mt-2 text-base font-extrabold text-[#0C3D4C]">{title}</h3>
@@ -653,7 +653,7 @@ export default async function ServicePaymentPage({ params }) {
                 Digital Top-Up Flow
               </p>
               <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-                3. How to Recharge FASTag Online &amp; 4. Step-by-Step Process
+                How to Recharge FASTag Online &amp; Step-by-Step Process
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-7 text-white/75">
                 Online FASTag recharge lets you add funds remotely using your vehicle registration
@@ -692,7 +692,7 @@ export default async function ServicePaymentPage({ params }) {
                   Bank Directory
                 </p>
                 <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-                  5. FASTag Issuing Banks Listed on This Page
+                  FASTag Issuing Banks Listed on This Page
                 </h2>
                 <p className="mt-2 text-sm leading-7 text-slate-600">
                   The banks below match the selector shown above. Each issuing bank directly
@@ -704,9 +704,9 @@ export default async function ServicePaymentPage({ params }) {
                 {["Axis Bank", "ICICI Bank", "IDFC FIRST", "Kotak Bank", "YES BANK"].map((bank) => (
                   <span
                     key={bank}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#cfe5eb] bg-[#f7fbfc] px-4 py-2 text-sm font-bold text-[#0C3D4C]"
+                    className="group inline-flex items-center gap-2 rounded-full border border-[#cfe5eb] bg-[#f7fbfc] px-4 py-2 text-sm font-bold text-[#0C3D4C] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0289ad] hover:bg-white hover:shadow-sm"
                   >
-                    <Landmark size={15} className="text-[#0289ad]" aria-hidden="true" />
+                    <Landmark size={15} className="text-[#0289ad] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                     {bank}
                   </span>
                 ))}
@@ -732,7 +732,7 @@ export default async function ServicePaymentPage({ params }) {
                     Account Lookup
                   </p>
                   <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-                    6. How to Find Your FASTag Wallet or Vehicle Account Details
+                    How to Find Your FASTag Wallet or Vehicle Account Details
                   </h2>
                 </div>
               </div>
@@ -774,7 +774,7 @@ export default async function ServicePaymentPage({ params }) {
                   Avoid Balance Confusion
                 </p>
                 <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-                  7. Wallet Balance vs Recharge Amount vs Toll Deduction
+                  Wallet Balance vs Recharge Amount vs Toll Deduction
                 </h2>
                 <p className="mt-2 text-sm leading-7 text-slate-600">
                   Customers often confuse these three figures when reconciling bank alerts. Keeping
@@ -782,21 +782,21 @@ export default async function ServicePaymentPage({ params }) {
                 </p>
               </div>
               <div className="mt-6 grid gap-4 md:grid-cols-3">
-                <article className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
+                <article className="rounded-2xl border border-[#d9edf2] border-l-4 border-l-transparent bg-[#f7fbfc] p-5 transition-all duration-300 hover:translate-x-1 hover:border-l-[#0289ad] hover:bg-white hover:shadow-[0_10px_24px_rgba(2,99,129,0.08)]">
                   <h3 className="text-base font-extrabold text-[#0C3D4C]">FASTag Wallet Balance</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
                     The total usable rupee credit currently held inside your issuing bank&apos;s
                     FASTag account (separate from any refundable security deposit held by the bank).
                   </p>
                 </article>
-                <article className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
+                <article className="rounded-2xl border border-[#d9edf2] border-l-4 border-l-transparent bg-[#f7fbfc] p-5 transition-all duration-300 hover:translate-x-1 hover:border-l-[#0289ad] hover:bg-white hover:shadow-[0_10px_24px_rgba(2,99,129,0.08)]">
                   <h3 className="text-base font-extrabold text-[#0C3D4C]">Recharge Amount</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
                     The top-up sum you pay during a single online recharge transaction to increase
                     your wallet balance ahead of future travel.
                   </p>
                 </article>
-                <article className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
+                <article className="rounded-2xl border border-[#d9edf2] border-l-4 border-l-transparent bg-[#f7fbfc] p-5 transition-all duration-300 hover:translate-x-1 hover:border-l-[#0289ad] hover:bg-white hover:shadow-[0_10px_24px_rgba(2,99,129,0.08)]">
                   <h3 className="text-base font-extrabold text-[#0C3D4C]">Toll Deduction</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
                     The actual plaza-specific fare debited from your wallet after your vehicle
@@ -825,7 +825,7 @@ export default async function ServicePaymentPage({ params }) {
                     Official Validation Window
                   </p>
                   <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-                    8. Minimum Balance, Low Balance &amp; the 60-Minute Rule
+                    Minimum Balance, Low Balance &amp; the 60-Minute Rule
                   </h2>
                 </div>
               </div>
@@ -867,7 +867,7 @@ export default async function ServicePaymentPage({ params }) {
                   Record Reconciliation
                 </p>
                 <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-                  9. FASTag Transaction History &amp; Balance Checking
+                  FASTag Transaction History &amp; Balance Checking
                 </h2>
               </div>
               <div className="overflow-x-auto">
@@ -908,7 +908,7 @@ export default async function ServicePaymentPage({ params }) {
                     <CreditCard size={20} aria-hidden="true" />
                   </span>
                   <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-                    10. FASTag Recharge Payment Methods
+                    FASTag Recharge Payment Methods
                   </h2>
                 </div>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -940,7 +940,7 @@ export default async function ServicePaymentPage({ params }) {
                     <ReceiptText size={20} aria-hidden="true" />
                   </span>
                   <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-                    11. How to Check FASTag Recharge Status
+                    How to Check FASTag Recharge Status
                   </h2>
                 </div>
                 <div className="mt-4 space-y-3">
@@ -981,7 +981,7 @@ export default async function ServicePaymentPage({ params }) {
               className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_12px_30px_rgba(12,61,76,0.06)] sm:p-10"
             >
               <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                12. What to Do When a FASTag Recharge Fails
+                What to Do When a FASTag Recharge Fails
               </h2>
               <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
@@ -1010,7 +1010,7 @@ export default async function ServicePaymentPage({ params }) {
                     <ShieldAlert size={21} aria-hidden="true" />
                   </span>
                   <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-                    13. FASTag Blacklisting &amp; Common Reasons
+                    FASTag Blacklisting &amp; Common Reasons
                   </h2>
                 </div>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -1042,7 +1042,7 @@ export default async function ServicePaymentPage({ params }) {
                     <Wrench size={20} aria-hidden="true" />
                   </span>
                   <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-                    14. How to Resolve Tag-Related Problems
+                    How to Resolve Tag-Related Problems
                   </h2>
                 </div>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
@@ -1067,7 +1067,7 @@ export default async function ServicePaymentPage({ params }) {
               className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_12px_30px_rgba(12,61,76,0.06)] sm:p-10"
             >
               <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                15. FASTag Replacement, Closure &amp; Account Management
+                FASTag Replacement, Closure &amp; Account Management
               </h2>
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 <article className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
@@ -1107,7 +1107,7 @@ export default async function ServicePaymentPage({ params }) {
                   Dispute Guide
                 </p>
                 <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-                  16. Common Toll Deduction Problems &amp; Disputes
+                  Common Toll Deduction Problems &amp; Disputes
                 </h2>
               </div>
               <div className="overflow-x-auto">
@@ -1152,7 +1152,7 @@ export default async function ServicePaymentPage({ params }) {
                     Reversal Clarity
                   </p>
                   <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                    17. FASTag Refund &amp; Failed Transaction Information
+                    FASTag Refund &amp; Failed Transaction Information
                   </h2>
                 </div>
               </div>
@@ -1212,7 +1212,7 @@ export default async function ServicePaymentPage({ params }) {
               <div className="flex items-center gap-2.5">
                 <ListChecks size={21} className="text-[#026381]" aria-hidden="true" />
                 <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                  18. Tips for Managing FASTag Balance Before Travelling
+                  Tips for Managing FASTag Balance Before Travelling
                 </h2>
               </div>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2 text-sm leading-6 text-slate-600">
@@ -1247,7 +1247,7 @@ export default async function ServicePaymentPage({ params }) {
                     Quick Answers
                   </p>
                   <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                    19. FASTag Recharge FAQs (10)
+                    FASTag Recharge FAQs (10)
                   </h2>
                 </div>
               </div>
@@ -1266,7 +1266,7 @@ export default async function ServicePaymentPage({ params }) {
                 ].map(([q, a]) => (
                   <details
                     key={q}
-                    className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-4 open:bg-white"
+                    className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-4 transition-all duration-200 hover:border-[#0289ad]/50 hover:translate-x-0.5 open:border-[#0289ad]/60 open:bg-white open:shadow-sm"
                   >
                     <summary className="cursor-pointer text-sm font-bold leading-6 text-[#0C3D4C]">
                       {q}

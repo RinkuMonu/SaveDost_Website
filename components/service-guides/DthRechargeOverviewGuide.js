@@ -183,7 +183,7 @@ const faqs = [
 
 export default function DthRechargeOverviewGuide() {
   return (
-    <section className="mt-12 space-y-10" aria-labelledby="dth-intro-heading">
+    <section className="mt-12 space-y-10 dthGuide" aria-labelledby="dth-intro-heading">
       {/* 1. Introduction to DTH Recharge Services */}
       <article
         id="dth-intro"
@@ -198,7 +198,7 @@ export default function DthRechargeOverviewGuide() {
               id="dth-intro-heading"
               className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl"
             >
-              1. Introduction to Online DTH Recharge Services
+              Introduction to Online DTH Recharge Services
             </h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
               Direct-to-Home (DTH) television delivers satellite broadcast channels directly to your
@@ -238,7 +238,7 @@ export default function DthRechargeOverviewGuide() {
               Behind the Scenes
             </p>
             <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-              2. How DTH Recharge Works
+              How DTH Recharge Works
             </h2>
           </div>
         </div>
@@ -275,7 +275,7 @@ export default function DthRechargeOverviewGuide() {
             Form Directory
           </p>
           <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-            3. DTH Service Providers Listed on This Page
+            DTH Service Providers Listed on This Page
           </h2>
           <p className="mt-2 text-sm leading-7 text-slate-600">
             The operators below reflect the exact list currently displayed inside the DTH recharge
@@ -287,10 +287,10 @@ export default function DthRechargeOverviewGuide() {
           {DTH_PROVIDERS.map((provider) => (
             <article
               key={provider.name}
-              className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5"
+              className="group rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5 transition-all duration-300 hover:scale-[1.02] hover:border-[#0289ad]/50 hover:bg-white hover:shadow-[0_14px_30px_rgba(2,137,173,0.12)]"
             >
               <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#dff3f7] text-[#026381]">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#dff3f7] text-[#026381] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                   <SatelliteDish size={18} aria-hidden="true" />
                 </span>
                 <h3 className="text-base font-extrabold text-[#0C3D4C]">{provider.name}</h3>
@@ -319,13 +319,16 @@ export default function DthRechargeOverviewGuide() {
               Subscription Building Blocks
             </p>
             <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-              4. DTH Recharge Plans &amp; Subscription Types
+              DTH Recharge Plans &amp; Subscription Types
             </h2>
           </div>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {subscriptionTypes.map((item) => (
-            <article key={item.title} className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
+            <article
+              key={item.title}
+              className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5 transition-all duration-300 hover:scale-[1.015] hover:border-[#0289ad]/50 hover:bg-white hover:ring-2 hover:ring-[#00a8e8]/15"
+            >
               <h3 className="text-base font-extrabold text-[#0C3D4C]">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">{item.detail}</p>
             </article>
@@ -374,7 +377,7 @@ export default function DthRechargeOverviewGuide() {
             Smart Selection Framework
           </p>
           <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-            5. How to Choose the Right DTH Recharge Plan
+            How to Choose the Right DTH Recharge Plan
           </h2>
           <p className="mt-2 text-sm leading-7 text-slate-600">
             Rather than guessing an arbitrary rupee amount, base your recharge on what your family
@@ -406,7 +409,7 @@ export default function DthRechargeOverviewGuide() {
           User Walkthrough
         </p>
         <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-          6. Step-by-Step Online DTH Recharge Process
+          Step-by-Step Online DTH Recharge Process
         </h2>
         <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
@@ -439,7 +442,7 @@ export default function DthRechargeOverviewGuide() {
               Quick Identifier Lookup
             </p>
             <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-              7. DTH Account Number &amp; Subscriber ID Guide
+              DTH Account Number &amp; Subscriber ID Guide
             </h2>
           </div>
         </div>
@@ -481,7 +484,7 @@ export default function DthRechargeOverviewGuide() {
               <CreditCard size={20} aria-hidden="true" />
             </span>
             <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-              8. DTH Recharge Payment Methods
+              DTH Recharge Payment Methods
             </h2>
           </div>
           <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -513,7 +516,7 @@ export default function DthRechargeOverviewGuide() {
               <ReceiptText size={20} aria-hidden="true" />
             </span>
             <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-              9. Recharge Confirmation &amp; Status
+              Recharge Confirmation &amp; Status
             </h2>
           </div>
           <div className="mt-4 space-y-3">
@@ -562,7 +565,7 @@ export default function DthRechargeOverviewGuide() {
               Stay Calm &amp; Follow Status
             </p>
             <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-              10. What to Do When a DTH Recharge Fails
+              What to Do When a DTH Recharge Fails
             </h2>
           </div>
         </div>
@@ -592,7 +595,7 @@ export default function DthRechargeOverviewGuide() {
             Diagnostic Matrix
           </p>
           <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-            11. Common DTH Recharge Problems &amp; Their Solutions
+            Common DTH Recharge Problems &amp; Their Solutions
           </h2>
         </div>
         <div className="overflow-x-auto">
@@ -606,7 +609,7 @@ export default function DthRechargeOverviewGuide() {
             </thead>
             <tbody className="divide-y divide-[#e3f0f3]">
               {problemRows.map(([problem, cause, fix]) => (
-                <tr key={problem} className="hover:bg-[#f7fbfc]">
+                <tr key={problem} className="transition-colors duration-200 hover:bg-[#eef8fb]">
                   <th scope="row" className="px-6 py-3.5 font-bold text-[#0C3D4C]">{problem}</th>
                   <td className="px-6 py-3.5 text-slate-600">{cause}</td>
                   <td className="px-6 py-3.5 text-slate-600">{fix}</td>
@@ -631,7 +634,7 @@ export default function DthRechargeOverviewGuide() {
               Reversal Clarity
             </p>
             <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-              12. DTH Recharge Refund &amp; Reversal Information
+              DTH Recharge Refund &amp; Reversal Information
             </h2>
           </div>
         </div>
@@ -693,7 +696,7 @@ export default function DthRechargeOverviewGuide() {
           <div className="flex items-center gap-2.5">
             <BadgeCheck size={21} className="text-[#0289ad]" aria-hidden="true" />
             <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-              13. Benefits of Online DTH Recharge
+              Benefits of Online DTH Recharge
             </h2>
           </div>
           <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
@@ -718,7 +721,7 @@ export default function DthRechargeOverviewGuide() {
           <div className="flex items-center gap-2.5">
             <ListChecks size={21} className="text-[#026381]" aria-hidden="true" />
             <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-              14. Tips for Managing DTH Subscriptions
+              Tips for Managing DTH Subscriptions
             </h2>
           </div>
           <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
@@ -751,7 +754,7 @@ export default function DthRechargeOverviewGuide() {
               Quick Answers
             </p>
             <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-              15. DTH Recharge FAQs ({faqs.length})
+              DTH Recharge FAQs ({faqs.length})
             </h2>
           </div>
         </div>
@@ -759,7 +762,7 @@ export default function DthRechargeOverviewGuide() {
           {faqs.map((faq) => (
             <details
               key={faq.question}
-              className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-4 open:bg-white"
+              className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-4 transition-all duration-200 hover:border-[#0289ad]/50 open:border-[#0289ad]/60 open:bg-white open:shadow-sm"
             >
               <summary className="cursor-pointer text-sm font-bold leading-6 text-[#0C3D4C]">
                 {faq.question}

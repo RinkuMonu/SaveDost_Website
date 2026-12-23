@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   AlertTriangle,
-  ArrowLeft,
   ArrowRight,
   BadgeCheck,
   Building2,
@@ -143,21 +142,9 @@ const billFaqs = [
 export default function Page() {
   return (
     <>
-      <div className="bg-[#f1f8fa] px-4 pt-5 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d7e9ed] bg-white px-3.5 py-2 text-xs font-bold text-[#0C3D4C] shadow-sm transition hover:border-[#0289ad] hover:text-[#0289ad]"
-          >
-            <ArrowLeft size={15} aria-hidden="true" />
-            Back
-          </Link>
-        </div>
-      </div>
-
       <BillPaymentsPage />
 
-      <div className="bg-[#f1f8fa] px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="billPaymentGuide bg-[#f1f8fa] px-4 pb-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl space-y-10">
           {/* 1. Introduction to Online Bill Payment Services */}
           <section
@@ -169,7 +156,7 @@ export default function Page() {
                 Complete Bill Payment Guide
               </p>
               <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-                1. Introduction to Online Bill Payment Services
+                Introduction to Online Bill Payment Services
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">
                 Digital bill payment connects Indian households and businesses directly to utility
@@ -186,13 +173,13 @@ export default function Page() {
                 View Bill History
               </Link>
             </div>
-            <div className="relative mx-auto h-52 w-full max-w-sm overflow-hidden rounded-2xl bg-white/80 p-3 sm:h-60">
+            <div className="relative mx-auto h-52 w-full max-w-sm overflow-hidden rounded-2xl bg-white/80 p-3 transition-shadow duration-300 hover:shadow-md sm:h-60">
               <Image
                 src="/bbps/billpayment.png"
                 alt="Online utility bill payments and digital receipt illustration"
                 fill
                 sizes="(max-width: 1024px) 90vw, 380px"
-                className="object-contain p-2"
+                className="object-contain p-2 transition-transform duration-500 hover:scale-[1.04]"
               />
             </div>
           </section>
@@ -206,7 +193,7 @@ export default function Page() {
               Category Directory
             </p>
             <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-              2. Types of Bills You Can Manage Online
+              Types of Bills You Can Manage Online
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
               Availability depends on the active biller catalogue shown in the tool above. Jump
@@ -217,15 +204,15 @@ export default function Page() {
                 <Link
                   key={label}
                   href={href}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] px-5 py-4 transition hover:border-[#0289ad] hover:bg-white hover:shadow-sm"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0289ad] hover:bg-white hover:shadow-[0_12px_24px_rgba(12,61,76,0.09)] active:scale-[0.99]"
                 >
                   <span className="flex items-center gap-3 text-sm font-bold text-[#0C3D4C]">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#dff3f7] text-[#026381]">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#dff3f7] text-[#026381] transition-colors duration-300 group-hover:bg-[#026381] group-hover:text-white">
                       <Icon size={18} aria-hidden="true" />
                     </span>
                     {label}
                   </span>
-                  <ArrowRight size={15} className="shrink-0 text-[#0289ad]" aria-hidden="true" />
+                  <ArrowRight size={15} className="shrink-0 text-[#0289ad] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -238,13 +225,13 @@ export default function Page() {
           >
             <article
               id="electricity-bill"
-              className="scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)]"
+              className="group scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0289ad]/60 hover:shadow-[0_16px_34px_rgba(12,61,76,0.1)]"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
                 <Lightbulb size={21} aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                3. Electricity Bill Payment Guide
+                Electricity Bill Payment Guide
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 State and private DISCOMs identify meters via Consumer No., CA No., K-No., or
@@ -265,13 +252,13 @@ export default function Page() {
 
             <article
               id="water-bill"
-              className="scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)]"
+              className="group scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0289ad]/60 hover:shadow-[0_16px_34px_rgba(12,61,76,0.1)]"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
                 <Droplets size={21} aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                4. Water Bill Payment Guide
+                Water Bill Payment Guide
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Municipal water boards bill either on metered kilolitre usage or flat periodic
@@ -292,13 +279,13 @@ export default function Page() {
 
             <article
               id="piped-gas-bill"
-              className="scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)]"
+              className="group scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0289ad]/60 hover:shadow-[0_16px_34px_rgba(12,61,76,0.1)]"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
                 <Fuel size={21} aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                5. Gas Bill Payment Guide
+                Gas Bill Payment Guide
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 City Gas Distribution (CGD) providers bill{" "}
@@ -324,13 +311,13 @@ export default function Page() {
           <section className="grid gap-5 lg:grid-cols-3">
             <article
               id="broadband-landline"
-              className="scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)]"
+              className="group scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0289ad]/60 hover:shadow-[0_16px_34px_rgba(12,61,76,0.1)]"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
                 <Router size={21} aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                6. Broadband &amp; Internet Bills
+                Broadband &amp; Internet Bills
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Enter your ISP customer ID, billing account number, or registered mobile—never the
@@ -347,13 +334,13 @@ export default function Page() {
 
             <article
               id="landline-bill"
-              className="scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)]"
+              className="group scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0289ad]/60 hover:shadow-[0_16px_34px_rgba(12,61,76,0.1)]"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
                 <Phone size={21} aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                7. Landline &amp; Telephone Bills
+                Landline &amp; Telephone Bills
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Fixed-line invoices may require the STD code plus landline number or a single
@@ -370,13 +357,13 @@ export default function Page() {
 
             <article
               id="municipal-tax"
-              className="scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)]"
+              className="group scroll-mt-24 rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0289ad]/60 hover:shadow-[0_16px_34px_rgba(12,61,76,0.1)]"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
                 <Building2 size={21} aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                8. Municipal Tax &amp; Civic Dues
+                Municipal Tax &amp; Civic Dues
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Property tax, trade licence, and civic dues appear only where the municipal body
@@ -402,7 +389,7 @@ export default function Page() {
                 Quick Lookup
               </p>
               <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-                9. How to Find Consumer Numbers &amp; Account IDs
+                How to Find Consumer Numbers &amp; Account IDs
               </h2>
             </div>
             <div className="overflow-x-auto">
@@ -438,7 +425,7 @@ export default function Page() {
               Simple Walkthrough
             </p>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              10. Step-by-Step Online Bill Payment Process
+              Step-by-Step Online Bill Payment Process
             </h2>
             <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -464,7 +451,7 @@ export default function Page() {
             className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_12px_30px_rgba(12,61,76,0.06)] sm:p-10"
           >
             <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-              11. Understanding Bill Amounts, Due Dates &amp; Outstanding Balances
+              Understanding Bill Amounts, Due Dates &amp; Outstanding Balances
             </h2>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               <article className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
@@ -507,7 +494,7 @@ export default function Page() {
               </span>
               <div>
                 <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                  12. Payment Methods &amp; BBPS vs Direct Billers
+                  Payment Methods &amp; BBPS vs Direct Billers
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Supported digital payment modes (such as UPI, cards, net banking, or wallet where
@@ -549,7 +536,7 @@ export default function Page() {
               className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_12px_30px_rgba(12,61,76,0.06)] sm:p-8"
             >
               <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-                13. How to Check Payment Status
+                How to Check Payment Status
               </h2>
               <div className="mt-4 space-y-3">
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
@@ -586,7 +573,7 @@ export default function Page() {
               <div className="flex items-center gap-2.5">
                 <AlertTriangle size={20} className="text-amber-800" aria-hidden="true" />
                 <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-                  14. What to Do When a Bill Payment Fails
+                  What to Do When a Bill Payment Fails
                 </h2>
               </div>
               <ol className="mt-4 space-y-3 text-sm leading-6 text-slate-700">
@@ -608,7 +595,7 @@ export default function Page() {
                 <ShieldCheck size={21} aria-hidden="true" />
               </span>
               <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                15. Duplicate Payment &amp; Refund Information
+                Duplicate Payment &amp; Refund Information
               </h2>
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -660,7 +647,7 @@ export default function Page() {
               <div className="flex items-center gap-2.5">
                 <BadgeCheck size={20} className="text-[#0289ad]" aria-hidden="true" />
                 <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-                  16. Benefits of Online Bill Payments
+                  Benefits of Online Bill Payments
                 </h2>
               </div>
               <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
@@ -685,7 +672,7 @@ export default function Page() {
               <div className="flex items-center gap-2.5">
                 <CalendarClock size={20} className="text-[#026381]" aria-hidden="true" />
                 <h2 className="text-xl font-extrabold text-[#0C3D4C]">
-                  17. Tips for Avoiding Late Payments
+                  Tips for Avoiding Late Payments
                 </h2>
               </div>
               <ul className="mt-4 space-y-2.5 text-sm leading-6 text-slate-600">
@@ -714,7 +701,7 @@ export default function Page() {
                 Troubleshooting Matrix
               </p>
               <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C]">
-                18. Common Bill Payment Problems &amp; Solutions
+                Common Bill Payment Problems &amp; Solutions
               </h2>
             </div>
             <div className="overflow-x-auto">
@@ -753,7 +740,7 @@ export default function Page() {
                   Quick Answers
                 </p>
                 <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                  19. Bill Payments FAQs ({billFaqs.length})
+                  Bill Payments FAQs ({billFaqs.length})
                 </h2>
               </div>
             </div>
@@ -761,7 +748,7 @@ export default function Page() {
               {billFaqs.map(([q, a]) => (
                 <details
                   key={q}
-                  className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-4 open:bg-white"
+                  className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-4 transition-all duration-200 hover:border-[#0289ad]/50 open:border-[#0289ad]/60 open:bg-white open:shadow-sm"
                 >
                   <summary className="cursor-pointer text-sm font-bold leading-6 text-[#0C3D4C]">
                     {q}
