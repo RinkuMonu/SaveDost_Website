@@ -633,7 +633,7 @@ export default function TermsOfUse() {
       </div>
 
       <section className="bg-[#f4fafb] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-5xl">
           <div className="mb-8 overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
             <dl className="grid gap-px bg-slate-100 sm:grid-cols-3">
               <div className="bg-white p-5 sm:p-6">
@@ -661,34 +661,6 @@ export default function TermsOfUse() {
             </dl>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[290px_1fr]">
-            {/* Sticky Sidebar */}
-            <aside className="lg:sticky lg:top-24 lg:self-start">
-              <div className="rounded-2xl border border-[#d7e9ed] bg-white p-4 shadow-[0_8px_24px_rgba(12,61,76,0.06)]">
-                <p className="mb-3 px-2 text-sm font-extrabold text-[#0C3D4C]">Policy sections</p>
-                <nav className="max-h-[65vh] space-y-1 overflow-y-auto pr-1">
-                  {termsSections.map((section) => {
-                    const isActive = activeSection === section.id;
-                    return (
-                      <button
-                        key={section.id}
-                        type="button"
-                        onClick={() => scrollToSection(section.id)}
-                        className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition ${
-                          isActive
-                            ? "bg-[#0C3D4C] text-white shadow-sm"
-                            : "text-slate-600 hover:bg-[#eef7f9] hover:text-[#0C3D4C]"
-                        }`}
-                      >
-                        <span className="[&_svg]:h-4 [&_svg]:w-4 shrink-0">{section.icon}</span>
-                        <span className="truncate">{section.title}</span>
-                      </button>
-                    );
-                  })}
-                </nav>
-              </div>
-            </aside>
-
             {/* Main Content */}
             <main>
               {termsSections.map((section, index) => (
@@ -714,7 +686,6 @@ export default function TermsOfUse() {
                 </div>
               ))}
             </main>
-          </div>
         </div>
       </section>
     </>

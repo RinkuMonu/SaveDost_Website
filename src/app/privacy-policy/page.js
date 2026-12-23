@@ -506,40 +506,9 @@ export default function Privacy() {
       </div>
 
       <section className="bg-[#f4fafb] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-8 lg:grid-cols-[290px_1fr]">
-            {/* Sticky Sidebar */}
-            <aside className="lg:sticky lg:top-24 lg:self-start">
-              <div className="rounded-2xl border border-[#d7e9ed] bg-white p-4 shadow-[0_8px_24px_rgba(12,61,76,0.06)]">
-                <p className="mb-3 flex items-center gap-2 px-2 text-sm font-extrabold text-[#0C3D4C]">
-                  <InfoIcon className="h-4 w-4 text-[#0289ad]" />
-                  On this page
-                </p>
-                <nav className="max-h-[65vh] space-y-1 overflow-y-auto pr-1">
-                  {privacySections.map((section) => {
-                    const isActive = activeSection === section.id;
-                    return (
-                      <button
-                        key={section.id}
-                        type="button"
-                        onClick={() => scrollToSection(section.id)}
-                        className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition ${
-                          isActive
-                            ? "bg-[#0C3D4C] text-white shadow-sm"
-                            : "text-slate-600 hover:bg-[#eef7f9] hover:text-[#0C3D4C]"
-                        }`}
-                      >
-                        <span className="[&_svg]:h-4 [&_svg]:w-4 shrink-0">{section.icon}</span>
-                        <span className="truncate">{section.title}</span>
-                      </button>
-                    );
-                  })}
-                </nav>
-              </div>
-            </aside>
-
-            {/* Main Content */}
-            <main>
+        <div className="mx-auto max-w-5xl">
+          {/* Main Content */}
+          <main>
               <div className="mb-6 overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
                 <div className="border-b border-[#e3f0f3] bg-[#f7fbfc] p-6 sm:p-8">
                   <div className="flex items-start gap-4">
@@ -606,8 +575,7 @@ export default function Privacy() {
                   <div>{section.content}</div>
                 </div>
               ))}
-            </main>
-          </div>
+          </main>
 
           {/* Additional Info Card */}
           <div className="relative mt-10 grid w-full overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#0C3D4C_0%,#07566b_100%)] text-white shadow-[0_20px_50px_rgba(12,61,76,0.22)] md:grid-cols-[1.35fr_0.65fr]">
