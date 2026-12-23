@@ -1,6 +1,8 @@
 import LeadServicePage from "../../../components/leads/LeadServicePage";
 import BankingServicesGuide from "../../../components/leads/BankingServicesGuide";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Banking Services | SaveDost",
   description:
