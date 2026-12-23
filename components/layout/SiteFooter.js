@@ -47,7 +47,6 @@ const navigationLinks = [
       ["Rewards", "/rewards"],
       ["Account", "/account"],
       ["Notifications", "/notifications"],
-      ["Bill Payments", "/service-payment/bill-payments"],
       ["DMT / Money Transfer", "/dmt"],
       ["AePS", "/aeps"],
       ["Identity & KYC", "/identity-kyc"],

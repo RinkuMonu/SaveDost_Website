@@ -1,13 +1,12 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import BookingFeatures from "../../../components/BookingFeatures";
 import PromotionSlider from "../../../components/PromotionSlider";
 import ServicesSection3 from "../../../components/ServicesSection3";
 import TravelAssured from "../../../components/TravelAssured";
 import BenefitsSection2 from "../../../components/BenefitsSection2";
-import PartnersSection from "../../../components/PartnersSection";
 import TestimonialSlider from "../../../components/TestimonialSlider";
 import ContactBanner from "../../../components/ContactBanner";
 import BookingServicesSection from "../../../components/BookingServices";
@@ -15,6 +14,8 @@ import FAQ from "../../../components/Bike Insurance/FAQ";
 import {
   BusFront,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   Hotel,
   Luggage,
   MapPin,
@@ -50,7 +51,244 @@ const popularFlightRoutes = [
   "Chennai – Bengaluru",
 ];
 
+const bannerSlides = [
+  {
+    id: "flights",
+    eyebrow: "Flight Booking",
+    title: "Plan Every Journey in One Place",
+    description:
+      "Compare domestic and international flights, review fares and timings, and book with confidence for every trip.",
+    image: "/booking/plane.png",
+    imageAlt: "Airplane flying for flight booking",
+    cta: "Book Flights",
+    href: "/service-payment/flight-booking",
+    accent: "from-[#dff3f8] via-[#eaf6f9] to-[#f7fcfd]",
+    badge: "Flights made simple",
+  },
+  {
+    id: "hotels",
+    eyebrow: "Hotel Booking",
+    title: "Find Your Perfect Stay",
+    description:
+      "Explore stays that fit your plans, compare options, and book hotels with clarity, comfort, and convenience.",
+    image: "/booking/h1.png",
+    imageAlt: "Comfortable hotel stay option",
+    cta: "Book Hotels",
+    href: "/service-payment/hotel-booking",
+    accent: "from-[#e8f4f6] via-[#f2f9fa] to-[#fbfefe]",
+    badge: "Stays you can trust",
+  },
+  {
+    id: "trains",
+    eyebrow: "Train Booking",
+    title: "Book Smarter, Travel Better",
+    description:
+      "Find the right train, check schedules and seat options, and plan smooth rail journeys with trusted booking support.",
+    image: "/booking/t1.png",
+    imageAlt: "Train journey booking visual",
+    cta: "Book Trains",
+    href: "/service-payment/train-booking",
+    accent: "from-[#e6f2f5] via-[#eef8fa] to-[#fbfefd]",
+    badge: "Smooth rail journeys",
+  },
+  {
+    id: "buses",
+    eyebrow: "Bus Booking",
+    title: "Travel Far, In Comfort",
+    description:
+      "Discover comfortable bus routes, compare timings and fares, and reserve your seat for easy intercity travel.",
+    image: "/booking/b1.png",
+    imageAlt: "Comfortable bus travel booking visual",
+    cta: "Book Buses",
+    href: "/service-payment/bus-booking",
+    accent: "from-[#e9f5f7] via-[#f1f9fb] to-[#fcfefe]",
+    badge: "Comfort on every route",
+  },
+];
+
+function PrimaryHeroSlide({ data }) {
+  return (
+    <div className="relative isolate overflow-hidden bg-[#fbfafc]">
+      <Image
+        src={data.bgImage}
+        alt=""
+        fill
+        priority
+        aria-hidden="true"
+        className="pointer-events-none -z-10 object-cover object-center opacity-80"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-56 overflow-visible lg:block"
+        aria-hidden="true"
+      >
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1440 224"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <ellipse
+            cx="720"
+            cy="112"
+            rx="790"
+            ry="86"
+            stroke="#0289ad"
+            strokeWidth="2.25"
+            strokeDasharray="8 10"
+            opacity=".42"
+          />
+        </svg>
+        <Image
+          src="/booking/plane.png"
+          alt=""
+          width={1382}
+          height={403}
+          priority
+          className="booking-hero-plane absolute left-0 top-0 z-10 w-40 object-contain drop-shadow-[0_8px_8px_rgba(12,61,76,0.25)]"
+        />
+      </div>
+      <div className="mx-auto grid min-h-[560px] max-w-7xl items-center gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-0">
+        <div className="relative z-30 max-w-xl">
+          <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#027f9f]">
+            {data.subheading}
+          </p>
+          <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0C3D4C] sm:text-5xl lg:text-6xl">
+            {data.heading}
+          </h1>
+          <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
+            {data.description}
+          </p>
+          <Link href="#booking-services" className="pan-hero-button mt-8">
+            Start Booking
+          </Link>
+        </div>
+
+        <div className="relative mx-auto h-[390px] w-full max-w-[650px] sm:h-[470px] lg:h-[520px]">
+          <div className="absolute inset-0 overflow-hidden">
+            <Image
+              src="/booking/book4.png"
+              alt="Traveller planning a journey on her phone"
+              width={566}
+              height={617}
+              className="absolute bottom-[-3%] right-[-4%] z-30 h-[96%] w-auto object-contain sm:right-0"
+            />
+            <div
+              className="absolute bottom-[3%] left-0 z-20 h-[39%] w-[49%] overflow-hidden"
+              aria-label="Bus travel"
+            >
+              <Image
+                src={data.centerImage}
+                alt="Bus travel"
+                width={957}
+                height={279}
+                className="absolute left-0 top-0 h-full w-auto max-w-none object-contain drop-shadow-[0_10px_9px_rgba(12,61,76,0.22)]"
+              />
+            </div>
+            <div
+              className="absolute right-0 top-[7%] z-20 h-[34%] w-[57%] overflow-hidden"
+              aria-label="Train travel"
+            >
+              <Image
+                src={data.centerImage}
+                alt="Train travel"
+                width={957}
+                height={279}
+                className="absolute right-0 top-0 h-full w-auto max-w-none object-contain drop-shadow-[0_10px_9px_rgba(12,61,76,0.22)]"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BannerSlide({ slide, index }) {
+  return (
+    <div className={`relative isolate overflow-hidden bg-gradient-to-br ${slide.accent}`}>
+      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#bfe4eb]/40 blur-2xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-[#d7eff3]/60 blur-2xl" aria-hidden="true" />
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
+          <div className="text-center lg:text-left">
+            <span className="inline-flex rounded-full border border-[#b9e1e9] bg-white/90 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#026381] shadow-sm">
+              {slide.eyebrow}
+            </span>
+            <h2 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-[#0C3D4C] sm:text-5xl lg:text-6xl">
+              {slide.title.split(" ").slice(0, -2).join(" ")}{" "}
+              <span className="text-[#0289ad]">{slide.title.split(" ").slice(-2).join(" ")}</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 lg:mx-0 lg:text-lg">
+              {slide.description}
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <Link href={slide.href} className="pan-hero-button">
+                {slide.cta}
+              </Link>
+              <a
+                href="#booking-services"
+                className="inline-flex items-center rounded-full border border-[#9fcfdb] bg-white/90 px-6 py-3 text-sm font-semibold text-[#026381] transition hover:bg-[#f2fafc]"
+              >
+                Explore services
+              </a>
+            </div>
+            <div className="mt-8 flex flex-wrap justify-center gap-2.5 lg:justify-start">
+              {["Secure booking", "Clear pricing", "Trusted support"].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-[#cde5ea] bg-white/85 px-4 py-2 text-xs font-semibold text-[#355f6b] shadow-[0_2px_8px_rgba(12,61,76,0.04)]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[640px]">
+            <div className="relative h-[300px] overflow-hidden rounded-[28px] border border-white/70 bg-white/35 shadow-[0_18px_45px_rgba(12,61,76,0.10)] backdrop-blur-[2px] sm:h-[420px] lg:h-[480px]">
+              <div className="absolute inset-x-[10%] top-[10%] h-[72%] rounded-full bg-[radial-gradient(circle_at_center,_rgba(2,137,173,0.18),_rgba(234,246,249,0)_72%)]" />
+              <div className="absolute right-[4%] top-[6%] z-10 hidden rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-[0_10px_28px_rgba(12,61,76,0.1)] backdrop-blur sm:block">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0289ad]">Easy planning</p>
+                <p className="mt-1 text-sm font-semibold text-[#0C3D4C]">{slide.badge}</p>
+              </div>
+              <div className="absolute bottom-[5%] left-[4%] z-10 hidden rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-[0_10px_28px_rgba(12,61,76,0.1)] backdrop-blur sm:block">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0289ad]">finUnique travel</p>
+                <p className="mt-1 text-sm font-semibold text-[#0C3D4C]">{slide.cta}</p>
+              </div>
+              <div className="absolute inset-[6%] sm:inset-[7%]">
+                <Image
+                  src={slide.image}
+                  fill
+                  priority={index === 0}
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 80vw, 46vw"
+                  alt={slide.imageAlt}
+                  className="object-contain drop-shadow-[0_18px_24px_rgba(12,61,76,0.16)]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Page() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const totalSlides = 1 + bannerSlides.length;
+
+  useEffect(() => {
+    if (isPaused) return undefined;
+    const timer = setInterval(() => {
+      setActiveSlide((current) => (current + 1) % totalSlides);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isPaused, totalSlides]);
+
+  const goToSlide = (index) => setActiveSlide((index + totalSlides) % totalSlides);
+  const prevSlide = () => goToSlide(activeSlide - 1);
+  const nextSlide = () => goToSlide(activeSlide + 1);
   const tabs = [
     {
       id: "airlines",
@@ -642,96 +880,57 @@ function Page() {
   ];
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#fbfafc]">
-        <Image
-          src={data.bgImage}
-          alt=""
-          fill
-          priority
-          aria-hidden="true"
-          className="pointer-events-none -z-10 object-cover object-center opacity-80"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-56 overflow-visible lg:block"
-          aria-hidden="true"
-        >
-          <svg
-            className="absolute inset-0 h-full w-full"
-            viewBox="0 0 1440 224"
-            fill="none"
-            preserveAspectRatio="none"
+      {/* ================= HERO / BANNER CAROUSEL ================= */}
+      <section
+        className="relative isolate overflow-hidden"
+        aria-label="Travel and booking hero"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <div className="overflow-hidden">
+          <div
+            className="flex transition-transform duration-700 ease-out"
+            style={{ transform: `translateX(-${activeSlide * 100}%)` }}
           >
-            <ellipse
-              cx="720"
-              cy="112"
-              rx="790"
-              ry="86"
-              stroke="#0289ad"
-              strokeWidth="2.25"
-              strokeDasharray="8 10"
-              opacity=".42"
-            />
-          </svg>
-          <Image
-            src="/booking/plane.png"
-            alt=""
-            width={1382}
-            height={403}
-            priority
-            className="booking-hero-plane absolute left-0 top-0 z-10 w-40 object-contain drop-shadow-[0_8px_8px_rgba(12,61,76,0.25)]"
-          />
-        </div>
-        <div className="mx-auto grid min-h-[560px] max-w-7xl items-center gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-0">
-          <div className="relative z-30 max-w-xl">
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#027f9f]">
-              {data.subheading}
-            </p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0C3D4C] sm:text-5xl lg:text-6xl">
-              {data.heading}
-            </h1>
-            <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
-              {data.description}
-            </p>
-            <Link href="#booking-services" className="pan-hero-button mt-8">
-              Start Booking
-            </Link>
-          </div>
-
-          <div className="relative mx-auto h-[390px] w-full max-w-[650px] sm:h-[470px] lg:h-[520px]">
-            <div className="absolute inset-0 overflow-hidden">
-              <Image
-                src="/booking/book4.png"
-                alt="Traveller planning a journey on her phone"
-                width={566}
-                height={617}
-                className="absolute bottom-[-3%] right-[-4%] z-30 h-[96%] w-auto object-contain sm:right-0"
-              />
-              <div
-                className="absolute bottom-[3%] left-0 z-20 h-[39%] w-[49%] overflow-hidden"
-                aria-label="Bus travel"
-              >
-                <Image
-                  src={data.centerImage}
-                  alt="Bus travel"
-                  width={957}
-                  height={279}
-                  className="absolute left-0 top-0 h-full w-auto max-w-none object-contain drop-shadow-[0_10px_9px_rgba(12,61,76,0.22)]"
-                />
-              </div>
-              <div
-                className="absolute right-0 top-[7%] z-20 h-[34%] w-[57%] overflow-hidden"
-                aria-label="Train travel"
-              >
-                <Image
-                  src={data.centerImage}
-                  alt="Train travel"
-                  width={957}
-                  height={279}
-                  className="absolute right-0 top-0 h-full w-auto max-w-none object-contain drop-shadow-[0_10px_9px_rgba(12,61,76,0.22)]"
-                />
-              </div>
+            <div className="min-w-full">
+              <PrimaryHeroSlide data={data} />
             </div>
+            {bannerSlides.map((slide, index) => (
+              <div key={slide.id} className="min-w-full">
+                <BannerSlide slide={slide} index={index} />
+              </div>
+            ))}
           </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Previous slide"
+          className="absolute left-2 top-1/2 z-30 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#b9dce3] bg-white/90 text-[#0C3D4C] shadow-md backdrop-blur transition hover:bg-[#026381] hover:text-white sm:left-4 sm:h-11 sm:w-11"
+        >
+          <ChevronLeft size={22} />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Next slide"
+          className="absolute right-2 top-1/2 z-30 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#b9dce3] bg-white/90 text-[#0C3D4C] shadow-md backdrop-blur transition hover:bg-[#026381] hover:text-white sm:right-4 sm:h-11 sm:w-11"
+        >
+          <ChevronRight size={22} />
+        </button>
+
+        <div className="absolute inset-x-0 bottom-4 z-30 flex items-center justify-center gap-2.5">
+          {[{ id: "primary", label: "Primary travel banner" }, ...bannerSlides.map((s) => ({ id: s.id, label: s.title }))].map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => goToSlide(index)}
+              aria-label={`Go to slide ${index + 1}: ${slide.label}`}
+              aria-current={activeSlide === index ? "true" : undefined}
+              className={`h-2.5 rounded-full transition-all duration-300 ${activeSlide === index ? "w-8 bg-[#026381]" : "w-2.5 bg-[#9fc7d2] hover:bg-[#5fa8b8]"}`}
+            />
+          ))}
         </div>
       </section>
       {/* <ServicesSection3 data={activeData?.data.aeps} /> */}
@@ -1216,7 +1415,6 @@ function Page() {
         </div>
       </section>
 
-      <PartnersSection />
       {/* <TestimonialSlider /> */}
 
       {/* finUnique Travel & Booking Highlights */}
