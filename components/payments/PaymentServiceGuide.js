@@ -510,7 +510,7 @@ export default function PaymentServiceGuide({ slug }) {
         )}
 
         {/* FAQs */}
-        {faqs.length > 0 && (
+        {slug !== "expense-cards" && faqs.length > 0 && (
           <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
             <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
               Helpful Answers ({faqs.length})

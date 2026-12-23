@@ -93,9 +93,8 @@ const moreServices = [
   ["digital-gold", "Digital Gold", Coins],
   ["digital-silver", "Digital Silver", Coins],
   ["add-money", "Add Money / Wallet", Wallet],
-  ["contact-book", "Contact Book", Users, null, "/contact-book"],
   ["payouts", "Payouts", BadgeIndianRupee, null, "/payouts"],
-  ["money-transfer", "Money Transfer", Repeat2, null, "/money-transfer"],
+  ["money-transfer", "Domestic Money Transfer", Repeat2, null, "/money-transfer"],
   ["aeps-banking", "AEPS Banking", ScanLine, null, "/aeps/portal"],
   ["collections", "Collections", Landmark, null, "/collections"],
 ];

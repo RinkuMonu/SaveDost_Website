@@ -1176,7 +1176,7 @@ export default function page() {
             <p className="mt-3 text-base leading-7 text-slate-600">
               Every taxi business has different operating needs. A city cab, tourist taxi, electric
               cab, and multi-vehicle fleet may need different coverage features and document checks.
-              Understand your vehicle's usage before selecting a policy.
+              Understand your vehicle&apos;s usage before selecting a policy.
             </p>
           </div>
 
@@ -1418,7 +1418,7 @@ export default function page() {
             <p className="mt-3 text-base leading-7 text-slate-600">
               Selecting a taxi insurance policy involves more than checking the premium amount.
               Consider vehicle usage, passenger-carrying requirements, repair support, deductibles,
-              add-ons, and the policy's exclusions before making your choice.
+              add-ons, and the policy&apos;s exclusions before making your choice.
             </p>
           </div>
 
@@ -1479,7 +1479,7 @@ export default function page() {
             <p className="mt-3 text-base leading-7 text-slate-600">
               An accident can be stressful for the driver, passengers, and vehicle owner. Follow a
               clear process, prioritise safety, report the incident accurately, and maintain the
-              records needed for the insurer's assessment.
+              records needed for the insurer&apos;s assessment.
             </p>
           </div>
 

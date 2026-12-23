@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BusBookingExtraGuide from "./BusBookingExtraGuide";
 import {
   AlertTriangle,
   BadgeCheck,
@@ -633,6 +634,8 @@ export default function TravelBookingGuide({ service }) {
           </div>
         </div>
       </div>
+
+      {service === "bus-booking" && <BusBookingExtraGuide />}
 
       {/* Service-Specific FAQs */}
       {guide.faqs && (

@@ -1135,7 +1135,7 @@ export default function page() {
                   Select cover according to actual vehicle usage
                 </h3>
                 <p className="mt-1 text-sm leading-6 text-slate-600">
-                  Always provide correct information about the vehicle's registration category,
+                  Always provide correct information about the vehicle&apos;s registration category,
                   fuel type, modifications, and intended usage. A private car policy may not cover
                   unauthorised commercial use. Confirm the permitted usage and applicable terms
                   directly in the policy schedule.
@@ -1158,7 +1158,7 @@ export default function page() {
             </h2>
             <p className="mt-3 text-base leading-7 text-slate-600">
               Choosing a suitable policy is about more than finding the lowest premium. Consider
-              your vehicle's value, driving habits, repair costs, and the support available when
+              your vehicle&apos;s value, driving habits, repair costs, and the support available when
               you need to make a claim.
             </p>
           </div>
@@ -1346,7 +1346,7 @@ export default function page() {
                 <p className="mt-2 text-sm leading-6 text-slate-600">
                   If you change your address, install an approved fuel kit, modify the vehicle, or
                   update ownership details, check whether the insurer needs to be informed. Keep
-                  your policy schedule consistent with the vehicle's valid registration records.
+                  your policy schedule consistent with the vehicle&apos;s valid registration records.
                   Incorrect or incomplete information can create difficulties during policy
                   servicing or claim assessment.
                 </p>
@@ -1546,7 +1546,7 @@ export default function page() {
                   Reporting an accident does not automatically guarantee claim approval. The
                   insurer assesses the incident, policy validity, coverage, exclusions, documents,
                   and applicable conditions. Always provide truthful information and follow the
-                  insurer's official claim procedure. In case of injury, danger, or a serious
+                  insurer&apos;s official claim procedure. In case of injury, danger, or a serious
                   incident, seek appropriate emergency assistance first.
                 </p>
               </div>
