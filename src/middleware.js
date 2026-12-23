@@ -126,7 +126,6 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/profile/:path*",
-    "/contact-book/:path*",
     "/send-money/:path*",
     "/money-transfer/:path*",
     "/aeps/portal/:path*",

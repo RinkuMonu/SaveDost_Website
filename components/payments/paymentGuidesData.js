@@ -455,9 +455,9 @@ export const paymentGuidesData = {
       ["How fast do domestic transfers settle?", "IMPS and UPI transfers usually reflect within seconds, while NEFT settles in half-hourly batches round the clock—occasionally bank maintenance can add short delays."],
       ["Can I reverse a transfer sent to the wrong account number?", "Once processed by the banking network, successful transfers cannot be cancelled online. Contact support immediately with the UTR, though recovery depends on recipient-bank consent."],
       ["What determines my transfer limit?", "Limits depend on your KYC verification tier, partner banking rules, and the chosen rail (IMPS/NEFT/UPI). Displayed caps apply before confirmation."],
-      ["What if a transfer fails after debit?", "Failed transfers are generally reversed back to your wallet or source bank account according to settlement timelines."],
+      ["What if a transfer fails after debit?", "Check the transaction status and contact authorised support if a debit remains unresolved. Reversal handling depends on the payment provider."],
       ["Do I need the recipient's branch address?", "Usually only the bank name, account number, and valid IFSC code are needed—the IFSC uniquely identifies the branch."],
-      ["Can I reuse a beneficiary saved earlier?", "Yes. Pick any verified payee from your Contact Book or saved beneficiary list instead of typing bank details again."],
+      ["Can I reuse a beneficiary saved earlier?", "Where saved beneficiaries are supported, select the recipient and verify the details before every new transfer."],
       ["What is the difference between UTR and internal Transaction ID?", "The internal Transaction ID tracks your request inside finUnique, while the UTR is the bank-network reference the recipient's bank uses to trace the credit."],
       ["What should I do if the recipient says money hasn't arrived after Success?", "Share the UTR reference so the recipient can check with their bank branch—some banks experience brief posting delays during maintenance windows."],
     ],
@@ -614,7 +614,7 @@ export const paymentGuidesData = {
       heading: "Collection Statuses & Settlement Verification",
       success: "Order marked Paid/Success inside your dashboard—safe to release goods and issue the receipt.",
       pending: "Customer's bank/UPI app has not confirmed final credit yet. Do not hand over goods based on screenshots.",
-      failed: "Payment was declined or expired before completion; ask the customer to retry a fresh request.",
+      failed: "Review the recorded status and check for any unresolved debit before requesting another payment.",
       notes: [
         "Inspect physical counter QR stickers periodically against tampering or pasted overlays.",
         "Net settlement credits may differ from gross collection totals if applicable MDR, GST, or holds apply.",
@@ -629,16 +629,16 @@ export const paymentGuidesData = {
       ["How do collection reports help with accounting?", "Order logs group timestamps, payer info, status, gross amount, and references so you can reconcile receipts accurately."],
       ["What is the difference between a Static QR and a Dynamic Collection Order?", "Static QR lets customers type any amount at a physical counter, while a Dynamic Order locks a specific invoice amount and reference ID."],
       ["Can customers use any UPI app to pay a collection QR?", "Yes—standard interoperable UPI QRs work across participating Indian UPI apps subject to customer bank limits."],
-      ["How should I handle a customer claiming they were charged twice?", "Verify both references in your Collections log; only one order normally shows Success, while failed attempts auto-reverse per bank timelines."],
+      ["How should I handle a customer claiming they were charged twice?", "Review both transaction references independently and contact authorised support if a duplicate debit remains unresolved."],
     ],
   },
 
   "expense-cards": {
     eyebrow: "Business Spend Control",
-    heading: "Manage Expense Cards, Spending Limits & Controls",
+    heading: "Business Expense Cards & Spending Management",
     intro:
       "Expense cards give teams a controlled way to handle approved business spending—such as travel, fuel, software subscriptions, or branch supplies—without sharing personal cards or juggling messy cash reimbursements.",
-    image: "/credit/creditcard.png",
+    image: "/financial-payments/credit-card-bill.png",
     imageAlt: "Business expense card and spending limits illustration",
     featuresTitle: "Spend Management Features",
     features: [
@@ -718,173 +718,221 @@ export const paymentGuidesData = {
   },
 
   "identity-checks": {
-    eyebrow: "KYC & Verification",
-    heading: "Customer Verification, Document Checks & Compliance",
+    eyebrow: "Identity & Document Verification",
+    heading: "Make Identity Verification Simpler",
     intro:
-      "Identity Checks help validate personal and business details through consented digital verification workflows. Accurate KYC checks protect users against impersonation, reduce payout errors, and support regulatory compliance across financial services.",
-    image: "/image/panimg-23d.png",
-    imageAlt: "Digital identity verification and KYC compliance check",
-    featuresTitle: "Verification Capabilities",
+      "Understand how identity, PAN, bank account and business verification can support customer onboarding. Prepare the right information, review verification outcomes and protect sensitive personal details throughout the process.",
+    image: "/home/verify2.png",
+    imageAlt: "Identity verification illustration",
+    featuresTitle: "Understand Your Verification Options",
     features: [
       {
         tag: "Identity",
-        title: "PAN & Name Matching",
-        text: "Confirm that submitted identity records match official details before onboarding accounts or partners.",
+        title: "PAN & Name Verification",
+        text: "Review PAN information and registered names through authorised verification services.",
       },
       {
         tag: "Banking",
-        title: "Bank Account Verification",
-        text: "Validate account status and holder name before issuing high-value transfers or settlements.",
+        title: "Bank Account Checks",
+        text: "Check available account information before using supported banking services.",
       },
       {
         tag: "Business",
-        title: "Merchant & Entity Checks",
-        text: "Support consented due-diligence checks for vendors, agents, and business applicants where enabled.",
+        title: "Business Verification",
+        text: "Prepare relevant business records for eligible merchant and partner onboarding.",
       },
       {
-        tag: "Audit Trail",
-        title: "Structured Result History",
-        text: "Review past check statuses (Verified, Mismatch, Pending, Failed) with timestamps and reference IDs.",
+        tag: "Results",
+        title: "Verification Records",
+        text: "Understand available verification outcomes and retain relevant reference details securely.",
       },
     ],
     comparison: {
-      heading: "Consented Digital Verification vs Manual Paper Checks",
-      subheading: "Why structured digital checks improve speed and accuracy.",
-      columns: ["Digital Identity Checks", "Manual Photocopy Review"],
+      heading: "Understanding Different Identity Checks",
+      subheading: "Each verification type serves a different purpose.",
+      columns: ["What the Check Reviews", "Common Purpose"],
       rows: [
-        { feature: "Turnaround speed", values: ["Seconds to minutes (API-backed)", "Days of manual inspection"] },
-        { feature: "Typo & forgery detection", values: ["Cross-checked against authoritative records", "Prone to human oversight"] },
-        { feature: "Auditability", values: ["Timestamped status logs", "Scattered physical files"] },
-        { feature: "Requires user consent", values: [true, true] },
+        {
+          feature: "PAN verification",
+          values: ["PAN details and status", "Identity record review"]
+        },
+        {
+          feature: "Bank account verification",
+          values: ["Available account details", "Payment and settlement preparation"]
+        },
+        {
+          feature: "Business verification",
+          values: ["Applicable business records", "Merchant and partner onboarding"]
+        },
+        {
+          feature: "Regulated KYC",
+          values: ["Required customer information", "Service-specific customer due diligence"]
+        },
       ],
     },
-    stepsTitle: "How an Identity Check Works",
+    stepsTitle: "How Identity Verification Works",
     steps: [
-      { title: "Select Verification Type", text: "Pick the eligible identity, document, or bank verification check supported in your account." },
-      { title: "Capture Consent & Details", text: "Enter only the minimum required ID/account details with explicit customer consent." },
-      { title: "Run Verification Check", text: "The request validates against the participating verification provider securely." },
-      { title: "Review & Store Result", text: "Inspect Verified / Mismatch / Failed results and save the reference for compliance records." },
+      {
+        title: "Choose Verification Type",
+        text: "Identify the verification required for your intended service."
+      },
+      {
+        title: "Prepare Required Details",
+        text: "Review the necessary documents and understand the purpose of the check."
+      },
+      {
+        title: "Use an Authorised Service",
+        text: "Submit the required information only through the authorised verification process."
+      },
+      {
+        title: "Review the Outcome",
+        text: "Check the reported result and follow the relevant instructions if further review is required."
+      },
     ],
-    tipsTitle: "Privacy & Compliance Safeguards",
+    tipsTitle: "Keep Your Identity Information Safe",
     tips: [
-      "Always obtain clear user consent before running any identity, PAN, or bank verification check.",
-      "Double-check spellings and ID numbers—common mismatches happen from transposed digits or initials vs full names.",
-      "Use verification results solely for legitimate onboarding, fraud prevention, and permitted service workflows.",
-      "Protect sensitive customer records strictly; avoid forwarding raw ID photos over unsecured chat groups.",
-      "Follow applicable Indian data-protection rules and retention policies when storing KYC outcomes.",
+      "Provide personal information only through authorised channels.",
+      "Review names and document details carefully before submission.",
+      "Never share your OTP, passwords or banking PIN with another person.",
+      "Understand why the information is required before providing it.",
+      "Handle verification documents and results securely.",
     ],
-    useCasesTitle: "Where digital identity checks add confidence",
+    useCasesTitle: "Who Can Benefit from Identity Checks?",
     useCases: [
-      { title: "Customer Onboarding", text: "Validate submitted personal details quickly before activating eligible services." },
-      { title: "Retail & Partner Verification", text: "Confirm business ownership, bank accounts, and PAN records cleanly with consent." },
-      { title: "Fraud-Prevention Reviews", text: "Spot mismatched names or inactive documents early before payouts or disbursements run." },
+      {
+        title: "Individual Customers",
+        text: "Prepare accurate identity information when applying for eligible financial and digital services."
+      },
+      {
+        title: "Businesses & Merchants",
+        text: "Organise relevant business documents and account details for onboarding."
+      },
+      {
+        title: "Service Providers",
+        text: "Review required customer information through permitted verification processes."
+      },
     ],
     statusInfo: {
-      heading: "Verification Outcomes & Compliance Notes",
-      success: "Submitted record matched the participating verification source. Save the reference ID for audit records.",
-      pending: "Verification source may be experiencing brief downtime—check the log before submitting again.",
-      failed: "Mismatch or invalid format found; inspect spelling, initials, or ID digits carefully before retrying.",
+      heading: "Understanding Verification Results",
+      success: "The submitted information matched the records available to the verification provider. This does not guarantee service approval.",
+      pending: "The verification outcome is not yet final. Review the request status before submitting again.",
+      failed: "Review the submitted information and provider response. A mismatch does not necessarily establish fraud.",
       notes: [
-        "Always obtain informed customer consent before running any identity, PAN, or bank lookup.",
-        "Never share raw customer ID photos over unsecured public messaging groups.",
-        "Passing a verification check does not guarantee loan, credit, or partner onboarding approval.",
+        "Requirements depend on the verification type and applicable service rules.",
+        "Keep sensitive customer information confidential.",
+        "A basic identity check does not replace all applicable KYC requirements.",
       ],
     },
-    faqs: [
-      ["Why did a verification return 'Mismatch'?", "Differences between the submitted name (e.g. middle name, initials, or marriage update) and the official record commonly trigger a mismatch status."],
-      ["Is user consent required before running an identity check?", "Yes. All identity and KYC verification requests must only be performed with the individual's or entity's informed consent for a lawful purpose."],
-      ["What if a check stays Pending or times out?", "Provider networks occasionally experience downtime. Check the verification result log before re-running to avoid duplicate requests."],
-      ["Are verification charges refundable on a failed lookup?", "Billing rules depend on the verification type and active provider terms—check whether a check returned a technical failure vs a valid mismatch."],
-      ["Does passing a basic check guarantee loan or service approval?", "No. Identity verification confirms submitted records; final approvals depend on each partner's broader underwriting and policy criteria."],
-      ["What common mistakes cause avoidable verification failures?", "Typos in PAN letters/digits, using nicknames instead of legal document names, expired IDs, or entering outdated IFSC codes."],
-      ["Can identity checks replace full regulated entity KYC?", "No. Basic checks assist onboarding, while regulated lenders, banks, or insurers apply their own mandatory KYC/AML procedures."],
-      ["How long should verification records be handled securely?", "Follow applicable Indian data-protection laws, partner rules, and internal retention policies—restrict access only to authorised staff."],
-    ],
+    faqs: [],
   },
 
   rewards: {
-    eyebrow: "Points & Cashback",
-    heading: "Track Reward Points, Cashback & Redemption Offers",
+    eyebrow: "Rewards & Offers",
+    heading: "Make the Most of Your Eligible Rewards",
     intro:
-      "Get more from everyday digital payments, eligible recharges, and participating campaigns. Review active offers, understand eligibility rules, check expiry windows, and redeem earned rewards cleanly inside your Rewards dashboard.",
+      "Explore how cashback, reward points and vouchers work. Understand offer eligibility, validity periods and redemption conditions before making a qualifying transaction. Check the FinUnique app for currently available offers.",
     image: "/about/gift.jpg",
     imageAlt: "Reward points, cashback and digital offers",
-    featuresTitle: "Ways Rewards Work",
+    featuresTitle: "Explore Different Types of Rewards",
     features: [
       {
-        tag: "Earn",
-        title: "Eligible Transaction Rewards",
-        text: "Earn points or cashback on qualifying payments, referrals, or promotional campaigns displayed in-app.",
+        tag: "Cashback",
+        title: "Eligible Cashback Offers",
+        text: "Review available cashback campaigns and their qualifying transaction requirements.",
       },
       {
-        tag: "Offers",
-        title: "Curated Partner Deals",
-        text: "Browse available voucher offers and seasonal perks with clearly displayed redemption conditions.",
+        tag: "Points",
+        title: "Reward Points",
+        text: "Understand how eligible points can be earned and used under applicable programme terms.",
       },
       {
-        tag: "Redeem",
-        title: "Simple Redemption Flow",
-        text: "Convert eligible balances or points into available rewards, vouchers, or credits per active terms.",
+        tag: "Vouchers",
+        title: "Promotional Vouchers",
+        text: "Explore applicable redemption conditions, participating categories and offer validity.",
       },
       {
         tag: "History",
-        title: "Transparent Tracking",
-        text: "Follow earned, pending, redeemed, and expired entries so nothing catches you by surprise.",
+        title: "Review Reward Activity",
+        text: "Keep relevant transaction references and review available reward information.",
       },
     ],
     comparison: {
-      heading: "Cashback vs Reward Points vs Offer Vouchers",
-      subheading: "Know what each reward type lets you do before redeeming.",
-      columns: ["Cashback", "Reward Points", "Offer Vouchers"],
+      heading: "Cashback, Reward Points and Vouchers",
+      subheading: "Understand the differences before participating in an offer.",
+      columns: ["Cashback", "Reward Points", "Vouchers"],
       rows: [
-        { feature: "Form of benefit", values: ["Rupee value credit", "Point balance", "Discount / coupon code"] },
-        { feature: "Minimum redemption threshold", values: ["Usually low / direct", "Often requires minimum slab", "Min order value applies"] },
-        { feature: "Expiry window", values: ["Check credit terms", "Commonly time-bound", "Valid until offer end date"] },
-        { feature: "Eligible transactions", values: ["Select qualifying payments", "Participating actions", "Listed partner brands/categories"] },
+        {
+          feature: "Benefit type",
+          values: ["Monetary benefit", "Points", "Promotional benefit"]
+        },
+        {
+          feature: "Conditions",
+          values: ["Campaign dependent", "Programme dependent", "Voucher-specific terms"]
+        },
+        {
+          feature: "Validity",
+          values: ["Check offer terms", "Check point validity", "Check expiry date"]
+        },
+        {
+          feature: "Redemption",
+          values: ["Applicable credit rules", "Supported redemption options", "Eligible purchases"]
+        },
       ],
     },
-    stepsTitle: "How to Earn & Redeem Rewards",
+    stepsTitle: "How to Explore and Use Eligible Rewards",
     steps: [
-      { title: "Check Active Eligibility", text: "Review campaign terms, minimum amount, and payment mode BEFORE making a qualifying transaction." },
-      { title: "Complete Qualifying Action", text: "Finish the payment or referral cleanly and wait for verification to complete." },
-      { title: "Confirm Credit Status", text: "Watch the reward move from Pending to Available in your Rewards ledger." },
-      { title: "Redeem Before Expiry", text: "Pick an eligible redemption option and retain the confirmation reference." },
+      {
+        title: "Check Available Offers",
+        text: "Review current offers and their applicable terms before making a transaction."
+      },
+      {
+        title: "Review Eligibility",
+        text: "Confirm the required service, transaction conditions and participation rules."
+      },
+      {
+        title: "Review Reward Status",
+        text: "Check the available reward information after the qualifying action."
+      },
+      {
+        title: "Follow Redemption Terms",
+        text: "Use eligible rewards according to the displayed redemption instructions and validity."
+      },
     ],
-    tipsTitle: "Avoiding Missed Rewards",
+    tipsTitle: "Make Informed Reward Decisions",
     tips: [
-      "Always check expiry dates—unused promotional points or vouchers typically lapse automatically once expired.",
-      "Cancelled, refunded, or disputed qualifying transactions usually reverse any associated reward points or cashback.",
-      "Duplicate, self-referred, or non-genuine activity violates fair-use terms and can forfeit reward eligibility.",
-      "Check whether promo codes must be applied prior to checkout—most offers cannot be applied retroactively.",
-      "Keep screenshots of active campaign rules only for reference; live in-app terms govern final eligibility.",
+      "Check the latest offer conditions before making a payment.",
+      "Review expiry dates and applicable redemption restrictions.",
+      "Do not make unnecessary purchases solely to qualify for a reward.",
+      "Keep the relevant transaction reference for reward enquiries.",
+      "Avoid unfamiliar messages promising guaranteed cashback or prizes.",
     ],
-    useCasesTitle: "How users benefit from tracking Rewards",
+    useCasesTitle: "Rewards for Everyday Activities",
     useCases: [
-      { title: "Regular Bill & Recharge Users", text: "Check active eligibility terms before routine payments so valid rewards aren't missed." },
-      { title: "Referral Participants", text: "Monitor pending and credited referral entries alongside other platform perks." },
-      { title: "Voucher Collectors", text: "Track validity dates cleanly and redeem earned balances before expiry windows close." },
+      {
+        title: "Recharge & Bill Payment Users",
+        text: "Review whether an active offer applies to your planned payment."
+      },
+      {
+        title: "Offer Participants",
+        text: "Understand campaign eligibility before participating in a promotional activity."
+      },
+      {
+        title: "Voucher Users",
+        text: "Check the eligible purchase requirements and validity before redemption."
+      },
     ],
     statusInfo: {
-      heading: "Reward Credit Statuses & Fair-Use Rules",
-      success: "Verified and moved into Available balance or redeemable voucher state.",
-      pending: "Awaiting transaction confirmation, verification check, or return/cancellation window closure.",
-      failed: "Ineligible, expired, or reversed due to a cancelled/refunded qualifying transaction.",
+      heading: "Understanding Reward Status",
+      success: "A reward may be available when the applicable campaign conditions have been fulfilled.",
+      pending: "The reward may still be awaiting confirmation or an applicable eligibility review.",
+      failed: "Review the relevant terms if a reward is ineligible, expired or reversed.",
       notes: [
-        "Reward values, caps, and offer availability are governed strictly by active in-app terms.",
-        "Duplicate, self-referred, or non-genuine activity forfeits eligibility.",
-        "No unverified cashback or guaranteed reward promises apply outside displayed active offers.",
+        "Reward availability and values depend on current offer terms.",
+        "Cancelled or refunded transactions may affect associated rewards.",
+        "No cashback or reward amount is guaranteed by this informational page.",
       ],
     },
-    faqs: [
-      ["Why is my reward still showing Pending?", "Rewards generally stay pending until the underlying payment or referral passes verification and any return/cancellation window closes."],
-      ["Can reward points be transferred to someone else?", "Reward points are tied to your registered account and are generally non-transferable unless a feature explicitly supports sharing."],
-      ["Do rewards expire?", "Many promotional points and vouchers carry a validity period displayed in your Rewards view. Redeem eligible benefits before expiry."],
-      ["What happens to cashback if my order is refunded?", "When a qualifying transaction fails or is refunded, the corresponding cashback or points are normally reversed."],
-      ["Why didn't my payment earn a reward?", "Common reasons include falling below minimum transaction value, using an excluded category/payment mode, or hitting a campaign cap."],
-      ["Can two promotional offers be combined on one transaction?", "Stacking depends on the individual offer rules shown before checkout—most campaigns allow one active benefit per qualifying action."],
-      ["Where can I check past redeemed rewards?", "Open your Rewards history/ledger inside the dashboard to view earned, redeemed, expired, and reversed entries."],
-      ["What should I do if a verified reward appears missing?", "Allow time for the verification window shown in the offer terms, then contact support with the transaction reference ID."],
-    ],
+    faqs: [],
   },
 
   account: {

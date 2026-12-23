@@ -184,7 +184,7 @@ export default function AnimatedHeroPreview() {
                 </div>
                 <div className="app-brand">
                   <Image
-                    src="/image/finunque_logo_new.png"
+                    src="/logo.png"
                     alt="finUnique"
                     width={1686}
                     height={933}

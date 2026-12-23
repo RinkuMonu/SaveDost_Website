@@ -1,0 +1,29 @@
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heroGuide img[alt="Reward points, cashback and digital offers"] {
+  animation: float 2.2s ease-in-out 2;
+}
+
+.rewardIcon {
+  animation: float 2s ease-in-out 2;
+}
+
+.fadeIn {
+  animation: fadeIn .35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroGuide img[alt="Reward points, cashback and digital offers"],
+  .rewardIcon, .fadeIn {
+    animation: none;
+  }
+}

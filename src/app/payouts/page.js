@@ -1,3 +1,4 @@
+import PayoutsBusinessGuide from "../../../components/payments/PayoutsBusinessGuide";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
@@ -9,7 +10,10 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <PaymentServiceGuide slug="payouts" />
+      <>
+<PaymentServiceGuide slug="payouts" />
+<PayoutsBusinessGuide />
+</>
     </>
   );
 }

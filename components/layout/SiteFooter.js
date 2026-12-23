@@ -38,10 +38,8 @@ const navigationLinks = [
     title: "Financial Services",
     links: [
       ["Financial Payments", "/financial-payments"],
-      ["Wallet", "/wallet"],
-      ["Contact Book", "/contact-book"],
       ["Payouts", "/payouts"],
-      ["Money Transfer", "/money-transfer"],
+      ["Domestic Money Transfer", "/money-transfer"],
       ["AEPS Banking", "/aeps/portal"],
       ["Collections", "/collections"],
       ["Expense Cards", "/expense-cards"],

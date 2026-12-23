@@ -1,3 +1,4 @@
+import BillPaymentsExtras, { BillPaymentsHeroVisual } from "../../../../components/payments/BillPaymentsExtras";
 ﻿import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Fuel, Lightbulb, Droplets, Router, Smartphone, Tv, ShieldCheck, FileText, Clock } from "lucide-react";
 
@@ -37,8 +38,8 @@ const billCategories = [
 const benefits = [
   {
     icon: CheckCircle2,
-    title: "Instant payment",
-    text: "Bills are confirmed quickly so your connection stays active without delays.",
+    title: "Payment confirmation",
+    text: "Review the available transaction confirmation before considering a bill settled.",
   },
   {
     icon: ShieldCheck,
@@ -48,7 +49,7 @@ const benefits = [
   {
     icon: FileText,
     title: "All billers in one place",
-    text: "Electricity, water, gas, broadband, DTH, FASTag, credit cards, and loan EMIsâ€”all managed from a single screen.",
+    text: "Electricity, water, gas, broadband, DTH, FASTag, credit cards, and loan EMIs—all managed from a single screen.",
   },
   {
     icon: Clock,
@@ -70,17 +71,22 @@ const faqs = [
   ],
   [
     "How soon do paid utility bills reflect with the provider?",
-    "Most connected billers update instantly or within a few hours. Some municipal boards or non-instant billers may take 1â€“2 working days to post payments.",
+    "Most connected billers update instantly or within a few hours. Some municipal boards or non-instant billers may take 1–2 working days to post payments.",
   ],
   [
     "Can I pay a bill after its due date?",
-    "In many cases yesâ€”however, the biller may include a late-payment surcharge in the fetched total or apply it on the next billing cycle.",
+    "In many cases yes—however, the biller may include a late-payment surcharge in the fetched total or apply it on the next billing cycle.",
   ],
   [
     "Do I get a receipt for every successful bill payment?",
     "Yes. Successful transactions generate a reference number and receipt details you can retain for tax claims, tenant records, or biller verification.",
   ],
 ];
+
+export const metadata = {
+  title: "Online Bill Payments & Utility Bills | FinUnique",
+  description: "Explore electricity, water, gas, broadband and mobile bill payments. Review bill details and plan your monthly utility expenses with FinUnique.",
+};
 
 export default function Page() {
   return (
@@ -100,17 +106,26 @@ export default function Page() {
         <section className="grid items-center gap-10 bg-[#eef8fa] px-6 py-12 sm:px-10 lg:grid-cols-[1.08fr_.92fr] lg:px-14 lg:py-16">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-              Utility &amp; recurring bills on Finunique
+              Utility &amp; recurring bills on FinUnique
             </p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
               Bill Payments
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600">
               Pay electricity, water, piped gas, broadband, postpaid mobile, DTH, FASTag, credit
-              cards, loan EMIs, and recurring utility bills online with Finunique. Verify the fetched
+              cards, loan EMIs, and recurring utility bills online with FinUnique. Verify the fetched
               customer name and due date before confirming, and keep every receipt in one place.
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#bill-category-guide" className="rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white hover:bg-[#0C3D4C]">
+                Explore Bill Categories
+              </a>
+              <a href="#bill-budget" className="rounded-xl border border-[#026381] bg-white px-5 py-3 text-sm font-bold text-[#026381] hover:bg-[#dff3f7]">
+                Calculate Monthly Bills
+              </a>
+            </div>
           </div>
+          <BillPaymentsHeroVisual />
         </section>
 
         {/* Categories */}
@@ -148,7 +163,7 @@ export default function Page() {
         <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
           <div className="max-w-3xl">
             <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-              Why pay bills with Finunique
+              Why pay bills with FinUnique
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
               Key benefits
@@ -190,6 +205,8 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+        <BillPaymentsExtras />
 
         {/* FAQs */}
         <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">

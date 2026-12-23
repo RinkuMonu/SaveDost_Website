@@ -50,11 +50,11 @@ function CardItem({ number, title, description }) {
 function HeroSection() {
   const { hero } = aepsContent;
   return (
-    <section className="bg-[#eef8fa] px-6 py-12 sm:px-10 lg:px-14 lg:py-16 border-b border-[#dcebed] data-reveal">
+    <section className="bg-[#eef8fa] px-6 pt-6 pb-12 sm:px-10 lg:px-14 lg:pt-8 lg:pb-16 border-b border-[#dcebed] data-reveal">
       <div className="mx-auto max-w-7xl">
         <Link
           href="/"
-          className="mt-24 mb-4 pl-6 sm:pl-10 lg:pl-14 block text-sm font-medium text-[#0289ad] hover:underline transition-transform duration-250"
+          className="mb-4 pl-6 sm:pl-10 lg:pl-14 block text-sm font-medium text-[#0289ad] hover:underline transition-transform duration-250"
         >
           <span className="inline-block hover:-translate-x-[-2px] transition-transform duration-250">
             &larr;
