@@ -71,7 +71,6 @@ const navGroups = [
       { label: "Rewards", href: "/rewards" },
       { label: "Account", href: "/account" },
       { label: "Notifications", href: "/notifications" },
-      { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DMT / Money Transfer", href: "/dmt" },
       { label: "AePS", href: "/aeps" },
       { label: "mATM", href: "/matm" },
