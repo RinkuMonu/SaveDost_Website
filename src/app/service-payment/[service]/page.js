@@ -544,6 +544,46 @@ export default async function ServicePaymentPage({ params }) {
             </div>
 
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <h3 className="text-lg font-bold text-[#0C3D4C]">Popular Prepaid &amp; Postpaid Plan Categories</h3>
+              <p className="mt-1 text-sm text-[#6B7280]">
+                Find the right pack for daily data, unlimited 5G, annual validity, or postpaid billing.
+              </p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  { title: "Unlimited 5G &amp; Calling", desc: "High-speed daily data (1.5GB–3GB/day) with unlimited voice calls and SMS." },
+                  { title: "Data Add-On Packs", desc: "Quick 4G/5G data boosters when you run out of your daily quota." },
+                  { title: "Annual Validity Plans", desc: "365-day long-validity packs with bundled OTT and roaming benefits." },
+                  { title: "Postpaid Bill Payments", desc: "Fetch and pay monthly Jio, Airtel, Vi, or BSNL postpaid bills in one tap." },
+                  { title: "International Roaming", desc: "Stay connected abroad with country-specific voice and data roaming packs." },
+                  { title: "Talktime &amp; Top-Ups", desc: "Instant talktime balance top-ups for secondary numbers and feature phones." },
+                ].map((plan) => (
+                  <div key={plan.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <h4 className="text-sm font-semibold text-[#0C3D4C]">{plan.title}</h4>
+                    <p className="mt-1 text-xs text-[#6B7280]">{plan.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <h3 className="text-lg font-bold text-[#0C3D4C]">How Mobile Recharge Works on finUnique</h3>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { step: "01", title: "Enter Mobile Number", desc: "Type your 10-digit prepaid or postpaid mobile number." },
+                  { step: "02", title: "Select Operator &amp; Circle", desc: "Choose Jio, Airtel, Vi, or BSNL and your telecom circle." },
+                  { step: "03", title: "Pick Plan or Amount", desc: "Select a recommended plan or enter your postpaid bill amount." },
+                  { step: "04", title: "Pay &amp; Get Confirmation", desc: "Complete payment via UPI/QR/Card and get instant confirmation." },
+                ].map((s) => (
+                  <div key={s.step} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                    <span className="text-xs font-bold text-[#0C3D4C]/60">STEP {s.step}</span>
+                    <h4 className="mt-1.5 text-sm font-semibold text-[#0C3D4C]">{s.title}</h4>
+                    <p className="mt-1 text-xs text-[#6B7280]">{s.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
               <h3 className="text-lg font-bold text-[#0C3D4C]">Mobile Recharge FAQs</h3>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 {[
