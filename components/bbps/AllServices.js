@@ -30,7 +30,7 @@ const services = [
       "24x7 availability with digital transaction receipts",
     ],
     image: "/allservices/recharge.png",
-    href: "/service-payment/mobile",
+    href: "/recharge",
   },
   {
     title: "Utility Payments",
@@ -41,7 +41,7 @@ const services = [
       "Verified BBPS reference ID for every payment",
     ],
     image: "/allservices/Banking.PNG",
-    href: "/service-payment/electricity",
+    href: "/bill-payments",
   },
   {
     title: "Booking",
