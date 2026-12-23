@@ -2,30 +2,66 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Bus,
+  CheckCircle2,
+  CreditCard,
+  Droplets,
+  Flame,
+  Landmark,
+  Lightbulb,
+  PhoneCall,
+  Plane,
+  ShieldCheck,
+  Train,
+  Wifi,
+  Zap,
+} from "lucide-react";
 
 const services = [
   {
     title: "Recharges",
     text: "finUnique BBPS makes supported mobile and DTH recharges quick and convenient, helping users maintain access to essential communication and entertainment services.",
+    highlights: [
+      "Prepaid & Postpaid mobile recharges across major telecom operators",
+      "DTH, Data Card, and FASTag top-ups with instant confirmation",
+      "24x7 availability with digital transaction receipts",
+    ],
     image: "/allservices/recharge.png",
     href: "/service-payment/mobile",
   },
   {
     title: "Utility Payments",
     text: "Access supported electricity, water, gas, broadband, and other recurring bill categories through a clear digital payment experience.",
+    highlights: [
+      "Fetch exact bill amount and due date before paying",
+      "Covers electricity, water, piped gas, and broadband",
+      "Verified BBPS reference ID for every payment",
+    ],
     image: "/allservices/Banking.PNG",
     href: "/service-payment/electricity",
   },
   {
     title: "Booking",
     text: "Explore available travel and booking categories with simple navigation, relevant information, and access to the finUnique booking platform.",
+    highlights: [
+      "Flights, trains, buses, and hotel stays in one place",
+      "Transparent fare details and quick e-ticket confirmation",
+      "Assisted booking support for local customers",
+    ],
     image: "/allservices/booking.png",
     href: "/booking",
   },
   {
     title: "Financial Payments",
     text: "Review supported financial payment categories and keep eligible obligations organized through available digital services.",
+    highlights: [
+      "Loan EMI, credit card bills, and insurance premiums",
+      "Timely settlement to help avoid late-payment charges",
+      "Easy record-keeping with downloadable receipts",
+    ],
     image: "/allservices/finance.png",
     href: "/financial-payments",
   },
@@ -57,6 +93,20 @@ export default function AllServices() {
                 {service.title}
               </h3>
               <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">{service.text}</p>
+              {service.highlights && (
+                <ul className="mt-5 space-y-2.5">
+                  {service.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <CheckCircle2
+                        size={17}
+                        className="mt-0.5 shrink-0 text-[#0289ad]"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <Link
                 href={service.href}
                 className="group mt-6 inline-flex items-center gap-2 rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0C3D4C]"
@@ -89,14 +139,263 @@ export default function AllServices() {
                     />
                   </div>
                 )}
-                <Image
-                  src={service.image}
-                  alt={`${service.title} service screen`}
-                  width={500}
-                  height={850}
-                  quality={100}
-                  className="h-[390px] w-full rounded-[32px] bg-white object-cover object-top sm:h-[460px]"
-                />
+                {index === 1 ? (
+                  <div className="flex h-[390px] w-full flex-col justify-between overflow-hidden rounded-[32px] bg-[#f4fafb] p-3.5 sm:h-[460px] sm:p-4">
+                    <div>
+                      {/* App Header */}
+                      <div className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#0C3D4C] to-[#026381] px-3.5 py-3 text-white shadow-sm">
+                        <div className="flex items-center gap-2">
+                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white p-1">
+                            <Image
+                              src="/bbps/finunique-logo.png"
+                              alt="Finunique"
+                              width={24}
+                              height={24}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-medium text-white/80">BBPS Utility</p>
+                            <p className="text-xs font-extrabold">Pay Utility Bills</p>
+                          </div>
+                        </div>
+                        <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold">
+                          24x7
+                        </span>
+                      </div>
+
+                      {/* Utility Categories Grid */}
+                      <div className="mt-3 rounded-2xl border border-[#d7e9ed] bg-white p-3 shadow-sm">
+                        <p className="text-[11px] font-extrabold text-[#0C3D4C]">
+                          Select Utility Category
+                        </p>
+                        <div className="mt-2.5 grid grid-cols-3 gap-2">
+                          {[
+                            { label: "Electricity", Icon: Zap, color: "bg-amber-50 text-amber-600" },
+                            { label: "Water", Icon: Droplets, color: "bg-sky-50 text-sky-600" },
+                            { label: "Piped Gas", Icon: Flame, color: "bg-orange-50 text-orange-600" },
+                            { label: "Broadband", Icon: Wifi, color: "bg-indigo-50 text-indigo-600" },
+                            { label: "Landline", Icon: PhoneCall, color: "bg-teal-50 text-teal-600" },
+                            { label: "Prepaid", Icon: Lightbulb, color: "bg-emerald-50 text-emerald-600" },
+                          ].map(({ label, Icon, color }) => (
+                            <div
+                              key={label}
+                              className="flex flex-col items-center rounded-xl border border-[#eaf3f5] bg-[#f9fcfd] p-2 text-center"
+                            >
+                              <span
+                                className={`grid h-7 w-7 place-items-center rounded-lg ${color}`}
+                              >
+                                <Icon size={14} />
+                              </span>
+                              <span className="mt-1 text-[10px] font-semibold text-[#0C3D4C]">
+                                {label}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Sample Fetched Bill Card */}
+                      <div className="mt-3 rounded-2xl border border-[#d7e9ed] bg-white p-3 shadow-sm">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#0289ad]">
+                            Fetched Bill
+                          </span>
+                          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">
+                            Verified
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs font-extrabold text-[#0C3D4C]">
+                          State Electricity Board
+                        </p>
+                        <div className="mt-2 flex items-center justify-between border-t border-[#eaf3f5] pt-2">
+                          <div>
+                            <p className="text-[10px] text-slate-500">Due Amount</p>
+                            <p className="text-sm font-extrabold text-[#0C3D4C]">₹1,480.00</p>
+                          </div>
+                          <span className="rounded-lg bg-[#026381] px-3 py-1.5 text-[10px] font-bold text-white">
+                            Pay Now
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-center text-[10px] font-semibold text-slate-400">
+                      Instant BBPS Digital Receipt
+                    </p>
+                  </div>
+                ) : index === 2 ? (
+                  <div className="flex h-[390px] w-full flex-col justify-between overflow-hidden rounded-[32px] bg-[#f4fafb] p-3.5 sm:h-[460px] sm:p-4">
+                    <div>
+                      {/* App Header */}
+                      <div className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#0C3D4C] to-[#026381] px-3.5 py-3 text-white shadow-sm">
+                        <div className="flex items-center gap-2">
+                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white p-1">
+                            <Image
+                              src="/bbps/finunique-logo.png"
+                              alt="Finunique"
+                              width={24}
+                              height={24}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-medium text-white/80">finUnique Travel</p>
+                            <p className="text-xs font-extrabold">Tickets &amp; Stays</p>
+                          </div>
+                        </div>
+                        <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold">
+                          Easy Book
+                        </span>
+                      </div>
+
+                      {/* Travel Modes */}
+                      <div className="mt-3 grid grid-cols-4 gap-2 rounded-2xl border border-[#d7e9ed] bg-white p-2.5 shadow-sm">
+                        {[
+                          { label: "Flight", Icon: Plane, active: true },
+                          { label: "Train", Icon: Train, active: false },
+                          { label: "Bus", Icon: Bus, active: false },
+                          { label: "Hotel", Icon: Building2, active: false },
+                        ].map(({ label, Icon, active }) => (
+                          <div
+                            key={label}
+                            className={`flex flex-col items-center rounded-xl p-2 text-center ${
+                              active
+                                ? "bg-[#026381] text-white"
+                                : "bg-[#f4fafb] text-[#0C3D4C]"
+                            }`}
+                          >
+                            <Icon size={14} />
+                            <span className="mt-1 text-[10px] font-bold">{label}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Search Route Card */}
+                      <div className="mt-3 rounded-2xl border border-[#d7e9ed] bg-white p-3 shadow-sm">
+                        <div className="flex items-center justify-between text-[10px] text-slate-500">
+                          <span>From</span>
+                          <span>To</span>
+                        </div>
+                        <div className="mt-1 flex items-center justify-between text-xs font-extrabold text-[#0C3D4C]">
+                          <span>Jaipur (JAI)</span>
+                          <span className="text-[#0289ad]">→</span>
+                          <span>Delhi (DEL)</span>
+                        </div>
+                        <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[#f4fafb] px-2.5 py-2 text-[10px]">
+                          <span className="font-semibold text-slate-600">Departure: Tomorrow</span>
+                          <span className="font-bold text-[#026381]">1 Traveller</span>
+                        </div>
+                        <div className="mt-2.5 rounded-xl bg-[#026381] py-2 text-center text-[11px] font-bold text-white">
+                          Search Available Options
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-center text-[10px] font-semibold text-slate-400">
+                      Instant E-Ticket &amp; Booking Confirmation
+                    </p>
+                  </div>
+                ) : index === 3 ? (
+                  <div className="flex h-[390px] w-full flex-col justify-between overflow-hidden rounded-[32px] bg-[#f4fafb] p-3.5 sm:h-[460px] sm:p-4">
+                    <div>
+                      {/* App Header */}
+                      <div className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#0C3D4C] to-[#026381] px-3.5 py-3 text-white shadow-sm">
+                        <div className="flex items-center gap-2">
+                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white p-1">
+                            <Image
+                              src="/bbps/finunique-logo.png"
+                              alt="Finunique"
+                              width={24}
+                              height={24}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-medium text-white/80">BBPS Finance</p>
+                            <p className="text-xs font-extrabold">Financial Payments</p>
+                          </div>
+                        </div>
+                        <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold">
+                          Secure
+                        </span>
+                      </div>
+
+                      {/* Financial Categories */}
+                      <div className="mt-3 rounded-2xl border border-[#d7e9ed] bg-white p-3 shadow-sm">
+                        <p className="text-[11px] font-extrabold text-[#0C3D4C]">
+                          Supported Obligations
+                        </p>
+                        <div className="mt-2.5 grid grid-cols-3 gap-2">
+                          {[
+                            { label: "Loan EMI", Icon: Landmark, color: "bg-sky-50 text-sky-600" },
+                            {
+                              label: "Credit Card",
+                              Icon: CreditCard,
+                              color: "bg-indigo-50 text-indigo-600",
+                            },
+                            {
+                              label: "Insurance",
+                              Icon: ShieldCheck,
+                              color: "bg-emerald-50 text-emerald-600",
+                            },
+                          ].map(({ label, Icon, color }) => (
+                            <div
+                              key={label}
+                              className="flex flex-col items-center rounded-xl border border-[#eaf3f5] bg-[#f9fcfd] p-2 text-center"
+                            >
+                              <span
+                                className={`grid h-7 w-7 place-items-center rounded-lg ${color}`}
+                              >
+                                <Icon size={14} />
+                              </span>
+                              <span className="mt-1 text-[10px] font-semibold text-[#0C3D4C]">
+                                {label}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Sample EMI Due Card */}
+                      <div className="mt-3 rounded-2xl border border-[#d7e9ed] bg-white p-3 shadow-sm">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#0289ad]">
+                            Upcoming EMI
+                          </span>
+                          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[9px] font-bold text-amber-700">
+                            Due in 3 days
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs font-extrabold text-[#0C3D4C]">
+                          NBFC / Bank Loan Account
+                        </p>
+                        <div className="mt-2 flex items-center justify-between border-t border-[#eaf3f5] pt-2">
+                          <div>
+                            <p className="text-[10px] text-slate-500">Installment</p>
+                            <p className="text-sm font-extrabold text-[#0C3D4C]">₹4,250.00</p>
+                          </div>
+                          <span className="rounded-lg bg-[#026381] px-3 py-1.5 text-[10px] font-bold text-white">
+                            Pay EMI
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-center text-[10px] font-semibold text-slate-400">
+                      Instant BBPS Reference &amp; Receipt
+                    </p>
+                  </div>
+                ) : (
+                  <Image
+                    src={service.image}
+                    alt={`${service.title} service screen`}
+                    width={500}
+                    height={850}
+                    quality={100}
+                    className="h-[390px] w-full rounded-[32px] bg-white object-cover object-top sm:h-[460px]"
+                  />
+                )}
               </div>
             </div>
           </article>
