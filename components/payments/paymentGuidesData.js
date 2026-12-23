@@ -166,6 +166,131 @@ export const paymentGuidesData = {
       ["Why did an old bank IFSC code stop working?", "Following public-sector bank mergers, many legacy branch IFSC codes changed. Always confirm the recipient's current active IFSC code."],
       ["Is it safe to store beneficiary bank details in Contact Book?", "Yes, details stay inside your authenticated account—protect access with a strong password and never share OTPs."],
     ],
+    extraSections: [
+      {
+        eyebrow: "Funding Your Wallet",
+        heading: "1. Wallet Top-Up & Add Money Channels",
+        intro:
+          "Choose the funding method that best fits your transaction size and speed needs. Always verify the reference ID after every top-up.",
+        cards: [
+          {
+            title: "UPI Apps & QR",
+            text: "Instant wallet credit using any UPI-enabled app. Ideal for quick daily top-ups and bill payments.",
+          },
+          {
+            title: "Net Banking",
+            text: "Transfer directly from supported retail or corporate bank accounts for higher single-transaction loads.",
+          },
+          {
+            title: "Failed Debit Handling",
+            text: "If your bank is debited but the wallet balance does not update, wait 15–30 minutes for status sync before retrying.",
+          },
+        ],
+      },
+      {
+        eyebrow: "KYC & Thresholds",
+        heading: "2. Wallet Limits, KYC Tiers & Compliance",
+        intro:
+          "Your wallet balance cap and monthly load limits depend on your completed KYC level.",
+        cards: [
+          {
+            title: "Minimum KYC Wallet",
+            text: "Great for getting started with basic recharges and utility bills, with standard monthly load caps.",
+          },
+          {
+            title: "Full KYC Wallet",
+            text: "Unlocks higher wallet balance limits, higher monthly transaction caps, and bank settlement features.",
+          },
+          {
+            title: "Keep PAN & Aadhaar Updated",
+            text: "Ensure your KYC details match your bank account to avoid settlement holds or verification delays.",
+          },
+        ],
+      },
+      {
+        eyebrow: "Bank Payouts",
+        heading: "3. Settlements & Bank Transfers",
+        intro:
+          "Move funds from your digital wallet to your verified bank account and track every transfer with its UTR.",
+        cards: [
+          {
+            title: "IMPS Transfers",
+            text: "Typically processed within seconds to a few minutes 24x7 for supported bank accounts.",
+          },
+          {
+            title: "NEFT Batches",
+            text: "Cleared in half-hourly banking batches—suitable for larger or non-urgent settlements.",
+          },
+          {
+            title: "UTR Tracking",
+            text: "Every completed bank payout generates a Unique Transaction Reference (UTR) for bank-side verification.",
+          },
+        ],
+      },
+      {
+        eyebrow: "Account Safety",
+        heading: "4. Wallet Security & Fraud Prevention",
+        intro:
+          "Protect your wallet balance with simple, everyday security habits.",
+        cards: [
+          {
+            title: "Never Share OTPs or PINs",
+            text: "Support teams never ask for your password, OTP, UPI PIN, or remote screen-sharing access.",
+          },
+          {
+            title: "Verify Before Sending",
+            text: "Double-check recipient account numbers, IFSC codes, and amounts before confirming any transfer.",
+          },
+          {
+            title: "Report Suspicious Activity",
+            text: "If you spot an unrecognized login or debit, change your password immediately and contact support.",
+          },
+        ],
+      },
+    ],
+    exploreMore: {
+      eyebrow: "Explore More",
+      heading: "Detailed Wallet Guides & Resources",
+      subheading:
+        "Learn more about adding money, KYC tiers, bank settlements, account security, and reconciling your wallet statements.",
+      items: [
+        {
+          badge: "Top-Up",
+          title: "Wallet Top-Up & Add Money Guide",
+          description:
+            "Understand supported funding methods (UPI, net banking, cards), processing times, and failed-debit handling.",
+          href: "/wallet/add-money-guide",
+        },
+        {
+          badge: "KYC & Limits",
+          title: "Wallet Limits, KYC & Tiers",
+          description:
+            "Compare minimum vs full KYC wallet limits, monthly load caps, and how verification unlocks higher thresholds.",
+          href: "/wallet/kyc-limits",
+        },
+        {
+          badge: "Settlements",
+          title: "Settlements & Bank Transfers",
+          description:
+            "Learn how wallet-to-bank payouts work, IMPS/NEFT timelines, and how to track UTR references.",
+          href: "/wallet/settlements-guide",
+        },
+        {
+          badge: "Security",
+          title: "Wallet Security & Fraud Prevention",
+          description:
+            "Practical habits to protect your wallet balance, spot phishing attempts, and respond to unauthorized activity.",
+          href: "/wallet/security-guide",
+        },
+        {
+          badge: "Statements",
+          title: "Reconciliation & Statements",
+          description:
+            "How to read opening/closing balances, filter transaction logs, and export records for accounting or tax.",
+          href: "/wallet/statements-guide",
+        },
+      ],
+    },
   },
 
   payouts: {

@@ -41,7 +41,7 @@ const UTILITY_SIGNUP_URL =
   "/signup";
 
 const paymentServices = [
-  { icon: Smartphone, label: "Recharge & Bills" },
+  { icon: Smartphone, label: "Utility Bill" },
   { icon: Zap, label: "Fast Payments" },
   { icon: CreditCard, label: "Credit Cards" },
   { icon: ShieldCheck, label: "Insurance" },

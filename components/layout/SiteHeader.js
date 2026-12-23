@@ -29,7 +29,7 @@ const UTILITY_LOGIN_URL = "/login";
 
 const navGroups = [
   {
-    label: "Recharge & Bills",
+    label: "Utility Bill",
     links: [
       { label: "Mobile Recharge", href: "/service-payment/mobile" },
       { label: "Bill Payments", href: "/service-payment/bill-payments" },
