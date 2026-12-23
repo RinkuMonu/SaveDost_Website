@@ -1,3 +1,4 @@
+import MergedServiceAppCTA from "../../../components/payments/MergedServiceAppCTA";
 import { BadgePercent, CheckCircle2, Clock3, CreditCard, ShieldCheck } from "lucide-react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import CreditSlider from "../../../components/CreditSlider";
@@ -77,7 +78,7 @@ const features = [
   },
 ];
 
-export default function CreditCardPage() {
+function CreditCardPage() {
   const data = {
     id: 1,
     subheading: "Credit Card Solutions",
@@ -239,5 +240,18 @@ export default function CreditCardPage() {
       />
       <ContactBanner />
     </main>
+  );
+}
+
+
+export default function MergedServicePage(props) {
+  return (
+    <>
+      <CreditCardPage {...props} />
+      <MergedServiceAppCTA
+        service={"Credit Card"}
+        buttonText={"Pay Card Bill"}
+      />
+    </>
   );
 }

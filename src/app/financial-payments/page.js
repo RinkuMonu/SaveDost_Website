@@ -1,3 +1,4 @@
+import MergedServiceAppCTA from "../../../components/payments/MergedServiceAppCTA";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -255,7 +256,7 @@ const faqs = [
   },
 ];
 
-export default function FinancialPaymentsPage() {
+function FinancialPaymentsPage() {
   return (
     <main className="overflow-hidden bg-white">
       <section className="relative isolate overflow-hidden bg-linear-to-br from-[#eaf8fa] via-white to-[#dff3f7] px-5 py-16 sm:px-8 lg:py-24">
@@ -769,5 +770,18 @@ export default function FinancialPaymentsPage() {
       </ScrollReveal>
       <ContactBanner />
     </main>
+  );
+}
+
+
+export default function MergedServicePage(props) {
+  return (
+    <>
+      <FinancialPaymentsPage {...props} />
+      <MergedServiceAppCTA
+        service={"Financial Payments"}
+        buttonText={"Get Started"}
+      />
+    </>
   );
 }

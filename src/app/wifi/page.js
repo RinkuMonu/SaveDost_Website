@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CheckCircle2, FileText, Minus, Router, ShieldCheck, Wifi } from "lucide-react";
-import LeadServicePage from "../../../components/leads/LeadServicePage";
+import PublicServiceContent from "./PublicServiceContent";
 import { WifiSpeedFinder } from "../../../components/payments/RechargeInteractiveTools";
 
 export const metadata = {
@@ -74,7 +74,7 @@ const wifiFaqs = [
 export default function WifiPage() {
   return (
     <>
-      <LeadServicePage productType="WIFI" />
+      <PublicServiceContent />
 
       <div className="bg-[#f1f8fa] px-4 pb-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[1120px] space-y-8">

@@ -1,5 +1,6 @@
 "use client";
 
+import MergedServiceAppCTA from "../../../components/payments/MergedServiceAppCTA";
 import React from "react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import Image from "next/image";
@@ -312,4 +313,16 @@ function Page() {
   );
 }
 
-export default Page;
+
+
+export default function MergedServicePage(props) {
+  return (
+    <>
+      <Page {...props} />
+      <MergedServiceAppCTA
+        service={"mATM"}
+        buttonText={"Find mATM"}
+      />
+    </>
+  );
+}

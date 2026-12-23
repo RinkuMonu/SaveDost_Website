@@ -1,4 +1,5 @@
 "use client";
+import MergedServiceAppCTA from "../../../components/payments/MergedServiceAppCTA";
 import React from "react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import ServicesSection2 from "../../../components/ServicesSection2";
@@ -365,4 +366,16 @@ function page() {
   );
 }
 
-export default page;
+
+
+export default function MergedServicePage(props) {
+  return (
+    <>
+      <page {...props} />
+      <MergedServiceAppCTA
+        service={"DMT / Money Transfer"}
+        buttonText={"Send Money"}
+      />
+    </>
+  );
+}

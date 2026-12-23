@@ -614,19 +614,13 @@ export default function TrainBookingPage() {
                         Total {formatMoney(payableTotal)}
                       </p>
                     </div>
-<button
-                      type="button"
-                      className={buttonClass}
-                      onClick={canBook ? beginCheckout : beginCheckoutApp}
-                      disabled={!journeyDate || busy === "booking"}
-                    >
-                      Continue to checkout
-                    </button>
-                    <PaymentAppModal
-                      open={showPaymentApp}
-                      onClose={() => setShowPaymentApp(false)}
-                      service="Train Booking"
-                    />
+                    <button type="button" className={buttonClass} onClick={beginCheckoutApp} disabled={!journeyDate || busy === "booking"}>Continue to checkout</button>
+    <PaymentAppModal
+      open={showPaymentApp}
+      onClose={() => setShowPaymentApp(false)}
+      service="Train Booking"
+    />
+
                   </div>
                 </div>
               ) : null}

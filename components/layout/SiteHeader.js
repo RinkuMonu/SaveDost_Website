@@ -18,14 +18,14 @@ import {
   Mail,
   Menu,
   Phone,
+  Router,
+  Sun,
   ShieldCheck,
   CreditCard,
   X,
 } from "lucide-react";
 
-const UTILITY_LOGIN_URL =
-  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
-  "https://utility.finuniques.in/login";
+const UTILITY_LOGIN_URL = "/login";
 
 const navGroups = [
   {
@@ -44,6 +44,8 @@ const navGroups = [
       { label: "Gift Cards", href: "/gift-cards" },
       { label: "Digital Gold & Silver", href: "/digital-gold-silver" },
       { label: "BBPS Services", href: "/bbps" },
+      { label: "Wi-Fi Connection", href: "/wifi", icon: Router },
+      { label: "Solar Installation", href: "/solar-installation", icon: Sun },
     ],
   },
   {

@@ -1,3 +1,4 @@
+import MergedServiceAppCTA from "../../../components/payments/MergedServiceAppCTA";
 import ServiceBanner from "../../../components/ServiceBanner";
 import ContactBanner from "../../../components/ContactBanner";
 import FAQ from "../../../components/Bike Insurance/FAQ";
@@ -71,7 +72,7 @@ const faqs = [
   },
 ];
 
-export default function Page() {
+function Page() {
   const data = {
     id: 1, subheading: "IDENTITY & KYC", heading: "Digital Identity & KYC Verification",
     description: "Quick, consent-based digital checks for individuals and businesses. Verify identity, documents, and business details through supported verification services.",
@@ -184,5 +185,18 @@ export default function Page() {
       <FAQ faqs={faqs} subheading="Common questions about identity and KYC verification." />
       <ContactBanner />
     </main>
+  );
+}
+
+
+export default function MergedServicePage(props) {
+  return (
+    <>
+      <Page {...props} />
+      <MergedServiceAppCTA
+        service={"Identity & KYC"}
+        buttonText={"Start KYC"}
+      />
+    </>
   );
 }

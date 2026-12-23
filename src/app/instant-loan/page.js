@@ -540,6 +540,68 @@ export default function InstantLoanPage() {
         </div>
       </section>
 
+      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <article className="rounded-3xl border border-[#d7e9ed] bg-white p-7 shadow-sm sm:p-9">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                <IndianRupee size={21} aria-hidden="true" />
+              </span>
+              <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
+                Interest rates, processing fees &amp; repayment
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-slate-600">
+                Always compare the total cost of borrowing—not only the monthly EMI—inside the
+                lender&apos;s Key Fact Statement (KFS) and loan agreement.
+              </p>
+              <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
+                {[
+                  ["Annual Percentage Rate (APR):", "Combines interest rate with mandatory fees so you can compare offers on an apples-to-apples basis."],
+                  ["Processing & GST charges:", "Usually a one-time fee deducted at disbursal—verify net amount credited to your bank account."],
+                  ["Repayment & tenure:", "Shorter tenures mean higher EMIs but lower total interest; longer tenures ease monthly pressure but raise total cost."],
+                  ["Late-payment & bounce fees:", "Keep sufficient bank balance before your NACH/auto-debit date to protect your credit score."],
+                ].map(([lead, body]) => (
+                  <li key={lead} className="rounded-xl border border-[#e3f0f3] bg-[#f7fbfc] p-3.5">
+                    <strong className="text-[#0C3D4C]">{lead}</strong> {body}
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="rounded-3xl border border-[#d7e9ed] bg-[#f3f9fb] p-7 shadow-sm sm:p-9">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#0C3D4C] text-white">
+                <ShieldCheck size={21} aria-hidden="true" />
+              </span>
+              <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
+                Safety tips before applying online
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-slate-600">
+                Protecting your identity and verifying the lender helps you borrow safely.
+              </p>
+              <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
+                {[
+                  "Never transfer 'security deposit', 'GST', or 'processing fees' in advance to any personal UPI ID or savings account.",
+                  "Verify the lender's legal name, RBI-regulated status, grievance officer email, and written loan agreement before e-signing.",
+                  "Be wary of messages promising 'guaranteed approval' regardless of income or credit profile.",
+                  "Never share OTPs, banking passwords, or card CVVs with unknown callers claiming to expedite disbursal.",
+                  "Borrow only what serves a genuine need and comfortably fits alongside rent, bills, and emergency savings.",
+                ].map((tip) => (
+                  <li key={tip} className="flex items-start gap-2.5">
+                    <CheckCircle2 size={17} className="mt-1 shrink-0 text-[#65ae31]" aria-hidden="true" />
+                    <span>{tip}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+          <p className="rounded-2xl border border-[#d7e9ed] bg-white px-5 py-3.5 text-xs leading-5 text-slate-600">
+            Note: Any EMI example or calculator figure on this page is strictly illustrative. Final
+            eligibility, interest rate, charges, tenure, and disbursal decisions are determined
+            solely by the lending institution.
+          </p>
+        </div>
+      </section>
+
       <FAQ
         faqs={faqs}
         label="Instant Loan Help"

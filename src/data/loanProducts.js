@@ -458,9 +458,9 @@ export const loanProducts = {
   business: {
     slug: "business",
     eyebrow: "Business loan",
-    title: "Put growth capital behind your next move.",
+    title: "Collateral-free business loans built for fast growth.",
     description:
-      "Explore business funding for working capital, expansion, inventory, equipment, or operational priorities with enterprise-focused assessment.",
+      "Get 100% digital, unsecured business funding for working capital, inventory, equipment, or expansion with quick approvals and flexible EMI tenures.",
     heroImage: "/loan/generated/business-loan-hero.png",
     heroAlt: "Indian small business owners planning growth with a tablet",
     heroOverlay: "from-[#123c3c]/96 via-[#123c3c]/68 to-transparent",
@@ -475,41 +475,53 @@ export const loanProducts = {
       "Assess fees and total repayment before acceptance",
     ],
     highlights: [
-      { value: "Operate", label: "Working capital" },
-      { value: "Expand", label: "New capacity" },
-      { value: "Stock", label: "Inventory needs" },
-      { value: "Invest", label: "Business equipment" },
+      { value: "Collateral-Free", label: "100% unsecured loan" },
+      { value: "100% Digital", label: "Fast online approval" },
+      { value: "Flexible", label: "Tailored loan & EMI" },
+      { value: "6% – 36%*", label: "Interest p.a. (6+ mo)" },
     ],
-    benefitLabel: "Capital with a purpose",
-    benefitTitle: "Funding aligned with business cash flow",
+    benefitLabel: "Features & Benefits",
+    benefitTitle: "Instant digital funding aligned with your business cash flow",
     benefitIntro:
-      "Business-loan assessment focuses on operating history, banking patterns, revenue, profitability, obligations, and the proposed use of funds.",
+      "Designed for self-employed individuals, micro-entrepreneurs, small business owners, and MSMEs—with minimal digital paperwork, no collateral, and nil foreclosure charges.",
     benefits: [
       {
-        title: "Working-capital support",
-        text: "Manage eligible inventory, receivables, seasonal demand, and operating cycles.",
+        title: "Collateral-free & 100% digital",
+        text: "No need to pledge personal or business assets. Complete your application online on finUnique with quick approvals and rapid disbursal.",
       },
       {
-        title: "Expansion funding",
-        text: "Prepare for a new outlet, added capacity, technology, or market growth.",
+        title: "Flexible amounts & EMI tenures",
+        text: "Choose from small ticket sizes (₹1L–₹2L+) to larger MSME requirements with structured EMI plans that fit your cash flow.",
       },
       {
-        title: "Business-led assessment",
-        text: "Present banking, tax, financial, and ownership information clearly.",
+        title: "Transparent rates & nil foreclosure",
+        text: "Interest rates start from 6% p.a. (up to 36% p.a. for 6+ months; up to 45% p.a. below 6 months) with nil foreclosure charges.",
+      },
+      {
+        title: "Built for retailers & MSMEs",
+        text: "Ideal for kirana stores, finUnique merchants, distributors, and service businesses managing daily stock and seasonal demand.",
+      },
+      {
+        title: "Minimal digital paperwork",
+        text: "Apply with PAN, Aadhaar, selfie verification, and 3 months' bank statements—no lengthy branch visits or physical files.",
+      },
+      {
+        title: "Dedicated finUnique guidance",
+        text: "Get end-to-end support from eligibility check to disbursal, plus an EMI planner to keep monthly repayments comfortable.",
       },
     ],
     assistanceBanners: [
       {
         label: "finUnique support",
-        title: "Present a clearer business funding case",
-        text: "Organise the funding purpose, banking, tax, ownership, and cash-flow records commonly reviewed by lenders.",
+        title: "Minimal digital documentation, faster disbursal",
+        text: "Keep your PAN, Aadhaar, selfie verification, and last 3 months' bank statements ready for a quick eligibility check.",
         href: "/contact",
         cta: "Get business-loan guidance",
       },
       {
         label: "Business benefit",
-        title: "Match repayment with operating cash flow",
-        text: "Estimate repayment before committing capital to inventory, equipment, or expansion.",
+        title: "Plan your EMI & tenure before you apply",
+        text: "Estimate monthly repayments for working capital, stock purchase, or equipment so your cash flow stays comfortable.",
         href: "/loan-emi",
         cta: "Plan the business EMI",
       },
@@ -517,34 +529,34 @@ export const loanProducts = {
     featureImage: "/loan/bvs.png",
     featureAlt: "Business growth finance illustration",
     useCaseLabel: "Business funding needs",
-    useCaseTitle: "Capital for the stage your business is in",
-    useCaseIntro: "Match the loan request to a measurable business purpose and repayment source.",
+    useCaseTitle: "Capital for every stage of your business",
+    useCaseIntro: "Use your collateral-free business loan for daily operations or your next big expansion.",
     useCases: [
-      "Working capital cycle",
-      "Inventory or bulk purchase",
-      "New branch or expansion",
-      "Technology and equipment",
+      "Working capital & daily operations",
+      "Inventory & stock purchases",
+      "Equipment & machinery financing",
+      "Business expansion & new outlets",
     ],
-    processTitle: "A business-first assessment journey",
+    processTitle: "A fast, 100% digital business-loan journey",
     steps: [
       {
-        title: "Define the purpose",
-        text: "State the funding need, use, amount, and expected business outcome.",
+        title: "Check eligibility online",
+        text: "Enter basic personal and business details, including age (21–60 years) and Udyam registration if available.",
       },
       {
-        title: "Share business records",
-        text: "Provide ownership, vintage, banking, tax, and financial details.",
+        title: "Upload minimal KYC & bank docs",
+        text: "Submit PAN, Aadhaar, a quick selfie, address proof, and your last 3 months' bank statements digitally.",
       },
       {
-        title: "Complete assessment",
-        text: "The lender reviews cash flow, obligations, profile, and applicable security.",
+        title: "Instant profile assessment",
+        text: "We evaluate your business stability, cash flow, turnover, and credit history for quick approval.",
       },
       {
-        title: "Review facility terms",
-        text: "Understand structure, rate, fee, repayment, covenants, and disbursal.",
+        title: "Quick disbursal & flexible EMIs",
+        text: "Review your sanctioned amount, interest rate, and tenure, then receive funds directly in your bank account.",
       },
     ],
-    eligibilityTitle: "Typical business-loan eligibility",
+    eligibilityTitle: "Business-loan eligibility criteria",
     eligibility: [
       "Eligible proprietorship, partnership, company, or professional",
       "Required business vintage under lender policy",
@@ -552,7 +564,7 @@ export const loanProducts = {
       "Acceptable banking, tax, credit, and compliance profile",
       "Udyam or MSME registration may be requested or eligible for a relevant scheme",
     ],
-    documentsTitle: "Business-loan documents",
+    documentsTitle: "Documents required (100% digital)",
     documents: [
       "Promoter and business KYC documents",
       "Bank statements and income-tax returns",
@@ -609,24 +621,24 @@ export const loanProducts = {
     faqIntro: "Answers about eligible entities, MSME loans, use of funds, assessment and records.",
     faqs: [
       {
-        question: "What can business-loan funds support?",
+        question: "Do I need to pledge collateral for a business loan?",
         answer:
-          "Depending on product terms, funds may support working capital, inventory, equipment, expansion, technology, or other eligible business needs.",
+          "No. These business loans are 100% unsecured and collateral-free, meaning you do not need to pledge any personal or business property or assets.",
       },
       {
-        question: "How is a business assessed?",
+        question: "What are the interest rates and foreclosure charges?",
         answer:
-          "Lenders may review business vintage, turnover, profitability, bank conduct, tax filings, ownership, obligations, credit history, and funding purpose.",
+          "Interest rates generally start around 6% p.a. and can go up to 36% p.a. for tenures of 6 months and above (up to 45% p.a. for tenures below 6 months), depending on your credit score, turnover, and tenure. Foreclosure charges are typically nil, while delayed payments may attract penal charges.",
       },
       {
-        question: "Is security always required?",
+        question: "Who is eligible to apply for this business loan?",
         answer:
-          "It depends on the product, amount, business profile, and lender policy. Some facilities may be unsecured while others require collateral or guarantees.",
+          "Self-employed individuals, micro-entrepreneurs, small business owners, and MSMEs aged 21 to 60 years with active business operations and consistent cash flow are eligible. Having an Udyam registration is preferred.",
       },
       {
-        question: "Why are GST and bank records important?",
+        question: "What documents are required to apply?",
         answer:
-          "They can help demonstrate operating activity, revenue patterns, cash flow, and the business’s ability to service repayment.",
+          "You only need minimal digital documents: PAN Card, Aadhaar Card, selfie verification, address proof (Aadhaar or recent utility bill), last 3 months' bank statements, and a canceled cheque.",
       },
       {
         question: "Is Udyam registration compulsory for every business loan?",

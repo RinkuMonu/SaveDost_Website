@@ -1,3 +1,4 @@
+import MergedServiceAppCTA from "../../../../components/payments/MergedServiceAppCTA";
 import PaymentServiceGuide from "../../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
@@ -6,10 +7,23 @@ export const metadata = {
     "Review Aadhaar-enabled banking services, biometric cash withdrawals, balance enquiries, mini statements, and portal activity logs.",
 };
 
-export default function Page() {
+function Page() {
   return (
     <>
       <PaymentServiceGuide slug="aeps-portal" />
+    </>
+  );
+}
+
+
+export default function MergedServicePage(props) {
+  return (
+    <>
+      <Page {...props} />
+      <MergedServiceAppCTA
+        service={"AEPS Banking"}
+        buttonText={"Open AEPS"}
+      />
     </>
   );
 }

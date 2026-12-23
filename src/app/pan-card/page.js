@@ -1,3 +1,4 @@
+import MergedServiceAppCTA from "../../../components/payments/MergedServiceAppCTA";
 import React from "react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import Image from "next/image";
@@ -295,4 +296,16 @@ function page() {
   );
 }
 
-export default page;
+
+
+export default function MergedServicePage(props) {
+  return (
+    <>
+      <page {...props} />
+      <MergedServiceAppCTA
+        service={"PAN Card"}
+        buttonText={"Apply for PAN"}
+      />
+    </>
+  );
+}
