@@ -1409,7 +1409,7 @@ function Brand() {
       aria-label="Go to finUnique home page"
     >
       <Image
-        src="/logo.png"
+        src="/bbps/finunique-logo.png"
         alt="Finunique"
         width={40}
         height={40}
@@ -1552,7 +1552,7 @@ function LoginVisual() {
         <div className="relative h-56 w-36 overflow-hidden rounded-[30px] border-[7px] border-[#354d6c] bg-white shadow-2xl">
           <span className="absolute left-1/2 top-1 h-3 w-14 -translate-x-1/2 rounded-full bg-[#1c293a]" />
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <Image src="/logo.png" alt="Finunique" width={42} height={49} />
+            <Image src="/bbps/finunique-logo.png" alt="Finunique" width={42} height={49} />
             <ShieldCheck size={56} className="mt-5 text-[#00a8e8]" fill="#e8f7fb" />
             <span className="mt-3 text-[9px] font-bold text-[#12396d]">
               Safe &amp; Simple Payments

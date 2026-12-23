@@ -348,12 +348,12 @@ export default function SiteHeader() {
           aria-label="Finunique home"
         >
           <Image
-            src="/logo.png"
+            src="/bbps/finunique-logo.png"
             width={56}
             height={56}
             alt="Finunique"
             priority
-            className="h-[40px] w-[40px] object-contain sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px]"
+            className="h-[40px] w-[40px] object-contain mix-blend-multiply sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px]"
           />
         </Link>
 
