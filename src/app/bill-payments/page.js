@@ -39,11 +39,11 @@ function page() {
     },
     {
       question: "Can I pay bills anytime?",
-      answer: "Yes, our service is available 24/7 for your convenience.",
+      answer: "You can start a bill-payment request when the service and the selected biller's system are available. Availability may vary.",
     },
     {
       question: "Can I schedule recurring payments?",
-      answer: "Absolutely! Set up automatic payments for regular bills to avoid late fees.",
+      answer: "Check the available payment options in the bill-payment flow. The website does not automatically claim to offer scheduling unless that option is shown.",
     },
     {
       question: "What if my payment fails?",

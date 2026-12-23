@@ -16,6 +16,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import Checkout from "./Checkout";
+import PaymentAppModal from "./PaymentAppModal";
 import {
   Card,
   Field,
@@ -36,6 +37,7 @@ import {
 } from "./WalletBillShared";
 import {
   clearIdempotencyKey,
+  cachedPaymentGet,
   formatMoney,
   formatPaymentDate,
   isTerminalPaymentStatus,
@@ -64,6 +66,7 @@ export default function GiftCardsPage() {
   const [amount, setAmount] = useState("500");
   const [quantity, setQuantity] = useState("1");
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [showPaymentApp, setShowPaymentApp] = useState(false);
   const [checkoutDraft, setCheckoutDraft] = useState(null);
   const [revealed, setRevealed] = useState({});
   const [busy, setBusy] = useState("");
@@ -74,14 +77,16 @@ export default function GiftCardsPage() {
   const purchaseIdempotency = useRef({ referenceId: "", key: "" });
   const pendingPurchaseCheckout = useRef(null);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (signal) => {
+    const requestSignal = signal && typeof signal.aborted === "boolean" ? signal : null;
     setLoading(true);
     setError("");
     try {
       const [catalogResponse, historyResponse] = await Promise.all([
-        paymentApi("gift-cards/catalog"),
-        paymentApi("gift-cards/history"),
+        cachedPaymentGet("gift-cards/catalog"),
+        paymentApi("gift-cards/history", { signal: requestSignal }),
       ]);
+      if (requestSignal?.aborted) return;
       const brandCards = Array.isArray(catalogResponse?.data?.brands)
         ? catalogResponse.data.brands
         : [];
@@ -94,16 +99,19 @@ export default function GiftCardsPage() {
       ]);
       setHistory(Array.isArray(historyResponse?.data) ? historyResponse.data : []);
     } catch (requestError) {
+      if (requestSignal?.aborted) return;
       setError(mapPaymentError(requestError));
       setCatalog([]);
       setHistory([]);
     } finally {
-      setLoading(false);
+      if (!requestSignal?.aborted) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    loadData();
+    const controller = new AbortController();
+    loadData(controller.signal);
+    return () => controller.abort();
   }, [loadData]);
 
   const filteredCatalog = useMemo(
@@ -142,9 +150,33 @@ export default function GiftCardsPage() {
     setConfirmOpen(true);
   };
 
+  const startPurchaseApp = () => {
+    if (
+      !selection ||
+      !Number.isFinite(total) ||
+      total < minimum ||
+      total > maximum ||
+      Number(quantity) < 1 ||
+      Number(quantity) > 10
+    ) {
+      setError(
+        `Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`
+      );
+      return;
+    }
+    setError("");
+    setConfirmOpen(true);
+  };
+
   const confirmPurchase = () => {
     setConfirmOpen(false);
     setCheckoutDraft({ ...selection, amount: Number(amount), quantity: Number(quantity), total });
+    setNotice("");
+  };
+
+  const confirmPurchaseApp = () => {
+    setConfirmOpen(false);
+    setShowPaymentApp(true);
     setNotice("");
   };
 
@@ -459,8 +491,8 @@ export default function GiftCardsPage() {
               <button
                 type="button"
                 className={`${buttonClass} w-full`}
-                onClick={startPurchase}
-                disabled={!canCheckout || modeLoading || busy === "purchase"}
+                onClick={canCheckout ? startPurchase : startPurchaseApp}
+                disabled={modeLoading || busy === "purchase"}
               >
                 Continue to checkout
               </button>
@@ -828,7 +860,12 @@ export default function GiftCardsPage() {
         confirmLabel="Continue"
         busy={busy === "purchase"}
         onCancel={() => setConfirmOpen(false)}
-        onConfirm={confirmPurchase}
+        onConfirm={canCheckout ? confirmPurchase : confirmPurchaseApp}
+      />
+      <PaymentAppModal
+        open={showPaymentApp}
+        onClose={() => setShowPaymentApp(false)}
+        service="Gift Cards"
       />
     </FeaturePage>
   );

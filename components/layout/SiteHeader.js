@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { FaApple } from "react-icons/fa";
 import { motion } from "framer-motion";
@@ -126,7 +126,7 @@ const navGroups = [
   },
 ];
 
-function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMenu, startNavigation, pathname }) {
+function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMenu, startNavigation, pathname, router }) {
   const isOpen = activeMenu === group.label;
   const isLocked = lockMenu === group.label;
 
@@ -159,12 +159,21 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
         className={`absolute left-0 top-17 min-w-56 z-50 rounded-lg border border-gray-100 bg-white shadow-[0_12px_35px_rgba(0,38,91,0.16)] transition-all duration-150 [max-height:calc(100vh-108px)] [overflow-y:auto] [overscroll-behavior:contain] ${group.links.length > 12 ? "lg:grid-cols-2 lg:gap-3" : ""} ${isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"} border-t-0 border-r-0 border-b border-l`}
       >
         {group.links.map((link) => {
-          const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
+          const isSectionLink = Boolean(link.href && link.href.includes("#"));
+          const linkActive = !isSectionLink && Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
           const isMulti = group.links.length > 12;
           return (
             <Link
               key={link.href + link.label}
               href={link.href}
+              onMouseEnter={() => {
+                const base = link.href.split("#")[0];
+                if (base) router.prefetch(base);
+              }}
+              onFocus={() => {
+                const base = link.href.split("#")[0];
+                if (base) router.prefetch(base);
+              }}
               onClick={(event) => startNavigation(event, group.label)}
               className={`block whitespace-nowrap px-5 py-3 text-sm font-medium transition-colors rounded-md ${isMulti ? "text-left" : ""} ${linkActive ? "bg-[#eff8ff] text-[#003a80]" : "text-gray-700 hover:bg-[#eff8ff] hover:text-[#003a80]"}`}
             >
@@ -190,6 +199,7 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const [activeMenu, setActiveMenu] = useState(null);
   const [lockedMenu, setLockedMenu] = useState(null);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -265,10 +275,22 @@ export default function SiteHeader() {
   );
 
   const startNavigation = (event, menuLabel = null) => {
-    const targetPath = event?.currentTarget?.getAttribute("href")?.split(/[?#]/)[0];
+    const rawHref = event?.currentTarget?.getAttribute("href") || "";
+    const [targetPath, hash] = rawHref.split("#");
+    const cleanPath = targetPath?.split("?")[0];
     setActiveMenu(null);
     setLockedMenu(menuLabel);
-    if (targetPath === pathname) return;
+
+    if (hash && cleanPath === pathname) {
+      event.preventDefault();
+      const targetEl = document.getElementById(hash);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    if (cleanPath === pathname) return;
 
     setIsNavigating(true);
     if (navigationTimer.current) clearTimeout(navigationTimer.current);
@@ -346,20 +368,17 @@ export default function SiteHeader() {
         <Link
           href="/"
           onClick={startNavigation}
-          className="flex shrink-0 items-center gap-2.5"
-          aria-label="finUnique home"
+          className="relative z-10 flex shrink-0 items-center gap-2.5"
+          aria-label="Finunique home"
         >
           <Image
-            src="/image/finunique logo without text.png"
-            width={48}
-            height={48}
-            alt="finUnique Logo"
+            src="/logo.png"
+            width={56}
+            height={56}
+            alt="Finunique"
             priority
-            className="h-[48px] w-[48px] object-contain"
+            className="h-[40px] w-[40px] object-contain sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px]"
           />
-          <span className="text-2xl font-bold tracking-tight text-[#125d8a]">
-            fin<span className="text-[#0096d6]">Unique</span>
-          </span>
         </Link>
 
         <div className="flex items-center gap-1 lg:hidden">
@@ -381,6 +400,7 @@ export default function SiteHeader() {
         setLockMenu={setLockedMenu}
         startNavigation={startNavigation}
         pathname={pathname}
+        router={router}
       />
     ))}
   </div>
@@ -395,7 +415,7 @@ export default function SiteHeader() {
       className="flex shrink-0 items-center gap-1 whitespace-nowrap p-1 text-xs font-semibold text-[#002f6c] transition-colors hover:text-[#00a8e8] xl:gap-1.5 xl:text-sm"
     >
       <Download size={16} strokeWidth={1.8} />
-      <span>Download App</span>
+      <span className="hidden 2xl:inline">Download App</span>
     </button>
 
     {session?.authenticated ? (
@@ -594,11 +614,20 @@ export default function SiteHeader() {
                           <div className="overflow-hidden">
                             <div className="mx-3 mb-3 grid gap-1 border-t border-[#e4eff1] pt-2">
                               {group.links.map((link) => {
-                                const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
+                                const isSectionLink = Boolean(link.href && link.href.includes("#"));
+                                const linkActive = !isSectionLink && Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
                                 return (
                                   <Link
                                     key={link.href + link.label}
                                     href={link.href}
+                                    onMouseEnter={() => {
+                                      const base = link.href.split("#")[0];
+                                      if (base) router.prefetch(base);
+                                    }}
+                                    onFocus={() => {
+                                      const base = link.href.split("#")[0];
+                                      if (base) router.prefetch(base);
+                                    }}
                                     onClick={(event) => {
                                       closeMobileMenu();
                                       startNavigation(event);
