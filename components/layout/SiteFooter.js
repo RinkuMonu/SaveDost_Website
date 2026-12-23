@@ -13,7 +13,7 @@ const quickLinks = [
 
 const navigationLinks = [
   {
-    title: "Recharge & Bills",
+    title: "Utility Bill",
     links: [
       ["Mobile Recharge", "/service-payment/mobile"],
       ["Bill Payments", "/service-payment/bill-payments"],
@@ -38,10 +38,8 @@ const navigationLinks = [
     title: "Financial Services",
     links: [
       ["Financial Payments", "/financial-payments"],
-      ["Wallet", "/wallet"],
-      ["Contact Book", "/contact-book"],
       ["Payouts", "/payouts"],
-      ["Money Transfer", "/money-transfer"],
+      ["Domestic Money Transfer", "/money-transfer"],
       ["AEPS Banking", "/aeps/portal"],
       ["Collections", "/collections"],
       ["Expense Cards", "/expense-cards"],

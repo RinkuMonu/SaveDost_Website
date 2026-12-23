@@ -40,6 +40,26 @@ const panFaqs = [
     answer:
       "Matching name, date of birth, and gender between PAN and Aadhaar enables smoother PAN-Aadhaar linking, ITR e-filing, KYC onboarding, and banking services.",
   },
+  {
+    question: "Which documents are commonly needed for a new Indian PAN application?",
+    answer:
+      "Applicants typically submit Proof of Identity (POI), Proof of Address (POA), and Proof of Date of Birth (PODB)—such as Aadhaar, Passport, or Voter ID—per official guidelines.",
+  },
+  {
+    question: "What is the difference between PAN correction and PAN reprint?",
+    answer:
+      "PAN correction updates inaccurate details (such as name, DOB, or father's name), while PAN reprint orders a replacement physical card when your existing PAN data needs no changes.",
+  },
+  {
+    question: "How can I track my PAN application status?",
+    answer:
+      "Use the acknowledgement number issued upon submission on the official Protean (NSDL) or UTIITSL tracking portal to follow verification and dispatch updates.",
+  },
+  {
+    question: "What should I do if my physical PAN card is lost or damaged?",
+    answer:
+      "Request a PAN reprint/replacement using your existing PAN number—do not apply for a brand-new PAN card, as holding two active PANs is prohibited.",
+  },
 ];
 
 function page() {
@@ -209,6 +229,52 @@ function page() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <div className="rounded-[24px] border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:p-9">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              Simple Process
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+              How PAN application, correction &amp; reprint works
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["STEP 01", "Select Service Type", "Pick New PAN (49A/49AA), Correction (CSF), or Reprint based on your actual need."],
+                ["STEP 02", "Prepare Proofs", "Keep matching POI, POA, and PODB documents (such as Aadhaar/Passport) clear and legible."],
+                ["STEP 03", "Submit & Verify Details", "Confirm spelling, DOB, and address carefully so details match Aadhaar and tax records."],
+                ["STEP 04", "Track Acknowledgement", "Save your acknowledgement number to monitor verification and e-PAN/card dispatch."],
+              ].map(([step, title, text]) => (
+                <article key={title} className="rounded-2xl border border-white/12 bg-white/7 p-5">
+                  <span className="text-xs font-black tracking-[0.14em] text-[#91d05a]">{step}</span>
+                  <h3 className="mt-2 text-base font-extrabold">{title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-white/75">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">Who uses PAN services?</h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600">
+                <li><strong className="text-[#0C3D4C]">Individuals:</strong> First-time earners, students, and taxpayers opening bank or Demat accounts and filing ITRs.</li>
+                <li><strong className="text-[#0C3D4C]">Businesses &amp; Entities:</strong> Firms, companies, and trusts needing dedicated entity PANs for GST and financial compliance.</li>
+                <li><strong className="text-[#0C3D4C]">Existing Cardholders:</strong> Updating outdated names, DOBs, photos, or replacing lost/damaged physical cards.</li>
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-extrabold text-[#0C3D4C]">Important rules &amp; safety notes</h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600">
+                <li>Holding more than one active PAN for the same individual is prohibited—always use Correction or Reprint instead of re-applying.</li>
+                <li>Final PAN allotment and card dispatch timelines are controlled by authorised entities (Protean/NSDL or UTIITSL) and document accuracy.</li>
+                <li>Review your sub-pages for detailed Form 49A, 49AA, Correction, and Reprint guidelines and document checklists.</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>

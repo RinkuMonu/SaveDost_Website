@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Search, ChevronDown } from "lucide-react";
 
-export default function CitySelect({ label, value, onChange, cities, loading, placeholder, error }) {
+export default function CitySelect({ label, value, onChange, cities, loading, placeholder, error, timeoutMessage, onRetry }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [menuStyle, setMenuStyle] = useState(null);
@@ -75,9 +75,24 @@ export default function CitySelect({ label, value, onChange, cities, loading, pl
             />
           </div>
           <div className="max-h-56 overflow-y-auto py-1">
-            {loading ? <p className="px-3 py-3 text-xs text-slate-500">Loading cities...</p> :
-              filtered.length === 0 ? <p className="px-3 py-3 text-xs text-slate-500">No city found</p> :
-              filtered.map((c) => (
+            {loading && !timeoutMessage ? (
+              <p className="px-3 py-3 text-xs text-slate-500">Loading cities...</p>
+            ) : timeoutMessage ? (
+              <div className="px-3 py-3">
+                <p className="text-xs text-slate-500">{timeoutMessage}</p>
+                {onRetry ? (
+                  <button
+                    type="button"
+                    onClick={(ev) => { ev.stopPropagation(); onRetry(); }}
+                    className="mt-2 w-fit underline underline-offset-4 text-xs text-[#00a8e8] hover:text-[#026381]"
+                  >
+                    Retry
+                  </button>
+                ) : null}
+              </div>
+            ) : filtered.length === 0 ? (
+              <p className="px-3 py-3 text-xs text-slate-500">No cities available</p>
+            ) : filtered.map((c) => (
                 <button
                   key={c.id}
                   type="button"

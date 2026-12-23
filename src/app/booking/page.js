@@ -27,27 +27,27 @@ const flightPlanningSteps = [
   {
     icon: MapPin,
     title: "Choose your route",
-    description: "Start with your departure city, destination, and preferred travel date.",
+    description: "Choose your destination, travel dates and the number of travellers.",
   },
   {
     icon: CalendarDays,
     title: "Compare the details",
-    description: "Review available timings, journey duration, and fare options for your trip.",
+    description: "Compare journey times, fares, room types and available travel options.",
   },
   {
     icon: ShieldCheck,
     title: "Confirm with care",
-    description: "Check passenger names, baggage allowance, and change or cancellation rules.",
+    description: "Review passenger or guest details, the total price and cancellation conditions.",
   },
 ];
 
 const popularFlightRoutes = [
   "Delhi – Mumbai",
-  "Delhi – Goa",
+  "Delhi – Jaipur",
   "Mumbai – Bengaluru",
   "Bengaluru – Hyderabad",
-  "Delhi – Singapore",
-  "Mumbai – Bangkok",
+  "Bengaluru – Mysuru",
+  "Chennai – Bengaluru",
 ];
 
 function Page() {
@@ -584,22 +584,22 @@ function Page() {
 
   // Static top-section data
   const data = {
-    subheading: "TRAVEL & BOOKING",
-    heading: "Plan Every Journey in One Place",
+    subheading: "ONLINE TRAVEL BOOKING",
+    heading: "Travel Booking Made Simple",
     description:
-      "Explore convenient options for flights, hotels, trains, and buses with a simple booking experience and dependable assistance.",
+      "Plan your next trip with FinUnique. Explore flight, train, bus and hotel booking options, compare travel details and choose what suits your journey.",
     bgImage: "/booking/bookingbg.png",
     centerImage: "/booking/book1.png",
   };
   const faqs = [
     {
-      question: "What can I book on finUnique?",
-      answer: "You can explore booking options for flights, trains, buses, and hotels.",
+      question: "What travel services can I explore on FinUnique?",
+      answer: "FinUnique brings flight, train, bus and hotel booking services together so you can choose the right option for your trip.",
     },
     {
       question: "How do I make a booking?",
       answer:
-        "Select a travel category, review the available choices, and continue to the booking platform to complete your reservation.",
+        "Select a travel category, review the available options and follow the instructions on that service to complete your reservation.",
     },
     {
       question: "Is the booking process secure?",
@@ -607,13 +607,13 @@ function Page() {
         "Payments are completed through the booking platform's available payment methods and security process.",
     },
     {
-      question: "Will I get instant confirmation?",
-      answer: "Confirmation timing depends on the travel provider and selected booking option.",
+      question: "How do I know when my booking is confirmed?",
+      answer: "Check your booking status and the confirmation details provided by the selected travel service. Confirmation times can vary by provider.",
     },
     {
       question: "Can I cancel or change my booking?",
       answer:
-        "Cancellation and changes depend on the provider’s policy check details before confirming.",
+        "Changes, cancellations and refunds depend on the travel provider and booking conditions. Review the applicable policy before confirming.",
     },
     {
       question: "What support is available if I face issues?",
@@ -622,22 +622,22 @@ function Page() {
     {
       question: "What should I check before confirming a flight booking?",
       answer:
-        "Review the travel dates, airports, passenger names, baggage allowance, and the fare's change or cancellation conditions before completing your booking.",
+        "Review the travel dates, airport codes, passenger names matching ID/passport, baggage allowance, and the fare's change or cancellation conditions before paying.",
     },
     {
-      question: "Are baggage and cancellation rules the same for every flight?",
+      question: "What should I keep in mind when booking an intercity bus?",
       answer:
-        "No. Baggage allowance and change or cancellation conditions vary by airline and fare type. Check the rules shown for your selected itinerary.",
+        "Compare seater and sleeper options, check boarding and drop-off locations, and follow the operator’s arrival and ID requirements.",
     },
     {
-      question: "Can flight fares or seat availability change?",
+      question: "What should I check before booking a train ticket?",
       answer:
-        "Fares and availability can change as you plan. Review the final itinerary and total shown before confirming your booking.",
+        "Check train stations, travel dates, coach class, passenger details and ticket availability. Keep the PNR or ticket reference after confirmation.",
     },
     {
-      question: "Can I book a flight for an international destination?",
+      question: "What should I review before booking a hotel?",
       answer:
-        "Available destinations depend on the flight options for your route. Select flight booking to check the current options for your trip.",
+        "Compare room types, guest limits, included meals, total charges, check-in and check-out times, ID rules and cancellation conditions.",
     },
   ];
   return (
@@ -692,7 +692,7 @@ function Page() {
             <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
               {data.description}
             </p>
-            <Link href="/service-payment/mobile-recharge" className="pan-hero-button mt-8">
+            <Link href="#booking-services" className="pan-hero-button mt-8">
               Start Booking
             </Link>
           </div>
@@ -735,44 +735,43 @@ function Page() {
         </div>
       </section>
       {/* <ServicesSection3 data={activeData?.data.aeps} /> */}
-      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section id="booking-services" className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
               Travel With finUnique
             </p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-              Everything you need to plan your trip
+              Flights, Trains, Buses &amp; Hotels
             </h2>
             <p className="mt-3 text-base leading-7 text-slate-600">
-              Choose a travel category, review available options, and continue to the booking
-              platform when you are ready.
+              Choose how you want to travel or where you want to stay. Open a service to explore booking options for your dates and destination.
             </p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: Plane,
-                title: "Flights",
-                text: "Explore domestic and international flight options.",
+                title: "Flight Booking",
+                text: "Explore airlines, flight timings and fares for domestic and international trips.",
                 href: "/service-payment/flight-booking",
               },
               {
                 icon: Hotel,
-                title: "Hotels",
-                text: "Find stays across different destinations and budgets.",
+                title: "Hotel Booking",
+                text: "Find hotels by destination, travel dates, room type and budget.",
                 href: "/service-payment/hotel-booking",
               },
               {
                 icon: TrainFront,
-                title: "Trains",
-                text: "Review routes and train travel information.",
+                title: "Train Booking",
+                text: "Explore railway routes, coach classes and ticket availability.",
                 href: "/service-payment/train-booking",
               },
               {
                 icon: BusFront,
-                title: "Buses",
-                text: "Explore operators, routes, timings, and seats.",
+                title: "Bus Booking",
+                text: "Compare intercity bus operators, seat types and boarding points.",
                 href: "/service-payment/bus-booking",
               },
             ].map(({ icon: Icon, title, text, href }) => (
@@ -885,7 +884,7 @@ function Page() {
             <div className="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#e7f7fb] via-[#f2fbfd] to-[#d8f0f6] p-5 sm:min-h-[320px]">
               <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/90 px-3 py-1.5 text-xs font-bold text-[#026381] shadow-sm">
                 <Plane size={15} aria-hidden="true" />
-                Flight planning
+                Trip planning
               </span>
               <Image
                 src="/booking/air1.png"
@@ -899,15 +898,13 @@ function Page() {
 
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
-                Flight booking guide
+                Travel planning guide
               </p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-                Plan your flight with confidence
+                Plan Your Journey with Confidence
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-                Explore domestic and international travel options, compare available itineraries,
-                and choose a flight that suits your schedule. A few quick checks before booking can
-                make your journey easier from take-off to arrival.
+                Whether you are planning a holiday, business trip or family visit, start with your destination and dates. Compare flights, trains, buses and accommodation to find the right combination for your trip.
               </p>
 
               <div className="mt-7 grid gap-4 sm:grid-cols-3">
@@ -931,8 +928,7 @@ function Page() {
               <div className="mt-5 flex items-start gap-3 rounded-xl bg-[#f0f8fa] p-4">
                 <Luggage size={19} className="mt-0.5 shrink-0 text-[#027f9f]" aria-hidden="true" />
                 <p className="text-sm leading-6 text-slate-600">
-                  Baggage allowances, seat options, and ticket conditions can differ by airline and
-                  fare. Check the details for your selected flight before you pay.
+                  Check baggage limits, boarding or check-in times, identification requirements and cancellation rules for your chosen travel service.
                 </p>
               </div>
             </div>
@@ -945,12 +941,11 @@ function Page() {
                   Route inspiration
                 </p>
                 <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-                  Popular flight routes to explore
+                  Explore Travel Routes Across India
                 </h2>
               </div>
               <p className="max-w-xl text-sm leading-6 text-slate-600">
-                These city pairs are ideas for your next trip. Routes, schedules, and fares vary by
-                travel date and availability.
+                Get inspiration for your next city-to-city trip. Available transport modes, schedules and prices depend on the route and travel date.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-2.5">
@@ -959,7 +954,7 @@ function Page() {
                   key={route}
                   className="inline-flex items-center gap-2 rounded-full border border-[#d8e9ed] bg-[#f7fbfc] px-4 py-2 text-sm font-semibold text-[#28515e]"
                 >
-                  <Plane size={14} className="text-[#0289ad]" aria-hidden="true" />
+                  <MapPin size={14} className="text-[#0289ad]" aria-hidden="true" />
                   {route}
                 </span>
               ))}
@@ -975,12 +970,10 @@ function Page() {
                 Before you confirm
               </p>
               <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
-                A smooth booking, from search to confirmation
+                How to Book Your Journey
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">
-                Compare available options, enter accurate traveller or guest details, and review the
-                final amount before payment. Confirmation details are available to save for your
-                journey or stay.
+                Select a booking service, review available options and provide the required details. Follow the booking instructions, check the final amount and keep your confirmation for travel.
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -1020,6 +1013,129 @@ function Page() {
       </section>
       <BookingServicesSection />
 
+      {/* Dedicated 4-Mode Visual Guide */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              All Four Travel Services
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold text-[#0C3D4C] sm:text-4xl">
+              Travel Booking Checklist by Service
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600">
+              Know what to review before booking your ticket or stay. Each service offers different options, requirements and provider policies.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            {[
+              {
+                title: "Bus Booking",
+                tag: "Road Travel",
+                image: "/booking/bus1.png",
+                href: "/service-payment/bus-booking",
+                summary:
+                  "Choose an intercity bus based on departure time, seat type, operator and pickup location. Review the trip details before booking.",
+                points: ["Seater and sleeper options", "Boarding and drop-off locations", "Operator cancellation rules"],
+              },
+              {
+                title: "Train Booking",
+                tag: "Rail Travel",
+                image: "/booking/train1.png",
+                href: "/service-payment/train-booking",
+                summary:
+                  "Plan rail travel by selecting stations, travel dates and coach preferences. Check ticket availability and the reservation status before departure.",
+                points: ["Coach classes and seat availability", "Passenger details and valid ID", "PNR and booking status"],
+              },
+              {
+                title: "Flight Booking",
+                tag: "Air Travel",
+                image: "/booking/air1.png",
+                href: "/service-payment/flight-booking",
+                summary:
+                  "Compare flight timings, total journey duration and fare conditions. Review baggage allowances and airport information before confirming.",
+                points: ["Departure and arrival airports", "Baggage allowance and fare rules", "Airline check-in requirements"],
+              },
+              {
+                title: "Hotel Booking",
+                tag: "Stays & Rooms",
+                image: "/booking/hotel1.png",
+                href: "/service-payment/hotel-booking",
+                summary:
+                  "Find a stay that suits your trip by comparing location, room type, guest capacity, facilities and the total booking price.",
+                points: ["Room types and included amenities", "Guest ID and check-in policy", "Taxes and cancellation conditions"],
+              },
+            ].map((item) => (
+              <article
+                key={item.title}
+                className="flex flex-col gap-5 rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 transition hover:border-[#8bcbd6] hover:bg-white hover:shadow-[0_14px_30px_rgba(12,61,76,0.08)] sm:flex-row sm:items-center"
+              >
+                <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-2xl bg-white p-3 sm:h-40 sm:w-40">
+                  <Image
+                    src={item.image}
+                    alt={`${item.title} illustration`}
+                    fill
+                    sizes="160px"
+                    className="object-contain p-2"
+                  />
+                </div>
+                <div className="flex-1">
+                  <span className="inline-block rounded-full bg-[#dff3f7] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#026381]">
+                    {item.tag}
+                  </span>
+                  <h3 className="mt-2 text-xl font-extrabold text-[#0C3D4C]">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-slate-600">{item.summary}</p>
+                  <ul className="mt-3 space-y-1 text-xs font-semibold text-[#315a67]">
+                    {item.points.map((pt) => (
+                      <li key={pt} className="flex items-center gap-1.5">
+                        <ShieldCheck size={13} className="shrink-0 text-[#65ae31]" aria-hidden="true" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={item.href}
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#026381] hover:underline"
+                  >
+                    Explore {item.title} →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Support & Payment Safety Bar */}
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:flex-row sm:items-center sm:p-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#9de4ef]">
+                Booking Support &amp; Refund Guidance
+              </p>
+              <h3 className="mt-1.5 text-xl font-extrabold">
+                Pending confirmation or need help with a cancellation?
+              </h3>
+              <p className="mt-1.5 text-sm leading-6 text-white/75">
+                Avoid booking the same ticket or room twice while a payment shows Pending. Keep your
+                booking reference ID or PNR handy and reach support Monday to Saturday, 9:30 AM – 6:30 PM.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2.5">
+              <Link
+                href="/contact"
+                className="rounded-xl bg-white px-5 py-2.5 text-xs font-extrabold text-[#0C3D4C] transition hover:bg-[#e7f7fb]"
+              >
+                Contact Support
+              </Link>
+              <Link
+                href="/refund-policy"
+                className="rounded-xl border border-white/25 px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-white/10"
+              >
+                Refund Policy
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Travel Mode Comparison, ID Checklist & Refund Guidance */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-10">
@@ -1029,7 +1145,7 @@ function Page() {
                 Travel Guide
               </p>
               <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-                Compare travel &amp; stay options at a glance
+                Compare Your Travel and Stay Options
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 A quick reference for IDs, confirmations, baggage, and cancellation checks across
@@ -1049,10 +1165,10 @@ function Page() {
                 </thead>
                 <tbody className="divide-y divide-[#e3f0f3]">
                   {[
-                    ["Bus Booking", "M-ticket / e-ticket & booking ID", "Valid photo ID (Aadhaar/DL/Voter)", "15–30 min before boarding", "Boarding point & operator cancellation slab"],
-                    ["Train Booking", "PNR & Ticket PDF / SMS", "Original govt photo ID (for reserved)", "20–30 min before departure", "CNF/RAC/WL status & chart timing"],
-                    ["Flight Booking", "PNR / E-ticket & boarding pass", "Govt ID (domestic) / Passport (intl)", "2 hrs domestic · 3 hrs intl", "Exact name match & baggage limit"],
-                    ["Hotel Booking", "Booking voucher & ref ID", "Original photo ID for all adult guests", "Check standard 12–2 PM check-in", "Free-cancellation deadline & taxes"],
+                    ["Bus Booking", "M-ticket / e-ticket & booking ID", "Valid photo ID (Aadhaar/DL/Voter)", "Check operator boarding time", "Boarding point & operator cancellation slab"],
+                    ["Train Booking", "PNR & Ticket PDF / SMS", "Original govt photo ID (for reserved)", "Allow time to reach the platform", "CNF/RAC/WL status & chart timing"],
+                    ["Flight Booking", "PNR / E-ticket & boarding pass", "Govt ID (domestic) / Passport (intl)", "Follow airline check-in guidance", "Exact name match & baggage limit"],
+                    ["Hotel Booking", "Booking voucher & ref ID", "Original photo ID for all adult guests", "Check property check-in time", "Cancellation policy & taxes"],
                   ].map(([cat, proof, idDoc, buf, rule]) => (
                     <tr key={cat} className="hover:bg-[#f7fbfc]">
                       <th scope="row" className="px-6 py-4 font-extrabold text-[#0C3D4C]">{cat}</th>
@@ -1111,18 +1227,18 @@ function Page() {
               finUnique Travel &amp; Booking
             </p>
             <h2 className="mt-1 text-2xl font-bold text-[#0C3D4C] sm:text-3xl">
-              Seamless Flights, Trains, Buses &amp; Hotels in One Place
+              Why Plan Your Travel with FinUnique?
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
-              Compare fares, select seats, and get instant e-tickets with 24x7 travel support and transparent cancellations.
+              Explore the right booking service for your journey, understand the details and find helpful guidance before you confirm.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: "Domestic & International Flights", desc: "Compare leading airlines, grab best fare deals, and get instant PNR confirmation." },
-              { title: "IRCTC Train Reservations", desc: "Check live seat availability, PNR status, and book confirmed railway tickets." },
-              { title: "AC & Sleeper Bus Bookings", desc: "Choose from thousands of intercity bus routes with live seat maps and boarding points." },
-              { title: "Verified Hotel Stays", desc: "Book budget and business hotels across India with instant booking vouchers." },
+              { title: "One Place for Travel", desc: "Explore flight, train, bus and hotel booking services from a single platform." },
+              { title: "Informed Travel Choices", desc: "Review fares, travel dates, journey types and provider conditions before booking." },
+              { title: "Helpful Booking Guides", desc: "Find practical information about tickets, baggage, boarding and hotel check-in." },
+              { title: "Booking Assistance", desc: "Find support and refund-policy information if you need help with a reservation." },
             ].map((item) => (
               <div key={item.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
                 <h3 className="text-base font-semibold text-[#0C3D4C]">{item.title}</h3>

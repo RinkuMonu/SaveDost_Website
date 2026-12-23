@@ -103,7 +103,6 @@ export default function SendMoneyPage() {
 
         <section className="mt-6 grid gap-4 md:grid-cols-2">
           {[
-            { title: "Contact Book", href: "/contact-book", icon: Users },
             { title: "Transaction History", href: "/money-transfer?tab=history", icon: History }
           ].map(({ title, href, icon: Icon }) => (
             <Link
