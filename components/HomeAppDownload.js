@@ -16,7 +16,7 @@ export default function HomeAppDownload() {
         <div className="relative z-10 px-4 py-6 sm:px-10 sm:py-10 lg:px-14 lg:py-14">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <Image
-              src="/logo.png"
+              src="/bbps/finunique-logo.png"
               alt="finUnique"
               width={58}
               height={58}
