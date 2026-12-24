@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Gift, Zap, Building2, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
+import GiftCardsExtendedSections from "../../../components/gift-cards/GiftCardsExtendedSections";
 
 export const metadata = {
   title: "Gift Cards | finUnique",
@@ -162,6 +163,9 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      {/* Extended Content Sections */}
+      <GiftCardsExtendedSections />
 
       {/* FAQs */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
