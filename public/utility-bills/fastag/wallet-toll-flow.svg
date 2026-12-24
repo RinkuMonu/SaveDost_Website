@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <rect width="640" height="440" rx="28" fill="#F8FAFC"/>
+  <!-- Wallet Card -->
+  <rect x="62" y="90" width="220" height="260" rx="22" fill="#0F172A"/>
+  <rect x="86" y="118" width="84" height="22" rx="11" fill="#1E293B"/>
+  <rect x="86" y="162" width="144" height="24" rx="8" fill="#10B981"/>
+  <rect x="86" y="206" width="172" height="10" rx="5" fill="#475569"/>
+  <rect x="86" y="228" width="136" height="10" rx="5" fill="#334155"/>
+  <rect x="86" y="274" width="172" height="44" rx="12" fill="#1E293B"/>
+  <!-- Arrow -->
+  <path d="M300 220h40m-12-12l12 12-12 12" stroke="#0284C7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Toll Deduction & 60-Min Timer Card -->
+  <rect x="358" y="90" width="220" height="260" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <circle cx="468" cy="164" r="42" fill="#FEF3C7"/>
+  <circle cx="468" cy="164" r="28" fill="#F59E0B"/>
+  <path d="M468 150v15l10 6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <rect x="394" y="228" width="148" height="12" rx="6" fill="#0F172A"/>
+  <rect x="412" y="252" width="112" height="8" rx="4" fill="#64748B"/>
+  <rect x="394" y="282" width="148" height="36" rx="10" fill="#ECFDF5"/>
+  <path d="M418 300l6 6 12-12" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="444" y="296" width="76" height="8" rx="4" fill="#065F46"/>
+</svg>
