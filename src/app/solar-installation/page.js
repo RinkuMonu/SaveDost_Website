@@ -63,6 +63,18 @@ const solarFaqs = [
     "What warranties should I confirm before installation?",
     "Check three separate warranties: solar panel performance/output warranty, inverter warranty, and the installer's workmanship/structural mounting warranty.",
   ],
+  [
+    "Which documents are usually needed for a rooftop solar site survey and net-metering?",
+    "Keep your latest electricity bill (showing sanctioned load and consumer number), ID proof, address/roof ownership proof, and a clear photo of your roof area ready for the partner team.",
+  ],
+  [
+    "How does net metering lower monthly electricity bills?",
+    "A bidirectional net meter records both power drawn from the grid and surplus solar energy exported back to the DISCOM during sunny hours—your bill reflects net units subject to state tariff regulations.",
+  ],
+  [
+    "Does rooftop solar generate power during cloudy or monsoon days?",
+    "Yes, panels still produce electricity from diffused daylight, though output is lower than on clear sunny afternoons. Annual sizing estimates account for seasonal variations.",
+  ],
 ];
 
 export default function SolarInstallationPage() {
@@ -102,6 +114,20 @@ export default function SolarInstallationPage() {
                   <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
                 </article>
+              ))}
+            </div>
+
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Lower Monthly Power Outflow", "Offsets daytime grid usage over the multi-decade service life of solar modules."],
+                ["Clean Renewable Energy", "Cuts reliance on fossil-fuel grid power with quiet, low-moving-part generation."],
+                ["Predictable Energy Planning", "Shields homes and businesses against gradual grid-tariff increases over time."],
+                ["Flexible Sizing Options", "Scales from small 2–3 kW residential roofs to large society and commercial arrays."],
+              ].map(([benefit, desc]) => (
+                <div key={benefit} className="rounded-xl border border-[#d9edf2] bg-[#f3f9fb] p-4">
+                  <p className="text-sm font-extrabold text-[#0C3D4C]">{benefit}</p>
+                  <p className="mt-1 text-xs leading-5 text-slate-600">{desc}</p>
+                </div>
               ))}
             </div>
           </section>
@@ -223,7 +249,7 @@ export default function SolarInstallationPage() {
                 <Sun size={21} aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                Solar Installation FAQs
+                Solar Installation FAQs ({solarFaqs.length})
               </h3>
               <div className="mt-4 grid gap-2.5">
                 {solarFaqs.map(([q, a]) => (

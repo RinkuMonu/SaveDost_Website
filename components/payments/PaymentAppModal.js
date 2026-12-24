@@ -39,8 +39,8 @@ export default function PaymentAppModal({
 
         <div className="text-center">
           <Image
-            src="/image/finunque_logo_new.png"
-            alt="finUnique"
+            src="/logo.png"
+            alt="Finunique"
             width={140}
             height={100}
             className="mx-auto mb-4 h-24 w-auto object-contain"

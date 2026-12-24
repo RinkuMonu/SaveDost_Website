@@ -29,7 +29,7 @@ const UTILITY_LOGIN_URL =
 
 const navGroups = [
   {
-    label: "Recharge & Bills",
+    label: "Utility Bill",
     links: [
       { label: "Mobile Recharge", href: "/service-payment/mobile" },
       { label: "Bill Payments", href: "/service-payment/bill-payments" },
@@ -60,10 +60,8 @@ const navGroups = [
     label: "Payment Services",
     links: [
       { label: "Financial Payments", href: "/financial-payments" },
-      { label: "Wallet", href: "/wallet" },
-      { label: "Contact Book", href: "/contact-book" },
       { label: "Payouts", href: "/payouts" },
-      { label: "Money Transfer", href: "/money-transfer" },
+      { label: "Domestic Money Transfer", href: "/money-transfer" },
       { label: "AEPS Banking", href: "/aeps/portal" },
       { label: "Collections", href: "/collections" },
       { label: "Expense Cards", href: "/expense-cards" },
@@ -71,7 +69,6 @@ const navGroups = [
       { label: "Rewards", href: "/rewards" },
       { label: "Account", href: "/account" },
       { label: "Notifications", href: "/notifications" },
-      { label: "Bill Payments", href: "/service-payment/bill-payments" },
       { label: "DMT / Money Transfer", href: "/dmt" },
       { label: "AePS", href: "/aeps" },
       { label: "mATM", href: "/matm" },
@@ -365,7 +362,7 @@ export default function SiteHeader() {
   className="ml-4 hidden h-full min-w-0 flex-1 items-center justify-end gap-1 lg:flex xl:gap-2.5"
   aria-label="Main navigation"
 >
-  <div className="flex h-full min-w-0 flex-1 items-center justify-start gap-0.5 text-[13px] xl:gap-1.5 xl:text-sm">
+  <div className="flex h-full min-w-0 flex-1 items-center justify-center gap-1 text-[13px] xl:gap-5 xl:text-sm 2xl:gap-8">
     {navGroups.map((group) => (
       <DesktopDropdown
         key={group.label}

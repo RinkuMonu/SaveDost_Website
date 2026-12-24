@@ -1,3 +1,4 @@
+
 import React from "react";
 import Link from "next/link";
 import Herobanner from "../../../../components/Bike Insurance/Herobanner";
@@ -263,6 +264,213 @@ const claimDocuments = [
   "Completed claim form and bank details (for reimbursement claims)",
 ];
 
+/* NEW CONTENT: Bike insurance by vehicle type */
+const bikeTypes = [
+  {
+    icon: Bike,
+    title: "Commuter Bikes",
+    description:
+      "Commuter motorcycles are often used for office travel, college, shopping, and everyday journeys. If your bike is used regularly, consider a policy that includes both third-party liability and own-damage protection. Check the insured value, repair network availability near your home or workplace, and whether useful add-ons such as roadside assistance are offered.",
+    points: [
+      "Review comprehensive cover for everyday accidental damage.",
+      "Check nearby cashless garages and towing support.",
+      "Keep registration and policy details updated.",
+    ],
+  },
+  {
+    icon: Sparkles,
+    title: "Premium and Sports Bikes",
+    description:
+      "Premium motorcycles and sports bikes may have higher repair costs because of specialised parts, technology, and labour. Check whether the insurer supports your particular make and model, and understand how depreciation, deductibles, and parts replacement affect a claim. Declare approved modifications and accessories wherever required.",
+    points: [
+      "Compare IDV with the vehicle's current market value.",
+      "Review Zero Depreciation eligibility and claim limits.",
+      "Check repair support for specialised components.",
+    ],
+  },
+  {
+    icon: Bike,
+    title: "Scooters and Family Two-Wheelers",
+    description:
+      "Scooters are commonly used for short-distance family travel and daily errands. A suitable policy should be easy to renew and should clearly explain accidental damage, theft protection, and applicable personal accident benefits. If more than one family member rides the scooter, ensure each rider has the appropriate valid driving licence.",
+    points: [
+      "Check the policy details and registered owner information.",
+      "Review applicable owner-driver personal accident cover.",
+      "Keep the scooter locked and use basic anti-theft precautions.",
+    ],
+  },
+  {
+    icon: ShieldCheck,
+    title: "Electric Bikes and Scooters",
+    description:
+      "Electric two-wheelers have components such as battery packs, motors, controllers, charging cables, and chargers. Their coverage can differ by insurer and product. Read the policy wording carefully to understand accidental damage, water-related exclusions, battery protection, and the conditions applicable to charging equipment.",
+    points: [
+      "Confirm battery and motor coverage in writing.",
+      "Check exclusions related to water ingress and charging.",
+      "Declare accessories and approved modifications.",
+    ],
+  },
+  {
+    icon: Award,
+    title: "Vintage and Older Two-Wheelers",
+    description:
+      "Older motorcycles may have a lower insured value but can still be important for daily mobility or personal use. Compare the premium with the vehicle's IDV and likely repair costs. Third-party cover remains important, while the value of additional own-damage protection depends on the bike's condition, availability of parts, and your budget.",
+    points: [
+      "Verify the vehicle's age and registration details.",
+      "Choose a realistic IDV instead of an arbitrary value.",
+      "Review inspection requirements before renewal.",
+    ],
+  },
+  {
+    icon: Users,
+    title: "Regular Long-Distance Riders",
+    description:
+      "If you frequently travel between cities or take long weekend rides, consider the practical support available across your usual routes. Roadside assistance, towing limits, network workshop locations, and emergency contact procedures can be especially useful when you are far from home.",
+    points: [
+      "Review roadside assistance availability and service limits.",
+      "Save insurer helpline and policy details offline.",
+      "Check geographical limits and policy exclusions.",
+    ],
+  },
+];
+
+/* NEW CONTENT: Safe riding and maintenance practices */
+const safetyPractices = [
+  {
+    icon: CheckCircle,
+    title: "Inspect your bike before every ride",
+    text: "Take a few moments to check tyre pressure, tyre condition, brakes, lights, indicators, mirrors, horn, and visible fluid leaks. If you notice a serious mechanical issue, get it inspected before riding. Regular checks can help identify small problems before they become safety risks.",
+  },
+  {
+    icon: HardHat,
+    title: "Wear a suitable helmet and protective gear",
+    text: "Use a properly fitted, standards-compliant helmet and fasten its strap correctly. Gloves, closed footwear, and protective clothing can provide additional protection. A pillion passenger should also wear a suitable helmet and sit securely.",
+  },
+  {
+    icon: Clock,
+    title: "Follow speed limits and road conditions",
+    text: "Maintain a safe speed, keep enough distance from other vehicles, and slow down on wet, uneven, or poorly lit roads. Avoid sudden braking and sharp turns, especially on loose gravel or slippery surfaces. Follow traffic signs and local road rules.",
+  },
+  {
+    icon: Users,
+    title: "Ride responsibly with a pillion",
+    text: "Carry only the permitted number of passengers. Ensure the pillion has a proper seat and footrest, wears a helmet, and understands how to sit safely. Avoid sudden acceleration or braking that could affect passenger balance.",
+  },
+  {
+    icon: Wrench,
+    title: "Follow the manufacturer's service schedule",
+    text: "Regular servicing helps maintain brakes, tyres, suspension, chain, battery, and engine components. Keep service invoices and records. Use suitable replacement parts and authorised service support where required by the manufacturer or policy conditions.",
+  },
+  {
+    icon: Droplets,
+    title: "Take extra care during monsoon weather",
+    text: "Reduce speed on wet roads, avoid flooded stretches, and do not attempt to restart a bike that has stalled in deep water. Water ingress can cause mechanical damage and may be treated differently under insurance terms. Contact roadside assistance if the vehicle is unsafe to move.",
+  },
+];
+
+/* NEW CONTENT: Documents and compliance */
+const bikeDocuments = [
+  {
+    title: "Registration Certificate (RC)",
+    text: "Keep your RC details accessible and make sure the registration number, chassis number, engine number, and registered owner information match the vehicle and insurance schedule.",
+  },
+  {
+    title: "Valid Driving Licence",
+    text: "The person riding the bike must hold a valid driving licence for the appropriate vehicle category. Check the licence validity and restrictions before allowing another person to ride.",
+  },
+  {
+    title: "Active Insurance Policy",
+    text: "Keep a digital or printed copy of your active policy. Verify the policy period, vehicle details, coverage type, IDV, add-ons, and contact details of the insurer.",
+  },
+  {
+    title: "Pollution Under Control Certificate",
+    text: "Maintain a valid PUC certificate wherever applicable. Follow the applicable emission-testing requirements for your vehicle and location.",
+  },
+  {
+    title: "Purchase Invoice and Service Records",
+    text: "Keep the purchase invoice, service bills, and repair records safely. These may help you verify vehicle details, accessories, maintenance history, or support a claim when requested.",
+  },
+  {
+    title: "Finance or Hypothecation Details",
+    text: "If the bike is financed, verify that the financier or hypothecation information is correctly reflected in the relevant vehicle records and policy documents. Update records when the loan is closed, as applicable.",
+  },
+  {
+    title: "EV Battery and Charger Information",
+    text: "For an electric two-wheeler, retain purchase and warranty documents for the battery, motor, and charger. Check whether these components are included in the insurance schedule or covered under separate terms.",
+  },
+  {
+    title: "Personal Accident and Nominee Details",
+    text: "Review the owner-driver personal accident cover and nominee details wherever applicable. Confirm that the information is accurate and that the selected cover meets your requirements.",
+  },
+];
+
+/* NEW CONTENT: Policy selection checklist */
+const policySelectionTips = [
+  {
+    icon: Shield,
+    title: "Start with the right policy type",
+    text: "Third-party insurance addresses covered legal liabilities towards other people and their property. Standalone own-damage insurance may cover damage to your own vehicle when paired with a valid third-party policy. Comprehensive insurance generally combines both. Choose based on your vehicle, usage, and risk exposure.",
+  },
+  {
+    icon: DollarSign,
+    title: "Compare IDV and premium together",
+    text: "A lower quote is not automatically the better option. Compare the IDV offered by each insurer and understand how it affects a theft or total-loss claim. An unrealistically low IDV can reduce the amount available in such situations, while a higher IDV may increase the premium.",
+  },
+  {
+    icon: Receipt,
+    title: "Understand deductibles and depreciation",
+    text: "A deductible is the amount you may have to bear when a claim is approved. Parts depreciation and other deductions can also affect the final settlement. Read the policy wording and sample claim calculations so you understand what you may need to pay yourself.",
+  },
+  {
+    icon: Sparkles,
+    title: "Select add-ons based on actual needs",
+    text: "Zero Depreciation, Roadside Assistance, Engine Protection, and other add-ons can be useful in specific situations. Do not select every add-on automatically. Check the additional premium, eligibility, claim limits, exclusions, and whether the benefit is relevant to your bike.",
+  },
+  {
+    icon: Building2,
+    title: "Check cashless garage availability",
+    text: "Look for network garages close to your home, office, or regular travel area. A large network is useful only when suitable workshops are accessible for your vehicle. Confirm whether your preferred workshop is currently authorised by the insurer.",
+  },
+  {
+    icon: Headphones,
+    title: "Review claim support and service",
+    text: "Check the insurer's claim reporting process, helpline availability, inspection requirements, document checklist, and grievance support. Understand how to track a claim and whom to contact if you need assistance.",
+  },
+  {
+    icon: FileText,
+    title: "Read the policy schedule before payment",
+    text: "Verify your name, registration number, engine and chassis details, policy dates, selected covers, IDV, nominee information, and declared accessories. Correct any error before relying on the policy.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Compare policy wording, not just marketing",
+    text: "Two plans with similar names may have different conditions, sub-limits, exclusions, deductibles, and add-on benefits. Compare the actual wording and coverage schedule to make an informed decision.",
+  },
+];
+
+/* NEW CONTENT: Accident response and claim mistakes */
+const accidentDoList = [
+  "Stop at a safe location and switch off the vehicle if it is safe to do so.",
+  "Check whether anyone is injured and arrange emergency medical assistance where needed.",
+  "Follow applicable traffic and police reporting requirements, especially for injury, major damage, theft, or third-party involvement.",
+  "Take clear photographs of the bike, surrounding area, vehicle damage, and relevant details when it is safe and lawful to do so.",
+  "Inform the insurer promptly and note the claim reference number and instructions.",
+  "Wait for inspection or approval where required before beginning repairs.",
+  "Keep repair estimates, invoices, receipts, medical records, and all claim-related communication.",
+  "Cooperate with the insurer's surveyor and provide accurate information about the incident.",
+];
+
+const accidentAvoidList = [
+  "Do not leave an injured person without arranging appropriate help.",
+  "Do not argue, threaten, or put yourself in danger at the accident location.",
+  "Do not hide, alter, or misrepresent facts about the incident.",
+  "Do not authorise major repairs before checking the insurer's inspection requirements.",
+  "Do not discard damaged parts, receipts, or documents that may be requested.",
+  "Do not assume every repair or accessory is automatically payable under the policy.",
+  "Do not share OTPs, passwords, or sensitive banking credentials with unknown callers claiming to process a claim.",
+  "Do not delay claim intimation beyond the timeline specified in your policy.",
+];
+
 export default function page() {
   const data = {
     subheading: "Best Bike Insurance Online",
@@ -272,8 +480,8 @@ export default function page() {
     bgImage: "/image/3-1.jpg",
     paymentHref: "/service-payment/bike-insurance",
     paymentLabel: "Pay Bike Insurance Premium",
-    // centerImage: '/image/bike-ins-banner.JPG',
   };
+
   const aboutData = {
     badge: "About Us",
     heading: "Your Trusted Bike Insurance Partner",
@@ -296,50 +504,6 @@ export default function page() {
       desc: "Get covered in minutes with our streamlined digital process",
     },
   };
-
-  // const featuresData = {
-  //   sectionTitle: "Elaborated Bike Insurance Plans",
-  //   sectionDesc:
-  //     "Get our wide range of two-wheeler insurance to cover your bike, a policy that would ensure utmost peace of mind when riding your bike.",
-  //   features: [
-  //     {
-  //       icon: Shield,
-  //       title: "Comprehensive Coverage",
-  //       description:
-  //         "Complete coverage against accidents, theft, natural disasters, and third-party cover.",
-  //     },
-  //     {
-  //       icon: Clock,
-  //       title: "Instant Policy Issuance",
-  //       description:
-  //         "In a few minutes, you can get your bike insured online in the most convenient and simple way.",
-  //     },
-  //     {
-  //       icon: DollarSign,
-  //       title: "Affordable Premiums",
-  //       description:
-  //         "Low charges and captivating discounts to save riders with flexibility in payment.",
-  //     },
-  //     {
-  //       icon: FileText,
-  //       title: "Easy Claims Process",
-  //       description:
-  //         "Uncomplicated and clear claims settlement having minimum documentation and quick approvals.",
-  //     },
-  //     {
-  //       icon: Headphones,
-  //       title: "24/7 Customer Support",
-  //       description:
-  //         "24/7 customer support for policy questions, claims, and roadside emergencies.",
-  //     },
-  //     {
-  //       icon: Award,
-  //       title: "Cashless Repairs",
-  //       description:
-  //         "Get 5000+ network garages in India to shop painlessly without cash.",
-  //     },
-  //   ],
-  // };
 
   const whydata = {
     title1: "Why Choose BikeSecure?",
@@ -481,6 +645,7 @@ export default function page() {
         "Ensure everyone's safety, notify your insurer promptly with your policy number and incident details, and complete any required inspection before repairs. You can opt for a cashless claim at an authorised network garage or submit original bills for a reimbursement claim at a non-network workshop.",
     },
   ];
+
   const headers = [
     { key: "rep", label: "Sales Rep" },
     { key: "dealId", label: "Deal ID" },
@@ -488,6 +653,7 @@ export default function page() {
     { key: "payout", label: "Payout" },
     { key: "status", label: "Status" },
   ];
+
   const rows = [
     {
       id: 1,
@@ -532,13 +698,13 @@ export default function page() {
   ];
 
   return (
-    // REDESIGN SCOPE: Presentation wrapper only; component data and behavior remain unchanged.
     <main className="overflow-hidden bg-linear-to-b from-[#f7fcfd] via-white to-[#f4fafb] text-[#0c3d4c]">
       <Herobannerbike data={data} />
       <AboutSection aboutData={aboutData} />
       {/* <Features data={Features} /> */}
       <WhyChooseUs whydata={whydata} />
 
+      {/* EXISTING SECTION: COVERAGE OPTIONS */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -553,6 +719,7 @@ export default function page() {
               eligibility depend on the insurer and issued policy wording.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {coverageOptions.map(({ icon: Icon, title, description }) => (
               <article
@@ -581,18 +748,10 @@ export default function page() {
               <table className="w-full min-w-[680px] text-left text-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Feature
-                    </th>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Third-Party Liability
-                    </th>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Standalone Own-Damage
-                    </th>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Comprehensive Cover
-                    </th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Third-Party Liability</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Standalone Own-Damage</th>
+                    <th scope="col" className="px-6 py-3.5 font-semibold">Comprehensive Cover</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#e3f0f3]">
@@ -635,6 +794,7 @@ export default function page() {
         </div>
       </section>
 
+      {/* EXISTING SECTION: INCLUSIONS AND EXCLUSIONS */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -649,6 +809,7 @@ export default function page() {
               benefits and exclusions follow your issued policy wording.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.05)] sm:p-8">
               <div className="flex items-center gap-3">
@@ -665,11 +826,7 @@ export default function page() {
               <ul className="mt-5 grid gap-3">
                 {typicalInclusions.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                    <CheckCircle
-                      size={17}
-                      className="mt-1 shrink-0 text-emerald-600"
-                      aria-hidden="true"
-                    />
+                    <CheckCircle size={17} className="mt-1 shrink-0 text-emerald-600" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -691,11 +848,7 @@ export default function page() {
               <ul className="mt-5 grid gap-3">
                 {typicalExclusions.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                    <XCircle
-                      size={17}
-                      className="mt-1 shrink-0 text-rose-500"
-                      aria-hidden="true"
-                    />
+                    <XCircle size={17} className="mt-1 shrink-0 text-rose-500" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -705,6 +858,7 @@ export default function page() {
         </div>
       </section>
 
+      {/* EXISTING SECTION: ADD-ON COVERS */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -719,6 +873,7 @@ export default function page() {
               extra premium. Availability depends on vehicle age and insurer terms.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {addOnCovers.map(({ icon: Icon, title, text }) => (
               <article
@@ -733,6 +888,7 @@ export default function page() {
               </article>
             ))}
           </div>
+
           <p className="mt-5 flex items-start gap-2 rounded-xl border border-[#d7e9ed] bg-[#f3f9fb] px-4 py-3 text-xs leading-5 text-slate-600">
             <Info size={16} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
             <span>
@@ -745,6 +901,7 @@ export default function page() {
 
       <Process processdata={processdata} />
 
+      {/* EXISTING SECTION: PREMIUM AND RENEWAL */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2">
           <article className="rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-8">
@@ -761,11 +918,7 @@ export default function page() {
             <ul className="mt-5 grid gap-3">
               {premiumFactors.map((factor) => (
                 <li key={factor} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                  <CheckCircle
-                    className="mt-1 shrink-0 text-[#0289ad]"
-                    size={17}
-                    aria-hidden="true"
-                  />
+                  <CheckCircle className="mt-1 shrink-0 text-[#0289ad]" size={17} aria-hidden="true" />
                   <span>{factor}</span>
                 </li>
               ))}
@@ -786,11 +939,7 @@ export default function page() {
             <ul className="mt-5 grid gap-3">
               {renewalChecklist.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                  <FileCheck
-                    className="mt-1 shrink-0 text-[#0289ad]"
-                    size={17}
-                    aria-hidden="true"
-                  />
+                  <FileCheck className="mt-1 shrink-0 text-[#0289ad]" size={17} aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -806,6 +955,7 @@ export default function page() {
         </div>
       </section>
 
+      {/* EXISTING SECTION: NCB AND TIPS */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -820,6 +970,7 @@ export default function page() {
               thoughtful cover choices keep your two-wheeler properly protected.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
             <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-8">
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
@@ -861,10 +1012,7 @@ export default function page() {
               </h3>
               <ul className="mt-5 grid gap-4">
                 {keyTermsAndTips.map((tip) => (
-                  <li
-                    key={tip.title}
-                    className="rounded-xl border border-[#d7e9ed] bg-[#f7fbfc] p-4"
-                  >
+                  <li key={tip.title} className="rounded-xl border border-[#d7e9ed] bg-[#f7fbfc] p-4">
                     <h4 className="text-sm font-extrabold text-[#0C3D4C]">{tip.title}</h4>
                     <p className="mt-1 text-sm leading-6 text-slate-600">{tip.text}</p>
                   </li>
@@ -875,7 +1023,298 @@ export default function page() {
         </div>
       </section>
 
+      {/* NEW SECTION 1: BIKE INSURANCE BY VEHICLE TYPE */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Insurance for every rider
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Bike insurance options for different types of two-wheelers
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Every two-wheeler has different usage patterns, repair needs, and ownership costs.
+              Understand what to review when selecting insurance for your particular vehicle.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {bikeTypes.map(({ icon: Icon, title, description, points }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 shadow-[0_8px_22px_rgba(12,61,76,0.04)] transition hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(12,61,76,0.08)]"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                  <Icon size={23} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+                <ul className="mt-4 grid gap-2 border-t border-[#d7e9ed] pt-4">
+                  {points.map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-sm leading-6 text-slate-600">
+                      <CheckCircle size={16} className="mt-1 shrink-0 text-[#0289ad]" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 2: SAFE RIDING AND MAINTENANCE */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Ride safe, stay protected
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Essential bike safety and maintenance tips
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Insurance is an important financial safeguard, but safe riding habits and regular
+              maintenance also play a major role in reducing avoidable risks on the road.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {safetyPractices.map(({ icon: Icon, title, text }) => (
+              <article key={title} className="rounded-2xl border border-[#d7e9ed] bg-white p-6">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-7 rounded-2xl border border-[#cce6ec] bg-white p-6 sm:p-8">
+            <div className="flex items-start gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                <Info size={21} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                  Remember: safe riding comes first
+                </h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  Insurance does not replace responsible riding, vehicle maintenance, or compliance
+                  with traffic rules. Keep your bike in roadworthy condition, use protective gear,
+                  and never ride when tired or under the influence of alcohol or intoxicating
+                  substances. These habits can help protect you, your pillion passenger, and other
+                  road users.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 3: DOCUMENTS AND LEGAL COMPLIANCE */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Keep your documents ready
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Important documents every bike owner should maintain
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Updated vehicle and rider documents make routine checks, policy renewals, and claim
+              communication easier. Keep digital copies safely and verify important details
+              periodically.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {bikeDocuments.map(({ title, text }, index) => (
+              <article
+                key={title}
+                className="flex gap-4 rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                  <FileText size={21} aria-hidden="true" />
+                </span>
+                <div>
+                  <div className="text-xs font-bold tracking-wider text-[#0289ad]">
+                    DOCUMENT 0{index + 1}
+                  </div>
+                  <h3 className="mt-1 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600">{text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-7 rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-6 sm:p-8">
+            <h3 className="text-xl font-extrabold text-[#0C3D4C]">
+              Keep your insurance information accurate
+            </h3>
+            <p className="mt-2 text-sm leading-7 text-slate-600">
+              If you change your address, transfer ownership, modify the vehicle, or update
+              registration details, check whether your insurer and relevant vehicle records need
+              to be updated. An incorrect registration number, chassis number, or policyholder
+              detail can create avoidable delays when you need assistance. Contact the insurer or
+              the relevant authority for the correct update process.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 4: HOW TO CHOOSE A POLICY */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Make an informed decision
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              How to choose the right bike insurance policy
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              The right policy is not always the one with the lowest displayed premium. Compare
+              protection, deductibles, claim support, and policy conditions before making a choice.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {policySelectionTips.map(({ icon: Icon, title, text }, index) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 sm:p-7"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold tracking-wider text-[#0289ad]">
+                      FACTOR 0{index + 1}
+                    </p>
+                    <h3 className="mt-1 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-slate-600">{text}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-7 rounded-2xl bg-[#0c3d4c] p-6 text-white sm:p-8">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="text-xl font-extrabold">Ready to review your bike insurance?</h3>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/80">
+                  Check your current policy details, compare available cover options, and make sure
+                  the selected protection matches your vehicle and riding requirements.
+                </p>
+              </div>
+              <Link
+                href="/service-payment/bike-insurance"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#0c3d4c] transition hover:bg-[#dff3f7]"
+              >
+                Explore payment options
+                <CreditCard size={17} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 5: ACCIDENT DOS AND DON'TS */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+              Be prepared for unexpected situations
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              What to do and what to avoid after a bike accident
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              An accident can be stressful. Prioritise safety, follow applicable reporting
+              requirements, and contact your insurer for the next steps. Proper documentation can
+              help the claim assessment process.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            <article className="rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <CheckCircle size={22} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold text-[#0C3D4C]">What you should do</h3>
+                  <p className="text-xs font-medium text-slate-500">
+                    Helpful steps after an incident
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-6 grid gap-4">
+                {accidentDoList.map((item, index) => (
+                  <li key={item} className="flex items-start gap-3 text-sm leading-7 text-slate-600">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-100 text-xs font-extrabold text-emerald-700">
+                      {index + 1}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-rose-50 text-rose-700">
+                  <AlertTriangle size={22} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold text-[#0C3D4C]">What you should avoid</h3>
+                  <p className="text-xs font-medium text-slate-500">
+                    Common mistakes that may create complications
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-6 grid gap-4">
+                {accidentAvoidList.map((item, index) => (
+                  <li key={item} className="flex items-start gap-3 text-sm leading-7 text-slate-600">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-rose-100 text-xs font-extrabold text-rose-700">
+                      {index + 1}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+
+          <div className="mt-7 rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-6 sm:p-8">
+            <div className="flex items-start gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                <Info size={21} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                  Important information about claims
+                </h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  Claim approval and settlement depend on the policy schedule, coverage selected,
+                  exclusions, deductibles, documents, and the insurer&apos;s assessment. The steps above
+                  are general guidance and do not guarantee claim approval. Always follow the
+                  instructions and timelines communicated by your insurer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EXISTING SECTION: CLAIM PROCESS */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
@@ -889,12 +1328,10 @@ export default function page() {
               claim-specific instructions, inspections, and deadlines.
             </p>
           </div>
+
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {claimSteps.map((step, index) => (
-              <article
-                key={step.title}
-                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6"
-              >
+              <article key={step.title} className="rounded-2xl border border-[#d7e9ed] bg-white p-6">
                 <span className="text-sm font-extrabold tracking-[0.12em] text-[#0289ad]">
                   STEP 0{index + 1}
                 </span>
@@ -906,10 +1343,7 @@ export default function page() {
 
           <div className="mt-6 grid gap-5 lg:grid-cols-2">
             {claimModes.map(({ icon: Icon, title, subtitle, points }) => (
-              <article
-                key={title}
-                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-7"
-              >
+              <article key={title} className="rounded-2xl border border-[#d7e9ed] bg-white p-6 sm:p-7">
                 <div className="flex items-start gap-3">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
                     <Icon size={21} aria-hidden="true" />
@@ -921,15 +1355,8 @@ export default function page() {
                 </div>
                 <ul className="mt-4 grid gap-2.5">
                   {points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 text-sm leading-6 text-slate-600"
-                    >
-                      <CheckCircle
-                        size={16}
-                        className="mt-1 shrink-0 text-[#0289ad]"
-                        aria-hidden="true"
-                      />
+                    <li key={point} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
+                      <CheckCircle size={16} className="mt-1 shrink-0 text-[#0289ad]" aria-hidden="true" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -938,7 +1365,7 @@ export default function page() {
             ))}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-6 sm:p-8">
+          <div className="mt-6 rounded-2xl border border-[#d7e9ed] bg-white p-6 sm:p-8">
             <h3 className="text-lg font-extrabold text-[#0C3D4C]">
               Documents the insurer may request
             </h3>
@@ -949,11 +1376,7 @@ export default function page() {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {claimDocuments.map((doc) => (
                 <li key={doc} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
-                  <FileCheck
-                    size={17}
-                    className="mt-1 shrink-0 text-[#0289ad]"
-                    aria-hidden="true"
-                  />
+                  <FileCheck size={17} className="mt-1 shrink-0 text-[#0289ad]" aria-hidden="true" />
                   <span>{doc}</span>
                 </li>
               ))}
@@ -966,6 +1389,7 @@ export default function page() {
         </div>
       </section>
 
+      {/* EXISTING COMPONENTS: KEEPING THEIR ORIGINAL DATA AND ORDER */}
       <DynamicTable headers={headers} rows={rows} />
       <FAQ
         faqs={faqs}

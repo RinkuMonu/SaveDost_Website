@@ -10,6 +10,7 @@ import {
   CreditCard,
   FileText,
   Landmark,
+  Phone,
   Plane,
   ReceiptText,
   ShieldAlert,
@@ -17,7 +18,7 @@ import {
   UserCog,
 } from "lucide-react";
 import FAQ from "../../../components/Bike Insurance/FAQ";
-import { apiFetch } from "../../../components/payments/rechargeShared";
+
 import Swal from "sweetalert2";
 import saveDostData from "../../../save_dost.json";
 
@@ -91,6 +92,21 @@ const contactFaqs = [
     question: "Can I reach out about partnerships or general feedback?",
     answer:
       "Yes. Use the contact form or email above with your organisation details and query summary, and your message will be routed to the relevant team.",
+  },
+  {
+    question: "What response expectation should I keep in mind after submitting the form?",
+    answer:
+      "Queries received during office hours (Mon–Sat, 9:30 AM – 6:30 PM) are picked up by the relevant team as promptly as possible. Messages sent after hours or on Sundays are reviewed on the next working day.",
+  },
+  {
+    question: "What types of technical issues can I report through Contact Us?",
+    answer:
+      "You can report login issues, OTP delays, page errors, form failures, or broken receipt downloads—mention your browser/device and brief steps so our technical team can reproduce the issue.",
+  },
+  {
+    question: "Should I share OTPs, UPI PINs, or card CVVs when requesting help?",
+    answer:
+      "Never. finUnique support only needs your registered mobile number, Transaction ID/reference, date, amount, and a description of the issue.",
   },
 ];
 
@@ -185,19 +201,27 @@ function Contact() {
     setSubmitting(true);
     setErrors({});
 
-    const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
 
     try {
-      const data = await apiFetch(`${API_BASE}/api/contact`, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        body: {
-          name: formData.name,
-          email: formData.email,
-          mobile: formData.phone,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          mobile: formData.phone.trim(),
           subject: "Contact Query",
-          message: formData.message,
-        },
+          message: formData.message.trim(),
+        }),
+        signal: controller.signal,
       });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data?.success !== true) {
+        throw new Error(data?.message || "Unable to send your message. Please try again.");
+      }
 
       Swal.fire({
         icon: "success",
@@ -216,7 +240,9 @@ function Contact() {
       setErrors({});
     } catch (error) {
       console.error("Error sending message:", error);
-      const msg = error?.data?.message || error?.message || "Failed to send message. Please try again later.";
+      const msg = error?.name === "AbortError"
+        ? "The request took too long. Please try again."
+        : (error?.message || "Unable to send your message. Please try again.");
       Swal.fire({
         icon: "error",
         title: "Oops!",
@@ -224,6 +250,7 @@ function Contact() {
         confirmButtonColor: "#ffb300",
       });
     } finally {
+      clearTimeout(timeout);
       setSubmitting(false);
     }
   };
@@ -320,7 +347,7 @@ function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="Enter your name"
+                  placeholder="Enter your full name (letters only)"
                 />
                 {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
               </div>
@@ -328,7 +355,7 @@ function Contact() {
               {/* Business Email */}
               <div className="mb-4">
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
-                  Business Email
+                  Email Address
                 </label>
                 <input
                   type="email"
@@ -336,14 +363,14 @@ function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="Enter your email"
+                  placeholder="you@example.com"
                 />
                 {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
               </div>
 
               <div className="mb-4">
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
-                  Mobile Number
+                  Registered Mobile Number
                 </label>
                 <input
                   type="text"
@@ -352,21 +379,23 @@ function Contact() {
                   onChange={handleChange}
                   maxLength="10"
                   className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="Enter your phone number"
+                  placeholder="10-digit Indian mobile number"
                 />
                 {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
               </div>
 
               {/* Message */}
               <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-slate-700">Message</label>
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  Message (include service name &amp; Transaction ID if applicable)
+                </label>
                 <textarea
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   className="w-full resize-none rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
                   rows="3"
-                  placeholder="Tell us about your needs.."
+                  placeholder="Tell us whether this is a general, service, technical, or business enquiry..."
                 ></textarea>
                 {errors.message && <p className="text-red-500 text-sm">{errors.message}</p>}
               </div>
@@ -421,11 +450,11 @@ function Contact() {
                 </span>
                 <div>
                   <p className="font-bold">Email</p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    <a href={`mailto:${saveDostData.contact_us.customer_support_email}`} className="hover:underline">
-                      {saveDostData.contact_us.customer_support_email}
-                    </a>
-                  </p>
+                   <p className="mt-1 text-sm text-slate-600">
+                     <a href="mailto:Help@finuniques.in" className="hover:underline">
+                       Help@finuniques.in
+                     </a>
+                   </p>
 
                   {/* <p className="text-gray-500 text-sm">
                     <a
@@ -435,6 +464,23 @@ function Contact() {
                       support@finuniques.in
                     </a>
                   </p> */}
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#026381]">
+                  <Phone className="h-4 w-4 text-white" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-bold">Support Phone</p>
+                  <p className="mt-1 text-sm text-slate-600">
+                    <a
+                      href={`tel:${saveDostData.contact_us.customer_support_phone}`}
+                      className="hover:underline"
+                    >
+                      {saveDostData.contact_us.customer_support_phone}
+                    </a>
+                  </p>
                 </div>
               </li>
 
@@ -456,16 +502,14 @@ function Contact() {
                   <MdOutlineMail className="text-lg text-white" />
                 </span>
                 <div>
-                  <p className="font-bold">Email support</p>
+                  <p className="font-bold">Enquiry &amp; Response Expectations</p>
                   <p className="mt-1 text-sm leading-5 text-slate-600">
-                    For assistance, write to {saveDostData.contact_us.customer_support_email}.
+                    For general, service, technical, or business queries, write to{" "}
+                    <a href="mailto:Help@finuniques.in" className="hover:underline">
+                      Help@finuniques.in
+                    </a>
+                    . Messages outside office hours are reviewed on the next working day.
                   </p>
-                  {/* <p className="text-gray-500 text-sm">
-                    <span className="font-bold">Corporate Office:</span>Office
-                    No. 101/2, Vakratunda Corporate Park Premises Co-operative
-                    Society Limited, Off Aarey Road, Goregaon (East), Mumbai –
-                    400 063
-                  </p> */}
                 </div>
               </li>
             </ul>

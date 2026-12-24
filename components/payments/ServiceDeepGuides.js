@@ -1,5 +1,15 @@
 import Image from "next/image";
-import { CheckCircle2, Info, Minus } from "lucide-react";
+import Link from "next/link";
+import {
+  CheckCircle2,
+  Clock3,
+  Headphones,
+  Info,
+  Minus,
+  ShieldCheck,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
 import ScrollReveal from "../ScrollReveal";
 import { serviceGuidesData } from "./serviceGuidesData";
 import {
@@ -173,6 +183,37 @@ export default function ServiceDeepGuides({ slug }) {
         </div>
       </section>
 
+      {/* Optional Service-Specific Highlights / Usage Info */}
+      {guide.highlights && (
+        <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <ScrollReveal className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              {guide.highlights.eyebrow || "Usage & Features"}
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C]">
+              {guide.highlights.heading}
+            </h2>
+            {guide.highlights.subheading && (
+              <p className="mt-3 text-sm leading-7 text-slate-600">{guide.highlights.subheading}</p>
+            )}
+          </ScrollReveal>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {guide.highlights.items.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-5 transition hover:border-[#8bcbd6] hover:bg-white hover:shadow-[0_10px_24px_rgba(12,61,76,.06)]"
+              >
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                  <Sparkles size={18} aria-hidden="true" />
+                </span>
+                <h3 className="mt-3.5 text-base font-extrabold text-[#0C3D4C]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Tips & Troubleshooting */}
       <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[.82fr_1.18fr]">
@@ -207,14 +248,89 @@ export default function ServiceDeepGuides({ slug }) {
         </div>
       </section>
 
+      {/* Optional Payment Guidance & Important Information */}
+      {guide.paymentGuidance && (
+        <section className="border-t border-[#dcebed] bg-[#f3f9fb] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Payment Guidance
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C]">
+              {guide.paymentGuidance.heading}
+            </h2>
+            {guide.paymentGuidance.subheading && (
+              <p className="mt-2 text-sm leading-7 text-slate-600">
+                {guide.paymentGuidance.subheading}
+              </p>
+            )}
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <article className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-emerald-900">
+              <CheckCircle2 size={21} aria-hidden="true" />
+              <h3 className="mt-3 text-base font-extrabold">Success &amp; Confirmation</h3>
+              <p className="mt-2 text-sm leading-6 opacity-90">{guide.paymentGuidance.success}</p>
+            </article>
+            <article className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-amber-900">
+              <Clock3 size={21} aria-hidden="true" />
+              <h3 className="mt-3 text-base font-extrabold">Pending Transactions</h3>
+              <p className="mt-2 text-sm leading-6 opacity-90">{guide.paymentGuidance.pending}</p>
+            </article>
+            <article className="rounded-2xl border border-rose-200 bg-rose-50/70 p-5 text-rose-900">
+              <XCircle size={21} aria-hidden="true" />
+              <h3 className="mt-3 text-base font-extrabold">Failed &amp; Reversals</h3>
+              <p className="mt-2 text-sm leading-6 opacity-90">{guide.paymentGuidance.failed}</p>
+            </article>
+          </div>
+          {guide.paymentGuidance.importantNotes?.length > 0 && (
+            <div className="mt-6 rounded-2xl border border-[#d7e9ed] bg-white p-6">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                <div>
+                  <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0C3D4C]">
+                    <ShieldCheck size={19} className="text-[#0289ad]" aria-hidden="true" />
+                    Important Information &amp; Record-Keeping
+                  </h3>
+                  <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600">
+                    {guide.paymentGuidance.importantNotes.map((note) => (
+                      <li key={note} className="flex items-start gap-2">
+                        <CheckCircle2
+                          size={15}
+                          className="mt-1 shrink-0 text-[#65ae31]"
+                          aria-hidden="true"
+                        />
+                        <span>{note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-2.5 sm:flex-col">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#026381] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#0C3D4C]"
+                  >
+                    <Headphones size={14} aria-hidden="true" />
+                    Contact Support
+                  </Link>
+                  <Link
+                    href="/refund-policy"
+                    className="inline-flex items-center justify-center rounded-xl border border-[#cfe5eb] bg-white px-4 py-2.5 text-xs font-bold text-[#0C3D4C] transition hover:border-[#0289ad]"
+                  >
+                    Refund Policy
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Service-Specific FAQs */}
       <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-            Frequently Asked Questions
+            Frequently Asked Questions ({guide.faqs.length})
           </p>
           <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C]">
-            Common questions about this service
+            {guide.faqsTitle || "Common questions about this service"}
           </h2>
         </div>
         <div className="mt-8 grid gap-3">

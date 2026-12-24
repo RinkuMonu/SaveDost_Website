@@ -153,6 +153,11 @@ const faqs = [
     answer:
       "First allow time for verification checks shown in the app. If the status remains unclear, visit the Contact Us page with your registered mobile number and referral details.",
   },
+  {
+    question: "How should I share my referral link or code with friends?",
+    answer:
+      "Copy your unique invite link or code straight from Refer & Earn inside the app and share it directly via messaging apps, SMS, or email. Always remind friends to sign up through that link before installing or registering separately.",
+  },
 ];
 
 export default function ReferEarnPage() {
@@ -421,6 +426,54 @@ export default function ReferEarnPage() {
                 ))}
               </ul>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
+        <div className="mx-auto max-w-7xl space-y-6">
+          <div className="rounded-[28px] border border-[#d8eaed] bg-white p-6 shadow-[0_12px_32px_rgba(12,61,76,.06)] sm:p-9">
+            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#0289ad]">
+              Sharing &amp; Status Guide
+            </p>
+            <h2 className="mt-2 text-2xl font-black text-[#0C3D4C] sm:text-3xl">
+              How referral tracking &amp; reward statuses work
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
+              After copying your unique invite link or code from the finUnique app, share it
+              directly before your friend registers so tracking attaches accurately. You can monitor
+              each invite inside Refer &amp; Earn:
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {[
+                {
+                  badge: "Invited / Pending",
+                  tone: "border-amber-200 bg-amber-50/70 text-amber-900",
+                  text: "Your friend opened or registered with your invite, and is yet to complete the qualifying step shown in the app.",
+                },
+                {
+                  badge: "Under Verification",
+                  tone: "border-[#b8dfe7] bg-[#eef8fa] text-[#0C3D4C]",
+                  text: "Standard genuine-user, new-account, and fair-use checks are running before releasing the eligible reward.",
+                },
+                {
+                  badge: "Credited",
+                  tone: "border-emerald-200 bg-emerald-50/70 text-emerald-900",
+                  text: "All qualifying checks passed and your ₹99 reward has been credited as per active in-app programme terms.",
+                },
+              ].map((item) => (
+                <article key={item.badge} className={`rounded-2xl border p-5 ${item.tone}`}>
+                  <span className="inline-block rounded-full bg-white/80 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider">
+                    {item.badge}
+                  </span>
+                  <p className="mt-3 text-sm leading-6 opacity-90">{item.text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-5 text-slate-500">
+              Note: Reward values, payout timelines, qualifying actions, and any referral caps are
+              strictly governed by the active programme terms shown inside the finUnique app.
+            </p>
           </div>
         </div>
       </section>

@@ -1,15 +1,17 @@
+import IdentityChecksGuide from "../../../components/payments/IdentityChecksGuide";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
-  title: "Identity Checks | finUnique",
+  title: "Identity Checks, PAN & KYC Guide | FinUnique",
   description:
-    "Run consented KYC, PAN, and bank identity checks, review verification results, and follow compliance safeguards.",
+    "Explore PAN, bank account and business identity verification. Learn about document preparation, verification outcomes and identity safety.",
 };
 
 export default function Page() {
   return (
     <>
       <PaymentServiceGuide slug="identity-checks" />
+      <IdentityChecksGuide />
     </>
   );
 }

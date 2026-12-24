@@ -29,7 +29,7 @@ export default function PreFooterSection() {
       ],
     },
     {
-      title: "Recharge & Bills",
+      title: "Utility Bill",
       links: [
         { name: "Mobile Recharge", href: "/recharge" },
         { name: "FasTag Recharge", href: "/fastag" },

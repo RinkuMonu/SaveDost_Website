@@ -1,7 +1,6 @@
-import React from "react";
+
 import Link from "next/link";
 import Herobanner from "../../../../components/Bike Insurance/Herobanner";
-import Features from "../../../../components/Bike Insurance/Features";
 import WhyChooseUs from "../../../../components/Bike Insurance/WhyChooseUs";
 import FAQ from "../../../../components/Bike Insurance/FAQ";
 import Process from "../../../../components/Bike Insurance/Process";
@@ -23,7 +22,6 @@ import {
   Info,
   Minus,
   Package,
-  Receipt,
   Search,
   Shield,
   ShieldCheck,
@@ -34,13 +32,20 @@ import {
   Wallet,
   Wrench,
   XCircle,
+  ClipboardCheck,
+  MapPin,
+  Settings,
+  Gauge,
+  CalendarCheck,
+  CircleHelp,
+  Scale,
 } from "lucide-react";
 import DynamicTable from "../../../../components/DynamicTable";
 
 export const metadata = {
   title: "Commercial Vehicle Insurance | finUnique",
   description:
-    "Explore commercial vehicle insurance for goods carriers, trucks, buses, and fleet vehicles—covering plan types, IMT-23 and add-ons, inclusions, exclusions, NCB, permits, and claim guidance.",
+    "Explore commercial vehicle insurance for trucks, buses, goods carriers, passenger vehicles, and business fleets. Compare coverage, add-ons, premiums, compliance requirements, and claims.",
 };
 
 const coverageOptions = [
@@ -48,7 +53,7 @@ const coverageOptions = [
     icon: Shield,
     title: "Third-party liability",
     description:
-      "Helps meet covered legal liability for injury, death, or property damage caused to third parties, as required under the Motor Vehicles Act.",
+      "Helps meet covered legal liability for injury, death, or property damage caused to third parties, as required under applicable motor vehicle laws.",
   },
   {
     icon: Truck,
@@ -60,7 +65,7 @@ const coverageOptions = [
     icon: BadgeCheck,
     title: "Comprehensive cover",
     description:
-      "Combines third-party liability and own-damage protection for business vehicles, with optional add-ons such as IMT-23, Zero Depreciation, or RSA where eligible.",
+      "Combines third-party liability and own-damage protection, with optional add-ons such as IMT-23, Zero Depreciation, or Roadside Assistance where eligible.",
   },
 ];
 
@@ -73,21 +78,21 @@ const vehicleCategories = [
   {
     icon: Users,
     title: "Passenger Carrying Vehicles (PCV)",
-    text: "Buses, school buses, vans, and auto-rickshaws operating commercially to carry passengers.",
+    text: "Buses, school buses, vans, taxis, and auto-rickshaws operating commercially to carry passengers.",
   },
   {
     icon: Wrench,
     title: "Miscellaneous & Special Vehicles (Misc-D)",
-    text: "Tractors, cranes, excavators, ambulances, and construction/utility vehicles used in operations.",
+    text: "Tractors, cranes, excavators, ambulances, and construction or utility vehicles used for business operations.",
   },
 ];
 
 const coverageComparison = [
   {
-    feature: "Legal requirement for commercial vehicles",
+    feature: "Legal requirement",
     thirdParty: "Mandatory",
-    ownDamage: "Optional (with active TP)",
-    comprehensive: "Meets mandate",
+    ownDamage: "Optional with active TP",
+    comprehensive: "Meets TP requirement",
   },
   {
     feature: "Third-party injury, death, or property damage",
@@ -96,7 +101,7 @@ const coverageComparison = [
     comprehensive: true,
   },
   {
-    feature: "Accidental damage to your business vehicle",
+    feature: "Accidental damage to your vehicle",
     thirdParty: false,
     ownDamage: true,
     comprehensive: true,
@@ -108,64 +113,64 @@ const coverageComparison = [
     comprehensive: true,
   },
   {
-    feature: "Optional add-ons (IMT-23, Zero Dep, RSA)",
+    feature: "Optional add-ons",
     thirdParty: false,
     ownDamage: true,
     comprehensive: true,
   },
   {
     feature: "Best suited for",
-    thirdParty: "Older vehicles needing basic statutory compliance",
-    ownDamage: "Vehicles that already hold an active third-party policy",
-    comprehensive: "Active fleet, goods carriers, and newer business vehicles",
+    thirdParty: "Basic statutory protection",
+    ownDamage: "Vehicles with active TP cover",
+    comprehensive: "Business vehicles needing broader protection",
   },
 ];
 
 const typicalInclusions = [
-  "Accidental collision, overturning, or external impact damage (own-damage / comprehensive)",
-  "Loss or total damage caused by theft, burglary, or housebreaking",
-  "Fire, explosion, self-ignition, or lightning damage",
-  "Natural calamities such as floods, storms, earthquakes, landslides, and hailstorms",
-  "Man-made events listed in the policy, such as riots, strikes, or malicious acts",
-  "Legal liability for third-party bodily injury, death, or property damage",
-  "Owner-driver PA cover when opted/applicable, plus endorsed trailer/body where declared",
+  "Accidental collision, overturning, or external impact damage under eligible own-damage cover.",
+  "Loss or total damage caused by theft, burglary, or housebreaking.",
+  "Fire, explosion, self-ignition, or lightning damage.",
+  "Natural calamities such as floods, storms, earthquakes, landslides, and hailstorms.",
+  "Man-made events listed in the policy, such as riots, strikes, or malicious acts.",
+  "Legal liability for third-party bodily injury, death, or property damage.",
+  "Owner-driver personal accident cover when opted for or applicable under policy terms.",
 ];
 
 const typicalExclusions = [
-  "Normal wear and tear, tyre bursts without accident, or mechanical/electrical breakdown",
-  "Driving without a valid commercial driving licence, RC, permit, or fitness certificate",
-  "Overloading goods or passengers beyond the licensed GVW or seating capacity",
-  "Carrying unauthorised hazardous goods or operating outside permitted routes",
-  "Driving under the influence of alcohol, drugs, or intoxicating substances",
-  "Consequential loss (such as continuing to drive after engine/oil leakage damage)",
-  "Loss of or damage to cargo/goods inside the vehicle (needs separate marine/transit cover)",
+  "Normal wear and tear, routine maintenance, or mechanical/electrical breakdown.",
+  "Driving without a valid driving licence or required vehicle documents.",
+  "Overloading goods or passengers beyond permitted limits.",
+  "Operating outside the permitted use, route, or vehicle category.",
+  "Driving under the influence of alcohol, drugs, or intoxicating substances.",
+  "Consequential loss, including damage caused by continuing to drive after a warning or leak.",
+  "Loss of or damage to cargo inside the vehicle unless separately insured.",
 ];
 
 const addOnCovers = [
   {
     icon: ShieldCheck,
     title: "IMT-23 Cover",
-    text: "Helps cover eligible damage to commonly excluded commercial parts such as tyres, tubes, lamps, mudguards, bonnets, bumpers, and paintwork—subject to depreciation/terms.",
+    text: "Helps cover eligible damage to commonly excluded commercial vehicle parts such as tyres, tubes, lamps, mudguards, bonnets, bumpers, and paintwork, subject to policy terms.",
   },
   {
     icon: Sparkles,
     title: "Zero Depreciation",
-    text: "Reduces depreciation deductions on eligible replaced parts during an own-damage claim, subject to vehicle age, category, and insurer caps.",
+    text: "Reduces depreciation deductions on eligible replaced parts during an own-damage claim, subject to vehicle age, category, and insurer limits.",
   },
   {
     icon: Wrench,
     title: "Engine & Gearbox Protection",
-    text: "Covers eligible internal engine or gearbox repairs due to water ingression or lubricating oil leakage where available for the vehicle class.",
+    text: "May cover eligible internal engine or gearbox repairs due to water ingression or lubricating oil leakage where available.",
   },
   {
     icon: Headphones,
-    title: "Roadside Assistance (RSA)",
-    text: "Access to eligible towing, jump-start, or breakdown assistance on highways and city routes to help minimise downtime.",
+    title: "Roadside Assistance",
+    text: "Provides access to eligible towing, jump-start, or breakdown assistance on highways and city routes.",
   },
   {
     icon: Droplets,
     title: "Consumables Cover",
-    text: "Helps cover eligible single-use repair items like engine oil, coolant, brake fluid, grease, nuts, and bolts.",
+    text: "Helps cover eligible single-use repair items such as engine oil, coolant, brake fluid, grease, nuts, and bolts.",
   },
   {
     icon: Users,
@@ -173,29 +178,29 @@ const addOnCovers = [
     text: "Provides optional legal liability or personal accident cover for paid drivers, cleaners, or conductors as permitted under the policy.",
   },
   {
-    icon: Receipt,
-    title: "Return to Invoice (RTI)",
-    text: "In case of theft or total loss, may help bridge the gap between IDV and the original invoice value for eligible commercial vehicles.",
+    icon: DollarSign,
+    title: "Return to Invoice",
+    text: "May help bridge the gap between IDV and the original invoice value in eligible theft or total-loss situations.",
   },
   {
     icon: Package,
     title: "Towing & Trailer Endorsement",
-    text: "Ask about higher towing-charge limits or endorsing attached trailers/custom bodies so every operating unit is reflected on the policy.",
+    text: "Ask about towing-charge limits and endorsements for attached trailers or custom bodies so the insured vehicle details are accurate.",
   },
 ];
 
 const premiumFactors = [
-  "Vehicle category (GCV, PCV, or Misc-D), make, model, and body type",
-  "Gross Vehicle Weight (GVW), engine/battery capacity, or seating capacity",
-  "Vehicle age, registration zone (RTO), permit type, and Insured Declared Value (IDV)",
-  "Selected add-ons (such as IMT-23), deductibles, NCB, and applicable taxes",
+  "Vehicle category, make, model, and body type.",
+  "Gross Vehicle Weight (GVW), engine capacity, or passenger seating capacity.",
+  "Vehicle age, registration zone, permit type, and Insured Declared Value (IDV).",
+  "Selected add-ons, deductibles, NCB, and applicable taxes.",
 ];
 
 const renewalChecklist = [
   "Align renewal reminders for insurance, permit, fitness certificate, and PUC.",
   "Confirm correct GVW, vehicle class, trailer/body endorsement, and IDV.",
-  "Check NCB eligibility and verify any previous-year claims are reflected accurately.",
-  "Keep updated policy copies inside every vehicle and in your central fleet records.",
+  "Check NCB eligibility and verify previous-year claims are reflected accurately.",
+  "Keep updated policy copies inside every vehicle and in central fleet records.",
 ];
 
 const ncbSchedule = [
@@ -209,38 +214,38 @@ const ncbSchedule = [
 const keyTermsAndTips = [
   {
     title: "Consider IMT-23 for goods carriers",
-    text: "Standard commercial policies often exclude tyres, lamps, bumpers, and mudguards unless IMT-23 is added. Check whether your vehicle category benefits from it.",
+    text: "Check whether your vehicle category benefits from IMT-23, which may cover eligible damage to parts commonly excluded in a standard policy.",
   },
   {
-    title: "Separate vehicle cover from cargo cover",
-    text: "Commercial motor insurance covers the vehicle and third-party liability—not the goods you carry. Ask about marine/transit insurance if you need cargo protection.",
+    title: "Keep cargo cover separate",
+    text: "Commercial motor insurance generally covers the vehicle and third-party liability, not the goods being transported. Ask about goods-in-transit insurance for cargo protection.",
   },
   {
-    title: "Strictly avoid overloading",
-    text: "Operating above the RC-approved Gross Vehicle Weight (GVW) or seating limit breaches policy terms and is a common cause of reduced or rejected claims.",
+    title: "Avoid overloading",
+    text: "Operate within the GVW and seating capacity recorded in the vehicle documents. Overloading can create legal and claim-related complications.",
   },
   {
-    title: "Keep permits & fitness certificates current",
-    text: "National/state permits, fitness certificates, PUC, and valid commercial licences are checked during claims—track expiry dates before trips begin.",
+    title: "Keep permits and fitness certificates current",
+    text: "Track expiry dates for permits, fitness certificates, PUC, and commercial driving licences.",
   },
   {
-    title: "Endorse custom bodies & attached trailers",
-    text: "For trucks, tankers, or tippers with separately built bodies or trailers, confirm both chassis and body/trailer values are declared properly.",
+    title: "Declare custom bodies and trailers",
+    text: "For trucks, tankers, or tippers with separately built bodies or trailers, confirm that the relevant details and values are correctly declared.",
   },
 ];
 
 const claimSteps = [
   {
-    title: "Secure the site & vehicle",
-    text: "Ensure safety for the driver and public, arrange medical help if required, and follow police/traffic reporting rules for commercial accidents.",
+    title: "Secure the site and vehicle",
+    text: "Ensure the safety of the driver and public, arrange medical help if required, and follow police or traffic reporting requirements.",
   },
   {
     title: "Notify the insurer promptly",
-    text: "Share policy details, RC, route/load summary, and incident photos. Obtain surveyor inspection instructions before dismantling or moving for repairs.",
+    text: "Share policy details, vehicle documents, incident information, and photographs. Follow the insurer's surveyor inspection instructions.",
   },
   {
-    title: "Submit compliance & repair records",
-    text: "Provide commercial permits, fitness certificate, estimates, and final invoices. Track your claim reference number until settlement.",
+    title: "Submit documents and repair records",
+    text: "Provide the required permits, fitness certificate, repair estimates, invoices, and claim documents. Keep the claim reference number safe.",
   },
 ];
 
@@ -248,55 +253,311 @@ const claimModes = [
   {
     icon: Building2,
     title: "Cashless Garage Claim",
-    subtitle: "Preferred at authorised commercial network workshops",
+    subtitle: "At an authorised insurer network workshop",
     points: [
-      "Report the incident and move the vehicle to an authorised network garage.",
-      "Submit policy, permit, licence, and incident records for surveyor assessment.",
-      "Upon approval, the insurer settles eligible repair bills directly with the garage.",
-      "You pay only the applicable deductible, depreciation, and non-covered parts.",
+      "Report the incident and contact the insurer.",
+      "Move the vehicle to an authorised network garage, where possible.",
+      "Submit the required policy and vehicle documents for assessment.",
+      "The insurer settles eligible repair costs directly with the garage after approval.",
+      "You pay applicable deductibles and non-covered expenses.",
     ],
   },
   {
     icon: Wallet,
     title: "Reimbursement Claim",
-    subtitle: "Used when repairing at a non-network workshop",
+    subtitle: "When repairs are carried out at a non-network workshop",
     points: [
-      "Notify the insurer before starting repairs and allow required inspection.",
-      "Pay the repair bill upfront and retain original GST invoices and receipts.",
-      "Submit the claim form, commercial compliance documents, bills, and bank details.",
-      "Eligible amounts are reimbursed after insurer review and verification.",
+      "Notify the insurer before starting repairs.",
+      "Arrange the required inspection or survey.",
+      "Pay the repair bill and retain original invoices and receipts.",
+      "Submit the claim form and supporting documents.",
+      "Eligible amounts are reimbursed after insurer review.",
     ],
   },
 ];
 
 const claimDocuments = [
-  "Active commercial vehicle policy copy / schedule",
-  "Vehicle Registration Certificate (RC) & valid Fitness Certificate",
-  "Valid commercial Driving Licence of the driver",
-  "Valid national/state Permit & PUC certificate",
-  "Load challan / trip sheet / LR copy (for goods-carrying claims)",
-  "Incident photos, repair estimate, GST invoice, and payment receipts",
-  "FIR / police report for theft, third-party injury, or major incidents",
-  "Completed claim form, KYC, and bank details (for reimbursement claims)",
+  "Active commercial vehicle policy copy or schedule.",
+  "Vehicle Registration Certificate (RC).",
+  "Valid Fitness Certificate, where applicable.",
+  "Valid commercial Driving Licence of the driver.",
+  "Valid national/state permit and PUC, where applicable.",
+  "Load challan, trip sheet, or LR copy for goods-carrying claims.",
+  "Incident photographs, repair estimate, GST invoice, and payment receipts.",
+  "FIR or police report for theft, third-party injury, or major incidents.",
+  "Completed claim form, KYC, and bank details for reimbursement claims.",
 ];
 
-export default function page() {
+/* New Section 1: Vehicle-wise insurance guidance */
+const vehicleGuidance = [
+  {
+    icon: Truck,
+    title: "Truck and Heavy Goods Vehicles",
+    description:
+      "Heavy goods vehicles often travel long distances and may carry valuable or heavy consignments. Review own-damage protection, third-party liability, declared vehicle value, trailer details, and suitable add-ons.",
+    points: [
+      "Check the correct GVW and vehicle body details.",
+      "Review IMT-23 and towing-related options.",
+      "Confirm whether attached trailers are correctly endorsed.",
+      "Consider roadside assistance for long-distance operations.",
+    ],
+  },
+  {
+    icon: Package,
+    title: "Mini Trucks, Pickups and Delivery Vans",
+    description:
+      "Light commercial vehicles used for local deliveries, distribution, and small business transport need cover that matches frequent trips and regular loading or unloading activity.",
+    points: [
+      "Confirm the correct commercial vehicle category.",
+      "Check daily-use and operating-area details.",
+      "Review accidental damage and theft protection.",
+      "Keep vehicle usage and registration details updated.",
+    ],
+  },
+  {
+    icon: Users,
+    title: "Buses, Taxis and Passenger Vehicles",
+    description:
+      "Passenger-carrying vehicles have specific seating, permit, and usage requirements. The policy should accurately reflect the vehicle's permitted passenger capacity and commercial use.",
+    points: [
+      "Verify seating capacity and vehicle classification.",
+      "Check permit and fitness certificate requirements.",
+      "Review applicable passenger and employee liabilities.",
+      "Understand the policy's geographical and usage conditions.",
+    ],
+  },
+  {
+    icon: Wrench,
+    title: "Construction and Special Purpose Vehicles",
+    description:
+      "Cranes, tractors, excavators, and other specialised vehicles may have different operating conditions from ordinary road vehicles. Confirm the exact vehicle class and permitted use before selecting cover.",
+    points: [
+      "Declare the correct make, model, and equipment details.",
+      "Confirm whether the vehicle operates on-road, off-road, or both.",
+      "Review special equipment and attachment requirements.",
+      "Ask about applicable exclusions and endorsements.",
+    ],
+  },
+];
+
+/* New Section 2: Fleet safety and risk management */
+const fleetSafetyTips = [
+  {
+    icon: ClipboardCheck,
+    title: "Schedule regular vehicle inspections",
+    text: "Check brakes, tyres, lights, mirrors, steering, and essential safety equipment at planned intervals. Record inspections so maintenance issues can be followed up.",
+  },
+  {
+    icon: Users,
+    title: "Train drivers and helpers",
+    text: "Encourage defensive driving, safe loading practices, rest breaks, and compliance with traffic rules. Keep driver licence and training records updated.",
+  },
+  {
+    icon: Gauge,
+    title: "Monitor vehicle load and condition",
+    text: "Avoid overloading and ensure goods are secured properly. Check that the vehicle is suitable for the type of material being transported.",
+  },
+  {
+    icon: MapPin,
+    title: "Plan routes responsibly",
+    text: "Consider road conditions, height and weight restrictions, weather, and authorised routes before dispatching vehicles.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Track maintenance and renewals",
+    text: "Maintain a central record of servicing, insurance, permits, fitness certificates, and other expiry dates for each vehicle.",
+  },
+  {
+    icon: AlertTriangle,
+    title: "Create an accident response process",
+    text: "Make sure drivers know whom to contact, how to secure the accident site, and how to report an incident to the business and insurer.",
+  },
+];
+
+/* New Section 3: Documents and compliance */
+const complianceDocuments = [
+  {
+    title: "Registration Certificate (RC)",
+    text: "Verify that the registration details, vehicle class, ownership, and recorded vehicle specifications are accurate.",
+  },
+  {
+    title: "Commercial Permit",
+    text: "Keep the applicable state or national permit valid for the routes and activities in which the vehicle operates.",
+  },
+  {
+    title: "Fitness Certificate",
+    text: "Check the fitness certificate's validity and renewal requirements applicable to the vehicle category.",
+  },
+  {
+    title: "Pollution Under Control (PUC)",
+    text: "Maintain a valid PUC certificate wherever required and track its expiry date.",
+  },
+  {
+    title: "Driving Licence",
+    text: "Confirm that the driver holds a valid licence and the required authorisation for the vehicle being driven.",
+  },
+  {
+    title: "Goods and Trip Records",
+    text: "For goods carriers, maintain relevant invoices, consignment notes, load challans, trip sheets, and other transport records.",
+  },
+];
+
+/* New Section 4: Choosing the right policy */
+const policySelectionSteps = [
+  {
+    number: "01",
+    title: "Identify your vehicle category",
+    text: "Start with the correct classification: goods carrying, passenger carrying, or miscellaneous/special vehicle. Policy options and pricing can differ by category.",
+  },
+  {
+    number: "02",
+    title: "Decide the level of protection",
+    text: "Compare third-party liability, standalone own-damage, and comprehensive cover based on the vehicle's existing policy and your business risk.",
+  },
+  {
+    number: "03",
+    title: "Check IDV and declared details",
+    text: "Review the Insured Declared Value, registration details, GVW, seating capacity, body type, and any trailer or special equipment details.",
+  },
+  {
+    number: "04",
+    title: "Compare add-ons and deductibles",
+    text: "Consider add-ons relevant to your vehicle and operations. Compare their limits, exclusions, deductibles, and additional premium.",
+  },
+  {
+    number: "05",
+    title: "Read policy wording before payment",
+    text: "Check exclusions, claim conditions, geographical limits, network garage availability, and renewal terms before purchasing.",
+  },
+];
+
+const faqs = [
+  {
+    question: "What types of vehicles fall under commercial vehicle insurance?",
+    answer:
+      "Commercial motor insurance covers goods-carrying vehicles such as trucks, tempos, pickups, and tankers; passenger-carrying vehicles such as buses, vans, taxis, and auto-rickshaws; and miscellaneous or special vehicles such as tractors, cranes, excavators, and ambulances.",
+  },
+  {
+    question: "Is commercial vehicle insurance mandatory in India?",
+    answer:
+      "A valid third-party motor insurance policy is generally mandatory for vehicles operating on public roads in India. Additional cover such as own-damage protection may be selected depending on your requirements.",
+  },
+  {
+    question: "How is the commercial vehicle insurance premium calculated?",
+    answer:
+      "Premiums may depend on vehicle category, make, model, GVW or seating capacity, age, registration zone, permit type, IDV, selected add-ons, deductibles, NCB, and applicable taxes.",
+  },
+  {
+    question: "What is IDV in commercial vehicle insurance?",
+    answer:
+      "Insured Declared Value (IDV) is the value assigned to the insured vehicle for the policy period. It is an important factor in eligible theft or total-loss claims and is subject to policy conditions and deductibles.",
+  },
+  {
+    question: "What is IMT-23 cover?",
+    answer:
+      "IMT-23 is an endorsement that may provide cover for eligible damage to certain parts commonly excluded under standard terms, such as lamps, tyres, tubes, mudguards, bonnets, bumpers, and paintwork. Availability and conditions depend on the insurer and vehicle category.",
+  },
+  {
+    question: "Does commercial motor insurance cover goods carried in my truck?",
+    answer:
+      "Standard commercial motor insurance generally covers the vehicle and third-party liability, not the goods being transported. Goods-in-transit or marine insurance may be required for cargo protection.",
+  },
+  {
+    question: "What happens if a vehicle is overloaded?",
+    answer:
+      "Overloading beyond the permitted GVW or passenger capacity can violate legal and policy conditions. It may affect claim assessment or admissibility, depending on the circumstances and policy wording.",
+  },
+  {
+    question: "Are paid drivers, helpers, or cleaners covered?",
+    answer:
+      "Applicable legal liability cover may be available for paid drivers and certain employees. Additional personal accident or other cover may be selected where offered by the insurer and permitted under the policy.",
+  },
+  {
+    question: "Can I transfer my insurance to a new vehicle?",
+    answer:
+      "A motor insurance policy is linked to a specific vehicle. When a vehicle is sold, the policy transfer process must be completed as per applicable rules. NCB eligibility and transfer to a replacement vehicle are subject to insurer terms.",
+  },
+  {
+    question: "How do I file a commercial vehicle claim?",
+    answer:
+      "Secure the accident site, arrange medical help if required, notify the insurer promptly, and follow surveyor instructions. Keep the RC, permit, fitness certificate, driving licence, and relevant trip or load records ready.",
+  },
+  {
+    question: "Can I insure multiple commercial vehicles?",
+    answer:
+      "You can seek insurance for multiple vehicles owned or operated by your business. Ask the insurer or intermediary whether fleet-related arrangements or consolidated servicing options are available for your vehicle categories.",
+  },
+  {
+    question: "Does a comprehensive policy cover every type of damage?",
+    answer:
+      "No. Comprehensive insurance provides broader protection, but exclusions, deductibles, limits, and conditions still apply. Read the policy wording and selected endorsements carefully.",
+  },
+];
+
+function SectionHeading({ eyebrow, title, description }) {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
+        {eyebrow}
+      </p>
+      <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-3 text-base leading-7 text-slate-600">
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function IconCard({ icon: Icon, title, text, points }) {
+  return (
+    <article className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.04)]">
+      <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+        <Icon size={23} aria-hidden="true" />
+      </span>
+      <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+      {points && (
+        <ul className="mt-4 grid gap-2.5">
+          {points.map((point) => (
+            <li
+              key={point}
+              className="flex items-start gap-2 text-sm leading-6 text-slate-600"
+            >
+              <CheckCircle
+                size={16}
+                className="mt-1 shrink-0 text-[#0289ad]"
+                aria-hidden="true"
+              />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}
+
+export default function CommercialVehicleInsurancePage() {
   const data = {
     subheading: "Commercial Vehicle Insurance",
     heading: "Jab Gadi Safe, To Business Safe",
     description:
-      "Protect your business vehicles with reliable insurance coverage that safeguards against accidents, damages, theft, and third-party liabilities so your operations never slow down.",
+      "Protect your business vehicles with insurance coverage that helps safeguard against accidents, damage, theft, and third-party liabilities.",
     bgImage: "/image/1.jpg",
     paymentHref: "/service-payment/commercial-vehicle-insurance",
     paymentLabel: "Pay Commercial Vehicle Premium",
-    // centerImage: '/image/truck.png',
   };
+
   const aboutData = {
     badge: "About Us",
     heading: "Your Reliable Partner in Commercial Vehicle Insurance",
     paragraphs: [
-      "We know your commercial vehicle is more than just a means of transport as it is the backbone of your business. That’s why we focus on providing comprehensive insurance solutions that safeguard your vehicles, your cargo, and your livelihood.",
-      "With years of experience in the insurance sector, we’ve supported countless businesses in finding coverage that fits their specific needs. Our commitment to transparent policies, fast claim settlements, and exceptional customer service makes us a trusted partner for commercial vehicle owners across India.",
+      "Your commercial vehicle is more than a means of transport. It is an important part of your business operations. The right insurance can help protect your vehicle against covered risks and support your business when unexpected incidents occur.",
+      "At finUnique, we help commercial vehicle owners understand policy options, coverage types, add-ons, renewals, and claim requirements. Our aim is to make insurance information easier to understand so you can make informed decisions.",
     ],
     stats: [
       { value: "3.5 Lakh+", label: "Happy Users" },
@@ -309,187 +570,90 @@ export default function page() {
     },
     floatingCard: {
       iconPath: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
-      title: "Instant Policy Activation",
-      desc: "Get covered in minutes with our streamlined digital process",
+      title: "Easy Online Process",
+      desc: "Explore policy options through a simple digital process",
     },
   };
-
-  // const featuresData = {
-  //     sectionTitle: "Comprehensive Bike Insurance Features",
-  //     sectionDesc:
-  //         "Protect your bike with our extensive coverage options designed to give you complete peace of mind on every ride.",
-  //     features: [
-  //         {
-  //             icon: Shield,
-  //             title: "Comprehensive Coverage",
-  //             description:
-  //                 "Complete protection against theft, accidents, natural disasters, and third-party liabilities.",
-  //         },
-  //         {
-  //             icon: Clock,
-  //             title: "Instant Policy Issuance",
-  //             description:
-  //                 "Get your bike insured in minutes with our quick and hassle-free digital process.",
-  //         },
-  //         {
-  //             icon: DollarSign,
-  //             title: "Affordable Premiums",
-  //             description:
-  //                 "Competitive pricing with flexible payment options and attractive discounts for safe riders.",
-  //         },
-  //         {
-  //             icon: FileText,
-  //             title: "Easy Claims Process",
-  //             description:
-  //                 "Simple, transparent claims settlement with minimal documentation and quick approvals.",
-  //         },
-  //         {
-  //             icon: Headphones,
-  //             title: "24/7 Customer Support",
-  //             description:
-  //                 "Round-the-clock assistance for policy queries, claims, and roadside emergencies.",
-  //         },
-  //         {
-  //             icon: Award,
-  //             title: "Cashless Repairs",
-  //             description:
-  //                 "Access to 5000+ network garages across India for hassle-free cashless repairs.",
-  //         },
-  //     ],
-  // };
 
   const whydata = {
     title1: "Why Choose Us",
     title2: "Why Choose finUnique Commercial Insurance",
-    desc: "Protect your trucks, tempos, buses, and fleet vehicles with coverage guidance tailored to business operations.",
+    desc: "Explore commercial vehicle insurance options for trucks, tempos, buses, and business fleets.",
     features: [
       {
         icon: Shield,
-        title: "Comprehensive Coverage",
+        title: "Coverage Guidance",
         description:
-          "Safeguard your commercial vehicle from accidents, theft, natural events, and third-party liabilities.",
+          "Understand cover options for accidents, theft, natural events, and third-party liabilities.",
       },
       {
         icon: Clock,
-        title: "Fast Digital Renewal",
+        title: "Easy Digital Renewal",
         description:
-          "Compare and renew commercial policies online through a clear, streamlined process.",
+          "Review and renew commercial vehicle policies through a streamlined online process.",
       },
       {
         icon: Headphones,
-        title: "24/7 Customer Support",
+        title: "Customer Support",
         description:
-          "Dependable assistance for policy queries, renewals, and roadside claim guidance.",
+          "Get assistance with policy queries, renewals, and claim-related guidance.",
       },
       {
         icon: BadgeCheck,
         title: "Cashless Network Options",
         description:
-          "Access eligible cashless repairs at participating insurer network garages across India.",
+          "Explore eligible cashless repairs at participating insurer network garages.",
       },
       {
         icon: Wallet,
-        title: "Transparent Premiums",
+        title: "Premium Transparency",
         description:
-          "Review clear quotes based on vehicle class, GVW, IDV, and add-ons with no hidden surprises.",
+          "Understand quote factors such as vehicle class, GVW, IDV, and add-ons.",
       },
       {
         icon: FileCheck,
-        title: "Structured Claim Guidance",
+        title: "Claim Documentation Guidance",
         description:
-          "Clear checklists covering permit, fitness certificate, and load records to support smoother claims.",
+          "Review common document requirements, including permits and fitness certificates.",
       },
     ],
   };
 
   const processdata = {
     title1: "Simple & Fast Process",
-    title2: "Fast Insurance in 4 Steps",
-    desc: "Paperless, quick, and simple get full coverage online in minutes for your Business Vehicle.",
+    title2: "Get Commercial Vehicle Insurance in 4 Steps",
+    desc: "Explore policy options and complete the online process with the required vehicle details.",
     steps: [
       {
         number: "1",
         icon: FileText,
         title: "Enter Vehicle Details",
         description:
-          "Provide your Vehicle registration number and basic information in our simple, user-friendly form.",
+          "Provide your vehicle registration number and basic vehicle information.",
       },
       {
         number: "2",
         icon: Search,
         title: "Compare Plans",
         description:
-          "Explore and compare various vehicle insurance plans to choose the one that best fits your needs, whether it’s a new policy or renewal.",
+          "Review available policy options and choose cover that suits your requirements.",
       },
       {
         number: "3",
         icon: CreditCard,
         title: "Make Payment",
         description:
-          "Select your preferred plan and complete a secure online payment using multiple convenient options.",
+          "Select your preferred plan and complete the payment through the available secure payment options.",
       },
       {
         number: "4",
         icon: CheckCircle,
-        title: "Get Instant Policy",
+        title: "Receive Policy",
         description:
-          "Receive your insurance policy immediately via email and SMS. Ride safely and confidently from day one.",
+          "Receive your policy documents through the communication channel provided during purchase.",
       },
     ],
   };
-
-  const faqs = [
-    {
-      question: "What types of vehicles fall under commercial vehicle insurance?",
-      answer:
-        "Commercial motor insurance covers goods-carrying vehicles (trucks, tempos, pickups, tankers), passenger-carrying vehicles (buses, vans, auto-rickshaws), and miscellaneous/special vehicles (tractors, cranes, excavators, ambulances).",
-    },
-    {
-      question: "Is commercial vehicle insurance mandatory in India?",
-      answer:
-        "Yes. Under the Motor Vehicles Act, at least a valid third-party liability policy is mandatory for every commercial vehicle operating on Indian roads.",
-    },
-    {
-      question: "How is the commercial vehicle insurance premium calculated?",
-      answer:
-        "Premiums depend on vehicle category (GCV, PCV, or Misc-D), make, model, Gross Vehicle Weight (GVW) or seating capacity, age, RTO zone, permit type, Insured Declared Value (IDV), add-ons (like IMT-23), deductibles, and No Claim Bonus (NCB), plus applicable taxes.",
-    },
-    {
-      question: "What is IDV in commercial vehicle insurance?",
-      answer:
-        "Insured Declared Value (IDV) is your vehicle's agreed current market value (including declared body/trailer value where applicable). It caps payouts in case of theft or total loss, subject to deductibles and policy conditions.",
-    },
-    {
-      question: "What is IMT-23 cover and why do fleet owners check for it?",
-      answer:
-        "IMT-23 is a popular commercial add-on that covers eligible damage to parts commonly excluded in base policies—such as lamps, tyres, tubes, mudguards, bonnets, bumpers, and paintwork—subject to applicable depreciation and policy terms.",
-    },
-    {
-      question: "Does commercial motor insurance cover the goods carried in my truck?",
-      answer:
-        "No. Standard commercial motor insurance covers the vehicle and third-party liability, not cargo/goods inside. Protecting goods in transit generally requires a separate marine or goods-in-transit policy.",
-    },
-    {
-      question: "What happens if a vehicle is overloaded or has an expired permit during a claim?",
-      answer:
-        "Overloading beyond the RC-approved GVW/seating limit or operating with an expired permit, fitness certificate, or commercial driving licence violates policy conditions and may result in reduced or rejected claims.",
-    },
-    {
-      question: "Are paid drivers, helpers, or cleaners covered?",
-      answer:
-        "Paid driver legal liability may be included or opted as per statutory rules, and additional personal accident cover for cleaners, conductors, or helpers can often be added depending on the insurer and policy type.",
-    },
-    {
-      question: "Can I transfer my insurance to a new vehicle?",
-      answer:
-        "No, a motor insurance policy is tied to a specific vehicle. When selling a vehicle, the policy is usually transferred to the new owner, while your eligible No Claim Bonus (NCB) may be retained and transferred to your replacement vehicle.",
-    },
-    {
-      question: "How do I file a commercial vehicle claim?",
-      answer:
-        "Secure the scene, notify your insurer promptly, and arrange surveyor inspection before repairs. Keep RC, permit, fitness certificate, commercial driving licence, load challan/trip sheet (for goods vehicles), estimates, and GST invoices ready.",
-    },
-  ];
 
   const headers = [
     { key: "rep", label: "Sales Rep" },
@@ -498,6 +662,7 @@ export default function page() {
     { key: "payout", label: "Payout" },
     { key: "status", label: "Status" },
   ];
+
   const rows = [
     {
       id: 1,
@@ -542,55 +707,34 @@ export default function page() {
   ];
 
   return (
-    // REDESIGN SCOPE: Presentation wrapper only; component data and behavior remain unchanged.
     <main className="overflow-hidden bg-gradient-to-b from-[#f7fcfd] via-white to-[#f4fafb] text-[#0c3d4c]">
       <Herobanner data={data} />
       <AboutSection aboutData={aboutData} />
-      {/* <Features data={featuresData} /> */}
       <WhyChooseUs whydata={whydata} />
 
+      {/* Vehicle Categories and Coverage Options */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
-              Vehicle Categories &amp; Plans
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-              Coverage built for goods, passenger &amp; utility fleets
-            </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
-              Choose the policy category that matches how your vehicle is registered and used, then
-              compare cover limits, exclusions, and add-ons.
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Vehicle Categories & Plans"
+            title="Coverage built for goods, passenger and utility fleets"
+            description="Choose the policy category that matches how your vehicle is registered and used. Compare coverage, exclusions, and add-ons before making a decision."
+          />
 
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {vehicleCategories.map(({ icon: Icon, title, text }) => (
-              <article
-                key={title}
-                className="rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb] p-6"
-              >
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-white text-[#027f9f] shadow-sm">
-                  <Icon size={23} aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-              </article>
+              <IconCard key={title} icon={Icon} title={title} text={text} />
             ))}
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {coverageOptions.map(({ icon: Icon, title, description }) => (
-              <article
+              <IconCard
                 key={title}
-                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 shadow-[0_8px_22px_rgba(12,61,76,0.05)]"
-              >
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-                  <Icon size={23} aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-              </article>
+                icon={Icon}
+                title={title}
+                text={description}
+              />
             ))}
           </div>
 
@@ -600,25 +744,17 @@ export default function page() {
                 Compare commercial vehicle plan types
               </h3>
               <p className="mt-1 text-sm text-slate-600">
-                A side-by-side overview of commercial motor insurance options.
+                A side-by-side overview of common commercial motor insurance options.
               </p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] text-left text-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Feature
-                    </th>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Third-Party Liability
-                    </th>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Standalone Own-Damage
-                    </th>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Comprehensive Cover
-                    </th>
+                    <th className="px-6 py-3.5 font-semibold">Feature</th>
+                    <th className="px-6 py-3.5 font-semibold">Third-Party</th>
+                    <th className="px-6 py-3.5 font-semibold">Own-Damage</th>
+                    <th className="px-6 py-3.5 font-semibold">Comprehensive</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#e3f0f3]">
@@ -627,25 +763,27 @@ export default function page() {
                       if (value === true) {
                         return (
                           <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
-                            <CheckCircle size={16} aria-hidden="true" />
+                            <CheckCircle size={16} />
                             Covered
                           </span>
                         );
                       }
+
                       if (value === false) {
                         return (
-                          <span className="inline-flex items-center gap-1.5 font-medium text-slate-400">
-                            <Minus size={16} aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1.5 text-slate-400">
+                            <Minus size={16} />
                             Not included
                           </span>
                         );
                       }
+
                       return <span className="text-slate-600">{value}</span>;
                     };
 
                     return (
                       <tr key={row.feature} className="hover:bg-[#f7fbfc]">
-                        <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">
+                        <th className="px-6 py-4 font-bold text-[#0C3D4C]">
                           {row.feature}
                         </th>
                         <td className="px-6 py-4">{renderCell(row.thirdParty)}</td>
@@ -661,67 +799,48 @@ export default function page() {
         </div>
       </section>
 
+      {/* Inclusions and Exclusions */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
-              Inclusions &amp; Exclusions
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-              What&apos;s typically covered—and what is not
-            </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
-              Review standard coverage and commercial exclusions before buying. Exact terms always
-              follow the issued policy wording.
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Inclusions & Exclusions"
+            title="What's typically covered—and what is not"
+            description="Review standard coverage and common commercial vehicle exclusions before buying. Exact terms depend on the issued policy wording."
+          />
+
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.05)] sm:p-8">
+            <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
-                  <ShieldCheck size={22} aria-hidden="true" />
+                  <ShieldCheck size={22} />
                 </span>
-                <div>
-                  <h3 className="text-xl font-extrabold text-[#0C3D4C]">Common Inclusions</h3>
-                  <p className="text-xs font-medium text-slate-500">
-                    Subject to policy type and insurer terms
-                  </p>
-                </div>
+                <h3 className="text-xl font-extrabold text-[#0C3D4C]">
+                  Common Inclusions
+                </h3>
               </div>
               <ul className="mt-5 grid gap-3">
                 {typicalInclusions.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                    <CheckCircle
-                      size={17}
-                      className="mt-1 shrink-0 text-emerald-600"
-                      aria-hidden="true"
-                    />
+                    <CheckCircle size={17} className="mt-1 shrink-0 text-emerald-600" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </article>
 
-            <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.05)] sm:p-8">
+            <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-rose-50 text-rose-700">
-                  <AlertTriangle size={22} aria-hidden="true" />
+                  <AlertTriangle size={22} />
                 </span>
-                <div>
-                  <h3 className="text-xl font-extrabold text-[#0C3D4C]">Common Exclusions</h3>
-                  <p className="text-xs font-medium text-slate-500">
-                    Typically not payable under a standard policy
-                  </p>
-                </div>
+                <h3 className="text-xl font-extrabold text-[#0C3D4C]">
+                  Common Exclusions
+                </h3>
               </div>
               <ul className="mt-5 grid gap-3">
                 {typicalExclusions.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                    <XCircle
-                      size={17}
-                      className="mt-1 shrink-0 text-rose-500"
-                      aria-hidden="true"
-                    />
+                    <XCircle size={17} className="mt-1 shrink-0 text-rose-500" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -731,39 +850,26 @@ export default function page() {
         </div>
       </section>
 
+      {/* Add-on Covers */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
-              Optional Add-On Covers
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-              Tailor business vehicle protection with add-ons
-            </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
-              Add-ons can be selected with eligible comprehensive or standalone own-damage plans at
-              an additional premium. Availability varies by vehicle class, age, and insurer.
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Optional Add-On Covers"
+            title="Tailor business vehicle protection with add-ons"
+            description="Add-ons can be selected with eligible comprehensive or standalone own-damage plans at an additional premium. Availability varies by vehicle class, age, and insurer."
+          />
+
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {addOnCovers.map(({ icon: Icon, title, text }) => (
-              <article
-                key={title}
-                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 shadow-[0_8px_22px_rgba(12,61,76,0.04)] transition hover:-translate-y-0.5 hover:border-[#7ac9d6] hover:shadow-[0_14px_28px_rgba(12,61,76,0.09)]"
-              >
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-              </article>
+              <IconCard key={title} icon={Icon} title={title} text={text} />
             ))}
           </div>
+
           <p className="mt-5 flex items-start gap-2 rounded-xl border border-[#d7e9ed] bg-[#f3f9fb] px-4 py-3 text-xs leading-5 text-slate-600">
-            <Info size={16} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
+            <Info size={16} className="mt-0.5 shrink-0 text-[#0289ad]" />
             <span>
               Commercial add-on availability, IMT endorsements, sub-limits, and depreciation rules
-              vary by insurer and vehicle class. Review endorsement wording before buying.
+              vary by insurer and vehicle class. Review the endorsement wording before buying.
             </span>
           </p>
         </div>
@@ -771,11 +877,12 @@ export default function page() {
 
       <Process processdata={processdata} />
 
+      {/* Premium and Renewal */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2">
           <article className="rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-8">
             <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-              <DollarSign size={23} aria-hidden="true" />
+              <DollarSign size={23} />
             </span>
             <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
               What can affect your premium?
@@ -787,11 +894,7 @@ export default function page() {
             <ul className="mt-5 grid gap-3">
               {premiumFactors.map((factor) => (
                 <li key={factor} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                  <CheckCircle
-                    className="mt-1 shrink-0 text-[#0289ad]"
-                    size={17}
-                    aria-hidden="true"
-                  />
+                  <CheckCircle size={17} className="mt-1 shrink-0 text-[#0289ad]" />
                   <span>{factor}</span>
                 </li>
               ))}
@@ -800,23 +903,18 @@ export default function page() {
 
           <article className="rounded-[24px] border border-[#d7e9ed] bg-[#f7fbfc] p-6 sm:p-8">
             <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-              <Clock size={23} aria-hidden="true" />
+              <Clock size={23} />
             </span>
             <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
               A simple renewal checklist
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Renew on time so fleet operations continue uninterrupted and vehicles stay legally
-              compliant on every trip.
+              Renew on time so fleet operations can continue without an avoidable insurance gap.
             </p>
             <ul className="mt-5 grid gap-3">
               {renewalChecklist.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-                  <FileCheck
-                    className="mt-1 shrink-0 text-[#0289ad]"
-                    size={17}
-                    aria-hidden="true"
-                  />
+                  <FileCheck size={17} className="mt-1 shrink-0 text-[#0289ad]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -826,37 +924,32 @@ export default function page() {
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0C3D4C]"
             >
               Pay or renew premium
-              <CreditCard size={17} aria-hidden="true" />
+              <CreditCard size={17} />
             </Link>
           </article>
         </div>
       </section>
 
+      {/* NCB and Fleet Owner Guide */}
       <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
-              NCB &amp; Fleet Owner Guide
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-              Understand NCB &amp; key checks for commercial fleets
-            </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
-              Claim-free renewals help trim own-damage costs, while compliance with GVW, permits,
-              and endorsements helps protect claims.
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="NCB & Fleet Owner Guide"
+            title="Understand NCB and key checks for commercial fleets"
+            description="Claim-free renewals may help reduce eligible own-damage costs. Accurate vehicle details and policy compliance are also important."
+          />
+
           <div className="mt-10 grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
             <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-8">
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-                <TrendingUp size={23} aria-hidden="true" />
+                <TrendingUp size={23} />
               </span>
               <h3 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
                 No Claim Bonus (NCB) slab
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                For every consecutive claim-free year on an eligible own-damage policy, you may earn
-                a renewal discount on the own-damage component:
+                The following is a commonly used private-car NCB illustration. Commercial vehicle
+                NCB eligibility and slabs must be confirmed from the specific insurer and policy.
               </p>
               <div className="mt-5 overflow-hidden rounded-xl border border-[#d7e9ed] bg-[#f7fbfc]">
                 {ncbSchedule.map((item) => (
@@ -872,24 +965,21 @@ export default function page() {
                 ))}
               </div>
               <p className="mt-4 text-xs leading-5 text-slate-500">
-                NCB applies only to the own-damage premium—not third-party liability or add-ons.
-                Eligibility may reset after a claim or delayed renewal beyond the grace period.
+                NCB generally applies to the own-damage premium and not third-party liability.
+                Eligibility, transfer, and applicable discount are subject to policy terms.
               </p>
             </article>
 
             <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-8">
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-                <Award size={23} aria-hidden="true" />
+                <Award size={23} />
               </span>
               <h3 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
                 Practical tips for business vehicle owners
               </h3>
               <ul className="mt-5 grid gap-4">
                 {keyTermsAndTips.map((tip) => (
-                  <li
-                    key={tip.title}
-                    className="rounded-xl border border-[#d7e9ed] bg-[#f7fbfc] p-4"
-                  >
+                  <li key={tip.title} className="rounded-xl border border-[#d7e9ed] bg-[#f7fbfc] p-4">
                     <h4 className="text-sm font-extrabold text-[#0C3D4C]">{tip.title}</h4>
                     <p className="mt-1 text-sm leading-6 text-slate-600">{tip.text}</p>
                   </li>
@@ -900,20 +990,178 @@ export default function page() {
         </div>
       </section>
 
+      {/* NEW SECTION 1: Vehicle-wise insurance guide */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
-              In case of a claim
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-              Know what to do after an incident
-            </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
-              Each claim is assessed against policy wording and commercial compliance records.
-              Notify your insurer promptly for claim-specific instructions.
-            </p>
+          <SectionHeading
+            eyebrow="Vehicle-wise Insurance Guide"
+            title="Choose protection based on the vehicle you operate"
+            description="Different commercial vehicles have different business uses and operating risks. Review the key insurance considerations for your vehicle type."
+          />
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {vehicleGuidance.map((item) => (
+              <IconCard
+                key={item.title}
+                icon={item.icon}
+                title={item.title}
+                text={item.description}
+                points={item.points}
+              />
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 2: Fleet safety */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Fleet Safety & Risk Management"
+            title="Build safer operations for your commercial fleet"
+            description="Insurance is one part of managing business vehicle risks. Regular maintenance, trained drivers, and clear operating procedures can help reduce avoidable incidents."
+          />
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {fleetSafetyTips.map((item) => (
+              <IconCard
+                key={item.title}
+                icon={item.icon}
+                title={item.title}
+                text={item.text}
+              />
+            ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-[#cfe5ea] bg-white p-6 sm:p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                <ShieldCheck size={24} />
+              </span>
+              <div>
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                  Make safety part of your daily fleet routine
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-slate-600">
+                  A documented inspection process and responsible driving practices can support
+                  vehicle upkeep and help your team respond more effectively to unexpected events.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 3: Legal documents and compliance */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Documents & Compliance"
+            title="Keep essential commercial vehicle documents updated"
+            description="Vehicle documents and operating permissions may be checked during inspections and claim assessments. Requirements vary by vehicle class, route, and applicable rules."
+          />
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {complianceDocuments.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
+                  <FileCheck size={21} />
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {item.text}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[#d7e9ed] bg-[#f3f9fb]">
+            <div className="flex items-start gap-3 p-5 sm:p-6">
+              <Info size={21} className="mt-0.5 shrink-0 text-[#0289ad]" />
+              <div>
+                <h3 className="font-extrabold text-[#0C3D4C]">
+                  Important document reminder
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-slate-600">
+                  Keep digital and physical copies of relevant vehicle documents accessible.
+                  Confirm the latest requirements with the appropriate authority and insurer for
+                  your specific vehicle category and operating area.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION 4: Policy selection guide */}
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Buying Guide"
+            title="How to choose the right commercial vehicle insurance"
+            description="Compare more than just the premium. The right policy should reflect your vehicle details, business usage, cover requirements, and ability to manage unexpected repair costs."
+          />
+
+          <div className="mx-auto mt-10 max-w-4xl">
+            <div className="grid gap-4">
+              {policySelectionSteps.map((step) => (
+                <article
+                  key={step.number}
+                  className="flex flex-col gap-4 rounded-2xl border border-[#d7e9ed] bg-white p-5 sm:flex-row sm:p-6"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#dff3f7] text-sm font-extrabold text-[#027f9f]">
+                    {step.number}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                      {step.text}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 rounded-2xl bg-[#0c3d4c] p-6 text-white sm:p-8">
+            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-2xl">
+                <h3 className="text-xl font-extrabold">
+                  Looking for commercial vehicle insurance?
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-white/80">
+                  Review the available payment and renewal process, and check your vehicle details
+                  before proceeding.
+                </p>
+              </div>
+              <Link
+                href="/service-payment/commercial-vehicle-insurance"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#0c3d4c] transition hover:bg-[#dff3f7]"
+              >
+                Explore Insurance
+                <CreditCard size={17} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Claim Process */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="In Case of a Claim"
+            title="Know what to do after an incident"
+            description="Each claim is assessed against the policy wording and applicable conditions. Notify your insurer promptly and follow the instructions provided."
+          />
+
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {claimSteps.map((step, index) => (
               <article
@@ -923,8 +1171,12 @@ export default function page() {
                 <span className="text-sm font-extrabold tracking-[0.12em] text-[#0289ad]">
                   STEP 0{index + 1}
                 </span>
-                <h3 className="mt-3 text-lg font-extrabold text-[#0C3D4C]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{step.text}</p>
+                <h3 className="mt-3 text-lg font-extrabold text-[#0C3D4C]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {step.text}
+                </p>
               </article>
             ))}
           </div>
@@ -937,11 +1189,15 @@ export default function page() {
               >
                 <div className="flex items-start gap-3">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-                    <Icon size={21} aria-hidden="true" />
+                    <Icon size={21} />
                   </span>
                   <div>
-                    <h3 className="text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
-                    <p className="text-xs font-medium text-slate-500">{subtitle}</p>
+                    <h3 className="text-lg font-extrabold text-[#0C3D4C]">
+                      {title}
+                    </h3>
+                    <p className="text-xs font-medium text-slate-500">
+                      {subtitle}
+                    </p>
                   </div>
                 </div>
                 <ul className="mt-4 grid gap-2.5">
@@ -953,7 +1209,6 @@ export default function page() {
                       <CheckCircle
                         size={16}
                         className="mt-1 shrink-0 text-[#0289ad]"
-                        aria-hidden="true"
                       />
                       <span>{point}</span>
                     </li>
@@ -972,11 +1227,13 @@ export default function page() {
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {claimDocuments.map((doc) => (
-                <li key={doc} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
+                <li
+                  key={doc}
+                  className="flex items-start gap-2.5 text-sm leading-6 text-slate-600"
+                >
                   <FileCheck
                     size={17}
                     className="mt-1 shrink-0 text-[#0289ad]"
-                    aria-hidden="true"
                   />
                   <span>{doc}</span>
                 </li>
@@ -984,18 +1241,21 @@ export default function page() {
             </ul>
             <p className="mt-4 text-xs leading-5 text-slate-500">
               This is a general checklist. Additional forms or supporting records may be required
-              depending on your policy wording and the nature of the incident.
+              depending on policy wording and the nature of the incident.
             </p>
           </div>
         </div>
       </section>
 
       <DynamicTable headers={headers} rows={rows} />
+
+      <ContactBanner />
+
+      {/* FAQ kept as the last content section */}
       <FAQ
         faqs={faqs}
-        subheading="Answers to common questions about GCV, PCV, and Misc-D policies, IMT-23, cargo exclusions, permits, overloading, NCB, and claims. Exact terms depend on the insurer and policy."
+        subheading="Find answers to common questions about goods carriers, passenger vehicles, special vehicles, coverage options, add-ons, premiums, permits, NCB, and commercial vehicle claims. Actual coverage depends on the insurer and policy wording."
       />
-      <ContactBanner />
     </main>
   );
 }

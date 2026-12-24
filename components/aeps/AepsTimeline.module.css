@@ -1,0 +1,167 @@
+.timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #cfe5eb;
+  transform: translateX(-50%);
+}
+.timeline-progress {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  background: #0289ad;
+  transform-origin: top;
+  transition: transform 600ms ease-out;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 80px;
+}
+.badge {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  z-index: 2;
+}
+.odd .card {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+.odd .media {
+  grid-column: 3;
+  grid-row: 1;
+}
+.even .media {
+  grid-column: 1;
+  grid-row: 1;
+}
+.even .card {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: left;
+}
+.media {
+  position: relative;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card {
+  width: 100%;
+}
+.stepLabel {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #026381;
+  margin-bottom: 6px;
+}
+.stepTitle {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #0c3d4c;
+  margin: 0 0 0;
+  margin-bottom: 10px;
+}
+.stepText {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+}
+.stepBadge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(157, 228, 239, 0.6);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #026381;
+  transition: all 400ms ease;
+}
+.stepBadgeActive {
+  background: #0289ad;
+  color: #fff;
+  border-color: #0289ad;
+  box-shadow: 0 0 0 8px rgba(2, 137, 173, 0.15);
+}
+.stepCard {
+  position: relative;
+  border-radius: 20px;
+  padding: 24px 28px;
+  background: #fff;
+  border: 1px solid #cfe5eb;
+  box-shadow: 0 8px 24px rgba(12, 61, 76, 0.05);
+  transition:
+    border-color 300ms ease,
+    background-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 350ms ease-out;
+}
+.stepCardActive {
+  border-color: #0289ad;
+  background: #f0fafb;
+}
+.stepCard:hover {
+  transform: translateY(-4px);
+  border-color: #0289ad;
+}
+@media (max-width: 1023px) {
+  .timeline::before {
+    left: 24px;
+  }
+  .row {
+    display: block;
+    padding-left: 64px;
+    position: relative;
+    margin-bottom: 64px;
+  }
+  .badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 48px;
+    grid-column: unset;
+    grid-row: unset;
+  }
+  .media {
+    height: 220px;
+    margin-bottom: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-progress,
+  .stepBadge,
+  .stepCard {
+    transition: none !important;
+  }
+  .stepCard:hover {
+    transform: none !important;
+  }
+}

@@ -11,6 +11,7 @@ import {
   Zap,
 } from "lucide-react";
 import ScrollReveal from "../ScrollReveal";
+import MobileRechargeGuide from "./MobileRechargeGuide";
 import ServiceDeepGuides from "./ServiceDeepGuides";
 import { serviceGuidesData } from "./serviceGuidesData";
 
@@ -437,6 +438,10 @@ const capabilities = {
 };
 
 export default function ServiceInformation({ service }) {
+  if (service.slug === "mobile") {
+    return <MobileRechargeGuide />;
+  }
+
   if (serviceGuidesData[service.slug]) {
     return <ServiceDeepGuides slug={service.slug} />;
   }

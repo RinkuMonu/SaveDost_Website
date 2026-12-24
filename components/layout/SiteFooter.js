@@ -13,7 +13,7 @@ const quickLinks = [
 
 const navigationLinks = [
   {
-    title: "Recharge & Bills",
+    title: "Utility Bill",
     links: [
       ["Mobile Recharge", "/service-payment/mobile"],
       ["Bill Payments", "/service-payment/bill-payments"],
@@ -38,10 +38,8 @@ const navigationLinks = [
     title: "Financial Services",
     links: [
       ["Financial Payments", "/financial-payments"],
-      ["Wallet", "/wallet"],
-      ["Contact Book", "/contact-book"],
       ["Payouts", "/payouts"],
-      ["Money Transfer", "/money-transfer"],
+      ["Domestic Money Transfer", "/money-transfer"],
       ["AEPS Banking", "/aeps/portal"],
       ["Collections", "/collections"],
       ["Expense Cards", "/expense-cards"],
@@ -49,7 +47,6 @@ const navigationLinks = [
       ["Rewards", "/rewards"],
       ["Account", "/account"],
       ["Notifications", "/notifications"],
-      ["Bill Payments", "/service-payment/bill-payments"],
       ["DMT / Money Transfer", "/dmt"],
       ["AePS", "/aeps"],
       ["Identity & KYC", "/identity-kyc"],
@@ -144,6 +141,12 @@ export default function SiteFooter() {
                 className="flex items-center gap-2 transition hover:text-[#00a8e8]"
               >
                 <Mail size={14} /> support@finuniques.in
+              </a>
+              <a
+                href="mailto:Help@finuniques.in"
+                className="flex items-center gap-2 transition hover:text-[#00a8e8]"
+              >
+                <Mail size={14} /> Help@finuniques.in
               </a>
             </div>
           </section>

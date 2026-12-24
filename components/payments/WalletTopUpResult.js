@@ -89,11 +89,9 @@ export default function WalletTopUpResult() {
     <main className="min-h-screen bg-[linear-gradient(180deg,#f1f8fa_0%,#f7fafb_38%,#ffffff_100%)] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <Link
-          href="/wallet"
+          href="/"
           className="mb-6 inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#cfe5eb] bg-white px-3 text-sm font-semibold text-[#026381] hover:bg-[#f1fafb]"
-        >
-          <ArrowLeft size={16} /> Back to wallet
-        </Link>
+        >Back to Home</Link>
         <section className="rounded-[26px] border border-[#d9edf2] bg-white p-5 shadow-sm sm:p-7">
           <div className="flex items-center gap-3">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#edf9fb] text-[#026381]">
