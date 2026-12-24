@@ -89,6 +89,7 @@ const navGroups = [
       { label: "Personal Loan", href: "/loan/personal-loan" },
     
       { label: "Business Loan", href: "/loan/business-loan" },
+      { label: "Gold Loan", href: "/loan/gold-loan" },
       { label: "Banking Services", href: "/banking-services", icon: CreditCard, description: "Savings, Demat, Fixed deposit" },
      
     ],
