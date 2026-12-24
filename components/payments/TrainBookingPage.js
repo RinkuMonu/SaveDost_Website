@@ -614,7 +614,7 @@ export default function TrainBookingPage() {
                         Total {formatMoney(payableTotal)}
                       </p>
                     </div>
-<button
+                    <button
                       type="button"
                       className={buttonClass}
                       onClick={canBook ? beginCheckout : beginCheckoutApp}

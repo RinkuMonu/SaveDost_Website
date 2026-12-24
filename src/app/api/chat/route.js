@@ -32,7 +32,7 @@ export async function POST(request) {
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
       console.error("GROQ_API_KEY is not set on the server.");
-      return NextResponse.json({ error: "Chatbot is not configured yet." }, { status: 500 });
+      return NextResponse.json({ error: "Chatbot is not configured yet." }, { status: 503 });
     }
 
     // Keep only the last 12 turns so the request stays fast and cheap.
