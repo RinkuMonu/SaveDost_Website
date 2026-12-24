@@ -124,7 +124,7 @@ export default function SiteFooter() {
           <section className="lg:pr-8 pt-0">
             <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Finunique home">
               <Image
-                src="/bbps/finunique-logo.png"
+                src="/image/finunque_logo_new.png"
                 width={56}
                 height={56}
                 alt="Finunique"
