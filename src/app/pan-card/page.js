@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import React from "react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import Image from "next/image";
@@ -296,3 +297,5 @@ function page() {
 }
 
 export default page;
+
+export const metadata = buildApprovedPageMetadata("/pan-card");

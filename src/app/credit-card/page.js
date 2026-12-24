@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import { BadgePercent, CheckCircle2, Clock3, CreditCard, ShieldCheck } from "lucide-react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import CreditSlider from "../../../components/CreditSlider";
@@ -241,3 +242,5 @@ export default function CreditCardPage() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/credit-card");

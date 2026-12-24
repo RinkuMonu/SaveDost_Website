@@ -61,12 +61,14 @@ export default function WhatIsBBPS() {
             <ArrowRight size={17} className="transition group-hover:translate-x-1" />
           </Link>
         </div>
-        <div className="relative min-h-[330px] overflow-hidden rounded-2xl bg-[#eaf6f9] sm:min-h-[460px]">
+        <div className="relative mx-auto h-[340px] w-full max-w-[440px] overflow-hidden rounded-2xl border border-[#d7e9ed] bg-[#eaf6f9] shadow-sm sm:h-[420px]">
           <Image
-            src="/bbps/Crafting3d.png"
-            alt="BBPS digital bill payment"
+            src="/bbps/bbps2.png"
+            alt="Customer using BBPS digital bill payment"
             fill
-            className="object-contain p-5"
+            quality={100}
+            sizes="(max-width: 1024px) 100vw, 440px"
+            className="object-cover object-top"
             priority
           />
         </div>

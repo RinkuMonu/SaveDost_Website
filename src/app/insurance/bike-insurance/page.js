@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 
 import React from "react";
 import Link from "next/link";
@@ -39,7 +40,7 @@ import {
 import DynamicTable from "../../../../components/DynamicTable";
 import Herobannerbike from "../../../../components/Bike Insurance/Herobannerbike";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Bike Insurance | finUnique",
   description:
     "Explore two-wheeler insurance options including third-party, standalone own-damage, and comprehensive cover, bike add-ons, inclusions, exclusions, NCB rules, renewal tips, and claim guidance.",
@@ -1399,3 +1400,5 @@ export default function page() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance/bike-insurance", originalPageMetadata);

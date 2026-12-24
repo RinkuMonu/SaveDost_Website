@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -24,7 +25,7 @@ import MatmScrollProgress from "../../../components/matm/MatmScrollProgress";
 import MatmFaqs from "../../../components/matm/MatmFaqs";
 import { matmContent } from "../../../components/matm/matmContent";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Micro ATM (mATM) Services | Finunique",
   description:
     "mATM services by Finunique for cash withdrawal, balance enquiry and mini statement at neighbourhood service points.",
@@ -347,3 +348,5 @@ export default function MatmPage() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/matm", originalPageMetadata);

@@ -1,7 +1,8 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 
 import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCategoryPage";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Credit Life Insurance | finUnique",
   description:
     "Understand credit life insurance, loan protection, premiums, policy benefits, exclusions and important considerations before choosing coverage.",
@@ -910,3 +911,5 @@ export default function Page() {
     </>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance/credit-life", originalPageMetadata);

@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 import { redirect } from "next/navigation";
 import PaymentServiceNavigation from "../../../../components/payments/PaymentServiceNavigation";
 import ServiceProviderSelector from "../../../../components/ServiceProviderSelector";
@@ -705,4 +706,10 @@ export default async function ServicePaymentPage({ params }) {
       </section>
     </main>
   );
+}
+
+
+export async function generateMetadata({ params }) {
+  const { service } = await params;
+  return buildApprovedPageMetadata("/service-payment/" + service);
 }

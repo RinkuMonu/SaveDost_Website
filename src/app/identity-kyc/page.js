@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import ServiceBanner from "../../../components/ServiceBanner";
 import ContactBanner from "../../../components/ContactBanner";
 import FAQ from "../../../components/Bike Insurance/FAQ";
@@ -11,7 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Identity & KYC Verification | finUnique",
   description: "Explore digital identity and KYC verification services for individuals and businesses with secure, consent-based checks.",
 };
@@ -186,3 +187,5 @@ export default function Page() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/identity-kyc", originalPageMetadata);

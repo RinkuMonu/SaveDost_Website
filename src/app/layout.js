@@ -7,7 +7,7 @@ import SiteLayout from "../../components/layout/SiteLayout";
 import GoogleAuthProvider from "../../components/auth/GoogleAuthProvider";
 
 export const metadata = {
-  metadataBase: new URL("https://savedost.com"),
+  metadataBase: new URL("https://finuniques.in"),
   title: {
     default: "finUnique | Payments, Recharge and Financial Services",
     template: "%s | finUnique",
@@ -34,7 +34,7 @@ export const metadata = {
     url: "/",
     images: [
       {
-        url: "/logo.png",
+        url: "/bbps/finunique-logo.png",
         alt: "Finunique",
       },
     ],
@@ -44,10 +44,10 @@ export const metadata = {
     title: "finUnique | Payments, Recharge and Financial Services",
     description:
       "Recharge, pay bills, explore insurance, booking, PAN card, credit and loan services with finUnique.",
-    images: ["/logo.png"],
+    images: ["/bbps/finunique-logo.png"],
   },
     icons: {
-      icon: "/logo.png",
+      icon: "/bbps/finunique-logo.png",
   },
 };
 
@@ -92,7 +92,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        <link rel="icon" type="image/png" href="/logo.png" />
+        <link rel="icon" type="image/png" href="/bbps/finunique-logo.png" />
 
         {/* Google Tag Manager */}
         <Script id="google-tag-manager" strategy="afterInteractive">

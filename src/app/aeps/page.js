@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -8,7 +9,7 @@ import AepsTimeline from "../../../components/aeps/AepsTimeline";
 import AepsFaqs from "../../../components/aeps/AepsFaq";
 import { aepsContent } from "../../../components/aeps/aepsContent";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "AEPS Banking | Finunique",
   description:
     "Aadhaar Enabled Payment System (AEPS) banking services by Finunique for cash withdrawal, balance enquiry and mini statement.",
@@ -356,3 +357,5 @@ export default function AepsPage() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/aeps", originalPageMetadata);

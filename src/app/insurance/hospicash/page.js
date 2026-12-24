@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 
 import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCategoryPage";
 
@@ -197,7 +198,7 @@ function AdditionalHospicashContent() {
   );
 }
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Hospicash Insurance | finUnique",
   description:
     "Explore hospicash plans that provide fixed daily cash benefits during eligible hospital stays, with simple sample plan information.",
@@ -476,3 +477,5 @@ export default function Page() {
     </>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance/hospicash", originalPageMetadata);

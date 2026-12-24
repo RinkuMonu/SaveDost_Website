@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,7 +26,7 @@ import ContactBanner from "../../../components/ContactBanner";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import ScrollReveal from "../../../components/ScrollReveal";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Financial Payments | finUnique",
   description:
     "Explore supported financial payment categories including loan EMI, credit-card bills, insurance premiums, NPS contributions, recurring deposits and rent.",
@@ -771,3 +772,5 @@ export default function FinancialPaymentsPage() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/financial-payments", originalPageMetadata);

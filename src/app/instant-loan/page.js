@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -20,7 +21,7 @@ import InstantLoanHeroForm from "../../../components/InstantLoanHeroForm";
 import LoanEMICalculator from "../../../components/LoanEMICalculator";
 import ScrollReveal from "../../../components/ScrollReveal";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Instant Loan Online | Quick Digital Loan Assistance | finUnique",
   description:
     "Learn how finUnique helps you explore instant loan options through a simple digital journey, clear eligibility guidance, document support, and secure assistance.",
@@ -549,3 +550,5 @@ export default function InstantLoanPage() {
     </>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/instant-loan", originalPageMetadata);

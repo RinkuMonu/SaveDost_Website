@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -16,7 +17,7 @@ import {
   UsersRound,
 } from "lucide-react";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "BBPS Services | finUnique",
   description:
     "Explore Bharat Bill Payment System (BBPS) categories, transaction lifecycle, digital receipts, complaint handling, and dispute resolution with finUnique.",
@@ -26,6 +27,7 @@ import HowItWorks from "../../../components/bbps/HowItWorks";
 import BBPSFeatures from "../../../components/bbps/BBPSFeatures";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import AllServices from "../../../components/bbps/AllServices";
+import BBPSExtendedSections from "../../../components/bbps/BBPSExtendedSections";
 import ContactBanner from "../../../components/ContactBanner";
 
 function page() {
@@ -189,7 +191,7 @@ function page() {
                 transparent workflow.
               </p>
               <Link
-                href="/service-payment/electricity"
+                href="/bill-payments"
                 className="group mt-7 inline-flex items-center gap-2 rounded-xl bg-[#026381] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0C3D4C]"
               >
                 Explore bill payments
@@ -389,6 +391,8 @@ function page() {
         </div>
       </section>
 
+      <BBPSExtendedSections />
+
       <div className="w-full bg-[#f3f9fb]">
         <FAQ
           faqs={faqs}
@@ -401,3 +405,5 @@ function page() {
 }
 
 export default page;
+
+export const metadata = buildApprovedPageMetadata("/bbps", originalPageMetadata);
