@@ -1,5 +1,4 @@
 import CollectionsBusinessGuide from "../../../components/payments/CollectionsBusinessGuide";
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
   title: "Business Payment Collections & QR Services | FinUnique",
@@ -8,10 +7,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <PaymentServiceGuide slug="collections" />
-      <CollectionsBusinessGuide />
-    </>
-  );
+  return <CollectionsBusinessGuide />;
 }

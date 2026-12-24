@@ -20,7 +20,7 @@ export default function DthRechargeForm({ slug }) {
 
   return (
     <>
-      <div className="w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-6 lg:max-w-none lg:p-7">
+      <div className="dthRechargeForm w-full max-w-[450px] rounded-[22px] border border-[#d9edf2] bg-white p-5 shadow-[0_16px_38px_rgba(12,61,76,0.12)] sm:p-6 lg:max-w-none lg:p-7">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#026381]">
             finUnique Payments
@@ -30,7 +30,7 @@ export default function DthRechargeForm({ slug }) {
             alt="Bharat Connect"
             width={1280}
             height={512}
-            className="h-auto w-20 shrink-0 object-contain sm:w-24"
+            className="dthRechargeLogo h-auto w-20 shrink-0 object-contain sm:w-24"
           />
         </div>
         <h1 className="mt-2 text-xl font-extrabold tracking-tight text-[#0C3D4C]">Recharge Your DTH</h1>

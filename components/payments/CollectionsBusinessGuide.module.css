@@ -1,24 +1,46 @@
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+.heroGridBg {
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(2, 137, 173, 0.35), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(101, 174, 49, 0.16), transparent 36%),
+    linear-gradient(135deg, #072933 0%, #0c3d4c 52%, #0a4e63 100%);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+.dotPattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .floating {
-  animation: float 2.3s ease-in-out 2;
+  animation: floatSlow 4.5s ease-in-out infinite;
 }
 
 .fadeIn {
-  animation: fadeIn .35s ease-out;
+  animation: fadeSlide 0.3s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floating, .fadeIn {
+  .floating,
+  .fadeIn {
     animation: none;
   }
 }
