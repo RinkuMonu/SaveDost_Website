@@ -142,6 +142,8 @@ function page() {
         <OnboardingProcess />
       </div>
       <BenefitsSection2 compact />
+      {/* <VerticalTimeline /> */}
+      {/* <PancardFeatures /> */}
       <section className="strippps bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
@@ -163,10 +165,13 @@ function page() {
                 index % 2 === 0 ? "" : "lg:[&>*:first-child]:order-2"
               }`}
             >
+              {/* Text Content */}
               <div>
                 <h3 className="text-2xl font-extrabold text-[#0C3D4C] mb-4">{item.title}</h3>
                 <p className="text-sm leading-7 text-slate-600">{item.description}</p>
               </div>
+
+              {/* Image Section */}
               <div className="flex min-h-[230px] items-center justify-center rounded-2xl bg-[#eaf6f9] p-4">
                 <Image
                   width={200}
@@ -187,6 +192,8 @@ function page() {
       <section className="bg-[#f3f9fb] px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
         <PancardAllotment2 />
       </section>
+
+      {/* <DocumentsRequired2/> */}
       <ReprintOfPANCard />
       <section className="py-16">
         <PanCorrectionCard />

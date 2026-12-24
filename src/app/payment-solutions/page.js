@@ -1,3 +1,4 @@
+import LeadServicePage from "../../../components/leads/LeadServicePage";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
@@ -9,6 +10,7 @@ export const metadata = {
 export default function PaymentSolutionsPage() {
   return (
     <>
+      <LeadServicePage productType="PAYMENT_SOLUTIONS" />
       <PaymentServiceGuide slug="payment-solutions" />
     </>
   );

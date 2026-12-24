@@ -1,4 +1,4 @@
-import NotificationsHubGuide from "../../../components/payments/NotificationsHubGuide";
+import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
   title: "Notifications | finUnique",
@@ -7,5 +7,9 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <NotificationsHubGuide />;
+  return (
+    <>
+      <PaymentServiceGuide slug="notifications" />
+    </>
+  );
 }
