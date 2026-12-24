@@ -19,13 +19,13 @@ import {
   Menu,
   Phone,
   ShieldCheck,
-  Truck,
-  Router,
   CreditCard,
-  Sun,
-  FileText,
   X,
 } from "lucide-react";
+
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
 
 const navGroups = [
   {
@@ -41,11 +41,9 @@ const navGroups = [
       { label: "Broadband / Landline", href: "/service-payment/broadband" },
       { label: "Book LPG Cylinder", href: "/service-payment/cylinder" },
       { label: "OTT Subscription", href: "/service-payment/ott" },
-      { label: "Gift Cards", href: "/service-payment/gift-card" },
+      { label: "Gift Cards", href: "/gift-cards" },
       { label: "Digital Gold & Silver", href: "/digital-gold-silver" },
       { label: "BBPS Services", href: "/bbps" },
-      { label: "Wi-Fi Connection", href: "/wifi", icon: Router, description: "Airtel/Jio broadband connection" },
-      { label: "Solar Installation", href: "/solar-installation", icon: Sun, description: "Home rooftop, Society, Commercial" },
     ],
   },
   {
@@ -81,9 +79,6 @@ const navGroups = [
       { label: "Identity & KYC", href: "/identity-kyc" },
       { label: "Credit Card", href: "/credit-card" },
       { label: "PAN Card", href: "/pan-card" },
-      { label: "Courier", href: "/courier", icon: Truck, description: "Send parcels anywhere in India" },
-      { label: "Payment Solutions", href: "/payment-solutions", icon: CreditCard, description: "QR, POS, Payment link, Gateway" },
-      { label: "My Applications", href: "/my-applications", icon: FileText, description: "Track your service applications" },
     ],
   },
   {
@@ -156,21 +151,14 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
         className={`absolute left-0 top-17 min-w-56 z-50 rounded-lg border border-gray-100 bg-white shadow-[0_12px_35px_rgba(0,38,91,0.16)] transition-all duration-150 [max-height:calc(100vh-108px)] [overflow-y:auto] [overscroll-behavior:contain] ${group.links.length > 12 ? "lg:grid-cols-2 lg:gap-3" : ""} ${isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"} border-t-0 border-r-0 border-b border-l`}
       >
         {group.links.map((link) => {
-          const isSectionLink = Boolean(link.href && link.href.includes("#"));
-          const linkActive = !isSectionLink && Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
+          const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
           const isMulti = group.links.length > 12;
           return (
             <Link
               key={link.href + link.label}
               href={link.href}
-              onMouseEnter={() => {
-                const base = link.href.split("#")[0];
-                if (base) router.prefetch(base);
-              }}
-              onFocus={() => {
-                const base = link.href.split("#")[0];
-                if (base) router.prefetch(base);
-              }}
+              onMouseEnter={() => router.prefetch(link.href)}
+              onFocus={() => router.prefetch(link.href)}
               onClick={(event) => startNavigation(event, group.label)}
               className={`block whitespace-nowrap px-5 py-3 text-sm font-medium transition-colors rounded-md ${isMulti ? "text-left" : ""} ${linkActive ? "bg-[#eff8ff] text-[#003a80]" : "text-gray-700 hover:bg-[#eff8ff] hover:text-[#003a80]"}`}
             >
@@ -272,22 +260,10 @@ export default function SiteHeader() {
   );
 
   const startNavigation = (event, menuLabel = null) => {
-    const rawHref = event?.currentTarget?.getAttribute("href") || "";
-    const [targetPath, hash] = rawHref.split("#");
-    const cleanPath = targetPath?.split("?")[0];
+    const targetPath = event?.currentTarget?.getAttribute("href")?.split(/[?#]/)[0];
     setActiveMenu(null);
     setLockedMenu(menuLabel);
-
-    if (hash && cleanPath === pathname) {
-      event.preventDefault();
-      const targetEl = document.getElementById(hash);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      return;
-    }
-
-    if (cleanPath === pathname) return;
+    if (targetPath === pathname) return;
 
     setIsNavigating(true);
     if (navigationTimer.current) clearTimeout(navigationTimer.current);
@@ -333,7 +309,7 @@ export default function SiteHeader() {
     setSession({ authenticated: false });
     setProfileOpen(false);
     closeMobileMenu();
-    window.location.href = "/login";
+    window.location.href = UTILITY_LOGIN_URL;
   };
 
   useEffect(() => {
@@ -369,7 +345,7 @@ export default function SiteHeader() {
           aria-label="Finunique home"
         >
           <Image
-            src="/bbps/finunique-logo.png"
+            src="/image/finunque_logo_new.png"
             width={56}
             height={56}
             alt="Finunique"
@@ -383,7 +359,7 @@ export default function SiteHeader() {
         </div>
 <nav
   ref={navRef}
-  className="ml-auto hidden h-full min-w-0 flex-1 items-center justify-end gap-1 lg:flex xl:gap-3"
+  className="ml-4 hidden h-full min-w-0 flex-1 items-center justify-end gap-1 lg:flex xl:gap-2.5"
   aria-label="Main navigation"
 >
   <div className="flex h-full min-w-0 flex-1 items-center justify-center gap-1 text-[13px] xl:gap-5 xl:text-sm 2xl:gap-8">
@@ -475,16 +451,18 @@ export default function SiteHeader() {
           </div>
         </div>
       </div>
-    ) : (
-      <Link
-        href="/login"
-        onClick={startNavigation}
-        className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#026381] bg-[#026381] px-3 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(2,99,129,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0C3D4C] hover:shadow-[0_6px_16px_rgba(2,99,129,0.25)] xl:gap-2 xl:px-3.5 xl:py-2.5 xl:text-sm"
-      >
-        <CircleUserRound size={17} strokeWidth={2} />
-        Sign In
-      </Link>
-    )}
+    ) : session !== null ? (
+      <div className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          onClick={() => window.location.assign(UTILITY_LOGIN_URL)}
+          className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#026381] bg-[#026381] px-3 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(2,99,129,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0C3D4C] hover:shadow-[0_6px_16px_rgba(2,99,129,0.25)] xl:gap-2 xl:px-3.5 xl:py-2.5 xl:text-sm"
+        >
+          <CircleUserRound size={17} strokeWidth={2} />
+         Sign Up
+        </button>
+      </div>
+    ) : null}
   </div>
 </nav>
 
@@ -568,11 +546,7 @@ export default function SiteHeader() {
                   </div>
                 )}
               </div>
-
-              <nav
-                className="profile-drawer-scrollbar flex-1 overflow-y-auto overscroll-contain [max-height:calc(100vh-170px)] px-4 py-4"
-                aria-label="Mobile navigation links"
-              >
+              <nav className="profile-drawer-scrollbar flex-1 overflow-y-auto overscroll-contain [max-height:calc(100vh-170px)] px-4 py-4" aria-label="Mobile navigation links">
                 <div className="space-y-2">
                   {navGroups.map((group) => {
                     const isOpen = mobileDropdown === group.label;
@@ -611,20 +585,13 @@ export default function SiteHeader() {
                           <div className="overflow-hidden">
                             <div className="mx-3 mb-3 grid gap-1 border-t border-[#e4eff1] pt-2">
                               {group.links.map((link) => {
-                                const isSectionLink = Boolean(link.href && link.href.includes("#"));
-                                const linkActive = !isSectionLink && Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
+                                const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
                                 return (
                                   <Link
                                     key={link.href + link.label}
                                     href={link.href}
-                                    onMouseEnter={() => {
-                                      const base = link.href.split("#")[0];
-                                      if (base) router.prefetch(base);
-                                    }}
-                                    onFocus={() => {
-                                      const base = link.href.split("#")[0];
-                                      if (base) router.prefetch(base);
-                                    }}
+                                    onMouseEnter={() => router.prefetch(link.href)}
+                                    onFocus={() => router.prefetch(link.href)}
                                     onClick={(event) => {
                                       closeMobileMenu();
                                       startNavigation(event);
@@ -682,18 +649,20 @@ export default function SiteHeader() {
                   >
                     <LogOut size={18} /> Logout
                   </button>
-                ) : (
-                  <Link
-                    href="/login"
-                    onClick={(event) => {
-                      closeMobileMenu();
-                      startNavigation(event);
-                    }}
-                    className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#026381] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(2,99,129,.2)]"
-                  >
-                    <CircleUserRound size={19} /> Sign In
-                  </Link>
-                )}
+                ) : session !== null ? (
+                  <div className="flex flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          closeMobileMenu();
+                          window.location.assign(UTILITY_LOGIN_URL);
+                        }}
+                        className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[#026381] bg-[#026381] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_16px_rgba(2,99,129,.2)]"
+                      >
+                        <CircleUserRound size={19} /> Login / Sign up
+                      </button>
+                    </div>
+                  ) : null}
               </div>
             </motion.aside>
           </div>,

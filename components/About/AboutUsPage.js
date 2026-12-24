@@ -103,7 +103,7 @@ function PaymentVisual() {
       <div className="absolute left-1/2 top-1/2 w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-[32px] border-[7px] border-[#163d63] bg-white p-4 shadow-[0_25px_60px_rgba(12,61,76,.24)]">
         <div className="mx-auto h-1.5 w-16 rounded-full bg-[#163d63]" />
         <Image
-          src="/bbps/finunique-logo.png"
+          src="/image/finunque_logo_new.png"
           alt="Finunique"
           width={52}
           height={52}
@@ -517,7 +517,7 @@ function ProblemsSolvedSection() {
           <SectionHeading
             label="What We Solve"
             title="Removing friction from everyday digital finance"
-            text="SaveDost (powered by FINUNIQUE SMALL PRIVATE LIMITED) focuses on practical problems users face when managing routine payments, bills, bookings, and financial enquiries online."
+            text="Finunique (powered by FINUNIQUE SMALL PRIVATE LIMITED) focuses on practical problems users face when managing routine payments, bills, bookings, and financial enquiries online."
             centered
           />
         </Reveal>

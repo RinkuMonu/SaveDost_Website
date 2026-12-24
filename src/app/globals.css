@@ -31,11 +31,6 @@ body {
 }
 
 /* Hide the page scrollbar without disabling scrolling. */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-}
-
 html,
 body {
   -ms-overflow-style: none;
