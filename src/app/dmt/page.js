@@ -347,8 +347,6 @@ function page() {
                 <li>Completed transfers to valid active accounts generally cannot be cancelled online—never transfer funds to unverified strangers.</li>
               </ul>
             </article>
-<<<<<<< HEAD
-=======
           </div>
         </div>
       </section>
@@ -396,15 +394,10 @@ function page() {
                 </div>
               ))}
             </div>
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           </div>
         </div>
       </section>
 
-<<<<<<< HEAD
-      {/* <ContactBanner /> */}
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       <FAQ
         faqs={faqs}
         subheading="Find answers to common questions about domestic money transfers and transaction support."

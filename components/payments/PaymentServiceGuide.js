@@ -11,10 +11,7 @@ import {
   ShieldCheck,
   XCircle,
 } from "lucide-react";
-<<<<<<< HEAD
-=======
 
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 import { paymentGuidesData } from "./paymentGuidesData";
 
 export default function PaymentServiceGuide({ slug }) {
@@ -256,24 +253,8 @@ export default function PaymentServiceGuide({ slug }) {
               {guide.stepsTitle || "How It Works"}
             </h2>
 
-<<<<<<< HEAD
-        {/* Optional Use Cases */}
-        {guide.useCases?.length > 0 && (
-          <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
-            <div className="max-w-3xl">
-              <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-                Who Benefits
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-                {guide.useCasesTitle || "Practical use cases across users & businesses"}
-              </h2>
-            </div>
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
-              {guide.useCases.map((uc) => (
-=======
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, index) => (
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
                 <article
                   key={step.title || index}
                   className="rounded-2xl border border-white/10 bg-white/[0.07] p-5"
@@ -481,21 +462,6 @@ export default function PaymentServiceGuide({ slug }) {
           </section>
         )}
 
-<<<<<<< HEAD
-        {/* FAQs */}
-        <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
-          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-            Helpful Answers ({guide.faqs.length})
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-            Frequently Asked Questions
-          </h2>
-          <div className="mt-6 grid gap-3">
-            {guide.faqs.map(([q, a]) => (
-              <details
-                key={q}
-                className="rounded-2xl border border-[#d9edf2] bg-white px-5 py-4 open:shadow-[0_8px_22px_rgba(12,61,76,.05)]"
-=======
         {/* Extra Detailed Sections */}
         {extraSections.length > 0 && (
           <div className="divide-y divide-[#e1edef]">
@@ -503,7 +469,6 @@ export default function PaymentServiceGuide({ slug }) {
               <section
                 key={section.heading || index}
                 className={"px-6 py-12 sm:px-10 lg:px-14 lg:py-14 " + (index % 2 === 0 ? "bg-[#f8fbfc]" : "bg-white")}
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
               >
                 {section.eyebrow && (
                   <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">

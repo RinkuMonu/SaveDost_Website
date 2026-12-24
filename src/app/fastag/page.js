@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-import { redirect } from "next/navigation";
-
-export default function FastagRedirectPage() {
-  redirect("/service-payment/fastag");
-=======
 "use client";
 import React from "react";
 import Image from "next/image";
@@ -187,5 +181,4 @@ function page() {
       />
     </>
   );
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 }

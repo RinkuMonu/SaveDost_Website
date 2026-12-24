@@ -283,7 +283,6 @@ function ClosingSection({ section }) {
           </div>
         </div>
       </div>
-<<<<<<< HEAD
 
       <section className="bg-white py-4 md:pt-6 md:pb-16">
         <div className="bg-blue-50 shadow-lg rounded-lg max-w-6xl mx-auto px-8 lg:px-0 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-center">
@@ -512,9 +511,6 @@ function ClosingSection({ section }) {
 
       <FAQ faqs={faqs} subheading="Find answers to common questions about micro-ATM services, transactions and support." />
     </>
-=======
-    </section>
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
   );
 }
 

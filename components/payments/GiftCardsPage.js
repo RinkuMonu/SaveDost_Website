@@ -3,23 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BadgePercent,
-<<<<<<< HEAD
-  Briefcase,
-  Building2,
-  CalendarClock,
-  CheckCircle2,
-  Gift,
-  HeartHandshake,
-  LockKeyhole,
-  Send,
-  ShieldCheck,
-  Sparkles,
-=======
   Building2,
   Gift,
   HeartHandshake,
   ShieldCheck,
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
   UsersRound,
 } from "lucide-react";
 import Checkout from "./Checkout";
@@ -158,26 +145,12 @@ export default function GiftCardsPage() {
   };
 
   const startPurchaseApp = () => {
-<<<<<<< HEAD
-    if (
-      !selection ||
-      !Number.isFinite(total) ||
-      total < minimum ||
-      total > maximum ||
-      Number(quantity) < 1 ||
-      Number(quantity) > 10
-    ) {
-      setError(
-        `Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`
-      );
-=======
     if (!selection || !Number.isFinite(total) || total < minimum || total > maximum || Number(quantity) < 1 || Number(quantity) > 10) {
       setError(`Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`);
       return;
     }
     if (!Number.isSafeInteger(Number(quantity)) || !Number.isSafeInteger(Number(amount)) || Number(amount) <= 0) {
       setError("Enter a valid amount and quantity.");
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       return;
     }
     setError("");
@@ -344,15 +317,9 @@ export default function GiftCardsPage() {
         <ServiceModeNotice
           mode={service.mode}
           active={service.active}
-<<<<<<< HEAD
-          unavailableMessage={
-            !canCheckout
-              ? "Checkout is unavailable for the current service configuration."
-=======
 unavailableMessage={
             !canCheckout
               ? "Website checkout is unavailable. Continue in the finUnique app."
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
               : undefined
           }
         />
@@ -463,11 +430,7 @@ unavailableMessage={
           )}
         </Card>
 
-<<<<<<< HEAD
-        <Card
-=======
 <Card
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           title="Order details"
           description="Checkout funding is added to your wallet before the voucher order is submitted."
         >
@@ -514,11 +477,7 @@ unavailableMessage={
                 <span className="text-slate-600">Order total</span>
                 <strong className="text-[#0C3D4C]">{formatMoney(total)}</strong>
               </div>
-<<<<<<< HEAD
-              <button
-=======
 <button
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
                 type="button"
                 className={`${buttonClass} w-full`}
                 onClick={canCheckout ? startPurchase : startPurchaseApp}
@@ -571,73 +530,8 @@ unavailableMessage={
 
       <Card
         title="Gift card guidance"
-<<<<<<< HEAD
-        description="Everything you need to know about selecting, gifting, redeeming, and protecting digital vouchers."
-      >
-        {/* Dedicated Digital Gift Cards Introduction */}
-        <div className="mb-6 grid items-center gap-6 rounded-2xl border border-[#d7e9ed] bg-[linear-gradient(135deg,#eaf8fb_0%,#f8fcfd_65%,#eff8ec_100%)] p-6 sm:p-8 lg:grid-cols-[1.25fr_.75fr]">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#027f9f] ring-1 ring-[#cce4ea]">
-              <Gift size={13} aria-hidden="true" />
-              Digital Gift Cards &amp; E-Vouchers
-            </span>
-            <h3 className="mt-3 text-2xl font-extrabold text-[#0C3D4C]">
-              Simple, thoughtful gifting for everyday moments &amp; teams
-            </h3>
-            <p className="mt-2.5 text-sm leading-7 text-slate-600">
-              A digital gift card (e-voucher) stores a chosen prepaid value that recipients redeem
-              for eligible products, meals, entertainment, travel, or everyday essentials—without
-              physical packaging, courier delays, or guessing the right size or colour. Available
-              catalog cards, denominations, and order limits appear dynamically in the selector above.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              ["No Shipping Wait", "Stored inside My vouchers right after order completion"],
-              ["Flexible Choice", "Recipients pick exactly what they need from eligible items"],
-              ["Controlled Budget", "Choose exact card value and quantity (1–10 per order)"],
-              ["Hidden Until Needed", "Codes & PINs stay masked until you click Reveal"],
-            ].map(([title, text]) => (
-              <div key={title} className="rounded-xl border border-white bg-white/90 p-3.5 shadow-sm">
-                <p className="text-xs font-extrabold text-[#0C3D4C]">{title}</p>
-                <p className="mt-1 text-[11px] leading-4 text-slate-600">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Benefits of Sending vs Receiving */}
-        <div className="mb-6 grid gap-4 md:grid-cols-2">
-          <article className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0C3D4C]">
-              <Send size={17} className="text-[#0289ad]" aria-hidden="true" />
-              Benefits of sending gift cards
-            </h3>
-            <ul className="mt-3 space-y-2 text-xs leading-5 text-slate-600">
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" /><span>Ideal for last-minute birthdays, anniversaries, festivals, or thank-you notes.</span></li>
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" /><span>Eliminates the risk of duplicate gifts, wrong sizes, or shipping delays.</span></li>
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" /><span>Keeps spending predictable with clear per-card values shown before checkout.</span></li>
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" /><span>Organises past orders cleanly inside My vouchers with Reveal/Resend control.</span></li>
-            </ul>
-          </article>
-          <article className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0C3D4C]">
-              <Sparkles size={17} className="text-[#65ae31]" aria-hidden="true" />
-              Benefits of receiving gift cards
-            </h3>
-            <ul className="mt-3 space-y-2 text-xs leading-5 text-slate-600">
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" /><span>Freedom to pick preferred products, meals, shows, or essentials at your convenience.</span></li>
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" /><span>Easy digital storage—no torn paper vouchers or lost plastic cards in drawers.</span></li>
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" /><span>Bank prepaid cards can offer broader merchant flexibility than single-brand cards.</span></li>
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#65ae31]" aria-hidden="true" /><span>Many e-commerce vouchers allow using stored value across multiple purchases until expiry.</span></li>
-            </ul>
-          </article>
-        </div>
-
-=======
         description="Keep your order and voucher details accurate and easy to manage."
       >
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
@@ -739,104 +633,6 @@ unavailableMessage={
           </ol>
         </div>
 
-<<<<<<< HEAD
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-[#d9edf2] bg-white p-5 shadow-sm">
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0C3D4C]">
-              <UsersRound size={17} className="text-[#0289ad]" aria-hidden="true" />
-              Personal gifting occasions
-            </h3>
-            <p className="mt-1.5 text-xs leading-5 text-slate-600">
-              Digital vouchers fit seamlessly into celebrations where choice and timing matter:
-            </p>
-            <ul className="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-600">
-              {["Birthdays & milestones", "Weddings & anniversaries", "Diwali & festive gifting", "Graduation & housewarming", "Student allowances", "Thank-you gestures"].map((item) => (
-                <li key={item} className="rounded-lg bg-[#f3f9fb] px-3 py-2 font-semibold text-[#28515e]">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-[#d9edf2] bg-white p-5 shadow-sm">
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0C3D4C]">
-              <Briefcase size={17} className="text-[#57932d]" aria-hidden="true" />
-              Business &amp; corporate gifting
-            </h3>
-            <p className="mt-1.5 text-xs leading-5 text-slate-600">
-              Teams use eligible brand or bank prepaid cards to reward performance without logistics:
-            </p>
-            <ul className="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-600">
-              {["Employee recognition", "Quarterly sales incentives", "Client appreciation", "Festival team bonuses", "Survey / referral perks", "Partner milestones"].map((item) => (
-                <li key={item} className="rounded-lg bg-[#eff8ec] px-3 py-2 font-semibold text-[#3f6f1d]">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#dff3f7] text-[#026381]">
-              <CalendarClock size={18} aria-hidden="true" />
-            </span>
-            <h3 className="mt-3 text-sm font-extrabold text-[#0C3D4C]">Validity &amp; Expiry</h3>
-            <p className="mt-1.5 text-xs leading-5 text-slate-600">
-              Each brand or issuing bank defines its own validity window (commonly 6–12 months).
-              Encourage recipients to check and redeem cards well before expiry—expired value may
-              not be revalidated.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#dff3f7] text-[#026381]">
-              <LockKeyhole size={18} aria-hidden="true" />
-            </span>
-            <h3 className="mt-3 text-sm font-extrabold text-[#0C3D4C]">Delivery &amp; Resend</h3>
-            <p className="mt-1.5 text-xs leading-5 text-slate-600">
-              Completed orders appear inside <strong>My vouchers</strong>. Codes and PINs remain
-              hidden for safety until you explicitly click <strong>Reveal</strong> or{" "}
-              <strong>Resend</strong> when sharing with your recipient.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#dff3f7] text-[#026381]">
-              <ShieldCheck size={18} aria-hidden="true" />
-            </span>
-            <h3 className="mt-3 text-sm font-extrabold text-[#0C3D4C]">Usage Restrictions</h3>
-            <p className="mt-1.5 text-xs leading-5 text-slate-600">
-              Verify online vs in-store acceptance, single-use vs partial balance rules, and
-              excluded categories (some brands exclude gold coins, wallets, or bills) before buying.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
-            <h3 className="text-base font-extrabold text-[#0C3D4C]">
-              Where &amp; how to redeem vouchers safely
-            </h3>
-            <ul className="mt-3 space-y-2 text-xs leading-5 text-slate-600">
-              <li>• Always apply voucher codes only inside the official brand app, website, or participating store checkout.</li>
-              <li>• Check whether the card applies online-only, in-store-only, or both before purchasing for a recipient.</li>
-              <li>• Some e-commerce cards add value to a wallet balance, while others deduct directly during final payment.</li>
-              <li>• Keep your order reference ready if a code or PIN needs to be re-revealed from My vouchers.</li>
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
-            <h3 className="text-base font-extrabold text-amber-900">
-              Important gifting &amp; scam-safety reminders
-            </h3>
-            <ul className="mt-3 space-y-2 text-xs leading-5 text-amber-900/90">
-              <li>• Never share revealed gift card codes or PINs with unknown callers claiming prizes, KYC holds, or refunds.</li>
-              <li>• Confirm denomination limits and expiry date terms before purchasing multiple vouchers in one order.</li>
-              <li>• Issued digital vouchers are typically treated as cash equivalents—keep codes private until gifting.</li>
-              <li>• Review brand exclusions (for example, gold/coin purchases or utility bills) inside issuer terms.</li>
-            </ul>
-          </div>
-        </div>
-
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
         <div className="mt-5 grid gap-2 rounded-2xl bg-[#f3f9fa] p-4 text-sm text-slate-600">
           {[
             [
@@ -863,25 +659,6 @@ unavailableMessage={
               "How long are digital gift cards valid?",
               "Validity periods vary by brand or bank issuer (often 6 to 12 months from issuance). Always confirm the expiry date before gifting or redeeming.",
             ],
-<<<<<<< HEAD
-            [
-              "What is the difference between a Brand Card and a Bank Prepaid Card?",
-              "A brand card works only at that specific merchant or app, whereas a bank prepaid card works across a wider set of eligible merchants supported by the issuing card network.",
-            ],
-            [
-              "Can I combine two gift cards on the same purchase?",
-              "Stacking rules depend entirely on the redeeming brand—some e-commerce platforms allow combining multiple vouchers into one wallet, while retail stores may limit cards per bill.",
-            ],
-            [
-              "What should I do if a revealed voucher code shows invalid on the brand site?",
-              "Verify there are no extra spaces or look-alike characters (0 vs O, 1 vs I), confirm you are redeeming in the right category/region, and contact support with your order ID if the issue persists.",
-            ],
-            [
-              "Can gift cards be used for corporate or team gifting orders?",
-              "Yes—you can select between 1 and 10 cards per order within configured total limits, making it convenient for small team rewards, client thank-you gifts, or festive bonuses. Check the catalog above for active options.",
-            ],
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           ].map(([question, answer]) => (
             <details
               key={question}

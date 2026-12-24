@@ -8,7 +8,6 @@ import AepsTimeline from "../../../components/aeps/AepsTimeline";
 import AepsFaqs from "../../../components/aeps/AepsFaq";
 import { aepsContent } from "../../../components/aeps/aepsContent";
 
-<<<<<<< HEAD
 function page() {
   const data = {
     id: 1,
@@ -155,25 +154,6 @@ function page() {
                 Aadhaar-based banking services.
               </p>
             </div>
-=======
-export const metadata = {
-  title: "AEPS Banking | Finunique",
-  description:
-    "Aadhaar Enabled Payment System (AEPS) banking services by Finunique for cash withdrawal, balance enquiry and mini statement.",
-};
-
-function sectionHead({ eyebrow, heading, text }) {
-  return (
-    <div className="max-w-2xl">
-      <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">{eyebrow}</p>
-      <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
-        {heading}
-      </h2>
-      {text && <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600">{text}</p>}
-    </div>
-  );
-}
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 
 function CardItem({ number, title, description }) {
   return (
@@ -294,7 +274,6 @@ function ExperienceSection({ section }) {
             </div>
           </div>
         </div>
-<<<<<<< HEAD
       </section>
       <HowItWorks1 />
       <ComplianceSection />
@@ -404,10 +383,6 @@ function ExperienceSection({ section }) {
         subheading="Find answers to common questions about AePS services, transactions and support."
       />
     </>
-=======
-      </div>
-    </section>
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
   );
 }
 
