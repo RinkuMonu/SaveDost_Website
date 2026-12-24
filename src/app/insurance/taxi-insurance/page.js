@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 
 import React from "react";
 import Link from "next/link";
@@ -38,7 +39,7 @@ import {
 } from "lucide-react";
 import DynamicTable from "../../../../components/DynamicTable";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Taxi Insurance | finUnique",
   description:
     "Explore commercial taxi and cab insurance plans including third-party, own-damage, and comprehensive cover, add-ons, inclusions, exclusions, NCB rules, permit tips, and claim guidance.",
@@ -1701,3 +1702,5 @@ export default function page() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance/taxi-insurance", originalPageMetadata);

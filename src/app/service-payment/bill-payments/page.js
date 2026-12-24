@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 import BillPaymentsExtras, { BillPaymentsHeroVisual } from "../../../../components/payments/BillPaymentsExtras";
 ﻿import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Fuel, Lightbulb, Droplets, Router, Smartphone, Tv, ShieldCheck, FileText, Clock } from "lucide-react";
@@ -83,7 +84,7 @@ const faqs = [
   ],
 ];
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Online Bill Payments & Utility Bills | FinUnique",
   description: "Explore electricity, water, gas, broadband and mobile bill payments. Review bill details and plan your monthly utility expenses with FinUnique.",
 };
@@ -234,3 +235,5 @@ export default function Page() {
     </div>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/service-payment/bill-payments", originalPageMetadata);

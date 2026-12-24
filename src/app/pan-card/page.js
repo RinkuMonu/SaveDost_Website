@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import React from "react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import Image from "next/image";
@@ -16,8 +17,8 @@ function page() {
     heading: "Apply, Update, or Reprint Your PAN Card",
     description:
       "Access convenient PAN services for new applications, corrections, and reprints with clear guidance throughout the process.",
-    bgImage: "/pan/panbg.png",
-    centerImage: "/pan/pan1.png",
+    bgImage: "/pan/real/hero-background.png",
+    centerImage: "/pan/real/hero.jpg",
     buttonText: "Explore PAN Services",
     buttonHref: "#pan-apply",
   };
@@ -36,13 +37,13 @@ function page() {
       title: "Apply now and get your PAN instantly",
       description:
         "Apply online with finUnique, submit your details and documents quickly, and receive your acknowledgment in seconds. Our streamlined process makes it easy to complete your application, upload identity and address proofs, and track your PAN status in real time. Get your PAN delivered conveniently to your registered address.",
-      image: "/image/pan-sideimg13d.png",
+      image: "/pan/real/online-application.jpg",
     },
     {
       title: "Your Identity, Your Power",
       description:
         "Applying for your PAN Card with finUnique is simple, secure, and fully online. Submit your details, upload the required documents, and receive instant acknowledgment. Our reliable verification process ensures accuracy while real-time tracking keeps you informed at every step. Get your PAN delivered quickly to your registered address and manage your financial and tax activities with confidence.",
-      image: "/image/panimg-23d.png",
+      image: "/pan/real/identity-documents.jpg",
     },
   ];
   const text = "PAN Card";
@@ -51,11 +52,11 @@ function page() {
       <ServiceBanner data={data} />
       <section>
         <div
-          className={`relative py-5 lg:pb-0 lg:pt-20 overflow-y-visible`}
+          className={`relative py-6 lg:py-10`}
           style={{ backgroundColor: "#F9EBDF" }}
         >
           <div className="max-w-7xl mx-auto px-4 lg:px-0 relative">
-            <div className="grid grid-cols-1 md:grid-cols-2 ">
+            <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
               <div className="relative ">
                 <div className="flex flex-wrap gap-6">
                   {text.split(" ").map((word, wordIndex) => (
@@ -67,19 +68,14 @@ function page() {
                   ))}
                 </div>
               </div>
-              <div className="hidden md:block relative h-[200px] mt-10 md:mt-0 ">
-                <div
-                  className=" lg:absolute bottom-0 right-0 lg:w-[700px] lg:h-[400px] z-20  "
-                  style={{ overflow: "hidden" }}
-                >
-                  <Image
-                    src={"/pan/pan2.png"}
-                    alt="loan-section"
-                    fill
-                    className=" lg:right-0"
-                    style={{ objectPosition: "right" }}
-                  />
-                </div>
+              <div className="relative mt-6 h-[220px] overflow-hidden rounded-[24px] shadow-sm md:mt-0 lg:h-[290px]">
+                <Image
+                  src="/pan/real/pan-banner.jpg"
+                  alt="Woman reviewing application documents"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-[center_35%] motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-105"
+                />
               </div>
             </div>
           </div>
@@ -121,11 +117,11 @@ function page() {
               {/* Image Section */}
               <div className="flex min-h-[230px] items-center justify-center rounded-2xl bg-[#eaf6f9] p-4">
                 <Image
-                  width={200}
-                  height={200}
+                  width={index === 0 ? 800 : 1200}
+                  height={index === 0 ? 1200 : 800}
                   src={item.image}
                   alt={item.title}
-                  className="h-[210px] w-auto max-w-full object-contain"
+                  className="h-[250px] w-full rounded-xl object-cover object-[center_35%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -150,3 +146,5 @@ function page() {
 }
 
 export default page;
+
+export const metadata = buildApprovedPageMetadata("/pan-card");

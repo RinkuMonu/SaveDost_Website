@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../components/SEO/approvedPageSeo";
 import Image from "next/image";
 import RechargeBillsPreviewPage from "./recharge-bills-preview/page";
 import TravelPreviewPage from "./travel-preview/page";
@@ -48,3 +49,5 @@ export default function Home() {
     </>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/");

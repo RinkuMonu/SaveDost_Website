@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import ServiceBanner from "../../../components/ServiceBanner";
 import ContactBanner from "../../../components/ContactBanner";
 import FAQ from "../../../components/Bike Insurance/FAQ";
@@ -19,7 +20,7 @@ import {
   Truck,
 } from "lucide-react";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Digital Gold & Silver | finUnique",
   description: "Buy, sell, and save in digital gold and silver with finUnique. Explore SIP, delivery, and rewards options.",
 };
@@ -359,3 +360,5 @@ export default function Page() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/digital-gold-silver", originalPageMetadata);

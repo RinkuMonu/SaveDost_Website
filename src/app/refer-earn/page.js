@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -21,7 +22,7 @@ import FAQ from "../../../components/Bike Insurance/FAQ";
 import ReferAppButton from "../../../components/ReferAppButton";
 import ScrollReveal from "../../../components/ScrollReveal";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Refer & Earn ₹99 | finUnique",
   description:
     "Invite eligible friends to finUnique and earn a ₹99 referral reward after they complete the qualifying steps.",
@@ -536,3 +537,5 @@ export default function ReferEarnPage() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/refer-earn", originalPageMetadata);
