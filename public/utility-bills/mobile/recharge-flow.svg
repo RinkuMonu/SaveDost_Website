@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <rect width="640" height="440" rx="28" fill="#EEF2FF"/>
+  <!-- Receipt Card -->
+  <rect x="170" y="54" width="300" height="332" rx="24" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/>
+  <circle cx="320" cy="126" r="38" fill="#DCFCE7"/>
+  <path d="M303 126l11 11 23-23" stroke="#16A34A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="242" y="184" width="156" height="14" rx="7" fill="#1E1B4B"/>
+  <rect x="268" y="208" width="104" height="8" rx="4" fill="#64748B"/>
+  <line x1="204" y1="238" x2="436" y2="238" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="210" y="258" width="88" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="358" y="258" width="72" height="8" rx="4" fill="#1E293B"/>
+  <rect x="210" y="284" width="104" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="372" y="284" width="58" height="8" rx="4" fill="#1E293B"/>
+  <rect x="210" y="310" width="78" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="348" y="310" width="82" height="8" rx="4" fill="#16A34A"/>
+  <rect x="210" y="340" width="220" height="24" rx="8" fill="#EEF2FF"/>
+  <!-- Floating Tower Left -->
+  <rect x="46" y="160" width="96" height="110" rx="20" fill="#1E1B4B"/>
+  <path d="M94 188v46m-14-14l14-32 14 32m-22 14h16" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating Shield Right -->
+  <rect x="498" y="160" width="96" height="110" rx="20" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+  <path d="M546 188l26 10v18c0 16-11 28-26 34-15-6-26-18-26-34v-18l26-10z" fill="#4F46E5"/>
+  <path d="M538 216l6 6 12-12" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

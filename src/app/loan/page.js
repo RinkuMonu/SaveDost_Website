@@ -1,4 +1,5 @@
 import LoanOverviewPage from "../../../components/LoanOverviewPage";
+import LoanOverviewExtendedSections from "../../../components/loan/LoanOverviewExtendedSections";
 
 export const metadata = {
   title: "Loan Overview | Explore Loan Options | finUnique",
@@ -7,5 +8,10 @@ export const metadata = {
 };
 
 export default function LoanPage() {
-  return <LoanOverviewPage />;
+  return (
+    <>
+      <LoanOverviewPage />
+      <LoanOverviewExtendedSections />
+    </>
+  );
 }

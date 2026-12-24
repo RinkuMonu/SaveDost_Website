@@ -563,6 +563,10 @@ const termsSections = [
             q: "What happens if I violate the Terms of Use?",
             a: "Depending on the nature of the violation, we may restrict certain features, suspend your account or close it. Serious cases may also be reported to the appropriate authorities.",
           },
+          {
+            q: "How can I close my finUnique account?",
+            a: "For any assistance regarding your account, please connect with our customer support team at support@finuniques.in. Our team will be happy to assist you with your queries. Certain transaction and KYC records may still need to be retained for legal or regulatory reasons.",
+          },
         ].map((faq) => (
           <div key={faq.q} className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
             <p className="font-bold text-[#0C3D4C]">{faq.q}</p>

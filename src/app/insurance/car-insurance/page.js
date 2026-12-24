@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 
 import React from "react";
 import Link from "next/link";
@@ -39,7 +40,7 @@ import {
 import DynamicTable from "../../../../components/DynamicTable";
 import CarInsuranceBannerSection from "../../../../components/Carinsurancebanner";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Car Insurance | finUnique",
   description:
     "Explore private car insurance options including third-party, own-damage, and comprehensive cover, add-ons, inclusions, exclusions, NCB rules, renewal checklists, and claim guidance.",
@@ -1567,3 +1568,5 @@ export default function page() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance/car-insurance", originalPageMetadata);

@@ -1,7 +1,9 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Link from "next/link";
 import { Gift, Zap, Building2, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
+import GiftCardsExtendedSections from "../../../components/gift-cards/GiftCardsExtendedSections";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Gift Cards | finUnique",
   description: "Browse, purchase, and manage gift cards and brand vouchers on finUnique.",
 };
@@ -163,6 +165,9 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Extended Content Sections */}
+      <GiftCardsExtendedSections />
+
       {/* FAQs */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <h2 className="text-2xl font-bold sm:text-3xl">Gift Card FAQs</h2>
@@ -186,3 +191,5 @@ export default function Page() {
     </div>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/gift-cards", originalPageMetadata);

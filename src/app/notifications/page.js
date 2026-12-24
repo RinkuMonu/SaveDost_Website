@@ -1,7 +1,7 @@
-import NotificationsPage from "../../../components/payments/NotificationsPage";
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Notifications | finUnique",
   description:
     "View transaction, payout, settlement, and security alerts with tips on spotting phishing and managing notification priority.",
@@ -10,8 +10,9 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <NotificationsPage />
       <PaymentServiceGuide slug="notifications" />
     </>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/notifications", originalPageMetadata);

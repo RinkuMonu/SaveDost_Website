@@ -1,15 +1,14 @@
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
+import AccountHubGuide from "../../../components/payments/AccountHubGuide";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Account | finUnique",
   description:
     "Review your balance, activity, settlements, disputes, invoices, KYC verification status, and profile settings.",
 };
 
 export default function Page() {
-  return (
-    <>
-      <PaymentServiceGuide slug="account" />
-    </>
-  );
+  return <AccountHubGuide />;
 }
+
+export const metadata = buildApprovedPageMetadata("/account", originalPageMetadata);

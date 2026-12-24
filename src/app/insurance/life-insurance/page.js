@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 
 import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCategoryPage";
 
@@ -232,7 +233,7 @@ function AdditionalLifeInsuranceContent() {
   );
 }
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Life Insurance | finUnique",
   description:
     "Explore life insurance options for financial security, term cover, and protection planning with simple guidance and sample plan details.",
@@ -517,3 +518,5 @@ export default function Page() {
     </>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance/life-insurance", originalPageMetadata);

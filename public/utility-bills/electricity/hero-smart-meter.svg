@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <rect width="640" height="460" rx="28" fill="#FFFBEB"/>
+  <circle cx="515" cy="110" r="85" fill="#FDE68A" opacity="0.6"/>
+  <circle cx="120" cy="360" r="75" fill="#CCFBF1" opacity="0.7"/>
+  <!-- Smart Electricity Meter -->
+  <rect x="190" y="52" width="260" height="356" rx="28" fill="#1F2937"/>
+  <rect x="214" y="76" width="212" height="140" rx="16" fill="#0F766E"/>
+  <rect x="234" y="96" width="172" height="52" rx="10" fill="#ECFEFF"/>
+  <!-- Digital kWh Digits -->
+  <rect x="252" y="114" width="96" height="16" rx="5" fill="#0F172A"/>
+  <rect x="358" y="118" width="32" height="10" rx="4" fill="#0D9488"/>
+  <rect x="234" y="164" width="84" height="10" rx="5" fill="#99F6E4"/>
+  <circle cx="386" cy="182" r="14" fill="#FBBF24"/>
+  <!-- Meter Bolt Icon -->
+  <circle cx="320" cy="292" r="46" fill="#374151"/>
+  <path d="M326 262l-22 32h18l-6 28 24-34h-18l4-26z" fill="#FBBF24"/>
+  <!-- Side Power Lines -->
+  <rect x="64" y="164" width="102" height="112" rx="20" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+  <path d="M90 232l25-24 25 24v28H90v-28z" fill="#0F766E"/>
+  <rect x="474" y="164" width="102" height="112" rx="20" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+  <circle cx="525" cy="208" r="18" fill="#FEF3C7"/>
+  <path d="M518 238h14" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+</svg>

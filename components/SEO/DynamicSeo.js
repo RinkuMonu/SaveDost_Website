@@ -83,20 +83,23 @@ import { usePathname } from "next/navigation";
 const STATIC_METADATA_PATHS = new Set([]);
 const seoCache = new Map();
 
+import { getApprovedPageSeo } from "./approvedPageSeo";
+
 const DynamicSeo = () => {
   const pathname = usePathname();
   const currentPath = pathname || "/";
-  const baseUrl = "https://savedost.com";
-  const [seoData, setSeoData] = useState(null);
+  const baseUrl = "https://finuniques.in";
+  const [seoState, setSeoData] = useState(null);
+  const seoData = seoState?.path === currentPath ? seoState.data : null;
 
   useEffect(() => {
-    if (STATIC_METADATA_PATHS.has(currentPath)) {
+    if (STATIC_METADATA_PATHS.has(currentPath) || getApprovedPageSeo(currentPath)) {
       setSeoData(null);
       return;
     }
 
     if (seoCache.has(currentPath)) {
-      setSeoData(seoCache.get(currentPath));
+      setSeoData({ path: currentPath, data: seoCache.get(currentPath) });
       return;
     }
 
@@ -112,7 +115,7 @@ const DynamicSeo = () => {
         const result = await response.json();
         const data = result.data || null;
         seoCache.set(currentPath, data);
-        if (active) setSeoData(data);
+        if (active) setSeoData({ path: currentPath, data });
       } catch (error) {
         if (active && error.name !== "AbortError") {
           seoCache.set(currentPath, null);
@@ -134,7 +137,7 @@ const DynamicSeo = () => {
   }, [currentPath]);
 
   useEffect(() => {
-    if (!seoData) return;
+    if (STATIC_METADATA_PATHS.has(currentPath) || getApprovedPageSeo(currentPath) || !seoData) return;
 
     document.title = seoData.meta_title;
 

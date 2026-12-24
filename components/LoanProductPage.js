@@ -15,7 +15,7 @@ import FAQ from "./Bike Insurance/FAQ";
 import LoanEMICalculator from "./LoanEMICalculator";
 import ScrollReveal from "./ScrollReveal";
 
-export default function LoanProductPage({ product }) {
+export default function LoanProductPage({ product, children }) {
   return (
     <>
       <section className="relative isolate min-h-[500px] overflow-hidden bg-[#082f3e] sm:min-h-[560px] lg:min-h-[610px]">
@@ -426,6 +426,8 @@ export default function LoanProductPage({ product }) {
           </div>
         </section>
       )}
+
+      {children}
 
       <FAQ
         faqs={product.faqs}

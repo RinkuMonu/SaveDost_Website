@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <rect width="640" height="440" rx="28" fill="#F0F9FF"/>
+  <!-- Consumption Bar Chart -->
+  <rect x="76" y="70" width="488" height="300" rx="24" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+  <rect x="112" y="106" width="160" height="14" rx="7" fill="#0C4A6E"/>
+  <rect x="112" y="128" width="112" height="8" rx="4" fill="#64748B"/>
+  <!-- Bars -->
+  <rect x="128" y="246" width="52" height="86" rx="10" fill="#BAE6FD"/>
+  <rect x="208" y="212" width="52" height="120" rx="10" fill="#7DD3FC"/>
+  <rect x="288" y="180" width="52" height="152" rx="10" fill="#38BDF8"/>
+  <rect x="368" y="156" width="52" height="176" rx="10" fill="#0284C7"/>
+  <rect x="448" y="200" width="52" height="132" rx="10" fill="#0369A1"/>
+</svg>

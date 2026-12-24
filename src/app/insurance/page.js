@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -31,7 +32,7 @@ import {
   CircleHelp,
 } from "lucide-react";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Insurance Solutions | finUnique",
   description:
     "Explore car, bike, taxi, commercial vehicle, health, life, hospicash, and credit life insurance—with clear comparisons, key terms, policy checklists, and claim guidance.",
@@ -996,3 +997,5 @@ export default function InsurancePage() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance", originalPageMetadata);

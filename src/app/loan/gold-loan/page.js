@@ -1,4 +1,5 @@
 import LoanProductPage from "../../../../components/LoanProductPage";
+import GoldLoanExtendedSections from "../../../../components/loan/GoldLoanExtendedSections";
 import { loanProducts } from "../../../data/loanProducts";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function GoldLoanPage() {
-  return <LoanProductPage product={loanProducts.gold} />;
+  return (
+    <LoanProductPage product={loanProducts.gold}>
+      <GoldLoanExtendedSections />
+    </LoanProductPage>
+  );
 }

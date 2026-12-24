@@ -48,11 +48,11 @@ export default function PancardAllotment() {
         {/* Right Image */}
         <div className="relative z-10 flex min-h-[330px] w-full items-center justify-center rounded-2xl bg-[#eaf6f9]">
           <Image
-            src="/image/pan-img1.png"
-            width={360}
-            height={360}
-            alt="image"
-            className="w-[300px] sm:w-[400px] md:w-[500px] lg:w-[600px] h-auto object-contain"
+            src="/pan/real/form-49a.jpg"
+            alt="Woman using a laptop for online documentation"
+            width={800}
+            height={1200}
+            className="h-[330px] w-full rounded-2xl object-cover object-[center_25%] sm:h-[390px] motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.02]"
           />
         </div>
       </div>
