@@ -67,7 +67,7 @@ export const paymentGuidesData = {
       pending: "Do not repeat the top-up right away. Wait for gateway/bank confirmation so you avoid double funding.",
       failed: "If your bank debited funds on a failed load, eligible reversals return per bank/payment-provider timelines.",
       notes: [
-        "SaveDost/finUnique does not claim to be an RBI-authorised PPI wallet issuer; wallet features run via applicable partner arrangements.",
+        "Finunique/finUnique does not claim to be an RBI-authorised PPI wallet issuer; wallet features run via applicable partner arrangements.",
         "Minimum/maximum load caps depend on your KYC status and active service configuration.",
         "Wallet balances do not earn bank savings interest and are intended for supported transactions.",
       ],

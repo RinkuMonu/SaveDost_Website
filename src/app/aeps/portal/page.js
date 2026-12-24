@@ -1,4 +1,5 @@
 import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
+import AepsPortalPage from "../../../../components/payments/AepsPortalPage";
 import PaymentServiceGuide from "../../../../components/payments/PaymentServiceGuide";
 
 const originalPageMetadata = {
@@ -10,6 +11,7 @@ const originalPageMetadata = {
 export default function Page() {
   return (
     <>
+      <AepsPortalPage />
       <PaymentServiceGuide slug="aeps-portal" />
     </>
   );

@@ -391,7 +391,7 @@ export default function ExpenseCardsExperience() {
               <p className="mt-3 text-sm leading-7 text-slate-600">
                 Store the invoice or receipt, payment reference,
                 purchase date and business purpose using your
-                organisation's approved expense process.
+                organisation&apos;s approved expense process.
               </p>
             </div>
           </div>
@@ -466,7 +466,7 @@ export default function ExpenseCardsExperience() {
             <p className="mt-4 leading-7 text-slate-600">
               Employees initially pay an approved expense using their
               own funds and submit supporting documents for reimbursement
-              according to the organisation's policy.
+              according to the organisation&apos;s policy.
             </p>
 
             <ul className="mt-5 grid gap-3 text-sm leading-7">

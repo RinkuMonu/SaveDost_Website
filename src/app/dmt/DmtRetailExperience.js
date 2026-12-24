@@ -581,7 +581,7 @@ export default function DmtRetailExperience() {
 
           <p className="mt-4 max-w-3xl leading-8 text-slate-200">
             Review the transaction outcome using the available
-            reference and follow the authorised service provider's
+            reference and follow the authorised service provider&apos;s
             instructions when further assistance is required.
           </p>
 

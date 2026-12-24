@@ -1,6 +1,5 @@
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import CollectionsBusinessGuide from "../../../components/payments/CollectionsBusinessGuide";
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 const originalPageMetadata = {
   title: "Business Payment Collections & QR Services | FinUnique",
@@ -9,12 +8,7 @@ const originalPageMetadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <PaymentServiceGuide slug="collections" />
-      <CollectionsBusinessGuide />
-    </>
-  );
+  return <CollectionsBusinessGuide />;
 }
 
 export const metadata = buildApprovedPageMetadata("/collections", originalPageMetadata);

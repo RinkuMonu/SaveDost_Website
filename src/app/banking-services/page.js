@@ -5,7 +5,7 @@ import BankingServicesGuide from "../../../components/leads/BankingServicesGuide
 export const dynamic = "force-dynamic";
 
 const originalPageMetadata = {
-  title: "Banking Services | SaveDost",
+  title: "Banking Services | FinUnique",
   description:
     "Explore and apply for Savings Account, Demat Account, and Fixed Deposit services with KYC guidance, comparisons, calculators, and FAQs.",
 };

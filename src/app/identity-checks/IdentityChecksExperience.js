@@ -640,7 +640,7 @@ export default function IdentityChecksExperience() {
 
         <p className="mt-4 max-w-3xl leading-8 text-slate-600">
           Personal and business information may change over time.
-          Review the relevant provider's instructions when your
+          Review the relevant provider&apos;s instructions when your
           previously submitted details are no longer accurate.
         </p>
 

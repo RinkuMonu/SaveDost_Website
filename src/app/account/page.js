@@ -1,5 +1,5 @@
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
+import AccountHubGuide from "../../../components/payments/AccountHubGuide";
 
 const originalPageMetadata = {
   title: "Account | finUnique",
@@ -8,11 +8,7 @@ const originalPageMetadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <PaymentServiceGuide slug="account" />
-    </>
-  );
+  return <AccountHubGuide />;
 }
 
 export const metadata = buildApprovedPageMetadata("/account", originalPageMetadata);

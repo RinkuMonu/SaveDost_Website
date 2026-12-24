@@ -93,6 +93,7 @@ export default function CreditCardPage() {
 
   return (
     <main>
+      {/* Existing top-section design and image remain unchanged; only copy is updated. */}
       <ServiceBanner data={data} />
       <CreditComp />
       <CreditSlider />

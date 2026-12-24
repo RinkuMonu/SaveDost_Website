@@ -450,11 +450,11 @@ function Contact() {
                 </span>
                 <div>
                   <p className="font-bold">Email</p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    <a href={`mailto:${saveDostData.contact_us.customer_support_email}`} className="hover:underline">
-                      {saveDostData.contact_us.customer_support_email}
-                    </a>
-                  </p>
+                   <p className="mt-1 text-sm text-slate-600">
+                     <a href="mailto:Help@finuniques.in" className="hover:underline">
+                       Help@finuniques.in
+                     </a>
+                   </p>
 
                   {/* <p className="text-gray-500 text-sm">
                     <a
@@ -505,8 +505,10 @@ function Contact() {
                   <p className="font-bold">Enquiry &amp; Response Expectations</p>
                   <p className="mt-1 text-sm leading-5 text-slate-600">
                     For general, service, technical, or business queries, write to{" "}
-                    {saveDostData.contact_us.customer_support_email}. Messages outside office hours
-                    are reviewed on the next working day.
+                    <a href="mailto:Help@finuniques.in" className="hover:underline">
+                      Help@finuniques.in
+                    </a>
+                    . Messages outside office hours are reviewed on the next working day.
                   </p>
                 </div>
               </li>
