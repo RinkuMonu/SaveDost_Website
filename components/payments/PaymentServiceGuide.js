@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Briefcase,
@@ -255,22 +258,27 @@ export default function PaymentServiceGuide({ slug }) {
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, index) => (
-                <article
+                <motion.article
                   key={step.title || index}
-                  className="rounded-2xl border border-white/10 bg-white/[0.07] p-5"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: index * 0.1 }}
+                  whileHover={{ y: -6, scale: 1.02 }}
+                  className="group rounded-2xl border border-white/10 bg-white/[0.07] p-5 transition-colors duration-300 hover:border-[#9de4ef]/50 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_rgba(0,0,0,0.22)]"
                 >
-                  <span className="text-xs font-black tracking-[.15em] text-[#91d05a]">
+                  <span className="inline-block text-xs font-black tracking-[.15em] text-[#91d05a] transition-transform duration-300 group-hover:translate-x-0.5">
                     STEP {String(index + 1).padStart(2, "0")}
                   </span>
 
-                  <h3 className="mt-2.5 text-base font-extrabold">
+                  <h3 className="mt-2.5 text-base font-extrabold transition-colors duration-300 group-hover:text-[#9de4ef]">
                     {step.title}
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-white/75">
                     {step.text}
                   </p>
-                </article>
+                </motion.article>
               ))}
             </div>
           </section>
