@@ -200,7 +200,7 @@ const offerImages = {
 
 const serviceOfferImages = {
   mobile: ["/allservices/recharge.png", "/home/easy-payment3d.png", "/dmt/dmtbanner.png"],
-  fastag: ["/dmt/newdmt1.png", "/home/ret3.png", "/home/easy-payment3d.png"],
+  fastag: ["/dmt/Newdmt1.png", "/home/ret3.png", "/home/easy-payment3d.png"],
   dth: ["/home/dth3d.png", "/home/dth.png", "/allservices/recharge.png"],
   electricity: ["/home/ret3.png", "/home/bill-payments.png", "/bbps/billpayment.png"],
   "loan-emi": ["/financial-payments/loan-emi.png", "/loan/loan2.png", "/image/loan-img.png"],

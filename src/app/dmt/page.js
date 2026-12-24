@@ -11,10 +11,6 @@ import ContactBanner from "../../../components/ContactBanner";
 import DmtWork from "../../../components/DmtWork";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 
-const UTILITY_SIGNUP_URL =
-  process.env.NEXT_PUBLIC_UTILITY_SIGNUP_URL ||
-  "https://utility.finuniques.in/signup";
-
 const StepCard = ({ number, title, text, icon }) => (
   <div className="bg-sky-100/50 border border-sky-200/60  p-6 relative overflow-hidden">
     <div className="shadow-md rounded bg-white w-fit px-6 py-3">
@@ -34,6 +30,7 @@ const StepCard = ({ number, title, text, icon }) => (
   </div>
 );
 
+// Data for the steps
 const steps = [
   {
     number: 1,
@@ -77,7 +74,15 @@ function page() {
     img2: "/dmt/Newdmt1.png",
     color: "#CDFFEF",
   };
-
+  // const dmtData = {
+  //   subheading: 'DMT',
+  //   heading: 'Domestic money transfer',
+  //   description: 'The Domestic Money Transfer (DMT) is a way of taking banking nearer to all. Customers do not have to come to the bank branch anymore; they can come to the closest assigned retailer or e-Mitra shop and transfer money to their loved ones in a safe, quick, and reliable way. This simplifies finances for both rural and urban users.',
+  //   features: [
+  //     'Customers using our Normal DMT service are allowed to transfer up to ₹ 25,000 per month, but in ₹5,000 slabs per transaction. It implies that a customer can send  ₹5,000 at a time, with a maximum of five times, giving a total monthly limit of ₹25,000. This is an ideal choice when it comes to regular family maintenance, utility bills, or minor financial requirements.',
+  //     'To serve the higher value needs, we provide transfers up to ₹ 500,000 within one month through our X-Press DMT service with immediate settlement. This renders it the appropriate option when making business payments, emergency costs, or transfers in bulk. Big or small, all transactions are executed in a fast, secure, and trustworthy manner over our retailer network.',
+  //   ]
+  // };
   const faqs = [
     {
       question: "What is DMT?",
@@ -125,6 +130,8 @@ function page() {
   return (
     <>
       <ServiceBanner data={data} />
+      {/* <ServicesSection2 section2data={section2data} /> */}
+      {/* <ServicesSection3 data={dmtData} /> */}
       <BenefitsDMT />
       <section>
         <div className="px-4 lg:px-0 py-16 relative">
@@ -201,6 +208,7 @@ function page() {
               </div>
             </div>
 
+            {/* Right Column */}
             <div className="space-y-6 md:col-span-2 bg-white z-10 pb-10">
               {steps.map((step) => (
                 <StepCard
@@ -215,6 +223,39 @@ function page() {
           </div>
         </div>
       </section>
+
+      {/* <div
+        className="w-full "
+        style={{
+          background: "linear-gradient(90deg, #01202A 0%, #01202A 25%, #0B4051 50%, #095C8C 75%, #095C8C 100%)"
+        }}
+      >
+        <div className='grid md:grid-cols-2 max-w-7xl mx-auto px-4 md:px-0'>
+          <div className=" text-white flex items-center justify-center " >
+            <div className="container mx-auto py-12 max-w-4xl">
+              <div className="text-left mb-12">
+                <h3 className="text-3xl md:text-5xl font-bold leading-tight">
+                  Paise bhejo instantly, <br />kahin bhi kabhi bhi
+                </h3>
+                <p className="mt-6 max-w-2xl text-gray-400">
+                  Remit funds safely and in real time to your family members anywhere, anytime. Our Domestic Money Transfer (DMT) service makes it easy, secure, and quick to transfer funds.
+                </p>
+              </div>
+              <div className="mb-12">
+                <Link href="/signup" className=" text-white font-bold py-3 px-8 rounded-full transition-colors duration-300" style={{
+                  background: "linear-gradient(90deg,#358EBA  0%, #24576C 100%)"
+                }}>
+                  Register now
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div>
+            <Image src="/dmt/dmtbanner.png" width={400} height={400} alt="Money transfer service" className="object-contain w-full h-full pt-8" />
+          </div>
+        </div>
+
+      </div> */}
 
       <DmtWork />
       <AdvantageDMT />
@@ -306,6 +347,8 @@ function page() {
                 <li>Completed transfers to valid active accounts generally cannot be cancelled online—never transfer funds to unverified strangers.</li>
               </ul>
             </article>
+<<<<<<< HEAD
+=======
           </div>
         </div>
       </section>
@@ -353,10 +396,15 @@ function page() {
                 </div>
               ))}
             </div>
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           </div>
         </div>
       </section>
 
+<<<<<<< HEAD
+      {/* <ContactBanner /> */}
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       <FAQ
         faqs={faqs}
         subheading="Find answers to common questions about domestic money transfers and transaction support."

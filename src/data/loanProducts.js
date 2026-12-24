@@ -151,18 +151,6 @@ export const loanProducts = {
         title: "Predictable repayments",
         text: "Compare fixed EMI and tenure choices against your monthly budget.",
       },
-      {
-        title: "100% digital & paperless",
-        text: "Complete your personal loan enquiry online with PAN, Aadhaar, and bank statements—no branch visits.",
-      },
-      {
-        title: "Zero collateral required",
-        text: "Unsecured personal funding based on your income, credit profile, and repayment capacity.",
-      },
-      {
-        title: "Dedicated finUnique EMI planner",
-        text: "Calculate monthly EMIs and compare tenures before applying so your finances stay balanced.",
-      },
     ],
     assistanceBanners: [
       {

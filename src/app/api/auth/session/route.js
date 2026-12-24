@@ -1,4 +1,4 @@
-﻿// import { cookies } from "next/headers";
+// import { cookies } from "next/headers";
 // import { NextResponse } from "next/server";
 
 // // const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
@@ -165,7 +165,7 @@ export async function GET() {
   if (!token) {
     return NextResponse.json(
       { authenticated: false },
-      { status: 401 }
+      { status: 200 }
     );
   }
 
@@ -184,7 +184,7 @@ export async function GET() {
   if (!backendSession) {
     return NextResponse.json(
       { authenticated: false },
-      { status: 401 }
+      { status: 200 }
     );
   }
 

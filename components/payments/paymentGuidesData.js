@@ -49,7 +49,11 @@ export const paymentGuidesData = {
     ],
     tipsTitle: "Wallet Security & Best Practices",
     tips: [
+<<<<<<< HEAD
+      "Note that SaveDost/finUnique does not claim to be an RBI-authorised PPI wallet issuer; wallet features run via applicable partner arrangements.",
+=======
       "Note that Finunique/finUnique does not claim to be an RBI-authorised PPI wallet issuer; wallet features run via applicable partner arrangements.",
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       "If money is debited from your bank during Add Money but balance doesn't update immediately, wait before retrying and check your statement status.",
       "Export or review your wallet statement periodically to reconcile daily utility payments, bookings, and refunds.",
       "Never share your login password, OTP, or registered device PIN with anyone claiming to be wallet support.",

@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+"use client";
+
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 import { BadgePercent, CheckCircle2, Clock3, CreditCard, ShieldCheck } from "lucide-react";
 import ServiceBanner from "../../../components/ServiceBanner";
 import CreditSlider from "../../../components/CreditSlider";
@@ -92,6 +97,7 @@ export default function CreditCardPage() {
 
   return (
     <main>
+      {/* Existing top-section design and image remain unchanged; only copy is updated. */}
       <ServiceBanner data={data} />
       <CreditComp />
       <CreditSlider />
@@ -133,6 +139,10 @@ export default function CreditCardPage() {
         <CardGrid />
       </section>
 
+<<<<<<< HEAD
+      {/* Credit Card Comparison & Responsible Usage Guide */}
+=======
+>>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-10">
           <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
