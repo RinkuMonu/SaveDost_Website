@@ -5,8 +5,20 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  QrCode, Smartphone, FileText, CheckCircle2,
-  ShieldCheck, Clock, ArrowRight
+  ArrowRight,
+  Building2,
+  Calculator,
+  CheckCircle2,
+  ChevronDown,
+  Clock3,
+  FileText,
+  Headphones,
+  Minus,
+  QrCode,
+  RefreshCw,
+  ShieldCheck,
+  Smartphone,
+  XCircle,
 } from "lucide-react";
 import PaymentAppModal from "./PaymentAppModal";
 import styles from "./CollectionsBusinessGuide.module.css";
@@ -14,103 +26,217 @@ import styles from "./CollectionsBusinessGuide.module.css";
 const methods = [
   {
     name: "Counter QR",
+    tag: "Walk-In Retail",
     title: "Collect Payments at Your Business Counter",
-    text: "A merchant QR can help retail shops and service counters accept eligible digital payments. Customers review the merchant information before paying. The business should confirm the actual payment status through its authorised payment records before releasing goods or services.",
+    text: "Display a verified merchant QR so customers can pay using any supported UPI app. Always confirm actual payment status inside your authorised records before handing over goods.",
     points: [
-      "Display your verified merchant QR.",
-      "Ask customers to review the correct merchant name.",
-      "Confirm the payment through your own records."
+      "Display your verified merchant QR clearly.",
+      "Have customers verify your business name.",
+      "Confirm credit in your dashboard, not screenshots.",
     ],
-    icon: QrCode
+    icon: QrCode,
   },
   {
     name: "Payment Links",
+    tag: "Remote Sales",
     title: "Receive Payments from Remote Customers",
-    text: "Where payment links are supported, businesses can share an authorised payment request with customers purchasing remotely. Include a clear description of the payable amount and related order or invoice. Verify the resulting transaction before considering the invoice settled.",
+    text: "Share authorised payment links over WhatsApp or email with a clear description of the payable amount and order reference. Match confirmation before marking the order settled.",
     points: [
-      "Create a request through an eligible service.",
-      "Share the link with the intended customer.",
-      "Match confirmation with the relevant invoice."
+      "Create a link for the exact invoice amount.",
+      "Share it only with the intended customer.",
+      "Reconcile confirmation with the invoice ID.",
     ],
-    icon: Smartphone
+    icon: Smartphone,
   },
   {
     name: "Collection Orders",
+    tag: "B2B & Delivery",
     title: "Organise Invoice-Based Collections",
-    text: "Collection orders can help businesses associate eligible payments with specific invoices, customers or order references. Maintaining consistent references helps finance teams identify received payments and review outstanding customer obligations.",
+    text: "Tie incoming payments directly to customer names, invoice numbers, or delivery references so finance teams can track paid and pending obligations without manual guesswork.",
     points: [
-      "Record an identifiable invoice reference.",
-      "Review the amount and order details.",
-      "Reconcile received payments against the invoice."
+      "Attach a clear invoice or order reference.",
+      "Review expected amount and payer details.",
+      "Export or match logs during daily closing.",
     ],
-    icon: FileText
-  }
+    icon: FileText,
+  },
 ];
 
-const articles = [
+const comparisonRows = [
+  { feature: "Customer enters amount", qr: true, order: "Fixed amount pre-filled" },
+  { feature: "Tied to invoice / order ID", qr: "General receipt", order: true },
+  { feature: "Remote sharing (WhatsApp/email)", qr: "Needs image sharing", order: true },
+  { feature: "Best suited for", qr: "Walk-in retail counters", order: "Deliveries & B2B invoices" },
+];
+
+const settleSteps = [
   {
-    title: "Digital Collections for Small Businesses",
-    text: "Retail stores, local service providers and growing businesses can benefit from an organised process for recording incoming payments. Maintain separate business payment records, verify customer transactions and review daily collections before closing your business accounts."
+    step: "01",
+    title: "Configure Bank",
+    text: "Add and verify the eligible bank account where collected funds settle.",
+    icon: Building2,
   },
   {
-    title: "Collect Payments Against Customer Invoices",
-    text: "When accepting payments against an invoice, maintain the invoice number, customer reference and payable amount. Matching each received payment to its related invoice helps reduce confusion, especially when multiple customers pay similar amounts."
+    step: "02",
+    title: "Share QR or Order",
+    text: "Display your counter QR or send a payment link with exact invoice details.",
+    icon: QrCode,
   },
   {
-    title: "Manage Wholesale and Delivery Collections",
-    text: "Businesses accepting payments for deliveries or wholesale orders should maintain clear order references and payment instructions. Confirm the transaction status using authorised records and keep relevant invoices and delivery evidence available for reconciliation."
+    step: "03",
+    title: "Confirm Status",
+    text: "Verify the order shows Paid/Success inside your dashboard before fulfilment.",
+    icon: ShieldCheck,
   },
   {
-    title: "Understand Gross and Net Collections",
-    text: "Gross collections represent the recorded incoming payments before applicable deductions. Actual bank settlements may differ because of refunds, applicable charges, adjustments or payments awaiting settlement. Review your provider's settlement statement rather than assuming every collected amount reaches your account immediately."
+    step: "04",
+    title: "Reconcile Settlement",
+    text: "Match gross receipts, applicable deductions, and net bank credits daily.",
+    icon: CheckCircle2,
+  },
+];
+
+const statusCards = [
+  {
+    title: "Success / Active",
+    text: "Payment confirmed inside your dashboard. Safe to release goods and issue receipt.",
+    icon: CheckCircle2,
+    classes: "border-emerald-200 bg-emerald-50/80 text-emerald-900",
   },
   {
-    title: "End-of-Day Payment Reconciliation",
-    text: "Review completed payment records at the end of the business day. Compare customer invoices, transaction references and applicable settlement information. Investigate missing or unmatched entries before finalising accounting records."
+    title: "Pending / In Progress",
+    text: "Awaiting bank or UPI confirmation. Do not release orders based on screenshots.",
+    icon: Clock3,
+    classes: "border-amber-200 bg-amber-50/80 text-amber-900",
   },
   {
-    title: "Manage Customer Payment Queries",
-    text: "When a customer reports a delayed confirmation or possible duplicate payment, collect the relevant transaction references through an authorised support process. Check each recorded transaction separately before issuing a refund or requesting another payment."
+    title: "Failed / Discrepancy",
+    text: "Review transaction references and check for any unresolved debit before retrying.",
+    icon: XCircle,
+    classes: "border-rose-200 bg-rose-50/80 text-rose-900",
   },
-  {
-    title: "Protect Your Business Payment QR",
-    text: "Regularly inspect physical merchant QR displays and ensure they have not been replaced or altered. Train employees to verify incoming payment records instead of relying on screenshots or messages presented by customers."
-  },
-  {
-    title: "Maintain Organised Settlement Records",
-    text: "Keep invoices, payment confirmations and settlement records in a secure and consistent filing system. This supports financial reviews and customer enquiries. Settlement schedules, available reports and supported payment methods depend on the applicable service and account."
-  }
 ];
 
 const checks = [
-  "Verify your approved merchant payment QR or link.",
+  "Verify your approved merchant QR or payment link.",
+  "Inspect physical counter QR stickers for tampering.",
   "Confirm the customer invoice or order reference.",
-  "Review the expected payment amount.",
-  "Confirm the actual transaction status.",
-  "Match collected payments with settlement records."
+  "Verify actual transaction status inside your dashboard.",
+  "Match collected totals with bank settlement statements.",
+];
+
+const businessModels = [
+  {
+    label: "Walk-In Retail",
+    title: "Retail Shops & Service Counters",
+    image: "/about/retailer.jpg",
+    imageAlt: "Retail shop owner accepting digital payments at the counter",
+    text: "Keep queues moving with a verified static counter QR. Confirm the incoming credit inside your dashboard before handing over goods—especially during peak rush hours.",
+    meta: "Best fit: Static QR · Instant counter verification",
+    offset: "lg:mt-0",
+  },
+  {
+    label: "Field & Wholesale",
+    title: "Distributors & Delivery Teams",
+    image: "/about/dis.jpg",
+    imageAlt: "Distributors and delivery teams managing order collections",
+    text: "Assign a unique collection order ID to each invoice or route manifest. Drivers collect exact amounts digitally so cash-handling risk drops and end-of-day matching takes minutes.",
+    meta: "Best fit: Collection Orders · Invoice-tied tracking",
+    offset: "lg:mt-8",
+  },
+  {
+    label: "Remote & B2B",
+    title: "Online & Remote Sellers",
+    image: "/about/Digital3d.png",
+    imageAlt: "Remote business collecting digital payments online",
+    text: "Send structured payment links over WhatsApp or email with pre-filled invoice amounts. Automated status logs let finance teams track paid, pending, and expired requests in one view.",
+    meta: "Best fit: Payment Links · Remote follow-ups",
+    offset: "lg:mt-0",
+  },
+];
+
+const settlementBreakdown = [
+  {
+    label: "Gross Customer Payments",
+    amount: "100%",
+    note: "Total value of orders marked Paid/Success in the period.",
+    tone: "bg-[#0C3D4C] text-white",
+    badge: "Base",
+  },
+  {
+    label: "Applicable MDR / Platform Fees",
+    amount: "− Fees",
+    note: "Depends on payment mode and active commercial agreement.",
+    tone: "bg-[#f3f9fb] text-[#0C3D4C] border border-[#dcebed]",
+    badge: "Deduction",
+  },
+  {
+    label: "Refunds, GST & Chargeback Holds",
+    amount: "− Adj.",
+    note: "Customer refunds, taxes on fees, or temporary dispute holds.",
+    tone: "bg-[#f3f9fb] text-[#0C3D4C] border border-[#dcebed]",
+    badge: "Adjustment",
+  },
+  {
+    label: "Net Bank Settlement",
+    amount: "Credited",
+    note: "Final amount transferred to your verified bank account per schedule.",
+    tone: "bg-emerald-50 text-emerald-900 border border-emerald-200",
+    badge: "Settled",
+  },
+];
+
+const disputeSteps = [
+  {
+    num: "01",
+    title: "Pause & Collect Reference Details",
+    text: "When a customer reports a delayed confirmation, wrong amount, or duplicate debit, note the order ID, payment reference, timestamp, and amount paid before taking any action.",
+  },
+  {
+    num: "02",
+    title: "Verify Both Records Separately",
+    text: "Cross-check your Collections dashboard and settlement feed independently. Never issue a second refund or ask for a repeat payment based solely on a customer screenshot.",
+  },
+  {
+    num: "03",
+    title: "Resolve Through Authorised Support",
+    text: "If an entry stays Pending or mismatched, share the invoice copy and delivery proof with support so the adjustment, reversal, or dispute is tracked properly.",
+  },
 ];
 
 const faqs = [
   [
+    "What is the difference between a Static QR and a Dynamic Collection Order?",
+    "A Static QR lets customers enter any amount at a physical counter, while a Dynamic Collection Order locks a specific invoice amount and reference ID for remote or B2B payments.",
+  ],
+  [
     "Is the FinUnique app download QR a merchant payment QR?",
-    "No. The app download QR is intended to help users install the FinUnique application. It is not a merchant collection QR and does not accept a payment."
+    "No. The app download QR is only for installing the FinUnique application and does not accept customer payments.",
   ],
   [
-    "Can I use the collection calculator to receive money?",
-    "No. The calculator is an informational reconciliation tool. It only calculates the amounts entered by you and does not connect to a bank or collect payments."
+    "When do collected funds settle into my bank account?",
+    "Settlement timelines (same-day, T+1, or scheduled) depend on your active partner agreement, payment mode, and bank clearing holidays.",
   ],
   [
-    "How can I check whether a customer payment is complete?",
-    "Review the transaction through the authorised payment service and its available records. Do not rely only on a customer screenshot."
+    "Are screenshots reliable proof of payment?",
+    "No. Always confirm the credit directly inside your Collections dashboard or bank feed before handing over goods or services.",
   ],
   [
-    "Why might collections differ from bank settlements?",
-    "Applicable deductions, refunds, settlement schedules and unresolved transactions may cause differences. Review the actual settlement statement for clarification."
+    "Why might gross collections differ from net bank settlements?",
+    "Applicable MDR or platform fees, GST, refunds, settlement schedules, or chargeback holds can cause differences. Always review your settlement statement.",
   ],
   [
-    "What should I do if a customer pays the wrong amount?",
-    "Compare the payment with the original invoice and confirm the transaction status. Follow the supported adjustment or refund process before requesting any further payment."
-  ]
+    "Can I use the reconciliation calculator to receive money?",
+    "No. The calculator is an informational tool that only computes figures you enter—it does not connect to a bank or collect payments.",
+  ],
+  [
+    "What should I do if a customer pays the wrong amount or claims a duplicate debit?",
+    "Review both transaction references independently inside your dashboard and follow the authorised adjustment or refund process before requesting another payment.",
+  ],
+  [
+    "Can customers use any UPI app to pay a collection QR?",
+    "Yes. Standard interoperable UPI QRs work across participating Indian UPI apps subject to customer bank limits.",
+  ],
 ];
 
 export default function CollectionsBusinessGuide() {
@@ -122,355 +248,419 @@ export default function CollectionsBusinessGuide() {
   const [credited, setCredited] = useState("");
   const [completed, setCompleted] = useState([]);
 
-  if (
-    pathname !== "/collections" &&
-    pathname !== "/collections/"
-  ) return null;
+  if (pathname !== "/collections" && pathname !== "/collections/") {
+    return null;
+  }
 
   const method = methods[active];
-
-  const valid = [gross, deductions, credited].every(
-    value => value !== "" &&
-      Number.isFinite(Number(value)) &&
-      Number(value) >= 0
-  ) && Number(deductions) <= Number(gross);
+  const valid =
+    [gross, deductions, credited].every(
+      (value) => value !== "" && Number.isFinite(Number(value)) && Number(value) >= 0
+    ) && Number(deductions) <= Number(gross);
 
   const expected = Number(gross) - Number(deductions);
   const difference = Number(credited) - expected;
 
-  const money = value => value.toLocaleString("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2
-  });
+  const formatMoney = (value) =>
+    value.toLocaleString("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 2,
+    });
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-
-      <div className="overflow-hidden rounded-[28px] border border-[#d9e9ec] bg-white shadow-sm">
-
-        <section className="grid items-center gap-8 bg-[#eef8fa] px-6 py-12 sm:px-10 lg:grid-cols-2 lg:px-14">
-
+    <div className="bg-[#f3f8fa] pb-16">
+      {/* 1. Distinct Full-Width Editorial Hero */}
+      <section className={`${styles.heroGridBg} relative overflow-hidden text-white`}>
+        <div className={`${styles.dotPattern} pointer-events-none absolute inset-0 opacity-40`} />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-20">
           <div>
-            <h2 className="text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-              Simplify Digital Payment Collections for Your Business
-            </h2>
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">
+              <QrCode size={14} aria-hidden="true" />
+              Inbound Payment Collections
+            </span>
 
-            <p className="mt-4 leading-7 text-slate-600">
-              Organise incoming customer payments, maintain clear
-              invoice references and review your business settlement
-              records through supported collection services.
+            <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+              Accept Payments via QR, Orders &amp; Settlement Accounts
+            </h1>
+
+            <p className="mt-4 max-w-2xl text-base leading-7 text-cyan-50/85">
+              Streamline counter and remote business collections with clear invoice references,
+              real-time status tracking, and straightforward daily reconciliation.
             </p>
 
-            <p className="mt-4 text-sm leading-7 text-slate-600">
-              Explore practical collection methods for retail counters,
-              remote customers, delivery teams and everyday business
-              operations.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-
+            <div className="mt-7 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setQrOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white hover:bg-[#0C3D4C]"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-extrabold text-[#0C3D4C] shadow-lg transition hover:-translate-y-0.5 hover:bg-cyan-50"
               >
-                <Smartphone size={18} />
+                <Smartphone size={17} aria-hidden="true" />
                 Continue in FinUnique App
               </button>
 
               <a
                 href="#collection-methods"
-                className="rounded-xl border border-[#026381] bg-white px-5 py-3 text-sm font-bold text-[#026381]"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
-                Explore Collections
+                Explore Methods
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
+            </div>
 
+            <div className="mt-8 grid max-w-xl grid-cols-3 gap-3 border-t border-white/15 pt-6">
+              {[
+                ["UPI QR", "Walk-in counters"],
+                ["Order Links", "Invoice-tied"],
+                ["Reconciliation", "Daily closing"],
+              ].map(([title, sub]) => (
+                <div key={title}>
+                  <p className="text-sm font-extrabold text-white">{title}</p>
+                  <p className="mt-0.5 text-xs text-cyan-100/75">{sub}</p>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className={`${styles.floating} relative aspect-[4/3] overflow-hidden rounded-2xl bg-white`}>
+          <div className="relative mx-auto w-full max-w-md">
+            <div
+              className={`${styles.floating} relative rounded-3xl border border-white/20 bg-white/10 p-5 shadow-2xl backdrop-blur-md`}
+            >
+              <div className="relative aspect-square overflow-hidden rounded-2xl bg-white/95 p-4">
+                <Image
+                  src="/home/easy-payment3d.png"
+                  alt="Digital QR payment collection and settlement management"
+                  fill
+                  sizes="(max-width: 1024px) 85vw, 420px"
+                  className="object-contain p-3"
+                  priority
+                />
+              </div>
 
-            <Image
-              src="/image/easy-payment.png"
-              alt="Digital business payment collection illustration"
-              fill
-              sizes="(max-width: 768px) 90vw, 500px"
-              className="object-contain p-5"
-            />
-
+              <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#072933]/80 px-4 py-3 text-xs">
+                <span className="inline-flex items-center gap-2 font-semibold text-emerald-300">
+                  <CheckCircle2 size={15} aria-hidden="true" />
+                  Live Status Tracking
+                </span>
+                <span className="inline-flex items-center gap-2 font-semibold text-cyan-200">
+                  <ShieldCheck size={15} aria-hidden="true" />
+                  Bank Settlement
+                </span>
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
 
-        </section>
-
+      <main className="mx-auto max-w-7xl space-y-12 px-4 pt-12 sm:px-6 lg:px-8">
+        {/* 2. Interactive Collection Methods + Inline Comparison */}
         <section
           id="collection-methods"
-          className="scroll-mt-28 bg-white px-6 py-12 sm:px-10 lg:px-14"
+          className="scroll-mt-24 rounded-3xl border border-[#d7e8ec] bg-white p-6 shadow-sm sm:p-10"
         >
-
-          <h2 className="text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-            Choose the Right Collection Method
-          </h2>
-
-          <p className="mt-3 text-sm leading-7 text-slate-600">
-            Explore different business collection methods.
-            Availability depends on your eligible account and
-            supported payment services.
-          </p>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-
-            {methods.map(({ name, icon: Icon }, index) => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={active === index}
-                onClick={() => setActive(index)}
-                className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-4 text-sm font-bold transition-colors ${
-                  active === index
-                    ? "border-[#026381] bg-[#026381] text-white"
-                    : "border-[#d9e9ec] bg-[#f6fbfc] text-[#0C3D4C] hover:bg-[#dff3f7]"
-                }`}
-              >
-                <Icon size={20} />
-                {name}
-              </button>
-            ))}
-
-          </div>
-
-          <div
-            key={method.name}
-            aria-live="polite"
-            className={`${styles.fadeIn} mt-6 grid gap-6 rounded-2xl border border-[#d9e9ec] bg-[#eef8fa] p-6 lg:grid-cols-2`}
-          >
-
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div>
-              <h3 className="text-xl font-extrabold text-[#0C3D4C]">
-                {method.title}
-              </h3>
-
-              <p className="mt-4 text-sm leading-7 text-slate-600">
-                {method.text}
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Collection Methods
               </p>
+              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Choose the Right Way to Collect
+              </h2>
             </div>
 
-            <div className="rounded-xl bg-white p-5">
+            <div className="inline-flex flex-wrap gap-2 rounded-2xl border border-[#d7e8ec] bg-[#f3f9fb] p-1.5">
+              {methods.map(({ name, icon: Icon }, index) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={active === index}
+                  onClick={() => setActive(index)}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+                    active === index
+                      ? "bg-[#026381] text-white shadow-sm"
+                      : "text-[#0C3D4C] hover:bg-white"
+                  }`}
+                >
+                  <Icon size={16} aria-hidden="true" />
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
 
-              <h4 className="font-bold text-[#0C3D4C]">
-                Collection checklist
-              </h4>
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+            <div
+              key={method.name}
+              aria-live="polite"
+              className={`${styles.fadeIn} flex flex-col justify-between rounded-2xl border border-[#d7e8ec] bg-[#eef8fa] p-6`}
+            >
+              <div>
+                <span className="inline-block rounded-full bg-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#026381]">
+                  {method.tag}
+                </span>
+                <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">{method.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{method.text}</p>
+              </div>
 
-              <ul className="mt-4 space-y-4">
-
-                {method.points.map(point => (
-                  <li key={point} className="flex gap-3 text-sm leading-6 text-slate-600">
-                    <CheckCircle2 size={18} className="shrink-0 text-green-600" />
+              <ul className="mt-6 space-y-2.5 rounded-xl bg-white p-4">
+                {method.points.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5 text-sm text-slate-700">
+                    <CheckCircle2
+                      size={17}
+                      className="mt-0.5 shrink-0 text-[#65ae31]"
+                      aria-hidden="true"
+                    />
                     {point}
                   </li>
                 ))}
-
               </ul>
-
             </div>
 
+            <div className="overflow-hidden rounded-2xl border border-[#d7e8ec] bg-white">
+              <div className="border-b border-[#d7e8ec] bg-[#0C3D4C] px-5 py-4 text-white">
+                <h3 className="text-sm font-extrabold">Static QR vs Dynamic Order / Link</h3>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-[#f3f9fb] text-xs uppercase tracking-wider text-[#0C3D4C]">
+                    <tr>
+                      <th className="px-4 py-3 font-bold">Feature</th>
+                      <th className="px-4 py-3 font-bold">Static QR</th>
+                      <th className="px-4 py-3 font-bold">Order / Link</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#e6f0f2]">
+                    {comparisonRows.map((row) => (
+                      <tr key={row.feature} className="hover:bg-[#f9fcfd]">
+                        <td className="px-4 py-3.5 font-semibold text-[#0C3D4C]">
+                          {row.feature}
+                        </td>
+                        <td className="px-4 py-3.5 text-xs text-slate-600">
+                          {row.qr === true ? (
+                            <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                              <CheckCircle2 size={14} aria-hidden="true" /> Yes
+                            </span>
+                          ) : row.qr === false ? (
+                            <Minus size={14} aria-hidden="true" />
+                          ) : (
+                            row.qr
+                          )}
+                        </td>
+                        <td className="px-4 py-3.5 text-xs text-slate-600">
+                          {row.order === true ? (
+                            <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                              <CheckCircle2 size={14} aria-hidden="true" /> Yes
+                            </span>
+                          ) : row.order === false ? (
+                            <Minus size={14} aria-hidden="true" />
+                          ) : (
+                            row.order
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
-
         </section>
 
-        <section className="bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14">
+        {/* 3. Horizontal 4-Step Settlement Flow */}
+        <section className="rounded-3xl border border-[#d7e8ec] bg-white p-6 shadow-sm sm:p-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              How It Settles
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+              From Customer Payment to Bank Settlement
+            </h2>
+          </div>
 
-          <h2 className="text-2xl font-extrabold sm:text-3xl">
-            Daily Collection Reconciliation Calculator
-          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {settleSteps.map(({ step, title, text, icon: Icon }) => (
+              <article
+                key={step}
+                className="relative rounded-2xl border border-[#dcebed] bg-[#f7fbfc] p-5 transition hover:-translate-y-0.5 hover:border-[#0289ad] hover:bg-white hover:shadow-md"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-black tracking-[0.14em] text-[#0289ad]">
+                    STEP {step}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-base font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-          <p className="mt-3 text-sm leading-7 text-white/80">
-            Enter amounts from your actual records to compare
-            expected net collections and recorded bank credits.
-            Enter zero if there are no applicable deductions.
-          </p>
+        {/* 4. Reconciliation Calculator + Visual & Status Bento */}
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-3xl bg-[#0C3D4C] p-6 text-white shadow-sm sm:p-8">
+            <div className="flex items-center gap-2.5 text-cyan-200">
+              <Calculator size={18} aria-hidden="true" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.18em]">
+                Reconciliation Tool
+              </span>
+            </div>
 
-          <div className="mt-7 grid gap-6 lg:grid-cols-2">
+            <h2 className="mt-2 text-2xl font-extrabold">
+              Daily Collection Reconciliation Calculator
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-cyan-50/80">
+              Compare expected net collections against recorded bank credits. Enter 0 if there are
+              no deductions.
+            </p>
 
-            <div className="space-y-4">
-
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {[
                 ["Gross Collections (₹)", gross, setGross],
-                ["Known Deductions (₹)", deductions, setDeductions],
-                ["Recorded Bank Credits (₹)", credited, setCredited]
+                ["Deductions (₹)", deductions, setDeductions],
+                ["Bank Credits (₹)", credited, setCredited],
               ].map(([label, value, setter]) => (
-                <label key={label} className="block text-sm font-semibold">
-
+                <label key={label} className="block text-xs font-bold text-cyan-100">
                   {label}
-
                   <input
                     type="number"
                     min="0"
                     step="0.01"
-                    placeholder="Enter amount"
+                    placeholder="0.00"
                     value={value}
-                    onChange={event => setter(event.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                    onChange={(event) => setter(event.target.value)}
+                    className="mt-2 w-full rounded-xl border border-white/20 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-300"
                   />
-
                 </label>
               ))}
-
             </div>
 
-            <div className="rounded-2xl bg-white p-6 text-[#0C3D4C]">
+            <div className="mt-6 grid gap-4 rounded-2xl bg-white p-5 text-[#0C3D4C] sm:grid-cols-2">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Expected Net Collection
+                </p>
+                <p className="mt-1 break-words text-2xl font-extrabold text-[#026381]">
+                  {valid ? formatMoney(expected) : "—"}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Bank Credit Difference
+                </p>
+                <p className="mt-1 break-words text-2xl font-extrabold">
+                  {valid ? formatMoney(difference) : "—"}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:col-span-2">
+                <p aria-live="polite" className="text-xs text-slate-600">
+                  {valid
+                    ? "Recorded bank credits minus expected net collection."
+                    : "Enter valid non-negative amounts. Deductions cannot exceed gross."}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGross("");
+                    setDeductions("");
+                    setCredited("");
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#eef8fa] px-3.5 py-2 text-xs font-bold text-[#026381] transition hover:bg-[#dff3f7]"
+                >
+                  <RefreshCw size={13} aria-hidden="true" />
+                  Reset
+                </button>
+              </div>
+            </div>
+            <p className="mt-3 text-[11px] text-cyan-100/65">
+              Informational calculation only. Does not fetch live transactions or confirm bank
+              settlements.
+            </p>
+          </div>
 
-              <p className="text-sm font-semibold">
-                Expected Net Collection
-              </p>
-
-              <p className="mt-2 break-words text-3xl font-extrabold text-[#026381]">
-                {valid ? money(expected) : "—"}
-              </p>
-
-              <p className="mt-5 text-sm font-semibold">
-                Bank Credit Difference
-              </p>
-
-              <p className="mt-2 break-words text-2xl font-bold">
-                {valid ? money(difference) : "—"}
-              </p>
-
-              <p aria-live="polite" className="mt-3 text-sm leading-6 text-slate-600">
-                {valid
-                  ? "Recorded bank credits minus your expected net collection."
-                  : "Enter valid non-negative amounts. Deductions cannot exceed gross collections."}
-              </p>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setGross("");
-                  setDeductions("");
-                  setCredited("");
-                }}
-                className="mt-5 rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white"
-              >
-                Reset Calculator
-              </button>
-
-              <p className="mt-4 text-xs leading-5 text-slate-500">
-                Informational calculation only. This does not retrieve
-                actual transactions, calculate provider fees or confirm
-                bank settlements.
-              </p>
-
+          <div className="flex flex-col justify-between gap-5 rounded-3xl border border-[#d7e8ec] bg-white p-6 shadow-sm">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#eef8fa]">
+              <Image
+                src="/image/easy-payment.png"
+                alt="Digital business payment collection illustration"
+                fill
+                sizes="(max-width: 1024px) 90vw, 460px"
+                className="object-contain p-4"
+              />
             </div>
 
+            <div className="space-y-2.5">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0289ad]">
+                Payment Status Guide
+              </p>
+              {statusCards.map(({ title, text, icon: Icon, classes }) => (
+                <div key={title} className={`flex items-start gap-3 rounded-xl border p-3 ${classes}`}>
+                  <Icon size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-extrabold">{title}</p>
+                    <p className="mt-0.5 text-xs leading-5 opacity-90">{text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-
         </section>
 
-        <section className="px-6 py-12 sm:px-10 lg:px-14">
-
-          <h2 className="text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-            A Practical Guide to Business Payment Collections
-          </h2>
-
-          <div className="mt-7 grid gap-5 md:grid-cols-2">
-
-            {articles.map(item => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-[#d9e9ec] bg-[#f7fbfc] p-6 transition-shadow hover:shadow-md"
-              >
-
-                <h3 className="text-lg font-extrabold text-[#0C3D4C]">
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {item.text}
-                </p>
-
-              </article>
-            ))}
-
-          </div>
-
-        </section>
-
-        <section className="bg-[#eef8fa] px-6 py-12 sm:px-10 lg:px-14">
-
-          <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-            Verify Collection and Settlement Status
-          </h2>
-
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-
-            {[
-              {
-                icon: CheckCircle2,
-                title: "Confirmed Payment",
-                text: "Match the verified payment record with the correct customer order and amount."
-              },
-              {
-                icon: Clock,
-                title: "Awaiting Confirmation",
-                text: "Check the latest status before requesting another payment or treating the invoice as paid."
-              },
-              {
-                icon: ShieldCheck,
-                title: "Payment Discrepancy",
-                text: "Review available references and contact authorised support to investigate the difference."
-              }
-            ].map(({ icon: Icon, title, text }) => (
-              <article key={title} className="rounded-2xl border border-[#d9e9ec] bg-white p-5">
-
-                <Icon size={26} className="text-[#026381]" />
-
-                <h3 className="mt-3 font-extrabold text-[#0C3D4C]">
-                  {title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-slate-600">
-                  {text}
-                </p>
-
-              </article>
-            ))}
-
-          </div>
-
-        </section>
-
-        <section className="grid items-start gap-8 px-6 py-12 sm:px-10 lg:grid-cols-2 lg:px-14">
-
+        {/* 5. Safety Checklist + Merchant Banner */}
+        <section className="grid items-center gap-8 rounded-3xl border border-[#d7e8ec] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2">
           <div>
-
-            <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              Safety First
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C]">
               Business Collection Safety Checklist
             </h2>
-
-            <p className="mt-3 text-sm leading-7 text-slate-600">
-              Review these important steps for organising payment
-              collections and reducing avoidable errors.
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Follow these checks daily to prevent avoidable payment disputes and QR tampering.
             </p>
 
-            <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl bg-[#eef8fa]">
-
+            <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-2xl border border-[#d7e8ec] bg-[#eef8fa]">
               <Image
                 src="/image/merchant-banner.jpg"
                 alt="Business merchant services"
                 fill
-                sizes="(max-width: 768px) 90vw, 500px"
-                className="object-contain"
+                sizes="(max-width: 1024px) 90vw, 520px"
+                className="object-cover"
               />
-
             </div>
 
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#026381] px-4 py-2 text-xs font-bold text-white hover:bg-[#0C3D4C]"
+              >
+                <Headphones size={14} aria-hidden="true" />
+                Contact Support
+              </Link>
+              <Link
+                href="/refund-policy"
+                className="inline-flex items-center rounded-xl border border-[#cfe5eb] bg-white px-4 py-2 text-xs font-bold text-[#0C3D4C] hover:border-[#0289ad]"
+              >
+                Refund Policy
+              </Link>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-[#d9e9ec] bg-[#f7fbfc] p-6">
-
-            <p className="font-bold text-[#026381]" aria-live="polite">
-              {completed.length} of {checks.length} completed
-            </p>
+          <div className="rounded-2xl border border-[#d7e8ec] bg-[#f7fbfc] p-6">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-extrabold text-[#026381]" aria-live="polite">
+                {completed.length} of {checks.length} completed
+              </p>
+              <button
+                type="button"
+                onClick={() => setCompleted([])}
+                className="text-xs font-bold text-[#0C3D4C] underline-offset-2 hover:underline"
+              >
+                Reset
+              </button>
+            </div>
 
             <div
               role="progressbar"
@@ -478,113 +668,257 @@ export default function CollectionsBusinessGuide() {
               aria-valuemin={0}
               aria-valuemax={checks.length}
               aria-valuenow={completed.length}
-              className="mt-3 h-3 overflow-hidden rounded-full bg-[#e1edef]"
+              className="mt-3 h-2.5 overflow-hidden rounded-full bg-[#e1edef]"
             >
               <div
-                className="h-full rounded-full bg-[#026381] transition-all"
-                style={{ width: `${completed.length / checks.length * 100}%` }}
+                className="h-full rounded-full bg-[#026381] transition-all duration-300"
+                style={{ width: `${(completed.length / checks.length) * 100}%` }}
               />
             </div>
 
-            {checks.map((item, index) => (
-              <label key={item} className="flex cursor-pointer items-start gap-3 border-b border-slate-200 py-4 text-sm leading-6 text-slate-700">
+            <div className="mt-4 divide-y divide-slate-200">
+              {checks.map((item, index) => (
+                <label
+                  key={item}
+                  className="flex cursor-pointer items-start gap-3 py-3.5 text-sm leading-6 text-slate-700"
+                >
+                  <input
+                    type="checkbox"
+                    checked={completed.includes(index)}
+                    onChange={(event) => {
+                      const checked = event.target.checked;
+                      setCompleted((prev) =>
+                        checked ? [...prev, index] : prev.filter((val) => val !== index)
+                      );
+                    }}
+                    className="mt-1 h-4 w-4 rounded accent-[#026381]"
+                  />
+                  <span>{item}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                <input
-                  type="checkbox"
-                  checked={completed.includes(index)}
-                  onChange={event => {
-                    const checked = event.target.checked;
-                    setCompleted(previous => checked
-                      ? [...previous, index]
-                      : previous.filter(value => value !== index));
-                  }}
-                  className="mt-1 h-4 w-4 accent-[#026381]"
+        {/* 6. Built for Every Business Model (Staggered Visual Strip) */}
+        <section className="rounded-3xl border border-[#d7e8ec] bg-white p-6 shadow-sm sm:p-10">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+                Real-World Workflows
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+                Built for Every Business Model
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-slate-600">
+              Match your collection setup to how customers actually pay—at the counter, on
+              delivery, or remotely.
+            </p>
+          </div>
+
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-3">
+            {businessModels.map((item) => (
+              <article
+                key={item.title}
+                className={`${item.offset} group overflow-hidden rounded-2xl border border-[#dcebed] bg-[#f8fbfc] transition hover:-translate-y-1 hover:border-[#0289ad] hover:bg-white hover:shadow-lg`}
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eef8fa]">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 90vw, 380px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#0C3D4C]/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-100 backdrop-blur-sm">
+                    {item.label}
+                  </span>
+                </div>
+
+                <div className="p-5">
+                  <h3 className="text-lg font-extrabold text-[#0C3D4C]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
+                  <p className="mt-4 border-t border-[#e1edef] pt-3 text-xs font-bold text-[#026381]">
+                    {item.meta}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 7. Gross Collections vs Net Settlement Breakdown (Visual Ledger) */}
+        <section className="grid items-center gap-8 rounded-3xl border border-[#d7e8ec] bg-[#eef8fa] p-6 shadow-sm sm:p-10 lg:grid-cols-[0.88fr_1.12fr]">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#026381] shadow-sm">
+              Settlement Clarity
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+              Understand Gross vs Net Settlements
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600">
+              Bank credits may differ from total customer payments collected on a given day.
+              Reviewing each line item keeps your GST and monthly accounting accurate.
+            </p>
+
+            <div className="relative mt-6 aspect-[4/3] w-full max-w-sm overflow-hidden rounded-2xl border border-white bg-white/80 p-4 shadow-md">
+              <Image
+                src="/about/Money3d.png"
+                alt="Illustration of gross collections and net bank settlement"
+                fill
+                sizes="(max-width: 1024px) 80vw, 360px"
+                className="object-contain p-3"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-3 rounded-2xl border border-[#d7e8ec] bg-white p-5 shadow-sm sm:p-6">
+            {settlementBreakdown.map((row) => (
+              <div
+                key={row.label}
+                className={`flex flex-col justify-between gap-2 rounded-xl p-4 sm:flex-row sm:items-center ${row.tone}`}
+              >
+                <div>
+                  <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.14em] opacity-80">
+                    {row.badge}
+                  </span>
+                  <h3 className="text-sm font-extrabold sm:text-base">{row.label}</h3>
+                  <p className="mt-0.5 text-xs leading-5 opacity-85">{row.note}</p>
+                </div>
+                <span className="shrink-0 text-sm font-black tracking-wide sm:text-base">
+                  {row.amount}
+                </span>
+              </div>
+            ))}
+
+            <p className="pt-2 text-[11px] leading-5 text-slate-500">
+              Settlement schedules and applicable deductions depend on your active service terms,
+              payment mode, and bank clearing holidays.
+            </p>
+          </div>
+        </section>
+
+        {/* 8. Handling Disputes, Refunds & Duplicate Payments (Dark Editorial Playbook) */}
+        <section className="overflow-hidden rounded-3xl bg-[#072933] text-white shadow-sm">
+          <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-300">
+                Dispute Playbook
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+                Handling Payment Queries &amp; Duplicate Claims
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-cyan-50/80">
+                A clear three-step process helps your staff resolve customer payment issues calmly
+                without risking duplicate refunds or unverified releases.
+              </p>
+
+              <div className="mt-7 space-y-4">
+                {disputeSteps.map((step) => (
+                  <div
+                    key={step.num}
+                    className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-400/20 text-xs font-black text-cyan-200">
+                      {step.num}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-extrabold text-white">{step.title}</h3>
+                      <p className="mt-1 text-xs leading-5 text-cyan-50/75">{step.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/15 bg-white/5 shadow-2xl">
+                <Image
+                  src="/about/trust.jpg"
+                  alt="Secure and trustworthy business payment resolution"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 480px"
+                  className="object-cover"
                 />
-
-                {item}
-
-              </label>
-            ))}
-
-            <button
-              type="button"
-              onClick={() => setCompleted([])}
-              className="mt-5 rounded-lg border border-[#026381] px-4 py-2 text-sm font-bold text-[#026381]"
-            >
-              Reset Checklist
-            </button>
-
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#072933]/95 via-[#072933]/65 to-transparent p-5">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                    Keep Records Ready
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-white/90">
+                    Always save customer invoices, delivery proofs, and order reference IDs for
+                    faster bank or dispute resolution.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-
         </section>
 
-        <section className="bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14">
-
-          <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-            More Questions About Payment Collections
-          </h2>
-
-          <div className="mt-6 space-y-3">
-
-            {faqs.map(([question, answer]) => (
-              <details key={question} className="rounded-xl border border-[#d9e9ec] bg-white p-5">
-
-                <summary className="cursor-pointer text-sm font-bold text-[#0C3D4C]">
-                  {question}
-                </summary>
-
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {answer}
-                </p>
-
-              </details>
-            ))}
-
+        {/* 9. Compact CTA Banner (Before Final FAQ) */}
+        <section className="flex flex-col items-center justify-between gap-5 rounded-3xl bg-gradient-to-r from-[#0C3D4C] to-[#026381] px-6 py-8 text-white sm:flex-row sm:px-10">
+          <div>
+            <h2 className="text-xl font-extrabold sm:text-2xl">
+              Ready to Streamline Your Business Collections?
+            </h2>
+            <p className="mt-1 text-sm text-cyan-50/85">
+              Continue in the FinUnique app or speak with our team about eligible collection tools.
+            </p>
           </div>
-
-        </section>
-
-        <section className="bg-[#0C3D4C] px-6 py-10 text-center text-white">
-
-          <h2 className="text-2xl font-extrabold">
-            Explore FinUnique Collection Services
-          </h2>
-
-          <p className="mt-3 text-sm text-white/80">
-            Continue in the FinUnique app or contact our team
-            for information about available collection services.
-          </p>
-
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-
+          <div className="flex shrink-0 flex-wrap gap-3">
             <button
               type="button"
               onClick={() => setQrOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-[#0C3D4C]"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-extrabold text-[#0C3D4C] transition hover:bg-cyan-50"
             >
-              Download FinUnique App
-              <ArrowRight size={18} />
+              Download App
+              <ArrowRight size={16} aria-hidden="true" />
             </button>
-
             <Link
               href="/contact"
-              className="rounded-xl border border-white px-6 py-3 font-bold text-white"
+              className="rounded-xl border border-white/40 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
             >
               Contact Support
             </Link>
-
           </div>
-
         </section>
 
-      </div>
+        {/* 7. Frequently Asked Questions — ONLY ONCE, at the very end */}
+        <section
+          id="collections-faq"
+          className="rounded-3xl border border-[#d7e8ec] bg-white p-6 shadow-sm sm:p-10"
+        >
+          <div className="max-w-2xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              Helpful Answers ({faqs.length})
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
 
-      <PaymentAppModal
-        open={qrOpen}
-        onClose={() => setQrOpen(false)}
-        service="Collections"
-      />
+          <div className="mt-6 grid gap-3">
+            {faqs.map(([question, answer]) => (
+              <details
+                key={question}
+                className="group rounded-2xl border border-[#dcebed] bg-[#f8fbfc] px-5 py-4 transition open:border-[#0289ad] open:bg-white open:shadow-sm"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-[#0C3D4C] sm:text-base">
+                  <span>{question}</span>
+                  <ChevronDown
+                    size={18}
+                    className="shrink-0 text-[#0289ad] transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
 
-    </section>
+      <PaymentAppModal open={qrOpen} onClose={() => setQrOpen(false)} service="Collections" />
+    </div>
   );
 }

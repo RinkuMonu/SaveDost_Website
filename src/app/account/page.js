@@ -1,4 +1,4 @@
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
+import AccountHubGuide from "../../../components/payments/AccountHubGuide";
 
 export const metadata = {
   title: "Account | finUnique",
@@ -7,9 +7,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <PaymentServiceGuide slug="account" />
-    </>
-  );
+  return <AccountHubGuide />;
 }
