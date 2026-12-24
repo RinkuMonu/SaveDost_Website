@@ -106,7 +106,7 @@ export default function ServiceDeepGuides({ slug }) {
 
       {/* Unique Comparison Table */}
       {guide.comparison && (
-        <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+        <section className="border-t border-[#dcebed] bg-[#eaf7f9] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
           <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
             <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
               <h2 className="text-xl font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h2>
@@ -114,54 +114,97 @@ export default function ServiceDeepGuides({ slug }) {
                 <p className="mt-1 text-sm text-slate-600">{guide.comparison.subheading}</p>
               )}
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="bg-[#0c3d4c] text-white">
-                  <tr>
-                    <th scope="col" className="px-6 py-3.5 font-semibold">
-                      Feature
-                    </th>
-                    {guide.comparison.columns.map((col) => (
-                      <th key={col} scope="col" className="px-6 py-3.5 font-semibold">
-                        {col}
+            {slug === "cylinder" ? (
+              <div className="grid gap-4 p-4 sm:p-5 md:grid-cols-2">
+                {guide.comparison.columns.map((col, columnIndex) => (
+                  <article
+                    key={col}
+                    className="overflow-hidden rounded-xl border border-[#d7e9ed] bg-[#f7fbfc]"
+                  >
+                    <h3 className="bg-[#0c3d4c] px-5 py-3.5 text-sm font-semibold text-white">
+                      {col}
+                    </h3>
+                    <dl className="divide-y divide-[#e3f0f3] text-sm">
+                      {guide.comparison.rows.map((row) => {
+                        const value = row.values[columnIndex];
+                        return (
+                          <div
+                            key={row.feature}
+                            className="grid gap-1.5 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+                          >
+                            <dt className="font-bold text-[#0C3D4C]">{row.feature}</dt>
+                            <dd>
+                              {value === true ? (
+                                <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                                  <CheckCircle2 size={16} aria-hidden="true" />
+                                  Yes
+                                </span>
+                              ) : value === false ? (
+                                <span className="inline-flex items-center gap-1.5 font-medium text-slate-400">
+                                  <Minus size={16} aria-hidden="true" />
+                                  No
+                                </span>
+                              ) : (
+                                <span className="text-slate-600">{value}</span>
+                              )}
+                            </dd>
+                          </div>
+                        );
+                      })}
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[640px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+                  <thead className="bg-[#0c3d4c] text-white">
+                    <tr>
+                      <th scope="col" className="px-6 py-3.5 font-semibold">
+                        Feature
                       </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#e3f0f3]">
-                  {guide.comparison.rows.map((row) => (
-                    <tr key={row.feature} className="hover:bg-[#f7fbfc]">
-                      <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">
-                        {row.feature}
-                      </th>
-                      {row.values.map((val, idx) => (
-                        <td key={`${row.feature}-${idx}`} className="px-6 py-4">
-                          {val === true ? (
-                            <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
-                              <CheckCircle2 size={16} aria-hidden="true" />
-                              Yes
-                            </span>
-                          ) : val === false ? (
-                            <span className="inline-flex items-center gap-1.5 font-medium text-slate-400">
-                              <Minus size={16} aria-hidden="true" />
-                              No
-                            </span>
-                          ) : (
-                            <span className="text-slate-600">{val}</span>
-                          )}
-                        </td>
+                      {guide.comparison.columns.map((col) => (
+                        <th key={col} scope="col" className="px-6 py-3.5 font-semibold">
+                          {col}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-[#e3f0f3]">
+                    {guide.comparison.rows.map((row) => (
+                      <tr key={row.feature} className="hover:bg-[#f7fbfc]">
+                        <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">
+                          {row.feature}
+                        </th>
+                        {row.values.map((val, idx) => (
+                          <td key={`${row.feature}-${idx}`} className="px-6 py-4">
+                            {val === true ? (
+                              <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                                <CheckCircle2 size={16} aria-hidden="true" />
+                                Yes
+                              </span>
+                            ) : val === false ? (
+                              <span className="inline-flex items-center gap-1.5 font-medium text-slate-400">
+                                <Minus size={16} aria-hidden="true" />
+                                No
+                              </span>
+                            ) : (
+                              <span className="text-slate-600">{val}</span>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </section>
       )}
 
       {/* Step-by-Step Guide */}
-      <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+      <section className="border-t border-[#dcebed] bg-[#07566c] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
         <style>{`
           @keyframes stepCardFloat {
             0%, 100% {
@@ -188,12 +231,30 @@ export default function ServiceDeepGuides({ slug }) {
           </p>
           <h2 className="mt-3 text-3xl font-extrabold">{guide.stepsTitle}</h2>
         </ScrollReveal>
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={
+            slug === "cylinder"
+              ? "mt-9 grid gap-0 lg:max-w-4xl"
+              : "mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          }
+        >
           {guide.steps.map((step, index) => (
-            <ScrollReveal key={step.title} delay={index * 0.08} className="h-full">
+            <ScrollReveal
+              key={step.title}
+              delay={index * 0.06}
+              className={slug === "cylinder" ? "relative z-10" : "h-full"}
+            >
               <article
-                style={{ animationDelay: `${index * 0.45}s` }}
-                className="step-card-animated group h-full rounded-2xl border border-white/12 bg-white/[0.07] p-5 transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#9de4ef]/70 hover:bg-white/[0.14] hover:shadow-[0_20px_42px_rgba(0,0,0,0.3)]"
+                style={slug === "cylinder" ? undefined : { animationDelay: `${index * 0.45}s` }}
+                className={
+                  slug === "cylinder"
+                    ? `relative ml-3 border-l-2 pl-8 before:absolute before:-left-[0.45rem] before:top-1 before:h-3 before:w-3 before:rounded-full before:bg-[#91d05a] ${
+                        index === guide.steps.length - 1
+                          ? "border-l-transparent pb-0"
+                          : "border-white/20 pb-8"
+                      }`
+                    : "step-card-animated group h-full rounded-2xl border border-white/12 bg-white/[0.07] p-5 transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#9de4ef]/70 hover:bg-white/[0.14] hover:shadow-[0_20px_42px_rgba(0,0,0,0.3)]"
+                }
               >
                 <span className="inline-block text-xs font-black tracking-[.16em] text-[#91d05a] transition-transform duration-300 group-hover:translate-x-1">
                   STEP 0{index + 1}

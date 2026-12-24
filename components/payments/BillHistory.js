@@ -149,7 +149,7 @@ export default function BillHistory() {
       {filtered.length > 0 && (
         <Card>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
               <thead>
                 <tr className="border-b border-[#E2E8F0]">
                   <th className="pb-3 font-semibold text-[#6B7280]">Reference</th>
