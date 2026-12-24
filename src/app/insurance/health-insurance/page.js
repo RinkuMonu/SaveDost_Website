@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 
 import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCategoryPage";
 
@@ -240,7 +241,7 @@ function AdditionalHealthInsuranceContent() {
   );
 }
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Health Insurance | finUnique",
   description:
     "Explore health insurance options for hospitalization, medical expenses, and family protection with clear guidance and sample plan details.",
@@ -528,3 +529,5 @@ export default function Page() {
     </>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance/health-insurance", originalPageMetadata);

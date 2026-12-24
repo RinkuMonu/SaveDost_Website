@@ -101,12 +101,12 @@ const PancardApplyOnline = () => {
           {/* Right Graphic */}
           <div className="relative flex min-h-[300px] items-center justify-center rounded-2xl bg-[#eaf6f9] p-5">
             <Image
-              src="/image/apllyonline3d.png"
-              alt="apply online"
-              width={300}
-              height={300}
-              className="h-[280px] w-auto object-contain"
-            />
+            src="/pan/real/application-form.jpg"
+            alt="Woman completing application paperwork beside a laptop"
+            width={1200}
+            height={800}
+            className="h-[280px] w-full rounded-xl object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.02]"
+          />
           </div>
         </div>
       </section>

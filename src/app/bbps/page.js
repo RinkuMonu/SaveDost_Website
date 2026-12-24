@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -16,7 +17,7 @@ import {
   UsersRound,
 } from "lucide-react";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "BBPS Services | finUnique",
   description:
     "Explore Bharat Bill Payment System (BBPS) categories, transaction lifecycle, digital receipts, complaint handling, and dispute resolution with finUnique.",
@@ -404,3 +405,5 @@ function page() {
 }
 
 export default page;
+
+export const metadata = buildApprovedPageMetadata("/bbps", originalPageMetadata);

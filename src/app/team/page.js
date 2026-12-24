@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,7 +19,7 @@ import {
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import ScrollReveal from "../../../components/ScrollReveal";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Our Team | finUnique",
   description:
     "Meet the technology, growth and engagement teams working together to build and support finUnique.",
@@ -597,3 +598,5 @@ export default function TeamPage() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/team", originalPageMetadata);

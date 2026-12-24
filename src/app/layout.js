@@ -7,7 +7,7 @@ import SiteLayout from "../../components/layout/SiteLayout";
 import GoogleAuthProvider from "../../components/auth/GoogleAuthProvider";
 
 export const metadata = {
-  metadataBase: new URL("https://savedost.com"),
+  metadataBase: new URL("https://finuniques.in"),
   title: {
     default: "finUnique | Payments, Recharge and Financial Services",
     template: "%s | finUnique",

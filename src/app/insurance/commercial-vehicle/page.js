@@ -1,3 +1,4 @@
+import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
 
 import Link from "next/link";
 import Herobanner from "../../../../components/Bike Insurance/Herobanner";
@@ -42,7 +43,7 @@ import {
 } from "lucide-react";
 import DynamicTable from "../../../../components/DynamicTable";
 
-export const metadata = {
+const originalPageMetadata = {
   title: "Commercial Vehicle Insurance | finUnique",
   description:
     "Explore commercial vehicle insurance for trucks, buses, goods carriers, passenger vehicles, and business fleets. Compare coverage, add-ons, premiums, compliance requirements, and claims.",
@@ -1259,3 +1260,5 @@ export default function CommercialVehicleInsurancePage() {
     </main>
   );
 }
+
+export const metadata = buildApprovedPageMetadata("/insurance/commercial-vehicle", originalPageMetadata);
