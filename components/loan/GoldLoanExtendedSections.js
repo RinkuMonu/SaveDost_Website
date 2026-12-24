@@ -17,55 +17,55 @@ import {
 const valuationSteps = [
   {
     step: "01",
-    title: "Submit Gold Loan Enquiry",
-    desc: "Share your basic contact details and desired loan amount through the finUnique enquiry flow.",
+    title: "Book Valuation Slot",
+    desc: "Submit your basic details online and choose a convenient branch or assisted valuation slot.",
   },
   {
     step: "02",
-    title: "Purity & Weight Valuation",
-    desc: "Pledged gold ornaments are assessed transparently for karatage and net gold weight as per lender norms.",
+    title: "Non-Destructive Purity Check",
+    desc: "Jewellery is tested for karatage and net gold weight without any damage to your ornaments.",
   },
   {
     step: "03",
-    title: "Choose Repayment Plan",
-    desc: "Select a suitable tenure and repayment structure—monthly EMI, interest-only, or bullet repayment.",
+    title: "Live Gold Rate Offer",
+    desc: "Receive an instant loan quote based on the day's gold rate and applicable LTV norms.",
   },
   {
     step: "04",
-    title: "Vault Custody & Disbursal",
-    desc: "Your jewellery is sealed in insured custody and the approved loan amount is disbursed to your account.",
+    title: "e-Sign & Instant Credit",
+    desc: "Complete quick digital documentation and receive funds directly in your bank account.",
   },
 ];
 
 const goldHighlights = [
   {
     icon: Coins,
-    badge: "Purity",
-    title: "18K to 24K Gold Jewellery",
+    badge: "Personal Needs",
+    title: "For Families & Individuals",
     points: [
-      "Hallmarked and non-hallmarked gold ornaments assessed on net gold content",
-      "Bank-minted gold coins (up to applicable regulatory limits)",
-      "Stones or non-gold components excluded from valuation weight",
+      "Cover medical emergencies, education fees, or wedding expenses",
+      "Minimal paperwork with no need for salary slips or guarantor",
+      "Retain ownership of your family gold while using its value",
     ],
   },
   {
     icon: FileCheck2,
-    badge: "Minimal Docs",
-    title: "Simple KYC Documentation",
+    badge: "Business Needs",
+    title: "For Traders & Shop Owners",
     points: [
-      "Valid PAN, Aadhaar, or other accepted identity proof",
-      "Current address proof and recent passport-size photograph",
-      "Bank account details for direct disbursal",
+      "Bridge short-term working capital or festive inventory gaps",
+      "Fast turnaround so you never miss a business opportunity",
+      "Flexible part-payment when cash flow improves",
     ],
   },
   {
     icon: Wallet,
-    badge: "Flexible",
-    title: "Repayment Options",
+    badge: "Repayment",
+    title: "Flexible Servicing Modes",
     points: [
-      "Regular Monthly EMI (principal + interest)",
-      "Monthly interest servicing with principal at closure",
-      "Part-payment or early closure options as per lender terms",
+      "Pay monthly interest only and settle principal at tenure end",
+      "Choose standard monthly EMIs for steady reduction",
+      "Zero hidden charges on transparent, upfront terms",
     ],
   },
 ];
@@ -187,42 +187,6 @@ export default function GoldLoanExtendedSections() {
                 </ul>
               </motion.article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Gold Loan vs Unsecured Loan */}
-      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] shadow-[0_10px_28px_rgba(12,61,76,0.06)]">
-            <div className="border-b border-[#d7e9ed] bg-[#f7fbfc] px-6 py-5 sm:px-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
-                Quick Comparison
-              </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-                Gold Loan vs. Unsecured Personal Loan
-              </h2>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="bg-[#0C3D4C] text-white">
-                  <tr>
-                    <th className="px-6 py-3.5 font-semibold">Feature</th>
-                    <th className="px-6 py-3.5 font-semibold">Gold Loan</th>
-                    <th className="px-6 py-3.5 font-semibold">Unsecured Loan</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#e3f0f3]">
-                  {comparisonRows.map(([feature, gold, unsecured]) => (
-                    <tr key={feature} className="hover:bg-[#f7fbfc]">
-                      <td className="px-6 py-4 font-extrabold text-[#0C3D4C]">{feature}</td>
-                      <td className="px-6 py-4 font-semibold text-[#026381]">{gold}</td>
-                      <td className="px-6 py-4 text-slate-500">{unsecured}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
           </div>
         </div>
       </section>
