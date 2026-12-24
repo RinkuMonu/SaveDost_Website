@@ -162,6 +162,26 @@ export default function ServiceDeepGuides({ slug }) {
 
       {/* Step-by-Step Guide */}
       <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+        <style>{`
+          @keyframes stepCardFloat {
+            0%, 100% {
+              transform: translateY(0px);
+              border-color: rgba(255, 255, 255, 0.12);
+              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            }
+            50% {
+              transform: translateY(-8px);
+              border-color: rgba(157, 228, 239, 0.5);
+              box-shadow: 0 18px 36px rgba(0, 168, 232, 0.18);
+            }
+          }
+          .step-card-animated {
+            animation: stepCardFloat 3.4s ease-in-out infinite;
+          }
+          .step-card-animated:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
         <ScrollReveal className="max-w-3xl">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
             Step-by-Step Guide
@@ -170,12 +190,17 @@ export default function ServiceDeepGuides({ slug }) {
         </ScrollReveal>
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {guide.steps.map((step, index) => (
-            <ScrollReveal key={step.title} delay={index * 0.06} className="h-full">
-              <article className="h-full rounded-2xl border border-white/12 bg-white/7 p-5">
-                <span className="text-xs font-black tracking-[.16em] text-[#91d05a]">
+            <ScrollReveal key={step.title} delay={index * 0.08} className="h-full">
+              <article
+                style={{ animationDelay: `${index * 0.45}s` }}
+                className="step-card-animated group h-full rounded-2xl border border-white/12 bg-white/[0.07] p-5 transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#9de4ef]/70 hover:bg-white/[0.14] hover:shadow-[0_20px_42px_rgba(0,0,0,0.3)]"
+              >
+                <span className="inline-block text-xs font-black tracking-[.16em] text-[#91d05a] transition-transform duration-300 group-hover:translate-x-1">
                   STEP 0{index + 1}
                 </span>
-                <h3 className="mt-3 text-lg font-extrabold text-white">{step.title}</h3>
+                <h3 className="mt-3 text-lg font-extrabold text-white transition-colors duration-300 group-hover:text-[#9de4ef]">
+                  {step.title}
+                </h3>
                 <p className="mt-2 text-sm leading-6 text-white/75">{step.text}</p>
               </article>
             </ScrollReveal>

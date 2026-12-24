@@ -51,9 +51,9 @@ const guides = {
       "Bus booking connects you with private and regional operators across AC Sleeper, AC Seater, Volvo, and Non-AC routes. Compare departure timings, boarding landmarks, seat layouts, duration, and cancellation slabs before confirming your seat.",
     howItWorks:
       "When you search a city pair and date, available bus operators display departure/arrival windows, live seat layouts (lower/upper sleepers or reclining seats), pickup points, and total fares. After passenger entry and secure payment, your booking confirmation generates an m-ticket reference to show while boarding.",
-    image: "/aeps/bus.png",
+    image: "/booking/real-banners/buses.jpg",
     accentImage: "/booking/bus1.png",
-    alt: "Illustration of an intercity bus journey",
+    alt: "Real photograph of an intercity luxury bus journey",
     categories: ["AC Sleeper", "AC Seater", "Non-AC Seater", "Volvo / Luxury", "Overnight Routes"],
     benefitsHeading: "Key features & benefits of booking buses online",
     benefits: [
@@ -149,9 +149,9 @@ const guides = {
       "Search available rail routes by station and travel date, compare Sleeper and AC coach classes, add up to 6 passengers, download Ticket PDFs, and check PNR status from a single workflow.",
     howItWorks:
       "Enter origin and destination stations with your journey date to review running trains and available coach classes. After selecting a class and completing passenger details (name, age, gender), confirm the displayed fare breakdown including any applicable service charges. Manage active trips, download PDFs, check PNR status, or submit cancellations inside My bookings.",
-    image: "/aeps/train-booking.png",
+    image: "/booking/real-banners/trains.jpg",
     accentImage: "/booking/train1.png",
-    alt: "Illustration of Indian rail train travel",
+    alt: "Real photograph of Indian rail train travel",
     categories: ["Sleeper (SL)", "AC 3 Tier (3A)", "AC 2 Tier (2A)", "AC First (1A)", "Chair Car (CC)"],
     benefitsHeading: "Key features & benefits of online train booking",
     benefits: [
@@ -199,17 +199,6 @@ const guides = {
         text: "Open My bookings to download your Ticket PDF and re-check PNR status after final chart preparation.",
       },
     ],
-    comparison: {
-      heading: "Indian rail coach classes compared",
-      subheading: "Understand seating, AC, privacy, and bedding differences before choosing a class.",
-      columns: ["Sleeper (SL)", "AC 3 Tier (3A)", "AC 2 Tier (2A)", "AC First / Chair"],
-      rows: [
-        { feature: "Air conditioning", values: ["No", "Yes", "Yes", "Yes"] },
-        { feature: "Berths per bay", values: ["8 berths (open)", "8 berths (open)", "6 berths + curtains", "2–4 cabin / push-back seats"] },
-        { feature: "Bedroll included", values: ["No", "Usually yes", "Usually yes", "Yes (1A) / No (CC)"] },
-        { feature: "Typical budget tier", values: ["Economy", "Value AC", "Comfort AC", "Premium / Day travel"] },
-      ],
-    },
     tipsTitle: "PNR status, RAC/WL & station preparation tips",
     tips: [
       "Double-check station codes in major cities (e.g. NDLS, NZM, DLI, ANVT in Delhi or CSMT, LTT, BDTS in Mumbai) so you reach the correct terminal.",
@@ -247,9 +236,9 @@ const guides = {
       "Compare domestic and international flight options by airline, departure window, duration, stops, fare class, and baggage limits. Reviewing passport/ID name spelling and fare flexibility before payment prevents costly airport surprises.",
     howItWorks:
       "Enter your origin and destination airports, departure/return dates, and passenger count to view available itineraries. Compare direct versus connecting flights, check cabin and check-in baggage rules by fare type, enter passenger names strictly matching official IDs, and complete secure checkout to receive your PNR and e-ticket.",
-    image: "/aeps/flight-booking.png",
+    image: "/booking/real-banners/flights.jpg",
     accentImage: "/booking/air1.png",
-    alt: "Illustration of an airplane flight journey",
+    alt: "Real photograph of an airplane flight journey",
     categories: ["Economy", "Premium Economy", "Business Class", "Domestic", "International"],
     benefitsHeading: "Key features & benefits of comparing flights online",
     benefits: [
@@ -345,9 +334,9 @@ const guides = {
       "Search hotels, business stays, family rooms, and resorts by city and stay dates. Comparing neighbourhood location, meal plans (EP/CP/MAP/AP), taxes, check-in ID rules, and free-cancellation deadlines helps you book with zero reception surprises.",
     howItWorks:
       "Enter your destination city, check-in and check-out dates, rooms, and guest counts (adults/children) to browse available properties. Compare room categories, meal inclusions, cancellation deadlines, and final tax-inclusive rates before entering the primary guest's name and confirming payment to receive your hotel booking voucher.",
-    image: "/aeps/hotel-booking.png",
+    image: "/booking/real-banners/hotel-exterior.jpg",
     accentImage: "/booking/hotel1.png",
-    alt: "Illustration of comfortable hotel accommodation",
+    alt: "Real photograph of comfortable hotel accommodation",
     categories: ["Budget Room", "Deluxe Room", "Family Suite", "Business Hotel", "Resort / Leisure"],
     benefitsHeading: "Key features & benefits of booking hotels online",
     benefits: [
@@ -395,17 +384,6 @@ const guides = {
         text: "Review the tax-inclusive total, complete payment, and keep the voucher PDF & property phone number handy.",
       },
     ],
-    comparison: {
-      heading: "Hotel meal plans explained (EP · CP · MAP · AP)",
-      subheading: "Know exactly which meals are included in a room rate before comparing prices.",
-      columns: ["EP (Room Only)", "CP (Bed & Breakfast)", "MAP (Half Board)", "AP (Full Board)"],
-      rows: [
-        { feature: "Breakfast included", values: ["No", "Yes", "Yes", "Yes"] },
-        { feature: "Lunch included", values: ["No", "No", "No", "Yes"] },
-        { feature: "Dinner included", values: ["No", "No", "Yes", "Yes"] },
-        { feature: "Best suited for", values: ["City explorers & flexible dining", "Business & short stays", "Resorts & hill stations", "Family leisure packages"] },
-      ],
-    },
     tipsTitle: "Check-in, taxes & smooth stay-policy tips",
     tips: [
       "Standard check-in is commonly 12:00 PM–2:00 PM and check-out 10:00 AM–12:00 PM; notify the property in advance for late-night arrivals.",
