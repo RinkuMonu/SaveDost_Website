@@ -1,15 +1,13 @@
-<<<<<<< HEAD
 import Link from "next/link";
 import { ArrowRight, BarChart3, Code2, FileCheck2, Landmark, Layers, Zap } from "lucide-react";
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 import LeadServicePage from "../../../components/leads/LeadServicePage";
 import BankingServicesGuide from "../../../components/leads/BankingServicesGuide";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Banking Services | SaveDost",
   description:
-<<<<<<< HEAD
     "Explore and apply for Savings Account, Demat Account, Fixed Deposit, and Connected Banking services with KYC guidance, comparisons, calculators, and FAQs.",
 };
 
@@ -46,17 +44,11 @@ const connectedBankingFeatures = [
   },
 ];
 
-=======
-    "Explore and apply for Savings Account, Demat Account, and Fixed Deposit services with KYC guidance, comparisons, calculators, and FAQs.",
-};
-
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 export default function BankingServicesPage() {
   return (
     <>
       <LeadServicePage productType="BANKING" />
       <BankingServicesGuide />
-<<<<<<< HEAD
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -104,8 +96,6 @@ export default function BankingServicesPage() {
           </div>
         </div>
       </section>
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
     </>
   );
 }

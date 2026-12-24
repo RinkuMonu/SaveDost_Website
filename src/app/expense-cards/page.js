@@ -1,11 +1,9 @@
-<<<<<<< HEAD
 import ExpenseCardsPage from "../../../components/payments/ExpenseCardsPage";
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
+import ExpenseCardsBusinessGuide from "../../../components/payments/ExpenseCardsBusinessGuide";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
-  title: "Expense Cards | finUnique",
+  title: "Expense Cards for Business Spending | FinUnique",
   description:
     "Manage business expense cards, spending limits, freeze controls, and live transaction tracking.",
 };
@@ -13,11 +11,9 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-<<<<<<< HEAD
       <ExpenseCardsPage />
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       <PaymentServiceGuide slug="expense-cards" />
+      <ExpenseCardsBusinessGuide />
     </>
   );
 }

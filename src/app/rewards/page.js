@@ -1,23 +1,22 @@
-<<<<<<< HEAD
 import RewardsPage from "../../../components/payments/RewardsPage";
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
+import RewardsBusinessGuide from "../../../components/payments/RewardsBusinessGuide";
+import styles from "../../../components/payments/RewardsBusinessGuide.module.css";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
-  title: "Rewards | finUnique",
+  title: "Rewards, Cashback & Offers | FinUnique",
   description:
-    "Explore and redeem eligible reward points, cashback offers, and vouchers with transparent status tracking.",
+    "Explore cashback, reward points and vouchers. Understand eligibility, offer validity and redemption conditions with FinUnique.",
 };
 
 export default function Page() {
   return (
     <>
-<<<<<<< HEAD
       <RewardsPage />
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
-      <PaymentServiceGuide slug="rewards" />
+      <div className={styles.heroGuide}>
+        <PaymentServiceGuide slug="rewards" />
+      </div>
+      <RewardsBusinessGuide />
     </>
   );
 }

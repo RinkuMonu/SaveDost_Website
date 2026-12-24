@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 import CourierPage from "../../../components/courier/CourierPage";
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
@@ -13,10 +10,7 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-<<<<<<< HEAD
       <CourierPage />
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       <PaymentServiceGuide slug="courier" />
     </>
   );

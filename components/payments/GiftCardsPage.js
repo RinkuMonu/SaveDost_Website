@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BadgePercent,
-<<<<<<< HEAD
   Briefcase,
   Building2,
   CalendarClock,
@@ -14,16 +13,12 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
-=======
-  Building2,
-  Gift,
-  HeartHandshake,
-  ShieldCheck,
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
   UsersRound,
 } from "lucide-react";
 import Checkout from "./Checkout";
 import PaymentAppModal from "./PaymentAppModal";
+import GiftCardsHero from "./GiftCardsHero";
+import styles from "./GiftCardsHero.module.css";
 import {
   Card,
   Field,
@@ -158,7 +153,6 @@ export default function GiftCardsPage() {
   };
 
   const startPurchaseApp = () => {
-<<<<<<< HEAD
     if (
       !selection ||
       !Number.isFinite(total) ||
@@ -170,14 +164,14 @@ export default function GiftCardsPage() {
       setError(
         `Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`
       );
-=======
-    if (!selection || !Number.isFinite(total) || total < minimum || total > maximum || Number(quantity) < 1 || Number(quantity) > 10) {
-      setError(`Choose an amount between ${formatMoney(minimum)} and ${formatMoney(maximum)} total, and a quantity from 1 to 10.`);
       return;
     }
-    if (!Number.isSafeInteger(Number(quantity)) || !Number.isSafeInteger(Number(amount)) || Number(amount) <= 0) {
+    if (
+      !Number.isSafeInteger(Number(quantity)) ||
+      !Number.isSafeInteger(Number(amount)) ||
+      Number(amount) <= 0
+    ) {
       setError("Enter a valid amount and quantity.");
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
       return;
     }
     setError("");
@@ -344,15 +338,9 @@ export default function GiftCardsPage() {
         <ServiceModeNotice
           mode={service.mode}
           active={service.active}
-<<<<<<< HEAD
           unavailableMessage={
             !canCheckout
-              ? "Checkout is unavailable for the current service configuration."
-=======
-unavailableMessage={
-            !canCheckout
               ? "Website checkout is unavailable. Continue in the finUnique app."
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
               : undefined
           }
         />
@@ -366,6 +354,17 @@ unavailableMessage={
           {notice}
         </p>
       ) : null}
+
+      <GiftCardsHero
+        eyebrow="finUnique Digital Gift Cards"
+        title="Thoughtful gifting, refined for every occasion"
+        subtitle="Browse available brand and prepaid bank cards, choose your value and quantity, and keep voucher codes safely masked until you are ready to reveal and redeem."
+        primaryHref="#available-gift-cards"
+        primaryLabel="Explore Gift Cards"
+        secondaryHref="#my-vouchers"
+        secondaryLabel="My Vouchers"
+        rounded
+      />
 
       <Card
         title="Digital gifting made simple"
@@ -409,7 +408,7 @@ unavailableMessage={
         </div>
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]">
+      <div id="available-gift-cards" className="scroll-mt-24 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]">
         <Card title="Available cards" description="Search the catalog or choose a card category.">
           {loading ? (
             <LoadingSkeleton rows={5} />
@@ -463,11 +462,7 @@ unavailableMessage={
           )}
         </Card>
 
-<<<<<<< HEAD
         <Card
-=======
-<Card
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           title="Order details"
           description="Checkout funding is added to your wallet before the voucher order is submitted."
         >
@@ -514,11 +509,7 @@ unavailableMessage={
                 <span className="text-slate-600">Order total</span>
                 <strong className="text-[#0C3D4C]">{formatMoney(total)}</strong>
               </div>
-<<<<<<< HEAD
               <button
-=======
-<button
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
                 type="button"
                 className={`${buttonClass} w-full`}
                 onClick={canCheckout ? startPurchase : startPurchaseApp}
@@ -556,22 +547,23 @@ unavailableMessage={
         </Card>
       ) : null}
 
-      <Card
-        title="My vouchers"
-        description="Voucher codes and PINs stay hidden until you reveal them."
-      >
-        <HistoryTable
-          columns={columns}
-          rows={history}
-          loading={loading}
-          emptyTitle="No vouchers yet"
-          emptyDescription="Completed gift card orders will appear here."
-        />
-      </Card>
+      <div id="my-vouchers" className="scroll-mt-24">
+        <Card
+          title="My vouchers"
+          description="Voucher codes and PINs stay hidden until you reveal them."
+        >
+          <HistoryTable
+            columns={columns}
+            rows={history}
+            loading={loading}
+            emptyTitle="No vouchers yet"
+            emptyDescription="Completed gift card orders will appear here."
+          />
+        </Card>
+      </div>
 
       <Card
         title="Gift card guidance"
-<<<<<<< HEAD
         description="Everything you need to know about selecting, gifting, redeeming, and protecting digital vouchers."
       >
         {/* Dedicated Digital Gift Cards Introduction */}
@@ -634,10 +626,6 @@ unavailableMessage={
           </article>
         </div>
 
-=======
-        description="Keep your order and voucher details accurate and easy to manage."
-      >
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
@@ -739,7 +727,6 @@ unavailableMessage={
           </ol>
         </div>
 
-<<<<<<< HEAD
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border border-[#d9edf2] bg-white p-5 shadow-sm">
             <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0C3D4C]">
@@ -811,9 +798,21 @@ unavailableMessage={
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-[#d4af6a]/35 bg-[#0B1E36] p-5 text-[#faf6ee]">
+            <h3 className="flex items-center gap-2 text-base font-extrabold text-[#faf6ee]">
+              <ShieldCheck size={18} className="text-[#e5cfa0]" aria-hidden="true" />
+              Security &amp; scam-safety reminders
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs leading-5 text-[#ede3cf]/85">
+              <li>• Never share revealed gift card codes or PINs with unknown callers claiming prizes, KYC holds, or refunds.</li>
+              <li>• Confirm denomination limits and expiry date terms before purchasing multiple vouchers in one order.</li>
+              <li>• Issued digital vouchers are typically treated as cash equivalents—keep codes private until gifting.</li>
+              <li>• Review brand exclusions (for example, gold/coin purchases or utility bills) inside issuer terms.</li>
+            </ul>
+          </div>
           <div className="rounded-2xl border border-[#d9edf2] bg-[#f7fbfc] p-5">
             <h3 className="text-base font-extrabold text-[#0C3D4C]">
-              Where &amp; how to redeem vouchers safely
+              Redemption process — quick checklist
             </h3>
             <ul className="mt-3 space-y-2 text-xs leading-5 text-slate-600">
               <li>• Always apply voucher codes only inside the official brand app, website, or participating store checkout.</li>
@@ -822,22 +821,9 @@ unavailableMessage={
               <li>• Keep your order reference ready if a code or PIN needs to be re-revealed from My vouchers.</li>
             </ul>
           </div>
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
-            <h3 className="text-base font-extrabold text-amber-900">
-              Important gifting &amp; scam-safety reminders
-            </h3>
-            <ul className="mt-3 space-y-2 text-xs leading-5 text-amber-900/90">
-              <li>• Never share revealed gift card codes or PINs with unknown callers claiming prizes, KYC holds, or refunds.</li>
-              <li>• Confirm denomination limits and expiry date terms before purchasing multiple vouchers in one order.</li>
-              <li>• Issued digital vouchers are typically treated as cash equivalents—keep codes private until gifting.</li>
-              <li>• Review brand exclusions (for example, gold/coin purchases or utility bills) inside issuer terms.</li>
-            </ul>
-          </div>
         </div>
 
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
-        <div className="mt-5 grid gap-2 rounded-2xl bg-[#f3f9fa] p-4 text-sm text-slate-600">
+        <div id="gift-card-faqs" className="scroll-mt-24 mt-6 grid gap-2 rounded-2xl border border-[#e6decb] bg-[#faf7f0] p-4 text-sm text-slate-600">
           {[
             [
               "What is a gift card?",
@@ -863,7 +849,6 @@ unavailableMessage={
               "How long are digital gift cards valid?",
               "Validity periods vary by brand or bank issuer (often 6 to 12 months from issuance). Always confirm the expiry date before gifting or redeeming.",
             ],
-<<<<<<< HEAD
             [
               "What is the difference between a Brand Card and a Bank Prepaid Card?",
               "A brand card works only at that specific merchant or app, whereas a bank prepaid card works across a wider set of eligible merchants supported by the issuing card network.",
@@ -880,12 +865,10 @@ unavailableMessage={
               "Can gift cards be used for corporate or team gifting orders?",
               "Yes—you can select between 1 and 10 cards per order within configured total limits, making it convenient for small team rewards, client thank-you gifts, or festive bonuses. Check the catalog above for active options.",
             ],
-=======
->>>>>>> ae6139874a53df0bcad21eda7b3a3c576282bcf0
           ].map(([question, answer]) => (
             <details
               key={question}
-              className="rounded-xl border border-transparent px-3 py-2 open:border-[#d9edf2] open:bg-white"
+              className={`${styles.detailsCard} rounded-xl border border-[#e8e0cf] bg-white px-4 py-2.5`}
             >
               <summary className="cursor-pointer py-1 font-bold text-[#0C3D4C]">{question}</summary>
               <p className="pb-2 pt-1 leading-6">{answer}</p>

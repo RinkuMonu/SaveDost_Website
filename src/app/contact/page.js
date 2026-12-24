@@ -18,7 +18,7 @@ import {
   UserCog,
 } from "lucide-react";
 import FAQ from "../../../components/Bike Insurance/FAQ";
-import { apiFetch } from "../../../components/payments/rechargeShared";
+
 import Swal from "sweetalert2";
 import saveDostData from "../../../save_dost.json";
 
@@ -201,19 +201,27 @@ function Contact() {
     setSubmitting(true);
     setErrors({});
 
-    const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5005";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
 
     try {
-      const data = await apiFetch(`${API_BASE}/api/contact`, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        body: {
-          name: formData.name,
-          email: formData.email,
-          mobile: formData.phone,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          mobile: formData.phone.trim(),
           subject: "Contact Query",
-          message: formData.message,
-        },
+          message: formData.message.trim(),
+        }),
+        signal: controller.signal,
       });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data?.success !== true) {
+        throw new Error(data?.message || "Unable to send your message. Please try again.");
+      }
 
       Swal.fire({
         icon: "success",
@@ -232,7 +240,9 @@ function Contact() {
       setErrors({});
     } catch (error) {
       console.error("Error sending message:", error);
-      const msg = error?.data?.message || error?.message || "Failed to send message. Please try again later.";
+      const msg = error?.name === "AbortError"
+        ? "The request took too long. Please try again."
+        : (error?.message || "Unable to send your message. Please try again.");
       Swal.fire({
         icon: "error",
         title: "Oops!",
@@ -240,6 +250,7 @@ function Contact() {
         confirmButtonColor: "#ffb300",
       });
     } finally {
+      clearTimeout(timeout);
       setSubmitting(false);
     }
   };
@@ -439,11 +450,11 @@ function Contact() {
                 </span>
                 <div>
                   <p className="font-bold">Email</p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    <a href={`mailto:${saveDostData.contact_us.customer_support_email}`} className="hover:underline">
-                      {saveDostData.contact_us.customer_support_email}
-                    </a>
-                  </p>
+                   <p className="mt-1 text-sm text-slate-600">
+                     <a href="mailto:Help@finuniques.in" className="hover:underline">
+                       Help@finuniques.in
+                     </a>
+                   </p>
 
                   {/* <p className="text-gray-500 text-sm">
                     <a
@@ -494,8 +505,10 @@ function Contact() {
                   <p className="font-bold">Enquiry &amp; Response Expectations</p>
                   <p className="mt-1 text-sm leading-5 text-slate-600">
                     For general, service, technical, or business queries, write to{" "}
-                    {saveDostData.contact_us.customer_support_email}. Messages outside office hours
-                    are reviewed on the next working day.
+                    <a href="mailto:Help@finuniques.in" className="hover:underline">
+                      Help@finuniques.in
+                    </a>
+                    . Messages outside office hours are reviewed on the next working day.
                   </p>
                 </div>
               </li>

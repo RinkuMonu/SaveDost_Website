@@ -38,10 +38,8 @@ const navigationLinks = [
     title: "Financial Services",
     links: [
       ["Financial Payments", "/financial-payments"],
-      ["Wallet", "/wallet"],
-      ["Contact Book", "/contact-book"],
       ["Payouts", "/payouts"],
-      ["Money Transfer", "/money-transfer"],
+      ["Domestic Money Transfer", "/money-transfer"],
       ["AEPS Banking", "/aeps/portal"],
       ["Collections", "/collections"],
       ["Expense Cards", "/expense-cards"],
@@ -143,6 +141,12 @@ export default function SiteFooter() {
                 className="flex items-center gap-2 transition hover:text-[#00a8e8]"
               >
                 <Mail size={14} /> support@finuniques.in
+              </a>
+              <a
+                href="mailto:Help@finuniques.in"
+                className="flex items-center gap-2 transition hover:text-[#00a8e8]"
+              >
+                <Mail size={14} /> Help@finuniques.in
               </a>
             </div>
           </section>

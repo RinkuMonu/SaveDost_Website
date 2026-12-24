@@ -4,7 +4,7 @@
     "brand": "SaveDost",
     "company": "FINUNIQUE SMALL PRIVATE LIMITED",
     "domain": "savedost.com",
-    "email": "help@savedost.com",
+    "email": "Help@finuniques.in",
     "phone": "8503886688",
     "effective_date": "07 October 2026",
     "last_updated": "07 October 2026"
@@ -148,7 +148,7 @@
         "duplicate_transactions": "For suspected duplicate charges, contact support with the registered mobile number, transaction ID, date, amount and supporting evidence.",
         "unauthorized_transactions": "Contact SaveDost immediately for suspected unauthorized transactions and also contact your bank/payment provider where appropriate.",
         "refund_processing": "Approved refunds may be returned through the original payment method, bank account, UPI, payment gateway or another legally permissible method.",
-        "refund_request": "Contact help@savedost.com or 8503886688 and provide your name, registered mobile number, transaction ID, date, amount, service, reason and supporting documents/screenshots where applicable.",
+        "refund_request": "Contact Help@finuniques.in or 8503886688 and provide your name, registered mobile number, transaction ID, date, amount, service, reason and supporting documents/screenshots where applicable.",
         "non_refundable_transactions": "Subject to applicable law and provider rules, successfully processed bill payments, recharges, issued gift cards and completed/consumed digital services may generally be non-refundable.",
         "third_party_refunds": "Where a transaction is fulfilled by a third-party provider, refund processing may be controlled by that provider.",
         "chargebacks": "Users should contact SaveDost before initiating a payment dispute where appropriate. Fraudulent or unauthorized transactions will be investigated."
@@ -158,12 +158,12 @@
       "title": "Grievance Redressal Policy",
       "sections": {
         "purpose": "SaveDost provides a transparent mechanism for complaints concerning payments, BBPS, recharge, insurance, loans, gift cards, Add Money/wallet, travel, investment/savings-related services, credit-card applications, accounts, privacy, technical issues and unauthorized transactions.",
-        "how_to_raise_complaint": "Email: help@savedost.com • Phone: 8503886688. Provide your name, registered mobile number, transaction/reference number, date, service, complaint description and supporting documents where available.",
+        "how_to_raise_complaint": "Email: Help@finuniques.in • Phone: 8503886688. Provide your name, registered mobile number, transaction/reference number, date, service, complaint description and supporting documents where available.",
         "complaint_acknowledgement": "We aim to acknowledge complaints within a reasonable period. Resolution time may vary depending on complaint complexity and whether a third-party provider is involved.",
         "transaction_complaints": "We may investigate with payment gateways, banks, BBPS participants, billers, insurers, lenders, travel providers, gift-card issuers or other relevant service providers.",
         "loan_related_complaints": "For loans facilitated through a bank/NBFC or other regulated lender, the relevant lender/regulated entity remains responsible for its applicable grievance mechanism.",
-        "privacy_complaints": "Privacy and personal-data complaints can be submitted to help@savedost.com.",
-        "escalation": "If a complaint is not satisfactorily resolved through initial support, customers may request escalation by replying to the complaint communication or contacting help@savedost.com / 8503886688.",
+        "privacy_complaints": "Privacy and personal-data complaints can be submitted to Help@finuniques.in.",
+        "escalation": "If a complaint is not satisfactorily resolved through initial support, customers may request escalation by replying to the complaint communication or contacting Help@finuniques.in / 8503886688.",
         "regulatory_statutory_remedies": "Nothing in this policy limits any statutory or regulatory remedy available under Indian law.",
         "fraud_unauthorized_transaction": "Contact SaveDost immediately, contact your bank/payment provider where appropriate, provide transaction details and cooperate with verification.",
         "false_or_malicious_complaints": "Customers are expected to provide accurate information. Knowingly submitting false information, fraudulent claims or fabricated documents may result in appropriate action subject to law."
@@ -174,7 +174,7 @@
     "company": "FINUNIQUE SMALL PRIVATE LIMITED",
     "brand": "SaveDost",
     "website": "savedost.com",
-    "customer_support_email": "help@savedost.com",
+    "customer_support_email": "Help@finuniques.in",
     "customer_support_phone": "8503886688",
     "services": [
       "BBPS / Bill Payment",
