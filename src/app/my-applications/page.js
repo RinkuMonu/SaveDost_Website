@@ -1,3 +1,4 @@
+import MyApplicationsPage from "../../../components/leads/MyApplicationsPage";
 import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
 
 export const metadata = {
@@ -9,6 +10,7 @@ export const metadata = {
 export default function MyApplicationsPageRoute() {
   return (
     <>
+      <MyApplicationsPage />
       <PaymentServiceGuide slug="my-applications" />
     </>
   );

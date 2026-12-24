@@ -345,7 +345,7 @@ export default function SiteHeader() {
           aria-label="Finunique home"
         >
           <Image
-            src="/bbps/finunique-logo.png"
+            src="/image/finunque_logo_new.png"
             width={56}
             height={56}
             alt="Finunique"
