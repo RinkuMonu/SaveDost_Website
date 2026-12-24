@@ -471,7 +471,7 @@ export default function Page() {
               </h2>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[700px] text-left text-sm">
+              <table className="w-full min-w-[700px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
                     <th scope="col" className="px-6 py-3.5 font-semibold">Bill Type</th>
@@ -497,7 +497,7 @@ export default function Page() {
           {/* 10. Step-by-Step Process */}
           <section
             id="how-it-works"
-            className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:p-10"
+            className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-[#07566c] p-6 text-white sm:p-10"
           >
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
               Simple Walkthrough
@@ -581,7 +581,7 @@ export default function Page() {
               </div>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
+              <table className="w-full min-w-[640px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
                     <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
@@ -783,7 +783,7 @@ export default function Page() {
               </h2>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[720px] text-left text-sm">
+              <table className="w-full min-w-[720px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
                     <th scope="col" className="px-6 py-3.5 font-semibold">Problem</th>
@@ -935,7 +935,7 @@ export default function Page() {
         </section>
 
         {/* Steps */}
-        <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+        <section className="border-t border-[#dcebed] bg-[#07566c] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
             How it works
           </p>

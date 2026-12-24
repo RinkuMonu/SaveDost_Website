@@ -63,7 +63,7 @@ const App = ({ headers, rows }) => {
             // 👇 Added wrapper for horizontal scroll + min width for visibility
             <div className="overflow-x-auto w-full">
               <div className="min-w-[900px]">
-                <table className="w-full text-sm text-left">
+                <table className="w-full text-sm text-left rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                   <thead className="bg-[#0c3d4c] border-b border-[#0c3d4c] text-md text-white font-semibold">
                     <tr>
                       {headers.map((header) => (

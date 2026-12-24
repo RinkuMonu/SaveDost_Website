@@ -94,7 +94,7 @@ function CardsSection({ section }) {
 
 function StepsSection({ section }) {
   return (
-    <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 sm:px-10 lg:px-14 lg:py-16 data-reveal">
+    <section className="border-t border-[#dcebed] bg-[#07566c] px-6 py-12 sm:px-10 lg:px-14 lg:py-16 data-reveal">
       <div className="max-w-2xl">
         <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
           {section.eyebrow}
@@ -136,7 +136,7 @@ function TextSection({ section }) {
 
 function TableSection({ section }) {
   return (
-    <section className="border-t border-[#dcebed] bg-[#f7fbfc] px-6 py-12 sm:px-10 lg:px-14 lg:py-14 data-reveal">
+    <section className="border-t border-[#dcebed] bg-[#eaf7f9] px-6 py-12 sm:px-10 lg:px-14 lg:py-14 data-reveal">
       {sectionHead(section)}
       <div className="mt-8 overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_8px_22px_rgba(12,61,76,0.05)] data-reveal">
         <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
@@ -144,7 +144,7 @@ function TableSection({ section }) {
           <p className="mt-1 text-sm text-slate-600">{section.intro}</p>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
             <thead className="bg-[#0c3d4c] text-white">
               <tr>
                 {section.columns.map((column) => (

@@ -320,7 +320,7 @@ export default function Page() {
       {/* 2. How It Works */}
       <section
         id="how-it-works"
-        className="scroll-mt-24 border-y border-[#e6decb] bg-white py-16 px-4 sm:px-6 lg:px-8 lg:py-20"
+        className="scroll-mt-24 border-y border-[#e6decb] bg-[#fbf8ef] py-16 px-4 sm:px-6 lg:px-8 lg:py-20"
       >
         <div className="mx-auto max-w-7xl">
           <SectionHeader

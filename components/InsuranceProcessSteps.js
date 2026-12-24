@@ -33,7 +33,7 @@ const steps = [
 
 export default function InsuranceProcessSteps() {
   return (
-    <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section className="bg-[#eaf7f9] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">

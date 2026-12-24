@@ -682,7 +682,7 @@ export default function GiftCardsPage() {
             </h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
+            <table className="w-full min-w-[560px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
               <thead className="bg-[#0C3D4C] text-white">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Feature</th>

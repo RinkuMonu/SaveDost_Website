@@ -1601,3 +1601,25 @@ input[type="number"] {
     overflow: visible !important;
   }
 }
+
+div[class~="mt-16"][class~="rounded-[28px]"]
+  > section:has(> div.overflow-hidden.rounded-2xl > div.grid > article > dl.divide-y) {
+  background-color: #eaf7f9;
+}
+
+div[class~="mt-16"][class~="rounded-[28px]"]
+  > section:has(> div[class~="mt-9"][class~="grid"][class~="gap-0"][class~="lg:max-w-4xl"]) {
+  background-color: #07566c;
+}
+
+div[class~="mt-16"][class~="rounded-[28px]"]
+  > section:has(> div.overflow-hidden > div.overflow-x-auto > table)
+  table {
+  border: 1px solid #d7e9ed;
+  border-collapse: separate;
+  border-radius: 1rem;
+  border-spacing: 0;
+  background-color: #fff;
+  box-shadow: 0 8px 22px rgba(12, 61, 76, 0.05);
+  overflow: hidden;
+}

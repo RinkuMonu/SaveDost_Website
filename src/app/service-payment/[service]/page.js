@@ -647,7 +647,7 @@ export default async function ServicePaymentPage({ params }) {
             {/* 3. How to Recharge Online + 4. Step-by-Step Process */}
             <section
               id="fastag-recharge-online"
-              className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:p-10"
+              className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-[#07566c] p-6 text-white sm:p-10"
             >
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
                 Digital Top-Up Flow
@@ -737,7 +737,7 @@ export default async function ServicePaymentPage({ params }) {
                 </div>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[660px] text-left text-sm">
+                <table className="w-full min-w-[660px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                   <thead className="bg-[#0c3d4c] text-white">
                     <tr>
                       <th scope="col" className="px-6 py-3.5 font-semibold">Detail</th>
@@ -871,7 +871,7 @@ export default async function ServicePaymentPage({ params }) {
                 </h2>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[660px] text-left text-sm">
+                <table className="w-full min-w-[660px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                   <thead className="bg-[#0c3d4c] text-white">
                     <tr>
                       <th scope="col" className="px-6 py-3.5 font-semibold">Record</th>
@@ -1111,7 +1111,7 @@ export default async function ServicePaymentPage({ params }) {
                 </h2>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] text-left text-sm">
+                <table className="w-full min-w-[720px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                   <thead className="bg-[#0c3d4c] text-white">
                     <tr>
                       <th scope="col" className="px-6 py-3.5 font-semibold">Toll Issue</th>
@@ -1326,18 +1326,20 @@ export default async function ServicePaymentPage({ params }) {
           </div>
         )}
         {service === "ott" && (
-          <div className="mt-8 grid gap-5 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
-                finUnique Entertainment &amp; OTT
-              </p>
-              <h2 className="mt-1 text-xl font-bold text-[#0C3D4C] sm:text-2xl">
-                Instant OTT Subscriptions &amp; Streaming Renewals
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
-                Subscribe to or renew your favorite video, music, and sports streaming platforms in seconds with instant activation and exclusive finUnique offers.
-              </p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-8 space-y-6">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-8">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
+                  finUnique Entertainment &amp; OTT
+                </p>
+                <h2 className="mt-1 text-xl font-bold text-[#0C3D4C] sm:text-2xl">
+                  Instant OTT Subscriptions &amp; Streaming Renewals
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+                  Subscribe to or renew your favorite video, music, and sports streaming platforms in seconds with instant activation and exclusive finUnique offers.
+                </p>
+              </div>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-0">
                 {[
                   "Netflix",
                   "Amazon Prime Video",
@@ -1358,9 +1360,9 @@ export default async function ServicePaymentPage({ params }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 lg:grid lg:grid-cols-[0.7fr_1.3fr] lg:gap-8">
               <h3 className="text-lg font-bold text-[#0C3D4C]">OTT Subscription FAQs</h3>
-              <div className="mt-4 grid gap-3">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:mt-0">
                 {[
                   { q: "How quickly is my OTT subscription activated?", a: "Most OTT plans and voucher codes are delivered and activated instantly after payment confirmation." },
                   { q: "Can I renew an existing OTT plan?", a: "Yes, enter your registered mobile number or email, choose your plan, and renew without losing your watchlist." },
@@ -1422,25 +1424,28 @@ export default async function ServicePaymentPage({ params }) {
           </div>
         )}
 {service === "cylinder" && (
-          <div className="mx-auto mt-8 max-w-5xl space-y-8">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+          <div className="mx-auto mt-8 max-w-5xl space-y-6">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-center shadow-sm sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">
                 finUnique LPG Booking
               </p>
               <h2 className="mt-1 text-xl font-bold text-[#0C3D4C] sm:text-2xl">
                 Book Your LPG Gas Cylinder Online in Seconds
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#6B7280]">
+              <p className="mx-auto mt-2 max-w-2xl text-sm text-[#6B7280]">
                 Book Indane, Bharat Gas, or HP Gas cylinders anytime via Bharat Connect (BBPS) with instant booking confirmation and secure digital payments.
               </p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
+              <div className="relative grid gap-4 [counter-reset:lpg-step]">
                 {[
                   { title: "All Major LPG Providers", desc: "Supports Indane (IndianOil), Bharat Gas, and HP Gas across India." },
                   { title: "Quick Consumer Lookup", desc: "Enter your Consumer ID or registered mobile number to fetch booking details." },
                   { title: "24x7 Instant Booking", desc: "Book your refill cylinder anytime without waiting on IVRS calls." },
                   { title: "Digital Receipt & Tracking", desc: "Get instant booking reference and pay securely via UPI, cards, or wallet." },
                 ].map((item) => (
-                  <div key={item.title} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                  <div key={item.title} className="relative ml-4 grid gap-2 border-l-2 border-[#d7e9ed] bg-[#F8FAFC] p-4 pl-8 sm:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] sm:items-center [counter-increment:lpg-step] before:absolute before:-left-[1.2rem] before:top-4 before:grid before:h-8 before:w-8 before:place-items-center before:rounded-full before:border-2 before:border-[#d7e9ed] before:bg-white before:text-sm before:font-bold before:text-[#026381] before:content-[counter(lpg-step)]">
                     <h3 className="text-sm font-semibold text-[#0C3D4C]">{item.title}</h3>
                     <p className="mt-1.5 text-xs text-[#6B7280]">{item.desc}</p>
                   </div>

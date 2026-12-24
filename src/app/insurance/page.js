@@ -505,7 +505,7 @@ export default function InsurancePage() {
       </section>
 
       {/* Additional Section: How to Select Insurance */}
-      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="bg-[#eaf7f9] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
@@ -645,7 +645,7 @@ export default function InsurancePage() {
           </div>
           <div className="mt-10 overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[780px] text-left text-sm">
+              <table className="w-full min-w-[780px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
                     <th scope="col" className="px-6 py-3.5 font-semibold">
