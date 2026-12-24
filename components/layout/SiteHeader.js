@@ -84,7 +84,7 @@ const navGroups = [
   {
     label: "Loans",
     links: [
-     
+      { label: "Loan Overview", href: "/loan" },
       { label: "Instant Loan", href: "/instant-loan" },
       { label: "Personal Loan", href: "/loan/personal-loan" },
     
@@ -451,7 +451,7 @@ export default function SiteHeader() {
           </div>
         </div>
       </div>
-    ) : session !== null ? (
+    ) : (
       <div className="flex shrink-0 items-center gap-2">
         <button
           type="button"
@@ -459,10 +459,10 @@ export default function SiteHeader() {
           className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#026381] bg-[#026381] px-3 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(2,99,129,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0C3D4C] hover:shadow-[0_6px_16px_rgba(2,99,129,0.25)] xl:gap-2 xl:px-3.5 xl:py-2.5 xl:text-sm"
         >
           <CircleUserRound size={17} strokeWidth={2} />
-         Sign Up
+          Sign In
         </button>
       </div>
-    ) : null}
+    )}
   </div>
 </nav>
 
