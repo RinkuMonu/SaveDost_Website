@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <rect width="640" height="460" rx="28" fill="#0F172A"/>
+  <circle cx="520" cy="90" r="95" fill="#10B981" opacity="0.16"/>
+  <circle cx="110" cy="360" r="80" fill="#F59E0B" opacity="0.14"/>
+  <!-- Toll Gantry -->
+  <rect x="86" y="74" width="468" height="44" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <rect x="116" y="118" width="20" height="218" fill="#334155"/>
+  <rect x="504" y="118" width="20" height="218" fill="#334155"/>
+  <!-- Overhead RFID Scanner -->
+  <rect x="270" y="84" width="100" height="24" rx="8" fill="#10B981"/>
+  <path d="M292 132c16 14 40 14 56 0" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>
+  <path d="M276 150c26 20 62 20 88 0" stroke="#34D399" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <!-- Highway Road -->
+  <rect x="44" y="336" width="552" height="72" rx="16" fill="#1E293B"/>
+  <line x1="80" y1="372" x2="560" y2="372" stroke="#F59E0B" stroke-width="4" stroke-dasharray="22 18"/>
+  <!-- Car -->
+  <path d="M190 296l34-54c6-9 16-14 27-14h138c11 0 21 5 27 14l34 54h22c12 0 22 10 22 22v26H146v-26c0-12 10-22 22-22h22z" fill="#0284C7"/>
+  <path d="M228 286l24-38h136l24 38H228z" fill="#BAE6FD"/>
+  <!-- Windscreen FASTag Sticker -->
+  <rect x="304" y="256" width="32" height="18" rx="4" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="212" cy="346" r="26" fill="#0F172A" stroke="#94A3B8" stroke-width="5"/>
+  <circle cx="428" cy="346" r="26" fill="#0F172A" stroke="#94A3B8" stroke-width="5"/>
+  <!-- Boom Barrier Open -->
+  <rect x="478" y="190" width="14" height="130" rx="6" fill="#F59E0B" transform="rotate(-32 485 320)"/>
+</svg>

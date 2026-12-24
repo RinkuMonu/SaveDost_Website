@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <rect width="640" height="440" rx="28" fill="#0F172A"/>
+  <!-- Safety Shield & Valve -->
+  <path d="M320 66l124 44v96c0 78-52 138-124 168-72-30-124-90-124-168v-96l124-44z" fill="#1E293B" stroke="#F97316" stroke-width="4"/>
+  <path d="M320 132c24 24 34 44 34 60a34 34 0 01-68 0c0-16 10-36 34-60z" fill="#F97316"/>
+  <path d="M320 164c10 11 14 20 14 27a14 14 0 01-28 0c0-7 4-16 14-27z" fill="#FDE047"/>
+  <!-- Checkmark Badge -->
+  <circle cx="424" cy="284" r="34" fill="#10B981"/>
+  <path d="M408 284l11 11 21-21" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
