@@ -31,11 +31,6 @@ body {
 }
 
 /* Hide the page scrollbar without disabling scrolling. */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-}
-
 html,
 body {
   -ms-overflow-style: none;
@@ -1205,51 +1200,6 @@ input[type="number"] {
   border-radius: 2px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .billPaymentsPage .group {
-    border-color: #d7e5e8;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfdfe 100%);
-    box-shadow: 0 5px 16px rgba(12, 61, 76, 0.06), inset 0 1px rgba(255, 255, 255, 0.9);
-    transition:
-      translate 220ms ease,
-      scale 220ms ease,
-      border-color 220ms ease,
-      box-shadow 220ms ease;
-  }
-
-  .billPaymentsPage .group:hover {
-    translate: 0 -3px;
-    scale: 1.01;
-    border-color: #82b8c2;
-    box-shadow: 0 16px 30px rgba(12, 61, 76, 0.13), inset 0 1px rgba(255, 255, 255, 0.95);
-  .billPaymentsPage .group > div > div:first-child {
-    transition: rotate 220ms ease;
-  .billPaymentsPage .group:hover > div > div:first-child {
-    rotate: -6deg;
-  #fastag-how-it-works article {
-    transition: translate 220ms ease, rotate 220ms ease, box-shadow 220ms ease;
-  #fastag-how-it-works article:hover {
-    rotate: -0.25deg;
-    box-shadow: 0 12px 24px rgba(12, 61, 76, 0.1);
-  #fastag-banks > div:nth-of-type(2) > span {
-    transition: translate 200ms ease, box-shadow 200ms ease;
-  #fastag-banks > div:nth-of-type(2) > span:hover {
-    translate: 0 -2px;
-    box-shadow: 0 8px 18px rgba(12, 61, 76, 0.1);
-  #fastag-banks > div:nth-of-type(2) > span svg {
-    transition: transform 220ms ease;
-  #fastag-banks > div:nth-of-type(2) > span:hover svg {
-    transform: rotate(8deg) scale(1.08);
-  .dthRechargeLogo {
-    transition: transform 240ms ease;
-    transform-origin: center;
-  .dthRechargeLogo:hover {
-    transform: scale(1.06);
-  .dthRechargeForm button[type="submit"]:not(:disabled) {
-    transition: filter 180ms ease, box-shadow 180ms ease;
-  .dthRechargeForm button[type="submit"]:not(:disabled):hover {
-    filter: brightness(1.06);
-    box-shadow: 0 12px 26px rgba(2, 99, 129, 0.32);
 /* ===== mATM page animations ===== */
 .matm-card {
   transition:
@@ -1259,14 +1209,21 @@ input[type="number"] {
 }
 .matm-card h3 {
   transition: color 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
   .matm-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 28px rgba(12, 61, 76, 0.1);
     border-color: #0289ad;
+  }
   .matm-card:hover h3 {
     color: #026381;
+  }
   .matm-card.step-card:hover h3 {
     color: #fff !important;
+  }
+}
+
 .matm-scroll-bar {
   position: fixed;
   top: 0;
@@ -1276,31 +1233,50 @@ input[type="number"] {
   background: #0289ad;
   transform-origin: left;
   transition: transform 200ms ease;
+}
+
 [data-reveal] {
   opacity: 0;
   transform: translateY(22px);
+  transition:
     opacity 700ms ease-out,
     transform 700ms ease-out;
+}
 [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
+}
 [data-stagger] > [data-reveal] {
   transition-delay: calc(var(--matm-i, 0) * 90ms);
+}
 [data-reveal].matm-slide-in-left {
   transform: translateX(-22px) translateY(0);
+}
 [data-reveal].matm-slide-in-left.is-visible {
   transform: translateX(0) translateY(0);
+}
 [data-reveal].matm-slide-in-right {
   transform: translateX(22px) translateY(0);
+}
 [data-reveal].matm-slide-in-right.is-visible {
+  transform: translateX(0) translateY(0);
+}
+
 @keyframes matm-icon-pop {
   0% {
     transform: scale(0.92);
+  }
   70% {
+    transform: scale(1.06);
+  }
   100% {
     transform: scale(1);
+  }
+}
 [data-reveal].matm-icon-pop.is-visible {
   animation: matm-icon-pop 600ms ease-out forwards;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @keyframes matm-float {
     0% {
@@ -1308,58 +1284,35 @@ input[type="number"] {
     }
     50% {
       transform: translateY(-10px);
+    }
     100% {
+      transform: translateY(0);
+    }
+  }
   .matm-shape-float {
     animation: matm-float 7s ease-in-out infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-.billPaymentsPage .group,
-  .billPaymentsPage .group > div > div:first-child,
-  #fastag-how-it-works article,
-  #fastag-banks > div:nth-of-type(2) > span,
-  #fastag-banks > div:nth-of-type(2) > span svg,
-  .dthRechargeLogo,
-  .dthRechargeForm button[type="submit"] {
-    transition-duration: 0.01ms !important;
-  }
-
-  .billPaymentsPage .group:hover,
-  #fastag-how-it-works article:hover,
-  #fastag-banks > div:nth-of-type(2) > span:hover {
-    translate: none;
-    scale: none;
-  #fastag-how-it-works article:hover {
-    rotate: none;
-  .billPaymentsPage .group:hover > div > div:first-child,
-  #fastag-banks > div:nth-of-type(2) > span:hover svg,
-  .dthRechargeLogo:hover {
-    transform: none;
-  .dthRechargeForm button[type="submit"]:not(:disabled):hover {
-    filter: none;
-}
-.billPaymentGuide h2,
-.fastagGuide h2,
-.dthGuide h2 {
-  text-align: center;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-#bill-faqs > div:last-child,
-#fastag-faqs > div:last-child,
-#dth-faqs > div:last-child {
-  grid-template-columns: minmax(0, 1fr);
-[data-reveal] {
+  [data-reveal] {
     opacity: 1;
+    transform: none;
     transition: none !important;
     animation: none !important;
+  }
   .matm-card,
   .matm-card h3,
   .matm-scroll-bar,
   .matm-shape-float {
+    transition: none !important;
+    animation: none !important;
+  }
   .matm-card {
     transform: none !important;
+  }
+}
+
 /* ===== AEPS page animations ===== */
 .aeps-scroll-bar {
   position: fixed;
@@ -1370,91 +1323,159 @@ input[type="number"] {
   background: #0289ad;
   transform-origin: left;
   transition: transform 200ms ease;
+}
+
 @keyframes aeps-icon-pop {
   0% {
     transform: scale(0.92);
+  }
   70% {
     transform: scale(1.06);
+  }
   100% {
     transform: scale(1);
+  }
+}
 [data-reveal].aeps-icon-pop.is-visible {
   animation: aeps-icon-pop 600ms ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aeps-scroll-bar,
   [data-reveal].aeps-icon-pop.is-visible {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 /* ===== AEPS timeline ===== */
 .aeps-timeline-progress {
   transition: transform 600ms ease-out;
   transform-origin: top;
+}
 .aeps-timeline-badge {
   transition: all 400ms ease;
+}
 .aeps-timeline-card {
   transition:
     border-color 300ms ease,
     background-color 300ms ease,
     box-shadow 300ms ease;
+}
 .aeps-timeline-image {
   transition: filter 300ms ease;
+}
+
 /* ===== AEPS use-case cards ===== */
 .aeps-usecase-card {
   width: 100%;
   max-width: 100%;
+  transition:
     transform 350ms ease-out,
     box-shadow 350ms ease-out,
     border-color 350ms ease-out;
+}
 .aeps-usecase-image {
+  transition:
+    transform 350ms ease-out,
     filter 350ms ease-out;
+}
 .aeps-usecase-badge {
   transition: opacity 350ms ease-out;
+}
 .aeps-usecase-title {
   transition: transform 350ms ease-out;
+}
 .aeps-usecase-divider {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
+  transition:
     max-height 350ms ease-out,
     opacity 350ms ease-out;
+}
 .aeps-usecase-description {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
     max-height 350ms ease-out 60ms,
     opacity 350ms ease-out 60ms;
+}
 .aeps-usecase-overlay-hover {
+  opacity: 0;
+  transition: opacity 350ms ease-out;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .aeps-usecase-card:hover .aeps-usecase-image,
   .aeps-usecase-card:focus-within .aeps-usecase-image {
     transform: scale(1.08);
     filter: blur(2px);
+  }
   .aeps-usecase-card:hover .aeps-usecase-overlay-hover,
   .aeps-usecase-card:focus-within .aeps-usecase-overlay-hover {
+    opacity: 1;
+  }
   .aeps-usecase-card:hover .aeps-usecase-badge,
   .aeps-usecase-card:focus-within .aeps-usecase-badge {
     opacity: 0;
+  }
   .aeps-usecase-card:hover .aeps-usecase-divider,
   .aeps-usecase-card:focus-within .aeps-usecase-divider,
   .aeps-usecase-card:hover .aeps-usecase-description,
   .aeps-usecase-card:focus-within .aeps-usecase-description {
     max-height: 160px;
+    opacity: 1;
+  }
   .aeps-usecase-card:hover .aeps-usecase-title,
   .aeps-usecase-card:focus-within .aeps-usecase-title {
     transform: translateY(-4px);
+  }
   .aeps-usecase-card:hover,
   .aeps-usecase-card:focus-within {
     transform: translateY(-6px);
     box-shadow: 0 24px 48px rgba(7, 38, 56, 0.18);
     border-color: #0289ad;
+  }
+}
+
 @media (hover: none) {
   .aeps-usecase-description,
   .aeps-usecase-divider {
+    max-height: 160px;
+    opacity: 1;
     overflow: visible;
     transition: none;
+  }
   .aeps-usecase-overlay-hover {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .aeps-usecase-card,
   .aeps-usecase-image,
   .aeps-usecase-badge,
   .aeps-usecase-title,
   .aeps-usecase-divider,
+  .aeps-usecase-description,
+  .aeps-usecase-overlay-hover {
+    transition: none !important;
+    animation: none !important;
+  }
+  .aeps-usecase-card:hover,
+  .aeps-usecase-card:focus-within {
+    transform: none !important;
     box-shadow: none !important;
     border-color: inherit !important;
+  }
+  .aeps-usecase-description,
+  .aeps-usecase-divider {
     max-height: 160px !important;
     opacity: 1 !important;
     overflow: visible !important;
+  }
 }
