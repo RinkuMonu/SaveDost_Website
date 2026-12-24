@@ -1,6 +1,5 @@
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
-import PayoutsBusinessGuide from "../../../components/payments/PayoutsBusinessGuide";
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
+import PayoutsWorkspace from "./PayoutsWorkspace";
 
 const originalPageMetadata = {
   title: "Payouts | finUnique",
@@ -9,14 +8,7 @@ const originalPageMetadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <>
-<PaymentServiceGuide slug="payouts" />
-<PayoutsBusinessGuide />
-</>
-    </>
-  );
+  return <PayoutsWorkspace />;
 }
 
 export const metadata = buildApprovedPageMetadata("/payouts", originalPageMetadata);

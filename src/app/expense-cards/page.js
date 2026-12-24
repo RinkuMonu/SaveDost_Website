@@ -1,7 +1,5 @@
+import ExpenseCardsExperience from "./ExpenseCardsExperience";
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
-import ExpenseCardsBusinessGuide from "../../../components/payments/ExpenseCardsBusinessGuide";
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
-
 const originalPageMetadata = {
   title: "Expense Cards for Business Spending | FinUnique",
   description:
@@ -9,12 +7,7 @@ const originalPageMetadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <PaymentServiceGuide slug="expense-cards" />
-      <ExpenseCardsBusinessGuide />
-    </>
-  );
+  return <ExpenseCardsExperience />;
 }
 
 export const metadata = buildApprovedPageMetadata("/expense-cards", originalPageMetadata);

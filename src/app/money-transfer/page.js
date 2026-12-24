@@ -1,7 +1,5 @@
+import DomesticTransferExperience from "./DomesticTransferExperience";
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
-import DomesticMoneyTransferGuide from "../../../components/payments/DomesticMoneyTransferGuide";
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
-
 const originalPageMetadata = {
   title: "Domestic Money Transfer in India | FinUnique",
   description:
@@ -9,12 +7,7 @@ const originalPageMetadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <PaymentServiceGuide slug="money-transfer" />
-      <DomesticMoneyTransferGuide />
-    </>
-  );
+  return <DomesticTransferExperience />;
 }
 
 export const metadata = buildApprovedPageMetadata("/money-transfer", originalPageMetadata);

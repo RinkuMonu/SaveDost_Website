@@ -1,7 +1,5 @@
+import IdentityChecksExperience from "./IdentityChecksExperience";
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
-import IdentityChecksGuide from "../../../components/payments/IdentityChecksGuide";
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
-
 const originalPageMetadata = {
   title: "Identity Checks, PAN & KYC Guide | FinUnique",
   description:
@@ -9,12 +7,7 @@ const originalPageMetadata = {
 };
 
 export default function Page() {
-  return (
-    <>
-      <PaymentServiceGuide slug="identity-checks" />
-      <IdentityChecksGuide />
-    </>
-  );
+  return <IdentityChecksExperience />;
 }
 
 export const metadata = buildApprovedPageMetadata("/identity-checks", originalPageMetadata);
