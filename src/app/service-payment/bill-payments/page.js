@@ -1,7 +1,6 @@
 import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
-import BillPaymentsExtras from "../../../../components/payments/BillPaymentsExtras";
-import Image from "next/image";
-import Link from "next/link";
+import BillPaymentsExtras, { BillPaymentsHeroVisual } from "../../../../components/payments/BillPaymentsExtras";
+﻿import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Fuel, Lightbulb, Droplets, Router, Smartphone, Tv, ShieldCheck, FileText, Clock } from "lucide-react";
 
 const billCategories = [
@@ -127,16 +126,7 @@ export default function Page() {
               </a>
             </div>
           </div>
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#cde3e8] bg-white shadow-md">
-            <Image
-              src="/bill-payments/custom/bill-payments-hero.jpg"
-              alt="Homeowner reviewing monthly utility bills online at a sunlit desk"
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 520px"
-              className="object-cover"
-            />
-          </div>
+          <BillPaymentsHeroVisual />
         </section>
 
         {/* Categories */}
