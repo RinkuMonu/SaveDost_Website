@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BusBookingExtraGuide from "./BusBookingExtraGuide";
 import {
   AlertTriangle,
   BadgeCheck,
@@ -482,7 +483,7 @@ export default function TravelBookingGuide({ service }) {
       </div>
 
       {/* Step-by-Step Booking Instructions */}
-      <div className="border-t border-[#e5eff2] bg-[#07566c] px-5 py-8 text-white sm:px-8 lg:px-10">
+      <div className="border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
           Step-by-Step Instructions
         </p>
@@ -502,7 +503,7 @@ export default function TravelBookingGuide({ service }) {
 
       {/* Service-Specific Comparison Table */}
       {guide.comparison && (
-        <div className="border-t border-[#e5eff2] bg-[#eaf7f9] px-5 py-8 sm:px-8 lg:px-10">
+        <div className="border-t border-[#e5eff2] bg-[#f7fbfc] px-5 py-8 sm:px-8 lg:px-10">
           <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_6px_18px_rgba(12,61,76,0.04)]">
             <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-5 py-3.5">
               <h3 className="text-lg font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h3>
@@ -511,7 +512,7 @@ export default function TravelBookingGuide({ service }) {
               )}
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[600px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+              <table className="w-full min-w-[600px] text-left text-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
                     <th scope="col" className="px-5 py-3 font-semibold">Feature</th>
@@ -611,6 +612,8 @@ export default function TravelBookingGuide({ service }) {
           </div>
         </div>
       </div>
+
+      {service === "bus-booking" && <BusBookingExtraGuide />}
 
       {/* Service-Specific FAQs */}
       {guide.faqs && (

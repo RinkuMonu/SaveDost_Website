@@ -36,7 +36,7 @@ export default function Reprintguideline() {
           </ul>
           <br />
           Example:
-          <table className="table-auto  mt-2 rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+          <table className="table-auto  mt-2">
             <thead>
               <tr className="bg-gray-100">
                 <th className=" px-6 py-2">Last Name/Surname</th>
@@ -60,7 +60,7 @@ export default function Reprintguideline() {
           </ul>
           <br />
           Example: XYZ DATA CORPORATION (INDIA) PRIVATE LIMITED
-          <table className="table-auto  mt-2 rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+          <table className="table-auto  mt-2">
             <thead>
               <tr className="bg-gray-100">
                 <th className=" px-6 py-2">Last Name/Surname</th>

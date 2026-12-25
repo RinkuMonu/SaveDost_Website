@@ -343,7 +343,7 @@ export default function DthRechargeOverviewGuide() {
             </h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+            <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="bg-[#0c3d4c] text-white">
                 <tr>
                   <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
@@ -403,7 +403,7 @@ export default function DthRechargeOverviewGuide() {
       {/* 6. Step-by-Step Online DTH Recharge Process */}
       <section
         id="dth-process"
-        className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-[#07566c] p-6 text-white sm:p-10"
+        className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-[#0C3D4C] p-6 text-white sm:p-10"
       >
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
           User Walkthrough
@@ -447,7 +447,7 @@ export default function DthRechargeOverviewGuide() {
           </div>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[660px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+          <table className="w-full min-w-[660px] text-left text-sm">
             <thead className="bg-[#0c3d4c] text-white">
               <tr>
                 <th scope="col" className="px-6 py-3.5 font-semibold">Identifier</th>
@@ -599,7 +599,7 @@ export default function DthRechargeOverviewGuide() {
           </h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+          <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="bg-[#0c3d4c] text-white">
               <tr>
                 <th scope="col" className="px-6 py-3.5 font-semibold">Problem</th>

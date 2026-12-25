@@ -1,26 +1,17 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { CalendarDays, Search, Loader2, ArrowLeftRight } from "lucide-react";
 import CitySelect from "./CitySelect";
 import { DEMO_CITIES } from "./busDemoData";
-import { todayISO } from "./busUtils";
 
 export default function BusSearchForm({ onSearch, loading, initialSearch = null }) {
-  const [cities, setCities] = useState(DEMO_CITIES);
   const [from, setFrom] = useState(initialSearch?.from || null);
   const [to, setTo] = useState(initialSearch?.to || null);
-  const [date, setDate] = useState(initialSearch?.date || todayISO());
+  const [date, setDate] = useState(initialSearch?.date || new Date().toISOString().slice(0, 10));
   const [errors, setErrors] = useState({});
 
-  useEffect(() => {
-    if (!initialSearch) return;
-    setFrom(initialSearch.from || null);
-    setTo(initialSearch.to || null);
-    setDate(initialSearch.date || todayISO());
-  }, [initialSearch]);
-
-  const minDate = useMemo(() => todayISO(), []);
+  const minDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const sameCity = Boolean(from?.id && to?.id && from.id === to.id);
   const dateInvalid = !date || date < minDate;
   const canSearch = Boolean(from?.id && to?.id && date && !sameCity && !dateInvalid && !loading);
@@ -71,7 +62,7 @@ export default function BusSearchForm({ onSearch, loading, initialSearch = null 
           label="From"
           value={from}
           onChange={updateFrom}
-          cities={cities}
+          cities={DEMO_CITIES}
           loading={false}
           placeholder="Departure city"
           error={errors.from}
@@ -90,7 +81,7 @@ export default function BusSearchForm({ onSearch, loading, initialSearch = null 
           label="To"
           value={to}
           onChange={updateTo}
-          cities={cities}
+          cities={DEMO_CITIES}
           loading={false}
           placeholder="Destination city"
           error={errors.to || (sameCity ? "From and To must be different" : "")}

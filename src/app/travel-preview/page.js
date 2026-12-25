@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { BusFront, Clock3, Globe2, Plane, PlaneTakeoff, TrainFront } from "lucide-react";
+import BusBookingFlow from "../../../components/travel-bus/BusBookingFlow";
+import TrainBookingFlow from "../../../components/travel-train/TrainBookingFlow";
+import FlightBookingFlow from "../../../components/travel-flight/FlightBookingFlow";
 import TravelBookingGuide from "../../../components/TravelBookingGuide";
 
 const travelOptions = [
@@ -72,17 +75,9 @@ export default function TravelPreviewPage() {
 
         {selectedOption?.available ? (
           <div className="mt-5">
-            <div className="mb-5 flex min-h-[140px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-8 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#026381] shadow-[0_4px_14px_rgba(2,99,129,0.10)]">
-                <Clock3 className="h-6 w-6" strokeWidth={1.8} />
-              </span>
-              <h3 className="mt-4 max-w-full text-lg font-bold leading-snug text-[#0C3D4C] sm:text-xl">
-                {selectedOption?.label} booking is available in the finUnique app
-              </h3>
-              <p className="mt-2 max-w-md text-sm leading-6 text-gray-600">
-                Review the booking guide below. Availability and fares are confirmed directly in the app.
-              </p>
-            </div>
+            {activeOption === "bus" && <BusBookingFlow />}
+            {activeOption === "trains" && <TrainBookingFlow />}
+            {activeOption === "flights" && <FlightBookingFlow />}
             {activeOption !== "international" && (
               <TravelBookingGuide
                 service={

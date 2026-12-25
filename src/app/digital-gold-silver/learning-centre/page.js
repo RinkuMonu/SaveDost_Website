@@ -171,7 +171,7 @@ export default function LearningCentrePage() {
           </div>
 
           <div className="mt-8 overflow-x-auto rounded-2xl border border-[#d7e9ed] bg-white">
-            <table className="w-full min-w-[640px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-[#dff3f7] text-xs font-bold uppercase tracking-wider text-[#0C3D4C]">
                 <tr>
                   <th className="px-6 py-4">Feature</th>

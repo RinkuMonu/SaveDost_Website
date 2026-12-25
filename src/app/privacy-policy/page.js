@@ -104,7 +104,7 @@ const privacySections = [
           product or completing KYC verification.
         </p>
         <div className="overflow-x-auto rounded-xl border border-[#d7e9ed]">
-          <table className="w-full min-w-[600px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+          <table className="w-full min-w-[600px] text-left text-sm">
             <thead className="bg-[#0C3D4C] text-white">
               <tr>
                 <th className="px-4 py-3 font-semibold">Category</th>
