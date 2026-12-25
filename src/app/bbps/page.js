@@ -46,7 +46,7 @@ function page() {
     description:
       "Explore a unified bill-payment experience for eligible utility and recurring bills through supported payment channels.",
     bgImage: "/bbps/bbpsbg.png",
-    centerImage: "/bbps/billpayment.png",
+    centerImage: "/bill-payments/custom/bbps-counter.jpg",
   };
 
   const faqs = [

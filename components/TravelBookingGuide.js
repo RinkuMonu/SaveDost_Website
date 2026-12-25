@@ -150,7 +150,7 @@ const guides = {
       "Enter origin and destination stations with your journey date to review running trains and available coach classes. After selecting a class and completing passenger details (name, age, gender), confirm the displayed fare breakdown including any applicable service charges. Manage active trips, download PDFs, check PNR status, or submit cancellations inside My bookings.",
     image: "/booking/real-banners/trains.jpg",
     accentImage: "/booking/train1.png",
-    alt: "Real photograph of Indian rail train travel",
+    alt: "Indian passenger train",
     categories: ["Sleeper (SL)", "AC 3 Tier (3A)", "AC 2 Tier (2A)", "AC First (1A)", "Chair Car (CC)"],
     benefitsHeading: "Key features & benefits of online train booking",
     benefits: [

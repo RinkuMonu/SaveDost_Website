@@ -68,19 +68,19 @@ export default function ElectricityBillSectionGuide() {
   const activeComp = billComponents[compIdx];
 
   return (
-    <div className="mt-12 space-y-12">
-      {/* 1. Warm Amber & Charcoal Power Hero */}
-      <section className="overflow-hidden rounded-[28px] border border-amber-200 bg-[linear-gradient(135deg,#fffbeb_0%,#fef3c7_48%,#ecfeff_100%)] shadow-sm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.08fr_0.92fr]">
+    <div className="mt-12 space-y-10">
+      {/* 1. Asymmetric Photo Hero — Warm Amber & Teal Power Theme */}
+      <section className="overflow-hidden rounded-[28px] border border-amber-200 bg-white shadow-sm">
+        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-white px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-amber-800 shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-amber-800">
               <Zap size={14} className="text-amber-600" aria-hidden="true" />
               BBPS Power Utility
             </span>
             <h2 className="mt-4 text-2xl font-extrabold leading-tight text-[#1f2937] sm:text-4xl">
               Clear Monthly Electricity Bills &amp; Track Every Receipt
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-700 sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
               Fetch live electricity bills across JVVNL, AVVNL, JDVVNL, BSES Rajdhani, and Tata
               Power using your Consumer Number—with clear bill breakdowns and due-date awareness.
             </p>
@@ -94,20 +94,20 @@ export default function ElectricityBillSectionGuide() {
               </Link>
               <a
                 href="#electricity-bill-anatomy"
-                className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-5 py-2.5 text-xs font-bold text-[#1f2937] transition hover:bg-amber-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50/70 px-5 py-2.5 text-xs font-bold text-[#1f2937] transition hover:bg-amber-100"
               >
                 Understand Your Bill
               </a>
             </div>
           </div>
 
-          <div className="relative aspect-[64/46] overflow-hidden rounded-2xl border border-amber-200 bg-white p-2 shadow-sm">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-amber-100 shadow-md">
             <Image
-              src="/utility-bills/electricity/hero-smart-meter.svg"
-              alt="Digital kWh smart electricity meter and home power supply"
+              src="/bill-payments/custom/electricity-meter.jpg"
+              alt="Modern digital kWh electricity meter mounted on a sunlit home utility wall"
               fill
-              sizes="(max-width: 1024px) 90vw, 480px"
-              className="object-contain"
+              sizes="(max-width: 1024px) 90vw, 520px"
+              className="object-cover"
             />
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function ElectricityBillSectionGuide() {
         id="electricity-bill-anatomy"
         className="scroll-mt-24 rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-10"
       >
-        <div className="grid items-center gap-8 lg:grid-cols-2">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
               Bill Anatomy
@@ -126,37 +126,48 @@ export default function ElectricityBillSectionGuide() {
             <h2 className="mt-1.5 text-2xl font-extrabold text-[#1f2937] sm:text-3xl">
               What Makes Up Your Electricity Bill?
             </h2>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {billComponents.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={compIdx === idx}
-                  onClick={() => setCompIdx(idx)}
-                  className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                    compIdx === idx
-                      ? "bg-[#0f766e] text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-teal-50"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50/50 p-6">
-              <h3 className="text-lg font-extrabold text-[#1f2937]">{activeComp.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{activeComp.desc}</p>
-            </div>
           </div>
 
-          <div className="relative aspect-[64/44] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-            <Image
-              src="/utility-bills/electricity/bill-components.svg"
-              alt="Breakdown of energy charges, fixed load fees, and taxes on an electricity bill"
-              fill
-              sizes="(max-width: 1024px) 90vw, 480px"
-              className="object-contain p-2"
-            />
+          <div className="flex flex-wrap gap-2">
+            {billComponents.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={compIdx === idx}
+                onClick={() => setCompIdx(idx)}
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  compIdx === idx
+                    ? "bg-[#0f766e] text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-teal-50"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-6">
+            <h3 className="text-lg font-extrabold text-[#1f2937]">{activeComp.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{activeComp.desc}</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              [Building2, "State & Private DISCOMs"],
+              [FileText, "Instant BBPS Receipt"],
+              [Lightbulb, "Compare kWh Usage"],
+              [ShieldCheck, "Encrypted Checkout"],
+            ].map(([Icon, text]) => (
+              <div
+                key={text}
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-bold text-[#1f2937]"
+              >
+                <Icon size={15} className="shrink-0 text-[#0f766e]" aria-hidden="true" />
+                <span>{text}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -187,53 +198,31 @@ export default function ElectricityBillSectionGuide() {
         </div>
       </section>
 
-      {/* 4. Due-Date Awareness & Receipts Split */}
-      <section className="grid items-center gap-8 rounded-[28px] border border-teal-100 bg-teal-50/50 p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="relative aspect-[64/44] overflow-hidden rounded-2xl border border-teal-200 bg-white">
-          <Image
-            src="/utility-bills/electricity/receipt-safety.svg"
-            alt="Electricity bill due-date reminder and verified payment receipt"
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-contain p-2"
-          />
-        </div>
-
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 text-[#0f766e]">
-            <CalendarClock size={18} aria-hidden="true" />
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em]">
-              Due-Date Awareness &amp; Receipts
-            </span>
-          </div>
-          <h2 className="text-2xl font-extrabold text-[#1f2937]">
-            Pay Early &amp; Keep Your Meter Reading Verified
-          </h2>
-          <p className="text-sm leading-7 text-slate-600">
-            Paying 2–3 days ahead of your DISCOM due date protects you against late surcharges and
-            last-minute network delays. Always verify that the fetched consumer name matches your
-            premise before authorising payment.
-          </p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[
-              [Building2, "State & private DISCOMs"],
-              [FileText, "Instant BBPS receipt"],
-              [Lightbulb, "Compare kWh unit usage"],
-              [ShieldCheck, "Secure encrypted checkout"],
-            ].map(([Icon, text]) => (
-              <div
-                key={text}
-                className="flex items-center gap-2.5 rounded-xl border border-teal-200 bg-white px-3.5 py-2.5 text-xs font-bold text-[#1f2937]"
-              >
-                <Icon size={15} className="shrink-0 text-[#0f766e]" aria-hidden="true" />
-                <span>{text}</span>
-              </div>
-            ))}
+      {/* 4. Due-Date Awareness & Receipts Banner */}
+      <section className="flex flex-col justify-between gap-5 rounded-[28px] border border-teal-200 bg-teal-50/70 p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="flex items-start gap-4">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-[#0f766e] shadow-sm">
+            <CalendarClock size={22} aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className="text-lg font-extrabold text-[#1f2937]">
+              Pay 2–3 Days Ahead of Your DISCOM Due Date
+            </h3>
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">
+              Early payment protects you from late surcharges and weekend bank clearing delays.
+              Always confirm the fetched consumer name matches your premise before paying.
+            </p>
           </div>
         </div>
+        <Link
+          href="/contact"
+          className="shrink-0 rounded-xl bg-[#0f766e] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1f2937]"
+        >
+          Need Help?
+        </Link>
       </section>
 
-      {/* 5. Frequently Asked Questions (Bottom) */}
+      {/* 5. Frequently Asked Questions */}
       <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
           Helpful Answers ({electricityFaqs.length})
