@@ -65,7 +65,7 @@ function FilterControls({ sort, setSort, depFilter, setDepFilter, busType, setBu
   );
 }
 
-export default function BusResults({ trips, loading, error, onSelect, from, to, date }) {
+export default function BusResults({ trips, loading, onSelect, from, to, date }) {
   const [sort, setSort] = useState("cheapest");
   const [depFilter, setDepFilter] = useState("any");
   const [busType, setBusType] = useState("all");
@@ -109,13 +109,6 @@ export default function BusResults({ trips, loading, error, onSelect, from, to, 
 
   if (loading) return <div className="mt-6 space-y-4">{[1, 2, 3, 4].map((i) => <Skeleton key={i} />)}</div>;
 
-  if (error) return (
-    <div className="mt-6 rounded-2xl border border-red-100 bg-red-50 px-5 py-8 text-center">
-      <p className="text-sm font-semibold text-red-700">{error}</p>
-      <p className="mt-1 text-xs text-red-600">Please try a different search.</p>
-    </div>
-  );
-
   const noBuses = !trips.length || filtered.length === 0;
   const filterProps = { sort, setSort, depFilter, setDepFilter, busType, setBusType, operator, setOperator, maxFare, setMaxFare, types, operators, filteredCount: filtered.length, totalCount: trips.length, onClear: clearFilters };
 
@@ -138,7 +131,7 @@ export default function BusResults({ trips, loading, error, onSelect, from, to, 
           {noBuses ? (
             <div className="rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-5 py-10 text-center">
               <BusFront className="mx-auto h-8 w-8 text-[#026381]" />
-              <h3 className="mt-3 text-base font-bold text-[#0C3D4C]">No buses found</h3>
+              <h3 className="mt-3 text-base font-bold text-[#0C3D4C]">No buses found for this route and date</h3>
               <p className="mt-1 text-sm text-slate-600">{trips.length ? "Try changing filters to see more buses." : "Try changing date or cities."}</p>
               {trips.length > 0 && <button type="button" onClick={clearFilters} className="mt-4 rounded-lg bg-[#00a8e8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#026381]">Clear filters</button>}
             </div>
