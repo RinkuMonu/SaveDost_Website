@@ -3,41 +3,30 @@
 import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, ArrowLeft, MapPin } from "lucide-react";
 import { formatINR } from "./busUtils";
+import { generateSeats } from "./busDemoData";
 
-const SAMPLE_BOARDING_POINTS = [
-  { id: "bp1", location: "Kashmere Gate ISBT", time: "21:00" },
-  { id: "bp2", location: "Dhaula Kuan", time: "21:30" },
-  { id: "bp3", location: "Karol Bagh", time: "21:45" },
-  { id: "bp4", location: "Majnu Ka Tilla", time: "22:00" },
-];
+function buildBoardingPoints(fromName) {
+  const name = fromName || "City";
+  return [
+    { id: "bp1", location: `${name} ISBT`, time: "21:00" },
+    { id: "bp2", location: `${name} Central`, time: "21:30" },
+    { id: "bp3", location: `${name} North`, time: "21:45" },
+    { id: "bp4", location: `${name} South`, time: "22:00" },
+  ];
+}
 
-const SAMPLE_DROPPING_POINTS = [
-  { id: "dp1", location: "Sindhi Camp", time: "05:00" },
-  { id: "dp2", location: "Narayan Singh Circle", time: "05:20" },
-  { id: "dp3", location: "Mansarovar", time: "05:45" },
-  { id: "dp4", location: "Jaipur Railway Station", time: "06:00" },
-];
-
-function buildSampleSeats(baseFare) {
-  const booked = new Set(["1A", "2B", "3C", "4D", "5A", "7B", "8C", "10D"]);
-  const rows = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  const cols = ["A", "B", "C", "D"];
-  return rows.flatMap((row) =>
-    cols.map((col) => {
-      const name = `${row}${col}`;
-      const windowSeat = col === "A" || col === "D";
-      return {
-        name,
-        available: !booked.has(name),
-        fare: Number(baseFare || 0) + (windowSeat ? 50 : 0),
-        type: windowSeat ? "Window" : "Aisle",
-      };
-    })
-  );
+function buildDroppingPoints(toName) {
+  const name = toName || "City";
+  return [
+    { id: "dp1", location: `${name} Bus Stand`, time: "05:00" },
+    { id: "dp2", location: `${name} Central`, time: "05:20" },
+    { id: "dp3", location: `${name} East`, time: "05:45" },
+    { id: "dp4", location: `${name} Railway Station`, time: "06:00" },
+  ];
 }
 
 function buildSeatRows(seats) {
-  const source = seats.length ? seats : buildSampleSeats(0);
+  const source = seats.length ? seats : [];
   const map = new Map();
   source.forEach((seat, idx) => {
     const match = String(seat.name).match(/^(\d+)([A-Za-z]+)$/);
@@ -60,14 +49,16 @@ export default function BusSeatSelection({ trip, from, to, date, onBack, onConti
   const [localError, setLocalError] = useState("");
 
   useEffect(() => {
-    const seats = buildSampleSeats(trip?.fare);
-    setDetails({ seats, boardingPoints: SAMPLE_BOARDING_POINTS, droppingPoints: SAMPLE_DROPPING_POINTS });
+    const boardingPoints = buildBoardingPoints(from?.name);
+    const droppingPoints = buildDroppingPoints(to?.name);
+    const seats = generateSeats(trip?.id, trip?.fare);
+    setDetails({ seats, boardingPoints, droppingPoints });
     setSelectedSeats([]);
-    setBoarding(SAMPLE_BOARDING_POINTS[0].id);
-    setDropping(SAMPLE_DROPPING_POINTS[0].id);
+    setBoarding(boardingPoints[0]?.id || "");
+    setDropping(droppingPoints[0]?.id || "");
     setLocalError("");
     setLoading(false);
-  }, [trip?.id, trip?.fare]);
+  }, [trip?.id, trip?.fare, from?.name, to?.name]);
 
   const seatRows = useMemo(() => buildSeatRows(details.seats), [details.seats]);
   const selectedNames = useMemo(() => selectedSeats.map((s) => s.name), [selectedSeats]);
