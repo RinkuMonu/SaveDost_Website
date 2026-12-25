@@ -226,9 +226,9 @@ const serviceOfferImages = {
     "/insurance/i3.png",
   ],
   "piped-gas": [
-    "/utility-bills/gas/hero-piped-gas.svg",
-    "/utility-bills/gas/gas-billing.svg",
-    "/utility-bills/gas/gas-safety.svg",
+    "/image/lpg-cylinder.jpg",
+    "/recurring-mandates/autopay-planning.jpg",
+    "/recurring-mandates/enach-records.jpg",
   ],
   cylinder: ["/home/gasbill3d.png", "/allservices/bharat-gas.png", "/allservices/hp-gas.jpg"],
   water: [
