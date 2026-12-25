@@ -1,15 +1,14 @@
 ﻿"use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import BusSearchForm from "./BusSearchForm";
 import BusResults from "./BusResults";
 import BusSeatSelection from "./BusSeatSelection";
 import BusPassengerDetails from "./BusPassengerDetails";
 import BusBookingSummary from "./BusBookingSummary";
-import BusBookingResult from "./BusBookingResult";
 import { generateTrips } from "./busDemoData";
 
-const STEPS = ["Search", "Buses", "Seats", "Passengers", "Summary", "Result"];
+const STEPS = ["Search", "Buses", "Seats", "Passengers", "Summary"];
 
 export default function BusBookingFlow() {
   const [step, setStep] = useState(0);
@@ -17,9 +16,9 @@ export default function BusBookingFlow() {
   const [search, setSearch] = useState(null);
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [searchError, setSearchError] = useState("");
   const [selectedTrip, setSelectedTrip] = useState(null);
   const [booking, setBooking] = useState(null);
-  const [result, setResult] = useState(null);
 
   const goTo = (next) => {
     setStep(next);
@@ -29,18 +28,20 @@ export default function BusBookingFlow() {
   const handleSearch = async (s) => {
     setSearch(s);
     setLoading(true);
+    setSearchError("");
     setTrips([]);
     goTo(1);
-
-    await new Promise((resolve) => setTimeout(resolve, 600));
-
-    const list = generateTrips(s.from.id, s.from.name, s.to.id, s.to.name, s.date);
-    setTrips(list.length ? list : []);
-    setLoading(false);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      const list = generateTrips(s.from.id, s.from.name, s.to.id, s.to.name, s.date);
+      setTrips(list);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const reset = () => {
-    setStep(0); setMaxStep(0); setSearch(null); setTrips([]); setSelectedTrip(null); setBooking(null); setResult(null);
+    setStep(0); setMaxStep(0); setSearch(null); setTrips([]); setSearchError(""); setSelectedTrip(null); setBooking(null);
   };
 
   const canGoTo = (i) => i <= maxStep && i !== step;
@@ -70,7 +71,7 @@ export default function BusBookingFlow() {
       {step === 1 && (
         <>
           <BusSearchForm onSearch={handleSearch} loading={loading} initialSearch={search} />
-          <BusResults trips={trips} loading={loading} from={search?.from} to={search?.to} date={search?.date}
+          <BusResults trips={trips} loading={loading} error={searchError} from={search?.from} to={search?.to} date={search?.date}
             onSelect={(trip) => { setSelectedTrip(trip); goTo(2); }} />
         </>
       )}
@@ -86,10 +87,8 @@ export default function BusBookingFlow() {
       )}
 
       {step === 4 && booking && (
-        <BusBookingSummary booking={booking} onBack={() => setStep(3)} onResult={(r) => { setResult(r); goTo(5); }} />
+        <BusBookingSummary booking={booking} onBack={() => setStep(3)} />
       )}
-
-      {step === 5 && result && <BusBookingResult result={result} onNewSearch={reset} />}
     </div>
   );
 }

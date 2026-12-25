@@ -55,7 +55,6 @@ export default function BusBookingResult({ result, onNewSearch }) {
             <div><dt className="text-xs text-slate-500">Seats</dt><dd className="font-semibold text-[#111827]">{booking.selectedSeats?.map((s) => s.name).join(", ")}</dd></div>
           </>}
         </dl>
-        <p className="mt-4 text-[11px] text-slate-500 text-center">Demo booking - no ticket is issued.</p>
       </div>
 
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">

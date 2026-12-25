@@ -9,14 +9,7 @@ export const DEMO_CITIES = [
   { id: "agra", name: "Agra" },
 ];
 
-const OPERATORS = [
-  "finUnique Express",
-  "Royal Roadways",
-  "Moonlight Travels",
-  "CityLink Bharat",
-  "GreenLine Coaches",
-  "Sunrise Yatra",
-];
+const OPERATORS = ["Royal Travels", "GreenLine Express", "CityLink Bus", "Himalayan Coach", "Metro Voyager", "Sunrise Transit"];
 
 const BUS_TYPES = ["AC Sleeper", "AC Seater", "Non-AC Seater", "Volvo AC Sleeper", "Electric AC Seater"];
 
@@ -24,26 +17,22 @@ function pad(n) {
   return String(n).padStart(2, "0");
 }
 
-function rand(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
 export const generateTrips = (sourceId, sourceName, destId, destName, date) => {
   const trips = [];
-  const baseHour = rand(5, 21);
+  const baseHour = 5 + Math.floor(Math.random() * 18);
   for (let i = 0; i < 6; i++) {
     const depHour = (baseHour + i * 3) % 24;
-    const depMin = rand(0, 59);
+    const depMin = Math.floor(Math.random() * 60);
     const depMinutes = depHour * 60 + depMin;
-    const durHours = rand(4, 10);
-    const durMin = rand(0, 59);
+    const durHours = 4 + Math.floor(Math.random() * 7);
+    const durMin = Math.floor(Math.random() * 60);
     const arrMinutes = (depMinutes + durHours * 60 + durMin) % (24 * 60);
     const arrHour = Math.floor(arrMinutes / 60);
     const arrMin = arrMinutes % 60;
     const busType = BUS_TYPES[i % BUS_TYPES.length];
     const operator = OPERATORS[i % OPERATORS.length];
-    const fare = rand(499, 1299);
-    const availableSeats = rand(3, 30);
+    const fare = 499 + Math.floor(Math.random() * 800);
+    const availableSeats = 3 + Math.floor(Math.random() * 28);
     trips.push({
       id: `DTRIP-${i + 1}`,
       travels: operator,
