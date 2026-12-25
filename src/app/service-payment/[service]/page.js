@@ -14,6 +14,9 @@ import UpiCashpointExperience from "../../../../components/upi-cashpoint/UpiCash
 import ServicePaymentIntro from "../../../../components/payments/ServicePaymentIntro";
 import ServiceOffers from "../../../../components/payments/ServiceOffers";
 import ScrollReveal from "../../../../components/ScrollReveal";
+import BusBookingFlow from "../../../../components/travel-bus/BusBookingFlow";
+import TrainBookingFlow from "../../../../components/travel-train/TrainBookingFlow";
+import FlightBookingFlow from "../../../../components/travel-flight/FlightBookingFlow";
 import HotelBookingFlow from "../../../../components/travel-hotel/HotelBookingFlow";
 import GiftCardsPage from "../../../../components/payments/GiftCardsPage";
 import TrainBookingPage from "../../../../components/payments/TrainBookingPage";
@@ -484,9 +487,7 @@ export default async function ServicePaymentPage({ params }) {
                 Search buses, select seats, add passengers, and pay securely from your wallet.
               </p>
             </div>
-            <p className="rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-8 text-center text-sm text-slate-600">
-              Online bus booking is currently available in the finUnique app. Availability and fares are confirmed there.
-            </p>
+            <BusBookingFlow />
           </div>
         ) : service === "train-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
@@ -501,9 +502,7 @@ export default async function ServicePaymentPage({ params }) {
                 Search trains, select seats, add passengers, and pay securely from your wallet.
               </p>
             </div>
-            <p className="rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-8 text-center text-sm text-slate-600">
-              Availability and fares must be confirmed in the finUnique app. No ticket or payment is created here.
-            </p>
+            <><p className="mx-auto max-w-6xl p-4 text-sm text-slate-600">Availability and fares must be confirmed in the finUnique app. No ticket or payment is created here.</p><TrainBookingFlow /></>
           </div>
         ) : service === "flight-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">
@@ -518,9 +517,7 @@ export default async function ServicePaymentPage({ params }) {
                 Search flights, select seats, add passengers, and pay securely from your wallet.
               </p>
             </div>
-            <p className="rounded-2xl border border-dashed border-[#8acddd] bg-[#f4fbfd] px-6 py-8 text-center text-sm text-slate-600">
-              Online flight booking is currently available in the finUnique app. Availability and fares are confirmed there.
-            </p>
+            <FlightBookingFlow />
           </div>
         ) : service === "hotel-booking" ? (
           <div className="relative overflow-hidden rounded-[30px] border border-[#cfe6eb] bg-white p-4 shadow-[0_20px_55px_rgba(12,61,76,0.1)] sm:p-6 lg:p-8">

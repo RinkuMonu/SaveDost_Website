@@ -32,6 +32,7 @@ import {
   paymentApi,
 } from "./walletBillApi";
 import { useServiceMode } from "./useServiceMode";
+import TravelBookingGuide from "../TravelBookingGuide";
 
 const pageTabs = [
   { value: "search", label: "Find a train" },
@@ -403,6 +404,7 @@ export default function TrainBookingPage() {
         </p>
       ) : null}
 
+      <TravelBookingGuide service="train-booking" />
 
       <Card>
         <Tabs items={pageTabs} value={tab} onChange={setTab} />
@@ -612,7 +614,7 @@ export default function TrainBookingPage() {
                         Total {formatMoney(payableTotal)}
                       </p>
                     </div>
-                    <button
+<button
                       type="button"
                       className={buttonClass}
                       onClick={canBook ? beginCheckout : beginCheckoutApp}

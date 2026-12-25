@@ -338,22 +338,24 @@ export default function SiteHeader() {
       >
         <span className="header-navigation-progress block h-full w-1/3 rounded-r-full bg-[#00a8e8]" />
       </div>
-      <div className="mx-auto flex h-18 max-w-385 items-center justify-between gap-3 px-5 lg:px-7 xl:gap-5">
-        <Link
-          href="/"
-          onClick={startNavigation}
-          className="relative z-10 flex shrink-0 items-center gap-2.5"
-          aria-label="Finunique home"
-        >
-          <Image
-            src="/image/finunque_logo_new.png"
-            width={56}
-            height={56}
-            alt="Finunique"
-            priority
-            className="h-[40px] w-[40px] object-contain mix-blend-multiply sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px]"
-          />
-        </Link>
+      <div className="mx-auto flex h-18 max-w-385 items-center justify-between gap-3 pr-5 lg:pr-7 xl:gap-5">
+        <div className="flex items-center h-full shrink-0 px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            onClick={startNavigation}
+            className="relative z-10 flex shrink-0 items-center gap-2.5"
+            aria-label="Finunique home"
+          >
+            <Image
+              src="/image/finunque_logo_new.png"
+              width={361}
+              height={388}
+              alt="Finunique"
+              priority
+              className="h-[44px] w-auto object-contain mix-blend-multiply sm:h-[48px] lg:h-[56px]"
+            />
+          </Link>
+        </div>
 
         <div className="flex items-center gap-1 lg:hidden">
           <NotificationBell enabled={Boolean(session?.authenticated)} refreshKey={pathname} />
