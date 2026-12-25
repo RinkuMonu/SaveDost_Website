@@ -200,24 +200,24 @@ const offerImages = {
 
 const serviceOfferImages = {
   mobile: [
-    "/utility-bills/mobile/hero-connectivity.svg",
-    "/utility-bills/mobile/plans-comparison.svg",
-    "/utility-bills/mobile/recharge-flow.svg",
+    "/utility-bills/mobile/real/offer-phone.jpg",
+    "/utility-bills/mobile/real/offer-app.jpg",
+    "/utility-bills/mobile/real/offer-payment.jpg",
   ],
   fastag: [
-    "/utility-bills/fastag/hero-toll-plaza.svg",
-    "/utility-bills/fastag/wallet-toll-flow.svg",
-    "/utility-bills/fastag/highway-checklist.svg",
+    "/utility-bills/fastag/real/offer-toll.jpg",
+    "/utility-bills/fastag/real/offer-highway.jpg",
+    "/utility-bills/fastag/real/offer-windscreen.jpg",
   ],
   dth: [
-    "/utility-bills/dth/hero-entertainment.svg",
-    "/utility-bills/dth/channel-packs.svg",
-    "/utility-bills/dth/signal-refresh.svg",
+    "/utility-bills/dth/real/offer-tv.jpg",
+    "/utility-bills/dth/real/offer-remote.jpg",
+    "/utility-bills/dth/real/offer-dishes.jpg",
   ],
   electricity: [
-    "/utility-bills/electricity/hero-smart-meter.svg",
-    "/utility-bills/electricity/bill-components.svg",
-    "/utility-bills/electricity/receipt-safety.svg",
+    "/utility-bills/electricity/real/offer-meter.jpg",
+    "/utility-bills/electricity/real/offer-bulb.jpg",
+    "/utility-bills/electricity/real/offer-grid.jpg",
   ],
   "loan-emi": ["/financial-payments/loan-emi.png", "/loan/loan2.png", "/image/loan-img.png"],
   insurance: [
@@ -232,9 +232,9 @@ const serviceOfferImages = {
   ],
   cylinder: ["/home/gasbill3d.png", "/allservices/bharat-gas.png", "/allservices/hp-gas.jpg"],
   water: [
-    "/utility-bills/water/hero-water-supply.svg",
-    "/utility-bills/water/consumption-tiers.svg",
-    "/utility-bills/water/water-conservation.svg",
+    "/utility-bills/water/real/offer-treatment.jpg",
+    "/utility-bills/water/real/offer-tap.jpg",
+    "/utility-bills/water/real/offer-handwashing.jpg",
   ],
   broadband: ["/home/ret4.png", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
   challan: ["/fastag/fastag-banner.jpg", "/image/car-insurance.jpg", "/bbps/billpayment.png"],
@@ -376,7 +376,87 @@ function getOfferCategory(slug) {
 export default function ServiceOffers({ serviceSlug, serviceName }) {
   const [showDownload, setShowDownload] = useState(false);
   const category = getOfferCategory(serviceSlug);
-  const offers = offerGroups[category];
+  const isMobile = serviceSlug === "mobile";
+  const isDth = serviceSlug === "dth";
+  const isFastag = serviceSlug === "fastag";
+  const isElectricity = serviceSlug === "electricity";
+  const isWater = serviceSlug === "water";
+  const usesPhotos = isMobile || isDth || isFastag || isElectricity || isWater;
+  const offers = isMobile ? [
+    ["Recharge offers", "Check the app for offers on eligible prepaid or postpaid transactions.", BadgePercent, "Check recharge offers", "App offers"],
+    ["App rewards", "Review available mobile recharge rewards and their eligibility in the app.", Gift, "View app rewards", "Rewards"],
+    ["Payment offers", "Review any eligible payment-method promotions before you confirm.", WalletCards, "Check payment offers", "Payment offers"],
+  ] : isDth ? [
+    [
+      "DTH recharge offers",
+      "Check available promotions for eligible DTH subscription recharges.",
+      BadgePercent,
+      "View DTH offers",
+      "Recharge offers"
+    ],
+    [
+      "App rewards",
+      "Review any rewards linked to your DTH operator and recharge amount.",
+      Gift,
+      "Check app rewards",
+      "App rewards"
+    ],
+    [
+      "Payment offers",
+      "Check whether your chosen payment method has an eligible DTH offer.",
+      WalletCards,
+      "View payment offers",
+      "Payment offers"
+    ],
+  ] : isFastag ? [
+    [
+      "FASTag recharge offers",
+      "Review any eligible recharge promotions in the app.",
+      BadgePercent,
+      "View FASTag offers",
+      "Recharge offers"
+    ],
+    [
+      "Travel payment rewards",
+      "Check available rewards for eligible FASTag top-ups.",
+      Gift,
+      "Check app rewards",
+      "App rewards"
+    ],
+    [
+      "Payment-method offers",
+      "Review qualifying payment-method promotions before confirming a top-up.",
+      WalletCards,
+      "View payment offers",
+      "Payment offers"
+    ],
+  ] : isElectricity ? [
+    [
+      "Electricity bill offers",
+      "Review current promotions for eligible electricity bill payments.",
+      CalendarCheck2,
+      "Check bill offers",
+      "Bill offers"
+    ],
+    [
+      "App rewards",
+      "Check whether your electricity provider has eligible app rewards.",
+      Gift,
+      "View app rewards",
+      "App rewards"
+    ],
+    [
+      "Payment-method offers",
+      "Review any payment offers that apply to your electricity bill.",
+      WalletCards,
+      "Check payment offers",
+      "Payment offers"
+    ],
+  ] : isWater ? [
+    ["Water bill offers", "Check current promotions for eligible water bill payments.", CalendarCheck2, "Check bill offers", "Bill offers"],
+    ["App rewards", "Review whether rewards apply to your selected water provider.", Gift, "View app rewards", "App rewards"],
+    ["Payment-method offers", "Check the terms of available offers for your chosen payment method.", WalletCards, "Check payment offers", "Payment offers"],
+  ] : offerGroups[category];
   const images = serviceOfferImages[serviceSlug] || offerImages[category];
 
   useEffect(() => {
@@ -413,22 +493,66 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {offers.map(([title, text, Icon, cta, promo], index) => {
-            const theme = dealThemes[index];
+            const theme = isElectricity ? [
+              {
+                card: "border-amber-200 bg-[#FFF9EB]",
+                icon: "bg-amber-100 text-[#92400E]",
+                badge: "bg-amber-100 text-[#92400E]",
+                glow: "bg-amber-200/30",
+                link: "text-[#92400E]"
+              },
+              {
+                card: "border-[#E4D9C4] bg-[#FFFCF6]",
+                icon: "bg-[#F3E7D1] text-[#805621]",
+                badge: "bg-[#F3E7D1] text-[#805621]",
+                glow: "bg-amber-100/50",
+                link: "text-[#805621]"
+              },
+              {
+                card: "border-[#D5E3E8] bg-[#F5FAFC]",
+                icon: "bg-[#DCECF2] text-[#0C3D4C]",
+                badge: "bg-[#DCECF2] text-[#0C3D4C]",
+                glow: "bg-sky-100/40",
+                link: "text-[#026381]"
+              },
+            ][index] : isWater ? [
+              {
+                card: "border-[#BCE4F2] bg-[#EAF7FC]",
+                icon: "bg-[#CBEAF8] text-[#083D77]",
+                badge: "bg-[#CBEAF8] text-[#083D77]",
+                glow: "bg-sky-200/30",
+                link: "text-[#083D77]"
+              },
+              {
+                card: "border-cyan-200 bg-[#F0FBFC]",
+                icon: "bg-cyan-100 text-cyan-800",
+                badge: "bg-cyan-100 text-cyan-800",
+                glow: "bg-cyan-100",
+                link: "text-cyan-800"
+              },
+              {
+                card: "border-blue-200 bg-[#F3F6FF]",
+                icon: "bg-blue-100 text-blue-900",
+                badge: "bg-blue-100 text-blue-900",
+                glow: "bg-blue-100",
+                link: "text-blue-900"
+              },
+            ][index] : dealThemes[index];
             return (
               <ScrollReveal key={title} delay={index * 0.07} className="h-full">
                 <article
-                  className={`group relative h-full overflow-hidden rounded-2xl border p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(12,61,76,.13)] ${theme.card}`}
+                  className={`group relative h-full overflow-hidden rounded-2xl border p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(12,61,76,.13)] ${theme.card} ${usesPhotos ? "flex flex-col" : ""}`}
                 >
                   <span
                     className={`absolute -right-7 -top-7 h-20 w-20 rounded-full transition duration-500 group-hover:scale-150 ${theme.glow}`}
                   />
-                  <div className="relative -mx-5 -mt-5 mb-5 h-36 overflow-hidden bg-[radial-gradient(circle_at_center,#ffffff,#eaf6f8)] p-3">
+                  <div className={usesPhotos ? "relative -mx-5 -mt-5 mb-5 h-44 shrink-0 overflow-hidden bg-[#eaf6f8] sm:h-48" : "relative -mx-5 -mt-5 mb-5 h-36 overflow-hidden bg-[radial-gradient(circle_at_center,#ffffff,#eaf6f8)] p-3"}>
                     <Image
                       src={images[index] || "/image/easy-payment.png"}
-                      alt={`${serviceName} offer`}
+                      alt={isWater ? ["Water treatment tanks and pipes", "Hand operating a household water tap", "Person washing hands at a sink"][index] : isElectricity ? ["Electricity meters used for power monitoring", "Hand holding an LED light bulb", "Power transmission towers"][index] : isFastag ? ["Cars in electronic toll plaza lanes", "Highway traffic in Navi Mumbai", "Road viewed through a car windscreen"][index] : isDth ? ["Television in a modern living room", "Remote control resting on a sofa", "Satellite dishes on a rooftop"][index] : isMobile ? ["Smartphone on a desk", "Hands holding a smartphone", "Phone and payment card"][index] : `${serviceName} offer`}
                       fill
                       sizes="(max-width: 767px) 100vw, 33vw"
-                      className="object-contain p-3 transition duration-500 group-hover:scale-[1.03]"
+                      className={usesPhotos ? "object-cover motion-safe:transition motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]" : "object-contain p-3 transition duration-500 group-hover:scale-[1.03]"}
                     />
                     <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0C3D4C]/45 to-transparent" />
                     <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1.5 text-xs font-black text-[#026381] shadow-lg">
@@ -450,7 +574,7 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
                   <button
                     type="button"
                     onClick={() => setShowDownload(true)}
-                    className={`relative mt-4 inline-flex items-center gap-1.5 text-xs font-bold transition group-hover:gap-2.5 ${theme.link}`}
+                    className={`relative inline-flex items-center gap-1.5 text-xs font-bold transition group-hover:gap-2.5 ${usesPhotos ? "mt-auto pt-4 min-h-[44px]" : "mt-4"} ${theme.link}`}
                   >
                     {cta} <ArrowRight size={14} />
                   </button>
