@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Briefcase,
@@ -169,7 +172,7 @@ export default function PaymentServiceGuide({ slug }) {
 
         {/* Comparison Table */}
         {comparison && (
-          <section className="border-t border-[#dcebed] bg-[#f7fbfc] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+          <section className="border-t border-[#dcebed] bg-[#eaf7f9] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
             <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
               <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
                 <h2 className="text-xl font-extrabold text-[#0C3D4C]">
@@ -184,7 +187,7 @@ export default function PaymentServiceGuide({ slug }) {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left text-sm">
+                <table className="w-full min-w-[640px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                   <thead className="bg-[#0c3d4c] text-white">
                     <tr>
                       <th scope="col" className="px-6 py-3.5 font-semibold">
@@ -244,7 +247,7 @@ export default function PaymentServiceGuide({ slug }) {
 
         {/* Steps */}
         {steps.length > 0 && (
-          <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+          <section className="border-t border-[#dcebed] bg-[#07566c] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
             <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
               Step-by-Step Guide
             </p>
@@ -255,22 +258,27 @@ export default function PaymentServiceGuide({ slug }) {
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, index) => (
-                <article
+                <motion.article
                   key={step.title || index}
-                  className="rounded-2xl border border-white/10 bg-white/[0.07] p-5"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: index * 0.1 }}
+                  whileHover={{ y: -6, scale: 1.02 }}
+                  className="group rounded-2xl border border-white/10 bg-white/[0.07] p-5 transition-colors duration-300 hover:border-[#9de4ef]/50 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_rgba(0,0,0,0.22)]"
                 >
-                  <span className="text-xs font-black tracking-[.15em] text-[#91d05a]">
+                  <span className="inline-block text-xs font-black tracking-[.15em] text-[#91d05a] transition-transform duration-300 group-hover:translate-x-0.5">
                     STEP {String(index + 1).padStart(2, "0")}
                   </span>
 
-                  <h3 className="mt-2.5 text-base font-extrabold">
+                  <h3 className="mt-2.5 text-base font-extrabold transition-colors duration-300 group-hover:text-[#9de4ef]">
                     {step.title}
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-white/75">
                     {step.text}
                   </p>
-                </article>
+                </motion.article>
               ))}
             </div>
           </section>
