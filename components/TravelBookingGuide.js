@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import BusBookingExtraGuide from "./BusBookingExtraGuide";
 import {
   AlertTriangle,
   BadgeCheck,
@@ -151,7 +150,7 @@ const guides = {
       "Enter origin and destination stations with your journey date to review running trains and available coach classes. After selecting a class and completing passenger details (name, age, gender), confirm the displayed fare breakdown including any applicable service charges. Manage active trips, download PDFs, check PNR status, or submit cancellations inside My bookings.",
     image: "/booking/real-banners/trains.jpg",
     accentImage: "/booking/train1.png",
-    alt: "Real photograph of Indian rail train travel",
+    alt: "Indian passenger train",
     categories: ["Sleeper (SL)", "AC 3 Tier (3A)", "AC 2 Tier (2A)", "AC First (1A)", "Chair Car (CC)"],
     benefitsHeading: "Key features & benefits of online train booking",
     benefits: [
@@ -483,7 +482,7 @@ export default function TravelBookingGuide({ service }) {
       </div>
 
       {/* Step-by-Step Booking Instructions */}
-      <div className="border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10">
+      <div className="border-t border-[#e5eff2] bg-[#07566c] px-5 py-8 text-white sm:px-8 lg:px-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
           Step-by-Step Instructions
         </p>
@@ -503,7 +502,7 @@ export default function TravelBookingGuide({ service }) {
 
       {/* Service-Specific Comparison Table */}
       {guide.comparison && (
-        <div className="border-t border-[#e5eff2] bg-[#f7fbfc] px-5 py-8 sm:px-8 lg:px-10">
+        <div className="border-t border-[#e5eff2] bg-[#eaf7f9] px-5 py-8 sm:px-8 lg:px-10">
           <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_6px_18px_rgba(12,61,76,0.04)]">
             <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-5 py-3.5">
               <h3 className="text-lg font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h3>
@@ -512,7 +511,7 @@ export default function TravelBookingGuide({ service }) {
               )}
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[600px] text-left text-sm">
+              <table className="w-full min-w-[600px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
                     <th scope="col" className="px-5 py-3 font-semibold">Feature</th>
@@ -612,8 +611,6 @@ export default function TravelBookingGuide({ service }) {
           </div>
         </div>
       </div>
-
-      {service === "bus-booking" && <BusBookingExtraGuide />}
 
       {/* Service-Specific FAQs */}
       {guide.faqs && (

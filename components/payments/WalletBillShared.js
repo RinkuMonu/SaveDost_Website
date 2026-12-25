@@ -51,7 +51,7 @@ export function HistoryTable({ columns, rows, loading, emptyTitle, emptyDescript
   }
   return (
     <div className="overflow-x-auto rounded-2xl border border-[#d9edf2] bg-white">
-      <table className="w-full min-w-[650px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[650px] border-collapse text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
         <thead className="bg-[#f3f9fa] text-xs uppercase tracking-wide text-[#416673]">
           <tr>
             {columns.map((column) => (

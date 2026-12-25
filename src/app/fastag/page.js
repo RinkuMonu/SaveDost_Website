@@ -1,14 +1,19 @@
 "use client";
-import React from "react";
 import Image from "next/image";
 import FastagBannerSection from "../../../components/FastagBanner";
 import WhySaveDostFastag from "../../../components/WhyFastag";
 import Process from "../../../components/Bike Insurance/Process";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import Link from "next/link";
-import { Shield, Clock, DollarSign, FileText, Headphones, Award } from "lucide-react";
-import { Search, CreditCard, CheckCircle, AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
-import { BadgeCheck, Wallet, FileCheck } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle,
+  CheckCircle2,
+  CreditCard,
+  FileText,
+  Search,
+  XCircle,
+} from "lucide-react";
 
 function page() {
   const fastagData = {
