@@ -55,7 +55,7 @@ const Aepstransaction = () => {
         </h2>
 
         <div className="overflow-x-auto rounded-xl p-6 shadow-md">
-          <table className="min-w-full border-separate border-spacing-y-3 rounded-xl border bg-white shadow-sm">
+          <table className="min-w-full border-separate border-spacing-y-3">
             <thead>
               <tr className="bg-[#0d475c]  text-left  rounded-3xl text-gray-200 text-sm md:text-base">
                 <th className="px-6 py-3 font-semibold rounded-l-3xl">Sr.no</th>

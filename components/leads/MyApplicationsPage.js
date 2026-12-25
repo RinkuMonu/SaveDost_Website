@@ -289,7 +289,7 @@ export default function MyApplicationsPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+            <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2E8F0] text-xs text-[#6B7280]">
                   <th className="pb-3 font-semibold">Date</th>

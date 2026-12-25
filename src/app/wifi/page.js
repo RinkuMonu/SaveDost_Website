@@ -126,7 +126,7 @@ export default function WifiPage() {
               </h2>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+              <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
                     <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>

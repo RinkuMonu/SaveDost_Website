@@ -250,7 +250,7 @@ export default function PanMoreinfo() {
               </h3>
 
               <div className="overflow-x-auto mb-6">
-                <table className="min-w-full border border-gray-200 text-sm rounded-xl bg-white shadow-sm">
+                <table className="min-w-full border border-gray-200 text-sm">
                   <thead className="bg-gray-100 text-gray-700">
                     <tr>
                       <th className="border px-4 py-2 text-left">Sr. No.</th>
@@ -327,7 +327,7 @@ export default function PanMoreinfo() {
               </p>
 
               <div className="overflow-x-auto">
-                <table className="min-w-full border border-gray-200 text-sm rounded-xl bg-white shadow-sm">
+                <table className="min-w-full border border-gray-200 text-sm">
                   <thead className="bg-gray-100 text-gray-700">
                     <tr>
                       <th className="border px-4 py-2 text-left">Sr. No.</th>

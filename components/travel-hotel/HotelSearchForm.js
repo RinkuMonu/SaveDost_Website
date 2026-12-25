@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, MapPin, Search, Users } from "lucide-react";
-import { todayISO } from "./hotelUtils";
+import { todayISO } from "../travel-bus/busUtils";
 
 export default function HotelSearchForm({ onSearch, initialSearch = null }) {
   const [city, setCity] = useState(initialSearch?.city || "");

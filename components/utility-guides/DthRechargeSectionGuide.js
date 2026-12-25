@@ -21,13 +21,13 @@ const dthPacks = [
     id: "ncf",
     label: "NCF + Base Packs",
     title: "Network Capacity Fee & Free-to-Air Foundation",
-    desc: "Review the base channel pack and any applicable Network Capacity Fee listed by your operator before selecting paid channels.",
+    desc: "Every active DTH connection starts with the Network Capacity Fee (NCF) plus your base free-to-air channels before paid broadcaster bouquets are added.",
   },
   {
     id: "bouquets",
     label: "Broadcaster Bouquets",
     title: "Curated Entertainment, Sports & Cinema Bundles",
-    desc: "Compare available bundles for entertainment, sports, children and regional channels according to your viewing preferences.",
+    desc: "Choose grouped channel packs published by leading television networks for family entertainment, live sports, kids, and regional news.",
   },
   {
     id: "alacarte",
@@ -43,29 +43,10 @@ const dthPacks = [
   },
 ];
 
-const dthPhotos = {
-  ncf: {
-    src: "/utility-bills/dth/real/equipment.jpg",
-    alt: "Television control equipment with remote"
-  },
-  bouquets: {
-    src: "/utility-bills/dth/real/sports.jpg",
-    alt: "Friends watching a sports game on television"
-  },
-  alacarte: {
-    src: "/utility-bills/dth/real/channels.jpg",
-    alt: "Hand using a TV remote to change channels"
-  },
-  long: {
-    src: "/utility-bills/dth/real/home-tv.jpg",
-    alt: "Television in a comfortable living room"
-  },
-};
-
 const setTopRows = [
-  ["Picture & Audio", "Standard-definition picture & stereo sound", "Full HD picture & enhanced audio", "4K picture with compatible content and equipment"],
-  ["Hardware Needed", "Any CRT, LED, or LCD TV", "HD-ready / Full HD TV + HD box", "Compatible 4K TV and 4K-capable box"],
-  ["Channels", "SD channel variants", "Both SD & HD channel feeds", "Available channels depend on operator and pack"],
+  ["Picture & Audio", "Standard-definition picture & stereo sound", "Full HD picture & enhanced audio", "4K / Smart TV + satellite & OTT"],
+  ["Hardware Needed", "Any CRT, LED, or LCD TV", "HD-ready / Full HD TV + HD box", "4K / Smart TV + hybrid box"],
+  ["Channels", "SD channel variants", "Both SD & HD channel feeds", "HD/4K channels + operator apps"],
 ];
 
 const dthFaqs = [
@@ -75,11 +56,11 @@ const dthFaqs = [
   ],
   [
     "My payment succeeded, why are channels still showing locked?",
-    "Follow the operator refresh instructions and check whether your recharge is credited. Contact your operator if the channels remain locked.",
+    "Keep your television and set-top box powered on during and right after recharge so the satellite entitlement refresh signal reaches your box.",
   ],
   [
     "Why does my TV show 'No Signal' during heavy rain?",
-    "Heavy rain may affect satellite reception. If the issue continues after the weather clears, check the operator account and contact support.",
+    "Rain fade or a loose coaxial cable temporarily blocks the satellite dish signal—this is unrelated to your DTH balance.",
   ],
   [
     "What is the difference between Subscriber ID and Set-Top Box Serial Number?",
@@ -100,17 +81,17 @@ export default function DthRechargeSectionGuide() {
   const pack = dthPacks[packIdx];
 
   return (
-    <div className="mt-10 space-y-7 sm:space-y-10">
+    <div className="mt-12 space-y-12">
       {/* 1. Cinema-Grade Violet Hero */}
-      <section className="overflow-hidden rounded-[28px] border border-violet-200 bg-[linear-gradient(135deg,#0c3d4c_0%,#243763_55%,#4c1d95_100%)] text-white shadow-sm">
+      <section className="overflow-hidden rounded-[28px] border border-violet-200 bg-[linear-gradient(135deg,#2e1065_0%,#4c1d95_58%,#7e22ce_100%)] text-white shadow-sm">
         <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="order-2 relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/20 bg-white/10 lg:order-none">
+          <div className="relative aspect-[64/46] overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-2">
             <Image
-              src="/utility-bills/dth/real/family.jpg"
-              alt="Mother and children choosing a television channel at home"
+              src="/utility-bills/dth/hero-entertainment.svg"
+              alt="Smart television, satellite dish, and DTH set-top box entertainment setup"
               fill
               sizes="(max-width: 1024px) 90vw, 480px"
-              className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.03]"
+              className="object-contain"
             />
           </div>
 
@@ -120,22 +101,24 @@ export default function DthRechargeSectionGuide() {
               Home Television &amp; DTH
             </span>
             <h2 className="mt-4 text-2xl font-extrabold leading-tight sm:text-4xl">
-              DTH Recharge for Your Home Entertainment
+              Uninterrupted DTH Entertainment for Every Screen at Home
             </h2>
             <p className="mt-3 text-sm leading-7 text-violet-100/90 sm:text-base">
-              Renew supported DTH subscriptions using your Subscriber ID or Viewing Card number. Review your operator, pack amount and validity before making a payment.
+              Renew Tata Play, Airtel Digital TV, Dish TV, Sun Direct, and d2h subscriptions using
+              your Subscriber ID or Viewing Card number—with clear pack guidance and instant
+              receipt tracking.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/service-payment/recharge-history"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#0C3D4C] transition hover:bg-sky-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-[#2e1065] transition hover:bg-amber-300"
               >
                 <ReceiptText size={14} aria-hidden="true" />
                 Check Recharge History
               </Link>
               <a
                 href="#dth-packs"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-white/10"
               >
                 Explore Channel Packs
               </a>
@@ -144,61 +127,53 @@ export default function DthRechargeSectionGuide() {
         </div>
       </section>
 
-      {/* Channel pack explorer */}
+      {/* 2. Interactive Channel Pack & Validity Explorer */}
       <section
         id="dth-packs"
-        className="scroll-mt-28 rounded-[28px] border border-violet-100 bg-white p-6 shadow-sm sm:p-10"
+        className="scroll-mt-24 rounded-[28px] border border-violet-100 bg-white p-6 shadow-sm sm:p-10"
       >
-        <h2 className="text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-          Explore Channel Packs &amp; Validity
-        </h2>
-
-        <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">
-          Compare common pack types before choosing an available recharge amount with your operator.
-        </p>
-
-        <div className="mt-6 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {dthPacks.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={packIdx === idx}
-              aria-controls="dth-pack-panel"
-              onClick={() => setPackIdx(idx)}
-              className={`min-h-[48px] rounded-xl border px-3 py-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#026381] ${
-                packIdx === idx
-                  ? "border-[#4c1d95] bg-[#4c1d95] text-white"
-                  : "border-violet-100 bg-violet-50 text-[#4c1d95] hover:bg-violet-100"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-
-        <div
-          id="dth-pack-panel"
-          aria-live="polite"
-          className="mt-6 grid items-stretch gap-6 lg:grid-cols-2"
-        >
-          <div className="flex flex-col justify-center rounded-2xl bg-[#f5f2fa] p-6 sm:p-8">
-            <Layers size={25} className="text-[#4c1d95]" aria-hidden="true" />
-            <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-              {pack.title}
-            </h3>
-            <p className="mt-3 text-sm leading-7 text-slate-600">
-              {pack.desc}
+        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-violet-700">
+              Subscription Structure
             </p>
+            <h2 className="mt-1.5 text-2xl font-extrabold text-[#2e1065] sm:text-3xl">
+              Channel Packs, Bouquets &amp; Validity
+            </h2>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {dthPacks.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={packIdx === idx}
+                  onClick={() => setPackIdx(idx)}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    packIdx === idx
+                      ? "bg-[#4c1d95] text-white"
+                      : "bg-violet-50 text-[#2e1065] hover:bg-violet-100"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <div className="mt-5 rounded-2xl border border-violet-100 bg-violet-50/50 p-6">
+              <div className="flex items-center gap-2 text-violet-700">
+                <Layers size={16} aria-hidden="true" />
+                <span className="text-xs font-extrabold uppercase tracking-wider">Selected Tier</span>
+              </div>
+              <h3 className="mt-2 text-lg font-extrabold text-[#2e1065]">{pack.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{pack.desc}</p>
+            </div>
           </div>
 
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f4f6f8]">
+          <div className="relative aspect-[64/44] overflow-hidden rounded-2xl border border-violet-100 bg-violet-50/30">
             <Image
-              key={pack.id}
-              src={dthPhotos[pack.id].src}
-              alt={dthPhotos[pack.id].alt}
+              src="/utility-bills/dth/channel-packs.svg"
+              alt="DTH television channel packs, regional bouquets, and sports bundles"
               fill
-              sizes="(max-width: 1024px) 90vw, 520px"
-              className={pack.id === "ncf" ? "object-contain p-3" : "object-cover"}
+              sizes="(max-width: 1024px) 90vw, 480px"
+              className="object-contain p-2"
             />
           </div>
         </div>
@@ -206,26 +181,26 @@ export default function DthRechargeSectionGuide() {
 
       {/* 3. SD vs HD vs 4K Set-Top Box Comparison */}
       <section className="overflow-hidden rounded-[28px] border border-violet-100 bg-white shadow-sm">
-        <div className="bg-[#0C3D4C] px-6 py-6 text-white sm:px-10">
+        <div className="bg-[#2e1065] px-6 py-6 text-white sm:px-10">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-300">
             Hardware Compatibility
           </p>
-          <h2 className="mt-1 text-2xl font-extrabold">Compare SD, HD &amp; 4K Set-Top Boxes</h2>
+          <h2 className="mt-1 text-2xl font-extrabold">SD vs HD vs 4K Hybrid Set-Top Boxes</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[600px] text-left text-sm">
-            <thead className="bg-violet-50 text-xs uppercase tracking-wider text-[#0C3D4C]">
+            <thead className="bg-violet-50 text-xs uppercase tracking-wider text-[#2e1065]">
               <tr>
                 <th className="px-6 py-3.5 font-bold">Aspect</th>
                 <th className="px-6 py-3.5 font-bold">Standard (SD)</th>
                 <th className="px-6 py-3.5 font-bold">High Definition (HD)</th>
-                <th className="px-6 py-3.5 font-bold">4K-capable</th>
+                <th className="px-6 py-3.5 font-bold">4K / Hybrid</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-violet-100">
               {setTopRows.map(([aspect, sd, hd, hybrid]) => (
                 <tr key={aspect} className="hover:bg-violet-50/40">
-                  <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">
+                  <th scope="row" className="px-6 py-4 font-bold text-[#2e1065]">
                     {aspect}
                   </th>
                   <td className="px-6 py-4 text-slate-600">{sd}</td>
@@ -239,7 +214,7 @@ export default function DthRechargeSectionGuide() {
       </section>
 
       {/* 4. Finding Your Subscriber ID + Signal Refresh Visual */}
-      <section className="grid items-center gap-8 rounded-[28px] border border-violet-100 bg-[#edf6f8] p-6 sm:p-10 lg:grid-cols-2">
+      <section className="grid items-center gap-8 rounded-[28px] border border-violet-100 bg-violet-50/60 p-6 sm:p-10 lg:grid-cols-2">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-violet-800">
             <Search size={18} aria-hidden="true" />
@@ -247,17 +222,18 @@ export default function DthRechargeSectionGuide() {
               Account Lookup &amp; Activation
             </span>
           </div>
-          <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
+          <h2 className="text-2xl font-extrabold text-[#2e1065]">
             Keep Your TV Powered On After Recharging
           </h2>
           <p className="text-sm leading-7 text-slate-600">
-            After a successful payment, follow your operator instructions for refreshing channels. If the channels remain unavailable, check your account status and contact the operator.
+            After paying, DTH operators broadcast an entitlement refresh signal to your set-top box.
+            Leaving your TV and box switched on for 5–10 minutes ensures channels unlock promptly.
           </p>
           <ul className="space-y-2.5 text-sm text-slate-700">
             {[
-              "Find your Subscriber or VC ID in your operator app or account information.",
+              "Subscriber / VC ID is visible on TV Menu → Account Info.",
               "Do not use the hardware warranty serial number for recharges.",
-              "Review available balance and validity in your operator account.",
+              "Check operator app for daily pro-rata deductions if balance ends early.",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <CheckCircle2
@@ -273,11 +249,11 @@ export default function DthRechargeSectionGuide() {
 
         <div className="relative aspect-[64/44] overflow-hidden rounded-2xl border border-violet-200 bg-white">
           <Image
-            src="/utility-bills/dth/real/satellite.jpg"
-            alt="Satellite dish mounted on a building against a blue sky"
+            src="/utility-bills/dth/signal-refresh.svg"
+            alt="Satellite entitlement refresh signal restoring DTH television channels"
             fill
             sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.03]"
+            className="object-contain p-2"
           />
         </div>
       </section>
@@ -287,23 +263,23 @@ export default function DthRechargeSectionGuide() {
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-violet-700">
           Quick Steps
         </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C]">
+        <h2 className="mt-1.5 text-2xl font-extrabold text-[#2e1065]">
           How to Recharge Your DTH Connection
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [SatelliteDish, "Select DTH Operator", "Choose your current DTH operator from the available list."],
+            [SatelliteDish, "Select DTH Operator", "Pick Tata Play, Airtel D2H, Dish TV, Sun Direct, or d2h."],
             [Search, "Enter Subscriber / VC ID", "Confirm your ID from the TV info screen or operator app."],
-            [Sparkles, "Choose Pack Amount", "Check the current payable amount for your selected pack."],
-            [RefreshCw, "Confirm & Check Status", "Complete the payment and keep the available reference number."],
+            [Sparkles, "Choose Pack Amount", "Enter your monthly, quarterly, or annual renewal amount."],
+            [RefreshCw, "Refresh Box Signal", "Keep the set-top box powered on until channels resume."],
           ].map(([Icon, title, desc]) => (
             <article
               key={title}
               className="rounded-2xl border border-violet-100 bg-violet-50/40 p-5"
             >
               <Icon size={20} className="text-violet-700" aria-hidden="true" />
-              <h3 className="mt-3 text-base font-extrabold text-[#0C3D4C]">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
+              <h3 className="mt-3 text-base font-extrabold text-[#2e1065]">{title}</h3>
+              <p className="mt-1.5 text-xs leading-5 text-slate-600">{desc}</p>
             </article>
           ))}
         </div>
@@ -314,11 +290,11 @@ export default function DthRechargeSectionGuide() {
         <div className="flex items-start gap-3">
           <ShieldCheck size={22} className="mt-0.5 shrink-0 text-violet-800" aria-hidden="true" />
           <div>
-            <h3 className="text-base font-extrabold text-[#0C3D4C]">
+            <h3 className="text-base font-extrabold text-[#2e1065]">
               Verify Subscriber ID Before Confirming
             </h3>
             <p className="mt-1 text-xs leading-5 text-slate-600">
-              Match your Subscriber or VC ID with the registered account before completing payment.
+              Completed DTH top-ups sent to an active Subscriber ID cannot usually be reversed.
             </p>
           </div>
         </div>
@@ -333,18 +309,18 @@ export default function DthRechargeSectionGuide() {
       {/* 7. Frequently Asked Questions (Bottom) */}
       <section className="rounded-[28px] border border-violet-100 bg-white p-6 shadow-sm sm:p-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-violet-700">
-          DTH Support
+          Helpful Answers ({dthFaqs.length})
         </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C]">
-          Frequently Asked Questions
+        <h2 className="mt-1.5 text-2xl font-extrabold text-[#2e1065]">
+          DTH Recharge Frequently Asked Questions
         </h2>
-        <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
+        <div className="mt-6 grid gap-3 md:grid-cols-2">
           {dthFaqs.map(([q, a]) => (
             <details
               key={q}
               className="group rounded-2xl border border-violet-100 bg-violet-50/40 px-5 py-4 open:border-violet-300 open:bg-white"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#0C3D4C]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#2e1065]">
                 <span>{q}</span>
                 <ChevronDown
                   size={16}
@@ -352,7 +328,7 @@ export default function DthRechargeSectionGuide() {
                   aria-hidden="true"
                 />
               </summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{a}</p>
+              <p className="mt-2.5 text-xs leading-6 text-slate-600">{a}</p>
             </details>
           ))}
         </div>

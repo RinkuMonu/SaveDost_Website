@@ -42,7 +42,7 @@ const money = (v) => v == null ? "—" : new Intl.NumberFormat("en-IN", {
 function DataTable({ columns, rows = [], latest, message }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[800px] border-collapse text-center text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+      <table className="w-full min-w-[800px] border-collapse text-center text-sm">
         <thead className="bg-[#e7e7e7] text-black">
           <tr>
             {columns.map((c) => (

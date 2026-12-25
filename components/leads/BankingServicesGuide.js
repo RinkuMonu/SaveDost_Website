@@ -583,7 +583,7 @@ export default function BankingServicesGuide() {
           )}
 
           {/* Opening Steps */}
-          <div className="border-t border-[#e3f0f3] bg-[#07566c] p-6 text-white sm:p-10">
+          <div className="border-t border-[#e3f0f3] bg-[#0C3D4C] p-6 text-white sm:p-10">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
               Process Overview
             </p>
@@ -602,14 +602,14 @@ export default function BankingServicesGuide() {
           </div>
 
           {/* Comparison Table & Documents */}
-          <div className="grid gap-8 border-t border-[#e3f0f3] bg-[#eaf7f9] p-6 sm:p-10 lg:grid-cols-[1.15fr_.85fr]">
+          <div className="grid gap-8 border-t border-[#e3f0f3] bg-[#f7fbfc] p-6 sm:p-10 lg:grid-cols-[1.15fr_.85fr]">
             <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-sm">
               <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-5 py-4">
                 <h3 className="text-lg font-extrabold text-[#0C3D4C]">{current.comparison.heading}</h3>
                 <p className="mt-0.5 text-xs text-slate-600">{current.comparison.subheading}</p>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[500px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+                <table className="w-full min-w-[500px] text-left text-sm">
                   <thead className="bg-[#0C3D4C] text-white">
                     <tr>
                       <th scope="col" className="px-4 py-3 font-semibold">Feature</th>
@@ -755,7 +755,7 @@ export default function BankingServicesGuide() {
             </p>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-[#0C3D4C] text-white">
                 <tr>
                   <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>

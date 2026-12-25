@@ -8,7 +8,7 @@ const guidelinepoints = [
     question: "For Individuals & HUF",
     answer: (
       <>
-        <table className="w-full border border-gray-300 mt-3 text-sm rounded-lg overflow-hidden shadow-sm bg-white">
+        <table className="w-full border border-gray-300 mt-3 text-sm rounded-lg overflow-hidden shadow-sm">
           <thead className="bg-[#eaf4f5] text-[#0C3D4C]">
             <tr>
               <th className="p-3 text-left border-b border-gray-200 w-1/3 font-semibold">Type</th>
@@ -127,7 +127,7 @@ const guidelinepoints = [
       "For Other Categories (Firm, BOI, AOP, Trust, Local Authority, Company, LLP, Artificial Juridical Person)",
     answer: (
       <>
-        <table className="w-full border border-gray-300 mt-3 text-sm rounded-lg overflow-hidden shadow-sm bg-white">
+        <table className="w-full border border-gray-300 mt-3 text-sm rounded-lg overflow-hidden shadow-sm">
           <thead className="bg-[#eaf4f5] text-[#0C3D4C]">
             <tr>
               <th className="p-3 text-left border-b border-gray-200 w-1/3 font-semibold">Type</th>
@@ -190,7 +190,7 @@ const guidelinepoints = [
         <h4 className="font-semibold mt-6 text-[#0C3D4C] border-l-4 border-[#00b4d8] pl-3">
           2a. Applicants with Office in India
         </h4>
-        <table className="w-full text-left border-collapse rounded-xl overflow-hidden shadow-lg border border-[#d7e9ed] bg-white">
+        <table className="w-full text-left border-collapse rounded-xl overflow-hidden shadow-lg">
           <thead className="bg-gradient-to-r from-[#00b4d8] to-[#90e0ef] text-white">
             <tr>
               <th className="p-4 text-base font-semibold border-b border-white/50">Example Name</th>
@@ -247,7 +247,7 @@ const guidelinepoints = [
     question: "Supporting Documents for PAN Data Changes",
     answer: (
       <>
-        <table className="w-full border border-gray-200 text-sm rounded-lg overflow-hidden shadow-sm bg-white">
+        <table className="w-full border border-gray-200 text-sm rounded-lg overflow-hidden shadow-sm">
           <thead className="bg-[#f6f3ff] text-left">
             <tr>
               <th className="p-2">Applicant Type</th>

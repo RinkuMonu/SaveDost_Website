@@ -1,5 +1,5 @@
-import AepsExperience from "../../../components/aeps/AepsExperience";
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
+import AepsExperience from "../../../components/aeps/AepsExperience";
 
 const originalPageMetadata = {
   title: "AEPS Banking | Finunique",

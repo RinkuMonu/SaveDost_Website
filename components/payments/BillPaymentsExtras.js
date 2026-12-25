@@ -62,20 +62,36 @@ const categories = [
 
 const articles = [
   {
-    title: "Read your bill before paying",
-    text: "Check the billing period, consumer number, previous balance, service charges and due date. If an amount looks incorrect, review the original invoice or contact the provider."
+    title: "Manage Household Bills in One Monthly Plan",
+    text: "Electricity, water, internet, gas and mobile services often have different billing dates. Creating a monthly expense plan helps households identify upcoming obligations and organise payments. Use the most recent invoices rather than relying on last month's amount, because consumption charges and subscription costs can change."
   },
   {
-    title: "Manage multiple connections",
-    text: "Keep separate account references for each property or connection. Match the registered account details with the relevant invoice before making a payment."
+    title: "Understand Your Utility Bill Before Paying",
+    text: "A utility invoice may contain several important details, including a billing period, consumer number, previous balance, service charges and payment due date. Review these details carefully. If a fetched amount differs from your expectations, check the original invoice or contact the service provider before authorising the payment."
   },
   {
-    title: "Keep track of due dates",
-    text: "Organise upcoming bills in a calendar or expense register. Allow for any processing time specified by the provider."
+    title: "Manage Bills for Multiple Properties",
+    text: "Families and businesses may need to manage utility payments for more than one connection. Maintain a separate record of each property's electricity, gas, water and internet accounts. Use the correct consumer identification number and verify the registered account information to reduce payment errors."
   },
   {
-    title: "Organise receipts and spending",
-    text: "Keep the available confirmation, transaction reference, biller, date and amount. Compare your monthly spending by category to plan future expenses."
+    title: "Keep Track of Bill Due Dates",
+    text: "Review upcoming billing dates regularly and include them in your preferred calendar or expense register. Account for weekends, holidays and any processing time specified by the provider. Paying before the applicable deadline can help avoid unnecessary late charges or interruptions, depending on the biller's terms."
+  },
+  {
+    title: "Keep Digital Payment Receipts Organised",
+    text: "Retain the transaction reference, date, biller name, amount and available payment confirmation. These records can help when reviewing household expenses or raising a billing query. Store receipts securely and avoid sharing sensitive account information through public channels."
+  },
+  {
+    title: "What to Do When a Bill Payment Is Pending",
+    text: "A pending status does not necessarily mean that the bill has been settled or that a transaction has failed. Check the available transaction status and your payment account before making another attempt. Contact the authorised support channel if the outcome remains unclear."
+  },
+  {
+    title: "Avoid Common Bill Payment Mistakes",
+    text: "Selecting the wrong biller or entering an incorrect consumer number may result in an unsuccessful or misdirected payment. Match the account identifier with the original invoice, verify the fetched information where available and review the final amount before confirming the transaction."
+  },
+  {
+    title: "Review Monthly Utility Spending",
+    text: "Comparing electricity, water, gas and internet expenses over several months can help households understand changes in their regular costs. Keep records by category and distinguish recurring charges from occasional fees. Use the information to build a realistic household expense plan."
   }
 ];
 
@@ -136,16 +152,12 @@ export function BillPaymentsHeroVisual() {
   );
 }
 
-export default function BillPaymentsExtras({ additionalQuestions = [] }) {
+export default function BillPaymentsExtras() {
   const [active, setActive] = useState(0);
   const [amounts, setAmounts] = useState({});
   const [completed, setCompleted] = useState([]);
 
   const selected = categories[active];
-  const allQuestions = [...questions, ...additionalQuestions].filter(
-    ([question], index, items) =>
-      items.findIndex(([other]) => other.trim().toLowerCase() === question.trim().toLowerCase()) === index
-  );
 
   const total = fields.reduce((sum, field) => {
     const value = Number(amounts[field] || 0);
@@ -161,7 +173,7 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
   return (
     <>
 
-      <section data-bill-section="guide" id="bill-category-guide" className="scroll-mt-28 border-t border-[#dcebed] bg-[#eef8fa] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+      <section id="bill-category-guide" className="scroll-mt-28 border-t border-[#dcebed] bg-[#eef8fa] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
 
         <h2 className="text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
           Explore Everyday Bill Payment Services
@@ -177,7 +189,6 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
               key={name}
               type="button"
               aria-pressed={active === index}
-              aria-controls="bill-category-panel"
               onClick={() => setActive(index)}
               className={`flex min-h-14 items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-semibold transition-colors ${
                 active === index
@@ -191,7 +202,7 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
           ))}
         </div>
 
-        <div id="bill-category-panel" className="mt-6 grid items-center gap-7 rounded-2xl border border-[#d9e9ec] bg-white p-6 lg:grid-cols-2" aria-live="polite">
+        <div className="mt-6 grid items-center gap-7 rounded-2xl border border-[#d9e9ec] bg-white p-6 lg:grid-cols-2" aria-live="polite">
 
           <div key={selected.name} className={styles.fadeIn}>
             <h3 className="text-xl font-extrabold text-[#0C3D4C]">
@@ -229,7 +240,7 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
         </div>
       </section>
 
-      <section data-bill-section="budget" id="bill-budget" className="scroll-mt-28 bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+      <section id="bill-budget" className="scroll-mt-28 bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
 
         <h2 className="text-2xl font-extrabold sm:text-3xl">
           Monthly Household Bill Calculator
@@ -248,14 +259,13 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
                 {field} (₹)
                 <input
                   type="number"
-                  inputMode="decimal"
                   min="0"
                   step="0.01"
                   placeholder="0"
                   value={amounts[field] || ""}
                   onChange={event => {
                     const value = event.target.value;
-                    if (value === "" || (Number.isFinite(Number(value)) && Number(value) >= 0)) {
+                    if (value === "" || Number(value) >= 0) {
                       setAmounts(previous => ({
                         ...previous,
                         [field]: value
@@ -268,7 +278,7 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
             ))}
           </div>
 
-          <div data-budget-total className="flex flex-col justify-center rounded-2xl bg-white p-6 text-[#0C3D4C]">
+          <div className="flex flex-col justify-center rounded-2xl bg-white p-6 text-[#0C3D4C]">
             <p className="text-sm font-semibold">
               Estimated Monthly Bill Budget
             </p>
@@ -297,10 +307,10 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
         </div>
       </section>
 
-      <section data-bill-section="articles" className="bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+      <section className="bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
 
         <h2 className="text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-          Manage Your Bills Better
+          A Complete Guide to Online Bill Payments
         </h2>
 
         <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -326,7 +336,7 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
 
       </section>
 
-      <section data-bill-section="status" className="border-t border-[#dcebed] bg-[#eef8fa] px-6 py-12 sm:px-10 lg:px-14">
+      <section className="border-t border-[#dcebed] bg-[#eef8fa] px-6 py-12 sm:px-10 lg:px-14">
 
         <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
           Understanding Bill Payment Status
@@ -361,7 +371,7 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
         </div>
       </section>
 
-      <section data-bill-section="safety" className="grid gap-8 bg-white px-6 py-12 sm:px-10 lg:grid-cols-2 lg:px-14 lg:py-16">
+      <section className="grid gap-8 bg-white px-6 py-12 sm:px-10 lg:grid-cols-2 lg:px-14 lg:py-16">
 
         <div>
           <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
@@ -427,14 +437,14 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
         </div>
       </section>
 
-      <section data-bill-section="faq" className="border-t border-[#dcebed] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14">
+      <section className="border-t border-[#dcebed] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14">
 
         <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-          Frequently Asked Questions
+          More Questions About Bill Payments
         </h2>
 
         <div className="mt-6 space-y-3">
-          {allQuestions.map(([question, answer]) => (
+          {questions.map(([question, answer]) => (
             <details key={question} className="rounded-xl border border-[#d9e9ec] bg-white p-5">
               <summary className="cursor-pointer text-sm font-bold text-[#0C3D4C]">
                 {question}

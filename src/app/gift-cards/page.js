@@ -1,5 +1,4 @@
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
-import Image from "next/image";
 import Link from "next/link";
 import { Gift, Zap, Building2, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
 import GiftCardsExtendedSections from "../../../components/gift-cards/GiftCardsExtendedSections";
@@ -59,38 +58,25 @@ export default function Page() {
     <div className="min-h-screen bg-[#F8FAFC] text-[#0C3D4C]">
       {/* Hero */}
       <section className="bg-gradient-to-br from-[#0C3D4C] via-[#104d60] to-[#082f3e] py-16 px-4 text-white sm:px-6">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
-              <Gift className="h-3.5 w-3.5" />
-              finUnique Gift Cards &amp; Vouchers
-            </span>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-              Instant brand vouchers for every celebration.
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
-              Send digital gift cards from India’s most loved brands in seconds—perfect for birthdays, festivals, and corporate rewards.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#0C3D4C] shadow-sm hover:bg-white/90 transition"
-              >
-                Enquire for Bulk / Corporate Gifting
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-white p-3 shadow-xl">
-            <Image
-              src="/about/gift.jpg"
-              alt="Digital gift cards and brand voucher celebrations"
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 480px"
-              className="object-contain p-2"
-            />
+        <div className="mx-auto max-w-6xl">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
+            <Gift className="h-3.5 w-3.5" />
+            finUnique Gift Cards &amp; Vouchers
+          </span>
+          <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
+            Instant brand vouchers for every celebration.
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
+            Send digital gift cards from India’s most loved brands in seconds—perfect for birthdays, festivals, and corporate rewards.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#0C3D4C] shadow-sm hover:bg-white/90 transition"
+            >
+              Enquire for Bulk / Corporate Gifting
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
