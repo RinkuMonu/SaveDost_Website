@@ -316,9 +316,13 @@ export default function SupportChatbot() {
               }}
             />
             <div className="relative flex items-center gap-3">
-              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 font-bold ring-1 ring-white/25">
-                F
-                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-[#3730A3]" />
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white p-1.5 shadow-sm ring-1 ring-white/40">
+                <img
+                  src="/bbps/finunique-logo.png"
+                  alt="Finunique"
+                  className="h-full w-full object-contain"
+                />
+                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-[#0C3D4C]" />
               </div>
               <div>
                 <p className="font-semibold leading-tight tracking-tight">finUnique</p>
