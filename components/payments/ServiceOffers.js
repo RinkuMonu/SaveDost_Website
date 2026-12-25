@@ -226,11 +226,15 @@ const serviceOfferImages = {
     "/insurance/i3.png",
   ],
   "piped-gas": [
-    "/utility-bills/gas/hero-piped-gas.svg",
-    "/utility-bills/gas/gas-billing.svg",
-    "/utility-bills/gas/gas-safety.svg",
+    "/image/lpg-cylinder.jpg",
+    "/recurring-mandates/autopay-planning.jpg",
+    "/recurring-mandates/enach-records.jpg",
   ],
-  cylinder: ["/home/gasbill3d.png", "/allservices/bharat-gas.png", "/allservices/hp-gas.jpg"],
+  cylinder: [
+    "/dmt/domestic-transfer-real.jpg",
+    "/expense-cards/business-expenses-real.jpg",
+    "/upi-qr/merchant-payment-records.jpg",
+  ],
   water: [
     "/utility-bills/water/real/offer-treatment.jpg",
     "/utility-bills/water/real/offer-tap.jpg",
