@@ -2,7 +2,21 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, BarChart3, CheckCircle2, LockKeyhole, ShieldCheck, Zap } from "lucide-react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  BarChart3,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  Layers,
+  LockKeyhole,
+  Search,
+  ShieldCheck,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 
 import CreditScoreReport from "../../../components/CreditScoreReport";
 
@@ -122,6 +136,184 @@ export default function FreeCreditScorePage() {
                 </article>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Credit Score Ranges Explained */}
+      <section className="bg-[#f4fafb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              Score Guide
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Understand your credit score range
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Most Indian credit bureaus score profiles between 300 and 900. Here is how lenders
+              generally read each band.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { range: "300 – 579", label: "Needs Work", color: "bg-rose-50 text-rose-700 border-rose-200", desc: "Approval can be challenging; focus on clearing dues and timely repayments." },
+              { range: "580 – 669", label: "Fair", color: "bg-amber-50 text-amber-700 border-amber-200", desc: "Some lenders may approve with stricter terms or smaller limits." },
+              { range: "670 – 749", label: "Good", color: "bg-sky-50 text-sky-700 border-sky-200", desc: "Strong eligibility for most personal, auto, and retail credit options." },
+              { range: "750 – 900", label: "Excellent", color: "bg-emerald-50 text-emerald-700 border-emerald-200", desc: "Highest approval confidence and competitive interest-rate offers." },
+            ].map((band, idx) => (
+              <motion.article
+                key={band.range}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="group rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_24px_rgba(12,61,76,0.05)] transition duration-300 hover:-translate-y-1.5 hover:border-[#8dcbd8] hover:shadow-[0_18px_36px_rgba(12,61,76,0.12)]"
+              >
+                <span className={`inline-block rounded-full border px-3 py-1 text-xs font-extrabold ${band.color}`}>
+                  {band.label}
+                </span>
+                <p className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">{band.range}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{band.desc}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Key Factors That Impact Your Score */}
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              Score Breakdown
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              5 factors that shape your credit score
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              { icon: Clock, title: "Payment History", weight: "High Impact", desc: "Paying EMIs and credit card bills on time is the single biggest driver." },
+              { icon: CreditCard, title: "Credit Utilization", weight: "High Impact", desc: "Keeping card usage under 30% of your total limit signals healthy control." },
+              { icon: TrendingUp, title: "Credit Age", weight: "Medium Impact", desc: "Longer-running accounts with clean records strengthen your profile." },
+              { icon: Layers, title: "Credit Mix", weight: "Low–Med Impact", desc: "A balanced mix of secured and unsecured credit supports stability." },
+              { icon: Search, title: "Hard Enquiries", weight: "Low Impact", desc: "Applying for too many loans in a short span can temporarily dip scores." },
+            ].map(({ icon: Icon, title, weight, desc }, idx) => (
+              <motion.article
+                key={title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.38, delay: idx * 0.06 }}
+                className="group rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-5 transition duration-300 hover:-translate-y-1.5 hover:border-[#8dcbd8] hover:bg-white hover:shadow-[0_14px_30px_rgba(12,61,76,0.1)]"
+              >
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e4f5f8] text-[#026381] transition group-hover:bg-[#026381] group-hover:text-white">
+                  <Icon size={20} />
+                </span>
+                <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-[#0289ad]">
+                  {weight}
+                </p>
+                <h3 className="mt-1 text-base font-extrabold text-[#0C3D4C]">{title}</h3>
+                <p className="mt-2 text-xs leading-5 text-slate-600">{desc}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Practical Tips & CTA */}
+      <section className="bg-[#0C3D4C] px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+                Smart Habits
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                How to improve your credit score steadily
+              </h2>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {[
+                  "Set auto-pay reminders for every EMI & card due date",
+                  "Keep credit card balances below 30% of available limit",
+                  "Avoid submitting multiple loan applications together",
+                  "Review your report regularly for errors or unknown accounts",
+                ].map((tip) => (
+                  <li
+                    key={tip}
+                    className="flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/[0.07] p-4 text-sm text-white/90"
+                  >
+                    <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#91d05a]" />
+                    <span>{tip}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[24px] border border-white/15 bg-white/10 p-7 backdrop-blur-sm">
+              <h3 className="text-xl font-extrabold">Ready to plan your next loan?</h3>
+              <p className="mt-2 text-sm leading-6 text-white/80">
+                Compare loan options and estimate your monthly EMI before you apply.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/loan"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#0C3D4C] transition hover:bg-[#e9f7f9]"
+                >
+                  Explore Loans <ArrowRight size={16} />
+                </Link>
+                <Link
+                  href="/loan-emi-calculator"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+                >
+                  EMI Calculator
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="bg-[#f4fafb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
+              Help &amp; Clarity
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
+              Free Credit Score FAQs
+            </h2>
+          </div>
+          <div className="mt-9 grid gap-4 md:grid-cols-2">
+            {[
+              {
+                q: "Does checking my own credit score lower it?",
+                a: "No. Checking your own score is a soft enquiry and does not impact your credit score.",
+              },
+              {
+                q: "Is the finUnique credit score check free?",
+                a: "Yes, checking your credit score through finUnique is free with no hidden charges.",
+              },
+              {
+                q: "How often is my credit score updated?",
+                a: "Credit bureaus typically update scores every 30 to 45 days as lenders report repayment data.",
+              },
+              {
+                q: "Is my personal data safe?",
+                a: "Yes. Your details are processed through encrypted verification channels and never sold to third parties.",
+              },
+            ].map((faq) => (
+              <article
+                key={faq.q}
+                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.05)]"
+              >
+                <h3 className="text-base font-extrabold text-[#0C3D4C]">{faq.q}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{faq.a}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
