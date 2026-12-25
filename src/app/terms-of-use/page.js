@@ -563,6 +563,10 @@ const termsSections = [
             q: "What happens if I violate the Terms of Use?",
             a: "Depending on the nature of the violation, we may restrict certain features, suspend your account or close it. Serious cases may also be reported to the appropriate authorities.",
           },
+          {
+            q: "Can service availability or requirements change?",
+            a: "Supported services, providers, and requirements may change. Review the current details shown on the relevant page before starting a transaction.",
+          },
         ].map((faq) => (
           <div key={faq.q} className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
             <p className="font-bold text-[#0C3D4C]">{faq.q}</p>

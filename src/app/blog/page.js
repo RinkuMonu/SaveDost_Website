@@ -48,6 +48,16 @@ const faqData = [
     answer:
       "Articles provide general guidance. For assistance with your account or a transaction, please use the Contact Us page.",
   },
+  {
+    question: "Are blog articles a substitute for provider terms or financial advice?",
+    answer:
+      "No. Articles provide general information only. Check the applicable provider terms and seek qualified advice for decisions about your finances.",
+  },
+  {
+    question: "How can I suggest a topic or report an article issue?",
+    answer:
+      "Use the Contact Us page to share the article title and your suggestion or correction.",
+  },
 ];
 
 export default function BlogPage() {
@@ -121,12 +131,12 @@ export default function BlogPage() {
         <BlogC />
       </section>
 
+      <ContactBanner />
+
       <FAQ
         faqs={faqData}
         subheading="Quick answers about finUnique articles and service guidance."
       />
-
-      <ContactBanner />
     </main>
   );
 }

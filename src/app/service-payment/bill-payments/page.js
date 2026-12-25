@@ -804,38 +804,6 @@ export default function Page() {
             </div>
           </section>
 
-          {/* 19. Frequently Asked Questions */}
-          <section
-            id="bill-faqs"
-            className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_12px_30px_rgba(12,61,76,0.06)] sm:p-10"
-          >
-            <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
-                <CircleHelp size={21} aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0289ad]">
-                  Quick Answers
-                </p>
-                <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                  Bill Payments FAQs ({billFaqs.length})
-                </h2>
-              </div>
-            </div>
-            <div className="mt-6 grid gap-3 md:grid-cols-2">
-              {billFaqs.map(([q, a]) => (
-                <details
-                  key={q}
-                  className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-4 transition-all duration-200 hover:border-[#0289ad]/50 open:border-[#0289ad]/60 open:bg-white open:shadow-sm"
-                >
-                  <summary className="cursor-pointer text-sm font-bold leading-6 text-[#0C3D4C]">
-                    {q}
-                  </summary>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
         </div>
       </div>
     </>
@@ -964,7 +932,7 @@ export default function Page() {
             Common questions
           </h2>
           <div className="mt-6 grid gap-3">
-            {billFaqs.map(([q, a]) => (
+            {billFaqs.slice(0, 7).map(([q, a]) => (
               <details
                 key={q}
                 className="rounded-2xl border border-[#d9edf2] bg-white px-5 py-4 open:shadow-[0_8px_22px_rgba(12,61,76,.05)]"

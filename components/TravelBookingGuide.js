@@ -638,6 +638,7 @@ export default function TravelBookingGuide({ service }) {
       {service === "bus-booking" && <BusBookingExtraGuide />}
 
       {/* Service-Specific FAQs */}
+      {/*
       {guide.faqs && (
         <div className="border-t border-[#e5eff2] bg-white px-5 py-8 sm:px-8 lg:px-10">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
@@ -657,6 +658,7 @@ export default function TravelBookingGuide({ service }) {
           </div>
         </div>
       )}
+      */}
 
       <div className="grid gap-3 border-t border-[#e5eff2] bg-[#f7fbfc] p-5 sm:grid-cols-3 sm:p-7 lg:px-10">
         <div className="flex items-start gap-3">

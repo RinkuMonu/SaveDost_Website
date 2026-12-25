@@ -354,8 +354,8 @@ export default function Page() {
         </div>
       </section>
 
-      <FAQ faqs={faqs} subheading="Common questions about digital gold, silver, purity, pricing, vault storage, and delivery." />
       <ContactBanner />
+      <FAQ faqs={faqs} subheading="Common questions about digital gold, silver, purity, pricing, vault storage, and delivery." />
     </main>
   );
 }

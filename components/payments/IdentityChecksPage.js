@@ -272,7 +272,7 @@ function IdentityChecksPage() {
     const data = response?.data || null;
     setProfile(data);
     if (data?.steps?.aadhaar === "verified") {
-      setAadhaarLast4(String(data?.aadhaar?.last4 || aadhaarLast4));
+      setAadhaarLast4((current) => String(data?.aadhaar?.last4 || current));
     }
     return data;
   }, []);
@@ -302,7 +302,7 @@ function IdentityChecksPage() {
   useEffect(() => {
     loadStatus();
     loadHistory(historyMonths, historyPage);
-  }, []);
+  }, [historyMonths, historyPage, loadHistory, loadStatus]);
   useEffect(() => { if (otpRequested) otpRefs.current[0]?.focus(); }, [otpRequested]);
   useEffect(() => {
     if (profile?.steps?.aadhaar !== "verified") return undefined;

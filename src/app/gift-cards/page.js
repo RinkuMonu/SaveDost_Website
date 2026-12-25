@@ -556,7 +556,7 @@ export default function Page() {
           align="center"
         />
         <div className="mt-10 grid gap-3">
-          {FAQS.map((faq) => (
+          {FAQS.slice(0, 7).map((faq) => (
             <details
               key={faq.q}
               className={`${styles.detailsCard} group rounded-2xl border border-[#e6decb] bg-white px-5 py-4 sm:px-6`}

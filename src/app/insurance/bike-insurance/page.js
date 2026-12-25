@@ -1391,11 +1391,11 @@ export default function page() {
 
       {/* EXISTING COMPONENTS: KEEPING THEIR ORIGINAL DATA AND ORDER */}
       <DynamicTable headers={headers} rows={rows} />
+      <ContactBanner />
       <FAQ
         faqs={faqs}
         subheading="Answers to common questions about two-wheeler plans, multi-year policies, pillion cover, NCB, EV scooters, renewals, and claims. Exact terms depend on the insurer and policy."
       />
-      <ContactBanner />
     </main>
   );
 }

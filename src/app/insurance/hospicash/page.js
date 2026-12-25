@@ -456,7 +456,7 @@ export default function Page() {
           </h2>
 
           <div className="mt-5 grid gap-3">
-            {hospicashFaqs.map(([question, answer]) => (
+            {hospicashFaqs.slice(0, 7).map(([question, answer]) => (
               <details
                 key={question}
                 className="rounded-xl border border-[#e1edf0] px-4 py-3"

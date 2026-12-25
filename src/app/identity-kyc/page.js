@@ -182,8 +182,8 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <FAQ faqs={faqs} subheading="Common questions about identity and KYC verification." />
       <ContactBanner />
+      <FAQ faqs={faqs} subheading="Common questions about identity and KYC verification." />
     </main>
   );
 }

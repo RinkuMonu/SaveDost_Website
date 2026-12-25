@@ -245,6 +245,8 @@ export default function DigiKendraPage() {
             { q: "What documents are required to register?", a: "You only need your PAN Card, Aadhaar Card, active bank account, and mobile number for quick digital KYC." },
             { q: "How do I earn with Digi Kendra?", a: "You earn an instant commission or service margin on every AePS, DMT, bill payment, recharge, travel booking, and insurance transaction." },
             { q: "Is training or support provided?", a: "Yes, finUnique provides onboarding guidance, dashboard training, and dedicated partner support." },
+            { q: "How long does Digi Kendra onboarding take?", a: "The available timeline depends on successful document verification, KYC checks, and partner activation requirements." },
+            { q: "Can I offer services from a shared shop location?", a: "Yes, subject to your location, device availability, operating permissions, and the eligibility requirements of the selected finUnique services." },
           ].map((faq) => (
             <div key={faq.q} className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
               <h3 className="text-base font-semibold">{faq.q}</h3>

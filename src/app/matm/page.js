@@ -180,7 +180,7 @@ function FaqSection({ section }) {
     <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14 data-reveal">
       <div className="max-w-2xl">
         <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-          Helpful Answers ({section.faqs.length})
+          Helpful Answers ({Math.min(section.faqs.length, 7)})
         </p>
         <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
           {section.heading}
@@ -308,6 +308,9 @@ function Section({ section }) {
 
 export default function MatmPage() {
   const { hero, sections } = matmContent;
+  const sectionsWithFaqLast = sections
+    .filter((section) => section.kind !== "faq")
+    .concat(sections.filter((section) => section.kind === "faq"));
 
   return (
     <main className="bg-[#f1f8fa] px-4 pt-4 pb-16 sm:px-6 lg:px-8">
@@ -340,7 +343,7 @@ export default function MatmPage() {
           </div>
         </section>
 
-        {sections.map((section) => (
+        {sectionsWithFaqLast.map((section) => (
           <Section key={section.id} section={section} />
         ))}
       </div>

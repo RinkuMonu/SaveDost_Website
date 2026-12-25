@@ -1247,7 +1247,7 @@ export default async function ServicePaymentPage({ params }) {
                     Quick Answers
                   </p>
                   <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-                    FASTag Recharge FAQs (10)
+                    FASTag Recharge FAQs (7)
                   </h2>
                 </div>
               </div>
@@ -1263,7 +1263,7 @@ export default async function ServicePaymentPage({ params }) {
                   ["How do I dispute a double toll deduction?", "Keep both SMS/statement debit alerts, the plaza name, crossing date/time, and transaction reference IDs, then raise a dispute directly with your FASTag issuing bank."],
                   ["What should I do if money left my bank on a failed FASTag recharge?", "Avoid recharging again immediately. Check Recharge History for the final status and keep your reference ID; eligible reversals return per applicable bank and payment-network settlement cycles."],
                   ["Does closing a FASTag automatically refund my remaining balance?", "Balance and refundable security deposit settlements are processed by your issuing bank after you submit a formal closure request and meet its verification terms."],
-                ].map(([q, a]) => (
+                ].slice(0, 7).map(([q, a]) => (
                   <details
                     key={q}
                     className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-4 transition-all duration-200 hover:border-[#0289ad]/50 hover:translate-x-0.5 open:border-[#0289ad]/60 open:bg-white open:shadow-sm"
@@ -1278,7 +1278,14 @@ export default async function ServicePaymentPage({ params }) {
             </section>
           </section>
         ) : (
-          <ServiceInformation service={activeService} />
+          <ServiceInformation
+            service={activeService}
+            showFaq={
+              !["ott", "bank-transfer", "cylinder", "cable-tv", "upi-cashpoint"].includes(
+                service,
+              )
+            }
+          />
         )}
         {service === "mobile" && (
           <div className="mt-8 space-y-8">
@@ -1315,6 +1322,8 @@ export default async function ServicePaymentPage({ params }) {
                   { q: "Which telecom operators are supported?", a: "You can recharge Jio, Airtel, Vi, and BSNL numbers across all Indian telecom circles." },
                   { q: "What if my payment is deducted but recharge fails?", a: "In rare cases of operator timeout, the amount is automatically refunded to your original payment method or finUnique wallet." },
                   { q: "Can I pay my postpaid mobile bill here?", a: "Yes, simply switch to the Postpaid option, enter your mobile number and operator, and pay your bill." },
+                  { q: "Can I recharge a number on a different operator?", a: "Yes. Select the operator currently serving the number and verify the fetched details before paying." },
+                  { q: "What should I check before confirming a recharge?", a: "Review the mobile number, operator, circle, plan benefits, and validity because completed recharges may not be reversible." },
                 ].map((faq) => (
                   <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                     <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>
@@ -1359,15 +1368,16 @@ export default async function ServicePaymentPage({ params }) {
                 ))}
               </div>
             </div>
-
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 lg:grid lg:grid-cols-[0.7fr_1.3fr] lg:gap-8">
               <h3 className="text-lg font-bold text-[#0C3D4C]">OTT Subscription FAQs</h3>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:mt-0">
                 {[
-                  { q: "How quickly is my OTT subscription activated?", a: "Most OTT plans and voucher codes are delivered and activated instantly after payment confirmation." },
-                  { q: "Can I renew an existing OTT plan?", a: "Yes, enter your registered mobile number or email, choose your plan, and renew without losing your watchlist." },
-                  { q: "What payment methods are accepted?", a: "You can pay using UPI, debit/credit cards, netbanking, or your finUnique wallet." },
-                  { q: "Are there any cashback or bundle deals?", a: "Check the Offers & Deals section above for eligible first-time user discounts and bank promotions." },
+                  { q: "How quickly is my OTT subscription activated?", a: "Most OTT plans and voucher codes are delivered and activated after payment confirmation; timing can depend on the platform." },
+                  { q: "Can I renew an existing OTT plan?", a: "Yes, choose the supported platform and plan, then enter the account details requested before confirming." },
+                  { q: "What payment methods are accepted?", a: "Available payment options are shown during checkout. Review them before confirming the renewal." },
+                  { q: "Are there any cashback or bundle deals?", a: "Check the offers shown on the page and review each offer's eligibility and terms before payment." },
+                  { q: "Which subscription details should I review?", a: "Verify the streaming platform, plan, account identifier, price, and validity period before continuing." },
+                  { q: "What if payment succeeds but my subscription is not active?", a: "Check the transaction status and keep its reference. Contact support or the platform before paying again." },
                 ].map((faq) => (
                   <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                     <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>
@@ -1404,15 +1414,16 @@ export default async function ServicePaymentPage({ params }) {
                 ))}
               </div>
             </div>
-
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
               <h3 className="text-lg font-bold text-[#0C3D4C]">Bank Transfer FAQs</h3>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 {[
-                  { q: "How fast is an IMPS bank transfer?", a: "IMPS transfers are processed in real time and credited within seconds, 24x7." },
-                  { q: "What details do I need to send money?", a: "You only need the recipient's bank account number, IFSC code, and account holder name." },
-                  { q: "Can I save frequent recipients?", a: "Yes, use the finUnique Contact Book to save and verify recipients for one-tap repeat transfers." },
-                  { q: "Where do I find my transfer reference?", a: "Every completed transfer generates a UTR number and digital receipt in your transaction history." },
+                  { q: "How fast is an IMPS bank transfer?", a: "IMPS transfers are processed in real time; final credit timing can depend on the banks involved." },
+                  { q: "What details do I need to send money?", a: "Enter the recipient's account number, IFSC code, and any other details requested for the transfer." },
+                  { q: "Can I save frequent recipients?", a: "Use the Contact Book if available to save and verify recipients for future transfers." },
+                  { q: "Where do I find my transfer reference?", a: "Completed transfers show a UTR or transaction reference in the relevant transaction history." },
+                  { q: "What should I verify before confirming a transfer?", a: "Check the recipient name, account number, IFSC, amount, and transfer mode carefully." },
+                  { q: "What if a transfer is pending or sent to the wrong account?", a: "Keep the UTR and contact your bank promptly. Do not retry until you confirm the status." },
                 ].map((faq) => (
                   <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                     <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>
@@ -1452,15 +1463,16 @@ export default async function ServicePaymentPage({ params }) {
                 ))}
               </div>
             </div>
-
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
               <h3 className="text-lg font-bold text-[#0C3D4C]">LPG Cylinder Booking FAQs</h3>
               <div className="mt-4 grid gap-3">
                 {[
-                  { q: "Which LPG gas providers are supported?", a: "You can book refills for Indane, Bharat Gas, and HP Gas on finUnique." },
-                  { q: "What details do I need to book a cylinder?", a: "Select your LPG provider and enter your 10-digit registered mobile number or Consumer ID." },
-                  { q: "Can I pay online for my LPG cylinder?", a: "Yes, pay securely using UPI, debit/credit cards, netbanking, or your finUnique wallet." },
-                  { q: "How will I know my booking is confirmed?", a: "You receive an instant booking confirmation and digital receipt on finUnique and SMS." },
+                  { q: "Which LPG gas providers are supported?", a: "Available LPG providers are shown on the booking form; confirm your provider before continuing." },
+                  { q: "What details do I need to book a cylinder?", a: "Select your LPG provider and enter the consumer number or registered mobile details requested." },
+                  { q: "Can I pay online for my LPG cylinder?", a: "Use the payment options shown during checkout and review the final amount before confirming." },
+                  { q: "How will I know my booking is confirmed?", a: "Check for the booking confirmation and save the booking or transaction reference." },
+                  { q: "Can I book a cylinder at any time?", a: "Booking availability depends on the LPG provider and its service schedule; check the status shown during the request." },
+                  { q: "What if my payment is deducted but the booking is pending?", a: "Check the transaction history and keep the reference. Contact support before submitting another payment." },
                 ].map((faq) => (
                   <div key={faq.q} className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                     <h4 className="text-sm font-semibold text-[#0C3D4C]">{faq.q}</h4>
@@ -1469,6 +1481,7 @@ export default async function ServicePaymentPage({ params }) {
                 ))}
               </div>
             </div>
+
           </div>
         )}
       </section>

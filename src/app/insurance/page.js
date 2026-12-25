@@ -985,14 +985,13 @@ export default function InsurancePage() {
       <InsuranceBenefitsSection />
       <PartnersSection />
 
+      <ContactBanner />
       <div className="bg-white lg:px-16">
         <FAQ
           faqs={faqs}
           subheading="Understand insurance categories, policy selection, premiums, renewals, and claims. Exact terms and requirements depend on the insurer and policy."
         />
       </div>
-
-      <ContactBanner />
     </main>
   );
 }

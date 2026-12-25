@@ -43,8 +43,8 @@ export default function Home() {
       <OurServicesSection />
       <SimpleProcessSection />
       <ComplianceSection />
-      <HomeFAQ />
       <ContactBanner variant="home" />
+      <HomeFAQ />
     </>
   );
 }

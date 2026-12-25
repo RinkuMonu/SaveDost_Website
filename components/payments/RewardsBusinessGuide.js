@@ -81,6 +81,7 @@ const checks = [
   "Keep the relevant transaction reference."
 ];
 
+/*
 const questions = [
   [
     "Does every FinUnique payment earn a reward?",
@@ -115,6 +116,7 @@ const questions = [
     "Review the offer requirements and stated processing period, then contact authorised support with your transaction reference."
   ]
 ];
+*/
 
 export default function RewardsBusinessGuide() {
   const pathname = usePathname();
@@ -416,6 +418,7 @@ export default function RewardsBusinessGuide() {
 
         </section>
 
+        {/*
         <section className="border-t border-[#d9e9ec] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14">
 
           <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
@@ -441,6 +444,7 @@ export default function RewardsBusinessGuide() {
           </div>
 
         </section>
+        */}
 
       </div>
 

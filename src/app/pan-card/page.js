@@ -286,18 +286,16 @@ function page() {
         </div>
       </section>
 
+      <PartnersSection />
+
+      <TestimonialSlider />
+      <ContactBanner />
       <FAQ
         faqs={panFaqs}
         label="PAN Card Help"
         title="PAN Card FAQs"
         subheading="Quick answers about Form 49A vs 49AA, e-PAN validity, corrections, duplicates, and Aadhaar matching."
       />
-
-      <PartnersSection />
-
-      <TestimonialSlider />
-
-      <ContactBanner />
     </>
   );
 }

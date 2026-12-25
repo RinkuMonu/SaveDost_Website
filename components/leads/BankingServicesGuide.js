@@ -702,6 +702,7 @@ export default function BankingServicesGuide() {
           </div>
 
           {/* FAQs */}
+          {/*
           <div className="border-t border-[#e3f0f3] bg-[#f6fafb] p-6 sm:p-10">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
@@ -742,6 +743,7 @@ export default function BankingServicesGuide() {
               })}
             </div>
           </div>
+          */}
         </div>
 
         {/* All 3 Products At-a-Glance Comparison */}

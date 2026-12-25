@@ -264,6 +264,11 @@ const creditLifeFaqs = [
   ],
 ];
 
+const visibleCreditLifeFaqs = [
+  ...creditLifeFaqs.slice(0, 4),
+  ...additionalFaqs.slice(0, 3),
+];
+
 export default function Page() {
   return (
     <>
@@ -839,35 +844,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Additional FAQs */}
-      <section className="bg-white px-4 py-16 sm:px-6 lg:py-20">
-        <div className="mx-auto max-w-4xl">
-          <SectionHeading
-            eyebrow="More things to know"
-            title="Additional questions about credit life"
-            description="A few more practical questions that borrowers may have when reviewing loan-linked insurance."
-          />
-          <div className="space-y-3">
-            {additionalFaqs.map(([question, answer]) => (
-              <details
-                key={question}
-                className="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-amber-300"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900">
-                  <span>{question}</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-800 transition group-open:rotate-180">
-                    ↓
-                  </span>
-                </summary>
-                <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600">
-                  {answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Educational note */}
       <section className="bg-white px-4 pb-16 sm:px-6 lg:pb-20">
         <div className="mx-auto max-w-7xl rounded-2xl border border-amber-200 bg-amber-50/60 p-6 sm:p-8">
@@ -891,7 +867,7 @@ export default function Page() {
           </h2>
 
           <div className="mt-5 grid gap-3">
-            {creditLifeFaqs.map(([question, answer]) => (
+            {visibleCreditLifeFaqs.map(([question, answer]) => (
               <details
                 key={question}
                 className="rounded-xl border border-[#e1edf0] px-4 py-3"

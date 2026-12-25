@@ -392,13 +392,14 @@ function page() {
 
       <BBPSExtendedSections />
 
+      <ContactBanner />
+
       <div className="w-full bg-[#f3f9fb]">
         <FAQ
           faqs={faqs}
           subheading="Find answers to common questions about BBPS bill payments and support."
         />
       </div>
-      <ContactBanner />
     </>
   );
 }

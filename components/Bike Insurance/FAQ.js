@@ -11,6 +11,7 @@ export default function FAQ({
 }) {
   const [openIndex, setOpenIndex] = useState(0);
   const sectionId = useId().replace(/:/g, "");
+  const visibleFaqs = faqs.slice(0, 7);
 
   return (
     <section id="faq" className="bg-[#f6fafb] px-4 py-10 sm:px-8 sm:py-16 lg:py-24">
@@ -26,7 +27,7 @@ export default function FAQ({
         </div>
 
         <div className="divide-y divide-[#dcebed] border-y border-[#dcebed]">
-          {faqs.map(({ question, answer }, index) => {
+          {visibleFaqs.map(({ question, answer }, index) => {
             const open = openIndex === index;
             const buttonId = `${sectionId}-faq-button-${index}`;
             const panelId = `${sectionId}-faq-panel-${index}`;

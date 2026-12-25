@@ -286,7 +286,7 @@ function Coin({ size = 40 }) {
   const handleAuth = useCallback(async (err) => {
     if (err?.status === 401) { try { await fetch("/api/auth/logout", { method: "POST" }); } catch {} clearClientSession(); return true; }
     return false;
-  }, [router]);
+  }, []);
 
   useEffect(() => {
     let alive = true;

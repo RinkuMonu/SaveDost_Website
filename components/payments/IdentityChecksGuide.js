@@ -81,6 +81,7 @@ const commonChecks = [
   "Keep sensitive credentials and documents protected."
 ];
 
+/*
 const questions = [
   [
     "What is the purpose of identity verification?",
@@ -115,6 +116,7 @@ const questions = [
     "No. It is an informational document readiness checklist. It does not collect identity information or generate a verification result."
   ]
 ];
+*/
 
 export default function IdentityChecksGuide() {
   const pathname = usePathname();
@@ -462,6 +464,7 @@ export default function IdentityChecksGuide() {
 
         </section>
 
+        {/*
         <section className="border-t border-[#d9e9ec] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14">
 
           <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
@@ -487,6 +490,7 @@ export default function IdentityChecksGuide() {
           </div>
 
         </section>
+        */}
 
         <section className="bg-[#0C3D4C] px-6 py-10 text-center text-white">
 

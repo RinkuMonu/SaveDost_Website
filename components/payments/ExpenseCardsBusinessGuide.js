@@ -62,6 +62,7 @@ const articles = [
   }
 ];
 
+/*
 const questions = [
   ["Who can benefit from business expense cards?", "Businesses with employees, departments, field teams and recurring operational purchases may benefit from structured expense management."],
   ["Can expense cards be used for travel?", "Eligible travel purchases may be supported depending on the card product and merchant acceptance."],
@@ -69,6 +70,7 @@ const questions = [
   ["Why should employees retain receipts?", "Receipts provide purchase details and help finance teams verify and reconcile business expenses."],
   ["Does the calculator change my card limit?", "No. It provides a planning estimate only and does not access accounts or change card limits."]
 ];
+*/
 
 export default function ExpenseCardsBusinessGuide() {
   const pathname = usePathname();
@@ -198,6 +200,7 @@ export default function ExpenseCardsBusinessGuide() {
           </div>
         </div>
 
+        {/*
         <div className="bg-[#edf8fa] p-6 md:p-10">
           <h2 className="text-2xl font-bold text-[#103f4d]">
             Frequently Asked Questions About Business Spending
@@ -213,6 +216,7 @@ export default function ExpenseCardsBusinessGuide() {
             ))}
           </div>
         </div>
+        */}
 
         <div className="bg-[#103f4d] p-8 text-center text-white">
           <h2 className="text-2xl font-bold">

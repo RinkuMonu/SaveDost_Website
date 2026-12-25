@@ -437,6 +437,18 @@ const privacySections = [
             q: "Does finUnique store my fingerprint?",
             a: "No. For AePS and other applicable identity checks, your fingerprint is used for verification through authorised partners. finUnique does not store your fingerprint or biometric information.",
           },
+          {
+            q: "How can I ask about the personal information linked to my account?",
+            a: "Contact support@finuniques.in from your registered details and describe your request. The team may need to verify your identity before responding.",
+          },
+          {
+            q: "How is information shared to complete a transaction?",
+            a: "Information needed to process a request may be shared with the relevant bank, payment partner, service provider, or authorised verification partner.",
+          },
+          {
+            q: "How can I contact finUnique about privacy?",
+            a: "Email support@finuniques.in with your privacy question. Do not include passwords, OTPs, UPI PINs, or other authentication credentials.",
+          },
         ].map((faq) => (
           <div key={faq.q} className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
             <p className="font-bold text-[#0C3D4C]">{faq.q}</p>
@@ -451,6 +463,10 @@ const privacySections = [
 export default function Privacy() {
   const [activeSection, setActiveSection] = useState("introduction");
   const sectionRefs = useRef([]);
+  const faqSection = privacySections.find(
+    (section) => section.id === "privacy-policy-faqs"
+  );
+  const faqSectionIndex = privacySections.indexOf(faqSection);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -553,7 +569,9 @@ export default function Privacy() {
                 </dl>
               </div>
 
-              {privacySections.map((section, index) => (
+              {privacySections
+                .filter((section) => section.id !== "privacy-policy-faqs")
+                .map((section, index) => (
                 <div
                   key={section.id}
                   id={section.id}
@@ -574,7 +592,7 @@ export default function Privacy() {
                   </div>
                   <div>{section.content}</div>
                 </div>
-              ))}
+                ))}
           </main>
 
           {/* Additional Info Card */}
@@ -613,6 +631,27 @@ export default function Privacy() {
                 </Link>
               </div>
             </div>
+            {faqSection && (
+              <div
+                id={faqSection.id}
+                ref={(el) => (sectionRefs.current[faqSectionIndex] = el)}
+                className={`scroll-mt-28 mb-5 rounded-2xl border bg-white p-5 transition-all duration-300 sm:p-7 ${
+                  activeSection === faqSection.id
+                    ? "border-[#80cbd8] shadow-[0_14px_35px_rgba(2,99,129,0.11)]"
+                    : "border-[#e1ecee] shadow-[0_7px_22px_rgba(12,61,76,0.05)] hover:border-[#b9dce3] hover:shadow-[0_12px_30px_rgba(12,61,76,0.09)]"
+                }`}
+              >
+                <div className="mb-5 flex items-center gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e6f5f7] text-[#026381] [&_svg]:h-6 [&_svg]:w-6">
+                    <span>{faqSection.icon}</span>
+                  </div>
+                  <h2 className="text-xl font-extrabold text-[#0C3D4C] sm:text-2xl">
+                    {faqSection.title}
+                  </h2>
+                </div>
+                <div>{faqSection.content}</div>
+              </div>
+            )}
           </div>
         </div>
       </section>

@@ -147,7 +147,7 @@ function CheckoutConfirmationInner() {
       if (info.kind === "unavailable" || isMockUnavailableError(e)) setMockUnavailable(true);
       setError(info.message); setErrorKind(info.kind);
     } finally { if (!cancelledRef?.current) setLoading(false); }
-  }, [isMock, modeLoading, ref, returnTo, router]);
+  }, [isMock, modeLoading, ref]);
 
   useEffect(() => {
     if (modeLoading) return undefined;

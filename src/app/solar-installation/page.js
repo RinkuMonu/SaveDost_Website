@@ -249,10 +249,10 @@ export default function SolarInstallationPage() {
                 <Sun size={21} aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                Solar Installation FAQs ({solarFaqs.length})
+                Solar Installation FAQs ({Math.min(solarFaqs.length, 7)})
               </h3>
               <div className="mt-4 grid gap-2.5">
-                {solarFaqs.map(([q, a]) => (
+                {solarFaqs.slice(0, 7).map(([q, a]) => (
                   <details
                     key={q}
                     className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-4 py-3 open:bg-white"

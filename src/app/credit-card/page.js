@@ -235,13 +235,13 @@ export default function CreditCardPage() {
         </div>
       </section>
 
+      <ContactBanner />
       <FAQ
         faqs={creditFaqs}
         label="Credit Card Help"
         title="Credit Card FAQs"
         subheading="Clear answers on eligibility, cashback vs rewards, minimum due, utilisation, and secured cards. Approval is determined by the issuing bank."
       />
-      <ContactBanner />
     </main>
   );
 }

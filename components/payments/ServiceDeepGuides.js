@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import ScrollReveal from "../ScrollReveal";
 import { serviceGuidesData } from "./serviceGuidesData";
+import OttSubscriptionSections from "./OttSubscriptionSections";
 import {
   ElectricityBillEstimator,
   FastagTripPlanner,
@@ -37,11 +38,12 @@ function renderInteractiveTool(toolKey) {
   }
 }
 
-export default function ServiceDeepGuides({ slug }) {
+export default function ServiceDeepGuides({ slug, showFaq = true }) {
   const guide = serviceGuidesData[slug];
   if (!guide) return null;
 
   const toolElement = renderInteractiveTool(guide.tool);
+  const visibleFaqs = guide.faqs.slice(0, 7);
 
   return (
     <div className="mt-16 overflow-hidden rounded-[28px] border border-[#d9e9ec] bg-white shadow-[0_18px_45px_rgba(12,61,76,.07)]">
@@ -105,7 +107,13 @@ export default function ServiceDeepGuides({ slug }) {
       </section>
 
       {/* Unique Comparison Table */}
-      {guide.comparison && (
+      {slug === "ott" ? (
+        <OttSubscriptionSections
+          comparison={guide.comparison}
+          stepsTitle={guide.stepsTitle}
+          steps={guide.steps}
+        />
+      ) : guide.comparison ? (
         <section className="border-t border-[#dcebed] bg-[#eaf7f9] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
           <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
             <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
@@ -201,50 +209,52 @@ export default function ServiceDeepGuides({ slug }) {
             )}
           </div>
         </section>
-      )}
+      ) : null}
 
       {/* Step-by-Step Guide */}
-      <section className="border-t border-[#dcebed] bg-[#07566c] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
-        <ScrollReveal className="max-w-3xl">
-          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
-            Step-by-Step Guide
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold">{guide.stepsTitle}</h2>
-        </ScrollReveal>
-        <div
-          className={
-            slug === "cylinder"
-              ? "mt-9 grid gap-0 lg:max-w-4xl"
-              : "mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-          }
-        >
-          {guide.steps.map((step, index) => (
-            <ScrollReveal
-              key={step.title}
-              delay={index * 0.06}
-              className={slug === "cylinder" ? "relative z-10" : "h-full"}
-            >
-              <article
-                className={
-                  slug === "cylinder"
-                    ? `relative ml-3 border-l-2 pl-8 before:absolute before:-left-[0.45rem] before:top-1 before:h-3 before:w-3 before:rounded-full before:bg-[#91d05a] ${
-                        index === guide.steps.length - 1
-                          ? "border-l-transparent pb-0"
-                          : "border-white/20 pb-8"
-                      }`
-                    : "h-full rounded-2xl border border-white/12 bg-white/7 p-5"
-                }
+      {slug !== "ott" && (
+        <section className="border-t border-[#dcebed] bg-[#07566c] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+          <ScrollReveal className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
+              Step-by-Step Guide
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold">{guide.stepsTitle}</h2>
+          </ScrollReveal>
+          <div
+            className={
+              slug === "cylinder"
+                ? "mt-9 grid gap-0 lg:max-w-4xl"
+                : "mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            }
+          >
+            {guide.steps.map((step, index) => (
+              <ScrollReveal
+                key={step.title}
+                delay={index * 0.06}
+                className={slug === "cylinder" ? "relative z-10" : "h-full"}
               >
-                <span className="text-xs font-black tracking-[.16em] text-[#91d05a]">
-                  STEP 0{index + 1}
-                </span>
-                <h3 className="mt-3 text-lg font-extrabold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-white/75">{step.text}</p>
-              </article>
-            </ScrollReveal>
-          ))}
-        </div>
-      </section>
+                <article
+                  className={
+                    slug === "cylinder"
+                      ? `relative ml-3 border-l-2 pl-8 before:absolute before:-left-[0.45rem] before:top-1 before:h-3 before:w-3 before:rounded-full before:bg-[#91d05a] ${
+                          index === guide.steps.length - 1
+                            ? "border-l-transparent pb-0"
+                            : "border-white/20 pb-8"
+                        }`
+                      : "h-full rounded-2xl border border-white/12 bg-white/7 p-5"
+                  }
+                >
+                  <span className="text-xs font-black tracking-[.16em] text-[#91d05a]">
+                    STEP 0{index + 1}
+                  </span>
+                  <h3 className="mt-3 text-lg font-extrabold text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75">{step.text}</p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Optional Service-Specific Highlights / Usage Info */}
       {guide.highlights && (
@@ -386,30 +396,31 @@ export default function ServiceDeepGuides({ slug }) {
         </section>
       )}
 
-      {/* Service-Specific FAQs */}
-      <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
-        <div className="max-w-3xl">
-          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-            Frequently Asked Questions ({guide.faqs.length})
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C]">
-            {guide.faqsTitle || "Common questions about this service"}
-          </h2>
-        </div>
-        <div className="mt-8 grid gap-3">
-          {guide.faqs.map(({ question, answer }) => (
-            <details
-              key={question}
-              className="rounded-2xl border border-[#d9edf2] bg-white px-5 py-4 open:shadow-[0_8px_22px_rgba(12,61,76,.05)]"
-            >
-              <summary className="cursor-pointer text-sm font-extrabold text-[#0C3D4C] sm:text-base">
-                {question}
-              </summary>
-              <p className="mt-2.5 text-sm leading-6 text-slate-600">{answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      {showFaq && (
+        <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
+              Frequently Asked Questions ({visibleFaqs.length})
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold text-[#0C3D4C]">
+              {guide.faqsTitle || "Common questions about this service"}
+            </h2>
+          </div>
+          <div className="mt-8 grid gap-3">
+            {visibleFaqs.map(({ question, answer }) => (
+              <details
+                key={question}
+                className="rounded-2xl border border-[#d9edf2] bg-white px-5 py-4 open:shadow-[0_8px_22px_rgba(12,61,76,.05)]"
+              >
+                <summary className="cursor-pointer text-sm font-extrabold text-[#0C3D4C] sm:text-base">
+                  {question}
+                </summary>
+                <p className="mt-2.5 text-sm leading-6 text-slate-600">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -1427,11 +1427,11 @@ function Page() {
         </div>
       </section>
 
+      <ContactBanner />
       <FAQ
         faqs={faqs}
         subheading="Find answers to common questions about travel booking and support."
       />
-      <ContactBanner />
     </>
   );
 }

@@ -224,10 +224,10 @@ export default function WifiPage() {
                 <Wifi size={20} aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-xl font-extrabold text-[#0C3D4C]">
-                Wi-Fi Connection FAQs ({wifiFaqs.length})
+                Wi-Fi Connection FAQs ({Math.min(wifiFaqs.length, 7)})
               </h3>
               <div className="mt-4 grid gap-2.5">
-                {wifiFaqs.map(([q, a]) => (
+                {wifiFaqs.slice(0, 7).map(([q, a]) => (
                   <details
                     key={q}
                     className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-4 py-3 open:bg-white"

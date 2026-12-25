@@ -40,11 +40,6 @@ const homeFaqs = [
     answer:
       "You can explore services and enter the required details on the website. When an app is required to complete the transaction, a QR code and official app-store links will be shown.",
   },
-  {
-    question: "Where can I get help with my account or a transaction?",
-    answer:
-      "Use the Contact Us page or email support@finuniques.in with your registered mobile number and transaction reference. Support is available Monday to Saturday, 9:30 AM to 6:30 PM.",
-  },
 ];
 
 export default function HomeFAQ() {

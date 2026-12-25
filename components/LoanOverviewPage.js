@@ -18,7 +18,7 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
-import FAQ from "./Bike Insurance/FAQ";
+// import FAQ from "./Bike Insurance/FAQ";
 import ScrollReveal from "./ScrollReveal";
 
 const loanCategories = [
@@ -102,6 +102,7 @@ const selectionGuide = [
   },
 ];
 
+/*
 const faqs = [
   {
     question: "How do I choose the right loan category?",
@@ -124,6 +125,7 @@ const faqs = [
       "An EMI estimate helps compare amounts and tenures against your monthly budget. The final repayment is based on the lender’s approved rate, fees, and terms.",
   },
 ];
+*/
 
 export default function LoanOverviewPage() {
   return (
@@ -405,12 +407,14 @@ export default function LoanOverviewPage() {
         </div>
       </section>
 
+      {/*
       <FAQ
         faqs={faqs}
         label="Loan Help Centre"
         title="Loan Overview Frequently Asked Questions"
         subheading="Clear answers about selecting a loan, preparing documents, EMI planning and lender decisions."
       />
+      */}
     </>
   );
 }

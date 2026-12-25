@@ -437,13 +437,13 @@ const capabilities = {
   ],
 };
 
-export default function ServiceInformation({ service }) {
+export default function ServiceInformation({ service, showFaq }) {
   if (service.slug === "mobile") {
     return <MobileRechargeGuide />;
   }
 
   if (serviceGuidesData[service.slug]) {
-    return <ServiceDeepGuides slug={service.slug} />;
+    return <ServiceDeepGuides slug={service.slug} showFaq={showFaq} />;
   }
 
   const description =

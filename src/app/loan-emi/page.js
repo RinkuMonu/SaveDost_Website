@@ -86,6 +86,8 @@ export default function LoanEMIPage() {
                 { q: "Does a longer tenure reduce my EMI?", a: "Yes, a longer tenure lowers your monthly EMI, though total interest paid over the loan term is higher." },
                 { q: "Can I use this calculator for Business and Personal Loans?", a: "Yes, you can adjust the amount, interest rate, and tenure to estimate EMIs for any loan type on finUnique." },
                 { q: "Are there any charges for using the EMI calculator?", a: "No, the finUnique Loan EMI Calculator is completely free to use as many times as you like." },
+                { q: "Can I compare different loan amounts or tenures?", a: "Yes. Change the principal, interest rate, or tenure and compare the resulting estimates before discussing an offer with a lender." },
+                { q: "Does the estimated EMI include every loan charge?", a: "The calculator estimate may not include processing fees, insurance, or other lender charges. Check the lender's final repayment schedule." },
               ].map((faq) => (
                 <div key={faq.q} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
                   <h3 className="text-base font-semibold text-[#0C3D4C]">{faq.q}</h3>

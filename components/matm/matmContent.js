@@ -385,11 +385,6 @@ export const matmContent = {
             "You can do cash withdrawal, balance enquiry, and print or view a mini statement of recent transactions.",
         },
         {
-          question: "Do I need an account with Finunique?",
-          answer:
-            "No. You need a bank account with an active debit card and PIN. Finunique provides the mATM service point.",
-        },
-        {
           question: "Which cards are accepted?",
           answer:
             "Debit cards from all major banks, including RuPay, Visa, and Mastercard cards linked to active accounts.",
@@ -398,11 +393,6 @@ export const matmContent = {
           question: "Is it safe to use mATM?",
           answer:
             "Yes. Transactions are encrypted, you enter your PIN yourself, merchants are authorised, and you receive an instant receipt.",
-        },
-        {
-          question: "Can the merchant see my PIN?",
-          answer:
-            "No. You enter your PIN yourself on the device. The merchant never sees or stores it.",
         },
         {
           question: "Do I get a receipt for every transaction?",
@@ -417,21 +407,6 @@ export const matmContent = {
           question: "What if money is debited but the transaction fails?",
           answer:
             "Keep the reference ID from the receipt and contact Finunique support. Eligible amounts are reversed as per bank and settlement timelines.",
-        },
-        {
-          question: "Can I use mATM in rural areas?",
-          answer:
-            "Yes. Finunique mATM points are designed for neighbourhood, semi-urban, and rural locations where bank branches are far.",
-        },
-        {
-          question: "Is mATM the same as AEPS?",
-          answer:
-            "No. mATM uses a debit card and PIN, while AEPS uses Aadhaar and fingerprint authentication.",
-        },
-        {
-          question: "Who can operate an mATM point?",
-          answer:
-            "Shopkeepers, retailers, rural agents, and small businesses authorised by Finunique can operate mATM points.",
         },
       ],
     },

@@ -190,6 +190,16 @@ export const aepsContent = {
           answer:
             "Onboarding is done through Finunique support. Complete the required verification and setup, then begin offering AEPS services.",
         },
+        {
+          question: "What does a customer need for an AEPS transaction?",
+          answer:
+            "The customer needs an Aadhaar-linked bank account and must complete the identity verification requested at an authorised AEPS point.",
+        },
+        {
+          question: "What should a customer do if an AEPS transaction is debited but not completed?",
+          answer:
+            "Keep the transaction reference, check the final status, and contact the bank or support team before trying again.",
+        },
       ],
     },
   ],

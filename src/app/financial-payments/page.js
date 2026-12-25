@@ -759,6 +759,7 @@ export default function FinancialPaymentsPage() {
         </section>
       </ScrollReveal>
 
+      <ContactBanner />
       <ScrollReveal>
         <FAQ
           faqs={faqs}
@@ -767,7 +768,6 @@ export default function FinancialPaymentsPage() {
           subheading="Helpful answers before you begin a financial payment."
         />
       </ScrollReveal>
-      <ContactBanner />
     </main>
   );
 }

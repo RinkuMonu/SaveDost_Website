@@ -193,10 +193,16 @@ function page() {
             </article>
           </div>
 
+        </div>
+      </section>
+
+      <ContactBanner />
+      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
           <div className="rounded-[28px] border border-[#d7e9ed] bg-white p-6 sm:p-10">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
               <ShieldCheck size={16} aria-hidden="true" />
-              Recharge Hub FAQs (8)
+              Recharge Hub FAQs (7)
             </div>
             <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C]">
               Common questions about online recharges
@@ -210,7 +216,6 @@ function page() {
                 ["What should I check before confirming any recharge?", "Verify every digit of the mobile number, Subscriber ID, or vehicle number, the chosen operator/bank, and the exact plan or bill amount."],
                 ["What if money was deducted but my recharge shows Pending?", "Do not submit a second recharge right away. Wait for status settlement or contact support with your transaction ID."],
                 ["Can a completed recharge sent to the wrong account be reversed online?", "Generally no—once an operator applies credit to an active number or ID, reversal is typically unavailable. Double-check details before paying."],
-                ["Are live recharge prices or promotional offers fixed?", "No. Telecom, DTH, and utility plan availability and pricing are set by each respective provider and may change without notice."],
               ].map(([q, a]) => (
                 <details key={q} className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-3.5 open:bg-white">
                   <summary className="cursor-pointer font-bold text-[#0C3D4C]">{q}</summary>
@@ -221,8 +226,6 @@ function page() {
           </div>
         </div>
       </section>
-
-      <ContactBanner />
     </>
   );
 }

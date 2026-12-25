@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+// import { useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -262,6 +262,7 @@ const rechargeTips = [
   },
 ];
 
+/*
 const mobileFaqs = [
   {
     question: "What is the difference between prepaid mobile recharge and postpaid bill payment?",
@@ -314,9 +315,10 @@ const mobileFaqs = [
       "Open the Recharge History section from your account to view previous numbers, operators, amounts, statuses, dates, and unique Transaction IDs for reference or support inquiries.",
   },
 ];
+*/
 
 export default function MobileRechargeGuide() {
-  const [openFaq, setOpenFaq] = useState(0);
+  // const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <div className="mt-16 overflow-hidden rounded-[28px] border border-[#d9e9ec] bg-white shadow-[0_18px_45px_rgba(12,61,76,.07)]">
@@ -754,6 +756,7 @@ export default function MobileRechargeGuide() {
 
       {/* J. Frequently Asked Questions */}
       <section className="border-t border-[#e1edef] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+        {/*
         <div className="max-w-3xl">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
             Help Centre
@@ -802,6 +805,7 @@ export default function MobileRechargeGuide() {
             );
           })}
         </div>
+        */}
 
         <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-[#eaf7f9] p-6 sm:flex-row sm:items-center">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-[#026381]">

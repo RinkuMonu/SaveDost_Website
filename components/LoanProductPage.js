@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import FAQ from "./Bike Insurance/FAQ";
+// import FAQ from "./Bike Insurance/FAQ";
 import LoanEMICalculator from "./LoanEMICalculator";
 import ScrollReveal from "./ScrollReveal";
 
@@ -427,12 +427,14 @@ export default function LoanProductPage({ product }) {
         </section>
       )}
 
+      {/*
       <FAQ
         faqs={product.faqs}
         label={product.faqLabel}
         title={product.faqTitle}
         subheading={product.faqIntro}
       />
+      */}
     </>
   );
 }

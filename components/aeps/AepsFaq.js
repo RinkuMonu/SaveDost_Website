@@ -32,7 +32,7 @@ function AepsFaqItem({ question, answer }) {
 export default function AepsFaqs({ faqs }) {
   return (
     <div className="mt-6 grid gap-3 data-reveal" data-stagger>
-      {faqs.map((faq) => (
+      {faqs.slice(0, 7).map((faq) => (
         <AepsFaqItem key={faq.question} question={faq.question} answer={faq.answer} />
       ))}
     </div>

@@ -429,7 +429,7 @@ const kycSections = [
             q: "What happens if I do not complete KYC?",
             a: "You may not be able to access services that require identity verification, and certain account features may remain restricted until verification is completed.",
           },
-        ].map((faq) => (
+        ].slice(0, 7).map((faq) => (
           <div key={faq.q} className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
             <p className="font-bold text-[#0C3D4C]">{faq.q}</p>
             <p className="mt-1.5 text-sm leading-6 text-slate-600">{faq.a}</p>

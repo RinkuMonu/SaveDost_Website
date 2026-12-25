@@ -1555,15 +1555,14 @@ export default function page() {
         </div>
       </section>
 
+      {/* Existing Components */}
+      <DynamicTable headers={headers} rows={rows} />
+      <ContactBanner />
       {/* Existing FAQ */}
       <FAQ
         faqs={faqs}
         subheading="Answers to common questions about car insurance plans, add-ons, NCB, renewals, EV/CNG policies, and claims. Exact terms depend on the insurer and policy."
       />
-
-      {/* Existing Components */}
-      <DynamicTable headers={headers} rows={rows} />
-      <ContactBanner />
     </main>
   );
 }

@@ -15,10 +15,10 @@ import {
   Smartphone,
   WalletCards,
 } from "lucide-react";
-import FAQ from "../Bike Insurance/FAQ";
+// import FAQ from "../Bike Insurance/FAQ";
 import {
   benefits,
-  faqs,
+  // faqs,
   governanceLinks,
   journey,
   missionVision,
@@ -739,10 +739,12 @@ export default function AboutUsPage() {
       <JourneySection />
       <GovernanceSection />
       <CtaSection />
+      {/*
       <FAQ
         faqs={faqs}
         subheading="Clear answers to common questions about finUnique and supported payment services."
       />
+      */}
     </main>
   );
 }
