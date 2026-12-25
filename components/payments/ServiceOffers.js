@@ -236,7 +236,11 @@ const serviceOfferImages = {
     "/utility-bills/water/real/offer-tap.jpg",
     "/utility-bills/water/real/offer-handwashing.jpg",
   ],
-  broadband: ["/home/ret4.png", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
+  broadband: [
+    "/image/onboarding-distributor.jpg",
+    "/image/onboarding-whitelabel.jpg",
+    "/image/onboarding-retailer.jpg",
+  ],
   challan: ["/fastag/fastag-banner.jpg", "/image/car-insurance.jpg", "/bbps/billpayment.png"],
   nps: [
     "/financial-payments/nps-contribution.png",

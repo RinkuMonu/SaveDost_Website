@@ -1,6 +1,22 @@
 "use client";
 
-import { formatINR } from "../travel-bus/busUtils";
+const inrFormatter = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
+
+export function formatINR(value) {
+  return inrFormatter.format(Number(value || 0));
+}
+
+export function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 const TAX_RATE = 0.05;
 
@@ -23,5 +39,3 @@ export function getHotelPriceBreakup(pricePerNight, nights, rooms) {
     },
   };
 }
-
-export { formatINR };
