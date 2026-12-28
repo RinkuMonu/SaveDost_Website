@@ -520,11 +520,11 @@ const termsSections = [
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Email</p>
-          <p className="mt-1 font-bold text-[#026381]">support@finuniques.in</p>
+          <p className="mt-1 font-bold text-[#026381]">Help@finuniques.in</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Phone</p>
-          <p className="mt-1 font-bold text-[#0C3D4C]">0141-4511098</p>
+          <p className="mt-1 font-bold text-[#0C3D4C]">8503886688</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Address</p>
@@ -565,7 +565,7 @@ const termsSections = [
           },
           {
             q: "How can I close my finUnique account?",
-            a: "For any assistance regarding your account, please connect with our customer support team at support@finuniques.in. Our team will be happy to assist you with your queries. Certain transaction and KYC records may still need to be retained for legal or regulatory reasons.",
+            a: "For any assistance regarding your account, please connect with our customer support team at Help@finuniques.in. Our team will be happy to assist you with your queries. Certain transaction and KYC records may still need to be retained for legal or regulatory reasons.",
           },
         ].map((faq) => (
           <div key={faq.q} className="rounded-xl border border-[#d9edf2] bg-[#f7fbfc] p-4">
@@ -659,7 +659,7 @@ export default function TermsOfUse() {
                   Last Updated &amp; Support
                 </dt>
                 <dd className="mt-2 font-bold text-[#026381]">
-                  23 December 2026 · support@finuniques.in
+                  23 December 2026 · Help@finuniques.in
                 </dd>
               </div>
             </dl>
