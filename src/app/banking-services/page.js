@@ -1,5 +1,4 @@
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
-import LeadServicePage from "../../../components/leads/LeadServicePage";
 import BankingServicesGuide from "../../../components/leads/BankingServicesGuide";
 
 export const dynamic = "force-dynamic";
@@ -11,12 +10,7 @@ const originalPageMetadata = {
 };
 
 export default function BankingServicesPage() {
-  return (
-    <>
-      <LeadServicePage productType="BANKING" />
-      <BankingServicesGuide />
-    </>
-  );
+  return <BankingServicesGuide />;
 }
 
 export const metadata = buildApprovedPageMetadata("/banking-services", originalPageMetadata);

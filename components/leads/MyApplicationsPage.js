@@ -27,6 +27,10 @@ const PRODUCT_LABELS = {
   PAYMENT_SOLUTIONS: "Payment Solutions",
 };
 
+const UTILITY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_UTILITY_LOGIN_URL ||
+  "https://utility.finuniques.in/login";
+
 export default function MyApplicationsPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
@@ -78,7 +82,7 @@ export default function MyApplicationsPage() {
   useEffect(() => {
     if (session === null) return;
     if (!session?.authenticated) {
-      window.location.assign(`/login?returnTo=${encodeURIComponent(window.location.pathname)}`);
+      window.location.assign(UTILITY_LOGIN_URL);
       return;
     }
     loadApplications();
