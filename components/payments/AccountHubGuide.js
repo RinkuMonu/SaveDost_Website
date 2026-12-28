@@ -603,12 +603,6 @@ export default function AccountHubGuide() {
                 tag: "Inbound",
               },
               {
-                title: "Wallet & Statements",
-                desc: "Review wallet balance, recent credits, debits, and transaction logs.",
-                href: "/wallet",
-                tag: "Balance",
-              },
-              {
                 title: "Notifications",
                 desc: "Track real-time payment, payout, KYC, and security alerts.",
                 href: "/notifications",
