@@ -1,336 +1,307 @@
 "use client";
-
-import { useState } from "react";
+import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  AlertTriangle,
-  CarFront,
-  CheckCircle2,
-  ChevronDown,
-  Clock3,
-  Landmark,
-  ReceiptText,
-  ShieldAlert,
-  ShieldCheck,
-  XCircle,
-} from "lucide-react";
+import {CarFront, ReceiptText, ChevronDown, CheckCircle2, ShieldCheck, AlertTriangle, Clock3} from "lucide-react";
 
-const tagStates = [
-  {
-    id: "active",
-    label: "Active Tag",
-    badge: "bg-emerald-100 text-emerald-800",
-    title: "Active FASTag",
-    desc: "Check that your issuer shows the tag as active and that enough balance is available for the applicable toll.",
-  },
-  {
-    id: "low",
-    label: "Low Balance",
-    badge: "bg-amber-100 text-amber-800",
-    title: "Top Up Before Travel",
-    desc: "Recharge your account and confirm that the amount has been credited by the issuer before approaching a toll plaza.",
-  },
-  {
-    id: "blacklisted",
-    label: "Blacklisted",
-    badge: "bg-rose-100 text-rose-800",
-    title: "Check Why Your Tag Is Blocked",
-    desc: "Contact your issuing bank to check why the tag is blocked and follow its instructions before using it again.",
-  },
+const base="/utility-bills/fastag/journey-real/";
+
+const states=[
+ ["Active","Your tag is ready when the issuer confirms it is active and the usable balance covers the applicable toll.","border-blue-200 bg-blue-50 text-[#143D79]"],
+ ["Low balance","Top up the linked account, then check that the credit has reached your available balance before travel.","border-amber-200 bg-amber-50 text-amber-900"],
+ ["Blocked or inactive","Ask your issuer about the restriction, account verification or replacement. Recharging alone may not restore access.","border-rose-200 bg-rose-50 text-rose-900"],
 ];
 
-const fastagFaqs = [
-  [
-    "What does 'One Vehicle, One FASTag' mean?",
-    "Keep one active FASTag linked to your vehicle and close older tags through the issuing bank.",
-  ],
-  [
-    "How can I verify a toll deduction?",
-    "Review your issuer account statement or debit notification. Compare the toll plaza, amount and transaction reference with your journey.",
-  ],
-  [
-    "How do I find which bank issued my FASTag?",
-    "Check the bank logo printed on your windscreen FASTag sticker, search old SMS alerts for 'FASTag', or check previous recharge statements.",
-  ],
-  [
-    "Why is my security deposit separate from my usable toll balance?",
-    "Where a security deposit applies, check its terms separately from the available balance shown by your issuer.",
-  ],
-  [
-    "Can I move my FASTag sticker to another vehicle?",
-    "No. Each tag is mapped to one vehicle registration number and class. Moving it across vehicles violates NETC rules.",
-  ],
-  [
-    "What if a toll plaza deducts money twice for one crossing?",
-    "Collect both SMS debit alerts, the plaza name, timestamp, and transaction reference IDs, then raise a dispute with your issuing bank.",
-  ],
+const steps=[
+ ["Read the tag","At equipped toll plazas, an RFID reader identifies the tag attached to the vehicle."],
+ ["Validate the account","The toll system checks the tag information and applicable account status."],
+ ["Apply the tariff","The charge follows the applicable plaza tariff and registered vehicle class."],
+ ["Record the debit","For accepted transactions, the toll is charged to the linked account. Review the issuer's notification or statement."],
 ];
 
-export default function FastagRechargeSectionGuide() {
-  const [tagIdx, setTagIdx] = useState(0);
-  const currentTag = tagStates[tagIdx];
+const checklist=[
+ "Match the vehicle registration number with the issuer's record.",
+ "Confirm your existing FASTag issuer and current tag status.",
+ "Review the current toll estimates for your planned journey.",
+ "Verify the usable balance after any recent recharge.",
+ "Keep the tag securely attached according to issuer instructions.",
+ "Save the recharge reference and issuer support details.",
+];
 
-  return (
-    <div className="mt-10 space-y-7 sm:space-y-10">
-      {/* 1. Highway Slate & Emerald Hero */}
-      <section className="overflow-hidden rounded-[28px] border border-[#123f4f] bg-[linear-gradient(125deg,#102b3c_0%,#0C3D4C_60%,#086658_100%)] text-white shadow-sm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.08fr_0.92fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-emerald-300">
-              <CarFront size={14} aria-hidden="true" />
-              NETC Highway Toll Recharge
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold leading-tight sm:text-4xl">
-              Recharge Your FASTag Before Your Next Journey
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-              Top up your existing FASTag using the registered vehicle details and issuing bank. Check the credited balance and tag status before travelling.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/service-payment/recharge-history"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#0C3D4C] transition hover:bg-emerald-50"
-              >
-                <ReceiptText size={14} aria-hidden="true" />
-                View Recharge History
-              </Link>
-              <a
-                href="#fastag-status-check"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-              >
-                Understand Tag Status
-              </a>
-            </div>
-          </div>
+const faqs=[
+ ["Where can I find my FASTag account identifier?","Check the issuing bank's app, welcome message or account statement. Enter the registration number or other identifier requested by the recharge form."],
+ ["Can I recharge a FASTag issued by another bank?","Choose the actual FASTag issuer in the supported provider list. The payment account and FASTag issuer do not necessarily have to be the same bank."],
+ ["Is the security deposit available for toll payments?","Check your issuer's terms. A separate security deposit should not be counted as spendable toll balance unless the issuer explicitly shows it as available."],
+ ["Are toll rates identical for cars and commercial vehicles?","No. Applicable charges depend on the plaza, registered vehicle category and tariff rules."],
+ ["Does one FASTag work on two vehicles?","No. Keep the tag linked to its registered vehicle. Follow your issuer's process if the vehicle or tag needs replacement."],
+ ["Can I buy a return journey or monthly pass?","Check the relevant toll operator or official highway portal for applicable pass eligibility, prices and validity. A normal recharge does not itself purchase a pass."],
+ ["What if my recharge went to the wrong registration number?","Contact payment support promptly with the reference and submitted details. Recovery depends on the transaction and issuer; a reversal is not guaranteed."],
+ ["What should I do if the tag sticker is damaged?","Contact your issuer for its replacement procedure. Do not transfer a sticker from another vehicle."],
+ ["Can I check tolls after completing my journey?","Yes. Review the issuer statement for the recorded deductions, plaza details and references. Keep your own trip records for comparison."],
+ ["Is the journey calculator an official toll quote?","No. It uses the amounts you enter for planning only. Actual tariffs, discounts, passes, account limits and issuer conditions can differ."],
+];
 
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/20 bg-slate-900">
-            <Image
-              src="/utility-bills/fastag/real/toll-plaza.jpg"
-              alt="View from a car at a toll booth in Suryapet, India"
-              fill
-              sizes="(max-width: 1024px) 90vw, 480px"
-              className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.03]"
-            />
-          </div>
-        </div>
-      </section>
+function Photo({file,alt,style=""}){
+ return <div className={"relative overflow-hidden "+style}>
+  <Image src={base+file+".jpg"} alt={alt} fill sizes="(max-width:768px) 90vw, 55vw" className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.035]"/>
+ </div>;
+}
 
-      {/* 2. 4-Stage Toll Plaza RFID Scan */}
-      <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">
-          At the Toll Plaza
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-          How Electronic Toll Collection Works
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["01", "RFID Reader Scan", "The toll reader identifies the RFID tag attached to the windscreen."],
-            ["02", "NETC Validation", "The electronic toll system validates the tag and linked account."],
-            ["03", "Vehicle-Class Fare", "The toll charge depends on vehicle category and applicable plaza tariff."],
-            ["04", "Toll Deduction", "The applicable amount is charged to the linked account if the transaction is accepted."],
-          ].map(([num, title, desc]) => (
-            <article
-              key={num}
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-emerald-400 hover:bg-white"
-            >
-              <span className="text-xs font-black tracking-[0.16em] text-emerald-600">
-                STAGE {num}
-              </span>
-              <h3 className="mt-2 text-base font-extrabold text-[#0C3D4C]">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+const money=n=>n.toLocaleString("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
 
-      {/* 3. Wallet Balance vs Recharge vs Toll Deduction + Visual */}
-      <section className="grid items-center gap-8 rounded-[28px] border border-slate-200 bg-slate-50 p-6 sm:p-10 lg:grid-cols-2">
-        <div className="relative aspect-[64/44] overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <Image
-            src="/utility-bills/fastag/real/recharge-before-travel.jpg"
-            alt="Man using his phone while sitting in a parked vehicle"
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.03]"
-          />
-        </div>
+const inputClass="mt-2 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-[#143D79] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#143D79]";
 
-        <div className="space-y-4">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-700">
-            Balance Management
-          </p>
-          <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
-            Understand Your FASTag Balance
-          </h2>
-          <p className="text-sm leading-7 text-slate-600">
-            Your <strong>available FASTag balance</strong> is the amount available for toll payments. Check any deposit or account conditions with the issuing bank. Verify your credited balance before travel.
-          </p>
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-950">
-            <strong>Illustrative example:</strong> ₹150 wallet balance + ₹500 recharge − ₹115 toll deduction ={" "}
-            <strong>₹535 remaining usable balance</strong>.
-          </div>
-        </div>
-      </section>
+export default function FastagRechargeSectionGuide(){
+ const [oneWay,setOneWay]=useState("350");
+ const [balance,setBalance]=useState("200");
+ const [reserve,setReserve]=useState("100");
+ const [returnTrip,setReturnTrip]=useState(false);
+ const [status,setStatus]=useState(0);
+ const [checked,setChecked]=useState([]);
 
-      {/* 4. Interactive Tag Health Simulator */}
-      <section
-        id="fastag-status-check"
-        className="scroll-mt-24 rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-10"
-      >
-        <div className="flex flex-col gap-5">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">
-              Tag Status Guide
-            </p>
-            <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C]">
-              Understand Your FASTag Status
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Select a status to see what it means. This guide does not check your live tag status.
-            </p>
-          </div>
+ const values=[oneWay,balance,reserve];
+ const valid=values.every(v=>v.trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=10000000);
+ const estimated=Number(oneWay)*(returnTrip?2:1);
+ const needed=Math.max(0,estimated+Number(reserve)-Number(balance));
+ const percentage=checked.length/checklist.length*100;
 
-          <div className="grid gap-2 sm:grid-cols-3">
-            {tagStates.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={tagIdx === idx}
-                aria-controls="fastag-status-panel"
-                onClick={() => setTagIdx(idx)}
-                className={`min-h-[48px] rounded-xl px-4 py-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#026381] ${
-                  tagIdx === idx
-                    ? "bg-[#0f172a] text-white"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
+ return <div className="mt-10 space-y-9 sm:space-y-12">
+  <section className="overflow-hidden rounded-[30px] bg-[#143D79] text-white">
+   <Photo file="expressway" alt="Vehicles travelling on an Indian highway" style="h-[230px] sm:h-[340px] lg:h-[400px]"/>
 
-        <div id="fastag-status-panel" aria-live="polite" className={`mt-6 rounded-2xl border p-6 sm:p-8 ${currentTag.id === "active" ? "border-emerald-200 bg-emerald-50" : currentTag.id === "low" ? "border-amber-200 bg-amber-50" : "border-rose-200 bg-rose-50"}`}>
-          <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${currentTag.badge}`}>
-            {currentTag.label}
-          </span>
-          <h3 className="mt-3 text-lg font-extrabold text-[#0C3D4C]">{currentTag.title}</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-600">{currentTag.desc}</p>
-        </div>
-      </section>
+   <div className="grid gap-6 p-6 sm:p-9 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+    <div>
+     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#D8F36D]">
+      <CarFront size={18}/> FASTag recharge &amp; toll payments
+     </p>
 
-      {/* 5. Issuing Banks + Windscreen Placement Split */}
-      <section className="grid items-center gap-8 rounded-[28px] border border-emerald-100 bg-emerald-50/50 p-6 sm:p-10 lg:grid-cols-2">
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">
-            Issuer Directory &amp; Placement
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C]">
-            Verify Your Issuer &amp; Tag Placement
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-slate-600">
-            Select the bank that issued your existing FASTag. Keep the tag attached to the windscreen according to the issuer instructions; do not use another vehicle&apos;s tag.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {["Axis Bank", "ICICI Bank", "IDFC FIRST", "Kotak Bank", "YES BANK"].map((bank) => (
-              <span
-                key={bank}
-                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#0C3D4C]"
-              >
-                <Landmark size={13} className="text-emerald-700" aria-hidden="true" />
-                {bank}
-              </span>
-            ))}
-          </div>
-        </div>
+     <h2 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">
+      Get road-ready before you leave.
+     </h2>
 
-        <div className="relative aspect-[64/44] overflow-hidden rounded-2xl border border-emerald-200 bg-white">
-          <Image
-            src="/utility-bills/fastag/real/vehicle.jpg"
-            alt="White SUV on a road in India"
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.03]"
-          />
-        </div>
-      </section>
-
-      {/* 6. Status & Dispute Reference */}
-      <section className="grid gap-4 md:grid-cols-3">
-        <article className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900">
-          <CheckCircle2 size={20} aria-hidden="true" />
-          <h3 className="mt-2 text-sm font-extrabold">Recharge Success</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Verify updated wallet balance inside your issuer bank app before highway departure.
-          </p>
-        </article>
-        <article className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
-          <Clock3 size={20} aria-hidden="true" />
-          <h3 className="mt-2 text-sm font-extrabold">Pending Top-Up</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Avoid paying twice immediately; check Recharge History for final confirmation.
-          </p>
-        </article>
-        <article className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-rose-900">
-          <ShieldAlert size={20} aria-hidden="true" />
-          <h3 className="mt-2 text-sm font-extrabold">Double Toll Dispute</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Share both SMS alerts, plaza name, and timestamps with your FASTag issuing bank.
-          </p>
-        </article>
-      </section>
-
-      {/* 7. Replacement & Closure Note */}
-      <section className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3">
-          <ShieldCheck size={22} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden="true" />
-          <div>
-            <h3 className="text-base font-extrabold text-[#0C3D4C]">
-              Selling Your Vehicle? Close Your Old FASTag First
-            </h3>
-            <p className="mt-1 text-xs leading-5 text-slate-600">
-              Close the tag through your issuing bank before handover so future tolls aren&apos;t
-              debited from your wallet.
-            </p>
-          </div>
-        </div>
-        <Link
-          href="/contact"
-          className="shrink-0 rounded-xl bg-[#0f172a] px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700"
-        >
-          Contact Support
-        </Link>
-      </section>
-
-      {/* 8. Frequently Asked Questions (Bottom) */}
-      <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">
-          FASTag Support
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#0C3D4C]">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
-          {fastagFaqs.map(([q, a]) => (
-            <details
-              key={q}
-              className="group rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 open:border-emerald-300 open:bg-white"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#0C3D4C]">
-                <span>{q}</span>
-                <ChevronDown
-                  size={16}
-                  className="shrink-0 text-emerald-700 transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+     <p className="mt-4 max-w-2xl text-sm leading-7 text-blue-100 sm:text-base">
+      Recharge an existing FASTag with the correct vehicle and issuer details. Plan your toll expenses, verify the credited balance and prepare for your next highway journey.
+     </p>
     </div>
-  );
+
+    <div className="rounded-2xl bg-[#D8F36D] p-5 text-[#17325B]">
+     <h3 className="text-lg font-extrabold">Plan your next drive</h3>
+     <p className="mt-2 text-sm leading-6">Estimate how much to add to your available balance.</p>
+
+     <a href="#fastag-planner" className="mt-4 block rounded-xl bg-[#143D79] px-4 py-3 text-center text-sm font-bold text-white hover:bg-[#102C58]">
+      Open journey planner
+     </a>
+
+     <Link href="/service-payment/recharge-history" className="mt-3 flex items-center justify-center gap-2 text-sm font-bold underline">
+      <ReceiptText size={16}/> View recharge history
+     </Link>
+    </div>
+   </div>
+  </section>
+
+  <section id="fastag-planner" className="scroll-mt-24 rounded-[28px] border border-[#D7E3AF] bg-[#F5F8EE] p-5 sm:p-9">
+   <h2 className="text-2xl font-black text-[#143D79] sm:text-3xl">Journey budget &amp; top-up planner</h2>
+   <p className="mt-2 text-sm leading-6 text-slate-600">Enter your own estimated toll expenses and usable balance. No payment is initiated here.</p>
+
+   <div className="mt-6 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+    <div className="grid gap-4 sm:grid-cols-2">
+
+     <label className="text-sm font-bold text-slate-700">
+      Estimated one-way tolls (₹)
+      <input type="number" min="0" max="10000000" step="0.01" value={oneWay} onChange={e=>setOneWay(e.target.value)} className={inputClass}/>
+     </label>
+
+     <label className="text-sm font-bold text-slate-700">
+      Available FASTag balance (₹)
+      <input type="number" min="0" max="10000000" step="0.01" value={balance} onChange={e=>setBalance(e.target.value)} className={inputClass}/>
+     </label>
+
+     <label className="text-sm font-bold text-slate-700">
+      Extra amount to keep (₹)
+      <input type="number" min="0" max="10000000" step="0.01" value={reserve} onChange={e=>setReserve(e.target.value)} className={inputClass}/>
+     </label>
+
+     <label className="flex items-center gap-3 text-sm font-bold text-slate-700">
+      <input type="checkbox" checked={returnTrip} onChange={e=>setReturnTrip(e.target.checked)} className="h-5 w-5 accent-[#143D79]"/>
+      Include an estimated return trip
+     </label>
+
+     <p className="text-xs leading-5 text-slate-600 sm:col-span-2">
+      Return-trip estimate assumes the same toll amount in both directions. Check current tariffs, vehicle class and applicable passes separately.
+     </p>
+    </div>
+
+    <div aria-live="polite" className="rounded-2xl bg-[#143D79] p-6 text-white">
+     <p className="text-sm text-blue-100">Estimated additional recharge</p>
+     <p className="mt-2 break-words text-3xl font-black text-[#D8F36D] sm:text-4xl">{valid?money(needed):"—"}</p>
+
+     {valid?<div className="mt-5 space-y-3 border-t border-white/20 pt-4 text-sm">
+      <div className="flex justify-between gap-3"><span>Estimated tolls</span><strong>{money(estimated)}</strong></div>
+      <div className="flex justify-between gap-3"><span>Extra reserve</span><strong>{money(Number(reserve))}</strong></div>
+      <div className="flex justify-between gap-3"><span>Available balance</span><strong>{money(Number(balance))}</strong></div>
+     </div>:<p className="mt-4 text-sm">Enter valid non-negative amounts up to ₹1 crore.</p>}
+    </div>
+   </div>
+  </section>
+
+  <section className="grid gap-7 rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9 lg:grid-cols-[0.9fr_1.1fr]">
+   <Photo file="toll-process" alt="Highway toll plaza and entry lanes" style="min-h-[230px] rounded-2xl lg:min-h-full"/>
+
+   <div>
+    <h2 className="text-2xl font-black text-[#143D79] sm:text-3xl">
+     What happens at an electronic toll?
+    </h2>
+
+    <ol className="mt-6 space-y-0">
+     {steps.map(([title,desc],i)=>
+      <li key={title} className="relative flex gap-4 pb-5 last:pb-0">
+       <div aria-hidden="true" className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D8F36D] font-black text-[#143D79]">{i+1}</div>
+       {i<steps.length-1&&<div aria-hidden="true" className="absolute left-[17px] top-9 h-full border-l-2 border-dashed border-slate-300"/>}
+
+       <div className="pb-1">
+        <h3 className="font-bold text-[#143D79]">{title}</h3>
+        <p className="mt-1 text-sm leading-6 text-slate-600">{desc}</p>
+       </div>
+      </li>
+     )}
+    </ol>
+   </div>
+  </section>
+
+  <section id="fastag-status-check" className="scroll-mt-24 rounded-[28px] bg-[#E9EFFB] p-5 sm:p-9">
+   <h2 className="text-2xl font-black text-[#143D79]">Understand your tag status</h2>
+   <p className="mt-2 text-sm leading-6 text-slate-600">Choose a status below for guidance. This is not a live account lookup.</p>
+
+   <div className="mt-5 grid gap-4 md:grid-cols-[0.8fr_1.2fr]">
+    <div className="space-y-2">
+     {states.map(([label],i)=>
+      <button type="button" key={label} aria-pressed={status===i} aria-controls="fastag-state" onClick={()=>setStatus(i)} className={"block w-full rounded-xl px-4 py-3 text-left text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#143D79] "+(status===i?"bg-[#143D79] text-white":"bg-white text-[#143D79] hover:bg-blue-100")}>{label}</button>
+     )}
+    </div>
+
+    <div id="fastag-state" aria-live="polite" className={"rounded-2xl border p-6 "+states[status][2]}>
+     <h3 className="text-xl font-extrabold">{states[status][0]}</h3>
+     <p className="mt-3 text-sm leading-7">{states[status][1]}</p>
+     <p className="mt-4 text-xs font-bold">Confirm through your issuing bank before departure.</p>
+    </div>
+   </div>
+  </section>
+  <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-white">
+
+   <div className="grid gap-1 sm:grid-cols-[1.3fr_1fr]">
+    <Photo file="vehicle" alt="SUV parked outdoors in India" style="h-[210px] sm:h-[280px]"/>
+    <Photo file="windscreen" alt="Close-up of a car windscreen" style="h-[180px] sm:h-[280px]"/>
+   </div>
+
+   <div className="p-6 sm:p-9">
+    <h2 className="text-2xl font-black text-[#143D79]">Match the vehicle, issuer and tag</h2>
+
+    <div className="mt-5 grid gap-5 md:grid-cols-3">
+     {[
+      ["Registration","Use the registration number recorded for the existing FASTag; check letters and digits against your registration certificate."],
+      ["Issuer","Identify the actual issuing bank from its app, statement or original tag information. Select that issuer in the recharge form."],
+      ["Windscreen","Keep one active tag for the registered vehicle and follow the issuer's fitting instructions. Do not peel and reuse another vehicle's sticker."],
+     ].map(([t,d])=>
+      <article key={t} className="border-t-4 border-[#B8D74D] pt-3">
+       <h3 className="font-extrabold text-[#143D79]">{t}</h3>
+       <p className="mt-2 text-sm leading-6 text-slate-600">{d}</p>
+      </article>
+     )}
+    </div>
+   </div>
+  </section>
+
+  <section className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9">
+   <h2 className="text-2xl font-black text-[#143D79]">Recharge and toll transaction support</h2>
+
+   <div className="mt-5 divide-y divide-slate-200">
+    {[
+     [CheckCircle2,"Payment successful","Confirm that the issuer account reflects the credit. Save the recharge ID and compare it with your statement."],
+     [Clock3,"Recharge pending or failed","Check the final status in recharge history. If money was debited, preserve the reference and contact support before retrying."],
+     [AlertTriangle,"Unexpected or duplicate toll charge","Note the plaza, vehicle class, time, amount and transaction references. Raise a dispute with your issuer and retain the acknowledgement."],
+    ].map(([Icon,t,d])=>
+     <article key={t} className="flex gap-4 py-5">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E9EFFB] text-[#143D79]">
+       <Icon size={21}/>
+      </span>
+      <div>
+       <h3 className="font-extrabold text-[#143D79]">{t}</h3>
+       <p className="mt-1 text-sm leading-6 text-slate-600">{d}</p>
+      </div>
+     </article>
+    )}
+   </div>
+
+   <Link href="/contact" className="inline-block rounded-xl bg-[#143D79] px-5 py-3 text-sm font-bold text-white hover:bg-[#102C58]">
+    Contact support
+   </Link>
+  </section>
+
+  <section className="grid overflow-hidden rounded-[28px] bg-[#F5F8EE] sm:grid-cols-[0.75fr_1.25fr]">
+   <Photo file="keys" alt="Hand holding vehicle keys" style="min-h-[210px]"/>
+
+   <div className="p-6 sm:p-9">
+    <h2 className="text-2xl font-black text-[#143D79]">
+     Selling or replacing your vehicle?
+    </h2>
+
+    <p className="mt-3 text-sm leading-7 text-slate-700">
+     Contact your issuer to close the old FASTag before handing over the vehicle. Follow its process for remaining balance, deposit settlement and tag removal. For a replacement windscreen or damaged tag, request the issuer&apos;s instructions rather than transferring a sticker.
+    </p>
+   </div>
+  </section>
+
+  <section className="rounded-[28px] bg-[#143D79] p-5 text-white sm:p-9">
+   <div className="flex flex-wrap items-center justify-between gap-3">
+    <h2 className="flex items-center gap-2 text-2xl font-black">
+     <ShieldCheck className="shrink-0" size={25}/> Before you leave
+    </h2>
+
+    <button type="button" onClick={()=>setChecked([])} className="rounded-lg border border-white/40 px-4 py-2 text-sm font-bold hover:bg-white/10">
+     Reset checklist
+    </button>
+   </div>
+
+   <p aria-live="polite" className="mt-3 text-sm text-blue-100">
+    {checked.length} of {checklist.length} checks completed
+   </p>
+
+   <div role="progressbar" aria-label="Travel checklist progress" aria-valuemin={0} aria-valuemax={checklist.length} aria-valuenow={checked.length} className="mt-2 h-2 overflow-hidden rounded-full bg-white/20">
+    <div className="h-full rounded-full bg-[#D8F36D] motion-safe:transition-all" style={{width:percentage+"%"}}/>
+   </div>
+
+   <div className="mt-5 grid gap-3 md:grid-cols-2">
+    {checklist.map((item,i)=>
+     <label key={item} className="flex cursor-pointer items-start gap-3 rounded-xl bg-white/10 p-4 text-sm leading-6">
+      <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#D8F36D]" checked={checked.includes(i)} onChange={e=>setChecked(old=>e.target.checked?[...old,i]:old.filter(n=>n!==i))}/>
+      {item}
+     </label>
+    )}
+   </div>
+
+   <p className="mt-4 text-xs text-blue-100">
+    Complete these checks while safely parked. Never operate the payment app while driving.
+   </p>
+  </section>
+
+  <section className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9">
+   <h2 className="text-2xl font-black text-[#143D79] sm:text-3xl">FASTag recharge FAQs</h2>
+
+   <div className="mt-5 divide-y divide-slate-200">
+    {faqs.map(([q,a])=>
+     <details key={q} className="group py-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-[#143D79]">
+       <span>{q}</span>
+       <ChevronDown size={18} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
+      </summary>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{a}</p>
+     </details>
+    )}
+   </div>
+
+   <p className="mt-4 text-xs leading-6 text-slate-600">
+    For issuer and account-specific rules, refer to the <a href="https://ihmcl.co.in/fastag-user" target="_blank" rel="noreferrer" className="font-bold text-[#143D79] underline">official IHMCL FASTag guidance</a>.
+   </p>
+  </section>
+ </div>;
 }

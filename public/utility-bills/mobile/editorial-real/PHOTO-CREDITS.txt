@@ -1,0 +1,11 @@
+Illustrative stock photos.
+License: https://www.pexels.com/license/
+connectivity.jpg | Pexels photo 4307867 | https://www.pexels.com/photo/4307867/
+calling.jpg | Pexels photo 3764167 | https://www.pexels.com/photo/3764167/
+data.jpg | Pexels photo 5257303 | https://www.pexels.com/photo/5257303/
+validity.jpg | Pexels photo 8970654 | https://www.pexels.com/photo/8970654/
+postpaid.jpg | Pexels photo 28841475 | https://www.pexels.com/photo/28841475/
+operator.jpg | Pexels photo 14434414 | https://www.pexels.com/photo/14434414/
+offer-phone.jpg | Pexels photo 7444979 | https://www.pexels.com/photo/7444979/
+offer-app.jpg | Pexels photo 20190270 | https://www.pexels.com/photo/20190270/
+offer-payment.jpg | Pexels photo 6969933 | https://www.pexels.com/photo/6969933/

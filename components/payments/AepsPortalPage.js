@@ -1109,7 +1109,7 @@ export default function AepsPortalPage() {
                   <div className="flex items-center justify-between gap-3 rounded-xl bg-emerald-50 p-4">
                     <div>
                       <p className="font-bold text-emerald-900">
-                        Today's session is ready
+                        Today&apos;s session is ready
                       </p>
                       <p className="mt-1 text-sm text-emerald-800">
                         Aadhaar {sessionMasked || "masked"}

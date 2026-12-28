@@ -1,336 +1,476 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   AlertTriangle,
-  Building2,
-  CheckCircle2,
   ChevronDown,
-  Clock3,
   Flame,
   Gauge,
   ReceiptText,
   ShieldAlert,
-  XCircle,
 } from "lucide-react";
 
-const pngVsLpgRows = [
-  ["Supply Method", "Continuous pipeline directly to kitchen stove", "14.2 kg refill cylinder delivered on booking"],
-  ["Billing Cycle", "Bi-monthly invoice based on SCM meter reading", "Per-cylinder payment at booking or delivery"],
-  ["Customer Identifier", "BP Number / Customer Account Number", "17-digit LPG ID or Registered Mobile Number"],
-  ["Storage Space", "Zero cylinder storage needed in kitchen", "Requires floor space for active/spare cylinder"],
+const photos = "/utility-bills/gas/real/";
+
+const faqs = [
+  [
+    "Where can I find my BP number?",
+    "Look for the Business Partner number, consumer number or customer account ID on your latest PNG bill. Use the identifier requested by your selected provider.",
+  ],
+  [
+    "Is piped gas the same as LPG cylinder booking?",
+    "No. PNG is supplied through a piped network and billed against your gas connection. LPG is generally purchased in cylinders through a distributor.",
+  ],
+  [
+    "Why does my gas bill show an estimated reading?",
+    "A provider may estimate consumption when an actual meter reading is unavailable. Check its meter submission and billing correction procedure.",
+  ],
+  [
+    "How do I understand the units on a PNG bill?",
+    "Compare the previous and current meter readings. Your invoice may use Standard Cubic Metres (SCM), along with the provider's applicable conversion or billing basis.",
+  ],
+  [
+    "Why is my bill higher even if my cooking routine has not changed?",
+    "Check the billing period, reading type, tariff changes, previous dues and any fixed or additional charges. Contact the provider if the calculation appears incorrect.",
+  ],
+  [
+    "What if the account details do not match my gas connection?",
+    "Do not proceed with payment. Recheck your provider and customer identifier on the original invoice.",
+  ],
+  [
+    "What if a payment is pending?",
+    "Check your transaction reference and bill history before attempting another payment. If the status remains unclear, contact payment support and the provider.",
+  ],
+  [
+    "What should I do if I suspect a gas leak?",
+    "Leave the affected area immediately. Do not use flames, electrical switches or phones near the leak. From a safe location, call your gas provider's emergency helpline. Never attempt repairs yourself.",
+  ],
 ];
 
-const gasFaqs = [
-  [
-    "Where do I find my Piped Gas BP Number or Customer ID?",
-    "Check the top right or summary block of your bi-monthly PNG bill—providers label it as BP Number (Business Partner Number) or Customer Account Number.",
-  ],
-  [
-    "Which Piped Natural Gas (PNG) providers are supported?",
-    "Listed city gas providers include Indraprastha Gas (IGL), Mahanagar Gas (MGL), Gujarat Gas, and Adani Total Gas.",
-  ],
-  [
-    "How is Piped Gas consumption measured on the bill?",
-    "Domestic PNG meters measure consumption in Standard Cubic Metres (SCM), billed bi-monthly based on actual or estimated meter readings.",
-  ],
-  [
-    "What if my bill was generated on an estimated reading?",
-    "Submit your current meter reading through your gas provider's app or helpline so subsequent invoices reconcile the exact SCM difference.",
-  ],
-  [
-    "What should I do if I smell gas near my kitchen pipeline?",
-    "Turn off the appliance and main isolation valve immediately, open windows for ventilation, avoid electrical switches or flames, and call your gas provider's emergency helpline.",
-  ],
-  [
-    "Where can I check my past PNG bill payments?",
-    "Open Bill History in your finUnique account to review payment timestamps, BP numbers, and transaction references.",
-  ],
-];
+function GasPhoto({ file, alt, className = "" }) {
+  return (
+    <div className={"relative overflow-hidden " + className}>
+      <Image
+        src={photos + file + ".jpg"}
+        alt={alt}
+        fill
+        sizes="(max-width: 768px) 90vw, 50vw"
+        className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.035]"
+      />
+    </div>
+  );
+}
 
 export default function PipedGasSectionGuide() {
+  const [previous, setPrevious] = useState("128.400");
+  const [current, setCurrent] = useState("132.750");
+
+  const a = Number(previous);
+  const b = Number(current);
+
+  const valid =
+    previous.trim() !== "" &&
+    current.trim() !== "" &&
+    Number.isFinite(a) &&
+    Number.isFinite(b) &&
+    a >= 0 &&
+    b >= a;
+
   return (
-    <div className="mt-12 space-y-10">
-      {/* 1. Warm Copper & Slate PNG Editorial Hero */}
-      <section className="overflow-hidden rounded-[28px] border border-orange-200 bg-white shadow-sm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-orange-100 shadow-md">
-            <Image
-              src="/bill-payments/custom/piped-gas-kitchen.jpg"
-              alt="Modern Indian kitchen with sleek gas stove and yellow domestic piped natural gas supply line"
-              fill
-              sizes="(max-width: 1024px) 90vw, 520px"
-              className="object-cover"
-            />
-          </div>
+    <div className="mt-10 space-y-8 sm:space-y-12">
 
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-300 bg-orange-50 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-orange-800">
-              <Flame size={14} className="text-orange-600" aria-hidden="true" />
-              Domestic Piped Natural Gas
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold leading-tight text-[#1e293b] sm:text-4xl">
-              Seamless Piped Gas Bill Payments for Everyday Kitchens
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-              Pay bi-monthly PNG invoices for Indraprastha Gas (IGL), Mahanagar Gas (MGL), Gujarat
-              Gas, and Adani Total Gas using your BP Number—with clear SCM meter guidance and
-              kitchen safety habits.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/service-payment/bill-history"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#9a3412] px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#7c2d12]"
-              >
-                <ReceiptText size={14} aria-hidden="true" />
-                View Bill History
-              </Link>
-              <a
-                href="#gas-safety-rules"
-                className="inline-flex items-center gap-2 rounded-xl border border-orange-300 bg-orange-50/70 px-5 py-2.5 text-xs font-bold text-[#9a3412] transition hover:bg-orange-100"
-              >
-                Kitchen Safety Guide
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Editorial hero */}
 
-      {/* 2. BP Number & SCM Meter Reading Guide */}
-      <section className="grid gap-6 rounded-[28px] border border-orange-100 bg-orange-50/45 p-6 sm:p-10 lg:grid-cols-2">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-[#9a3412]">
-            <Gauge size={18} aria-hidden="true" />
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em]">
-              Consumption &amp; Billing
-            </span>
-          </div>
-          <h2 className="text-2xl font-extrabold text-[#1e293b]">
-            Understanding Your BP Number &amp; SCM Meter Reading
-          </h2>
-          <p className="text-sm leading-7 text-slate-600">
-            Unlike LPG cylinders, domestic PNG supplies continuous gas measured in{" "}
-            <strong>Standard Cubic Metres (SCM)</strong>. Your unique{" "}
-            <strong>BP Number (Business Partner Number)</strong> links your kitchen meter to your
-            bi-monthly invoice.
+      <section className="grid overflow-hidden rounded-[30px] bg-[#452633] text-white shadow-lg lg:grid-cols-[0.92fr_1.08fr]">
+
+        <div className="flex flex-col justify-center p-7 sm:p-11 lg:p-14">
+
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FFD0B6]">
+            <Flame size={17} aria-hidden="true" />
+            Domestic natural gas
           </p>
-        </div>
 
-        <ul className="space-y-3">
-          {[
-            "Verify your BP Number and consumer name before confirming payment.",
-            "Compare previous and current SCM readings to spot billing estimates early.",
-            "Clear invoices ahead of due dates to avoid late-payment charges.",
-          ].map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2.5 rounded-xl border border-orange-200/70 bg-white p-4 text-sm text-slate-700 shadow-sm"
+          <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+            Everyday cooking. Better-managed gas bills.
+          </h2>
+
+          <p className="mt-5 text-sm leading-7 text-[#F3DFE6] sm:text-base">
+            A piped gas connection supplies natural gas directly to your home.
+            With FinUnique, select your listed gas provider, verify your customer
+            details and review the latest payable bill before making a payment.
+          </p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+
+            <a
+              href="#png-meter-guide"
+              className="rounded-xl bg-[#F7C9AE] px-5 py-3 text-sm font-bold text-[#452633] hover:bg-[#FFE1CB]"
             >
-              <CheckCircle2
-                size={16}
-                className="mt-0.5 shrink-0 text-orange-600"
-                aria-hidden="true"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+              Understand your bill
+            </a>
 
-      {/* 3. NEW: City Gas Providers & PNG vs LPG Comparison */}
-      <section className="overflow-hidden rounded-[28px] border border-orange-100 bg-white shadow-sm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <div className="flex items-center gap-2 text-[#9a3412]">
-              <Building2 size={18} aria-hidden="true" />
-              <span className="text-xs font-extrabold uppercase tracking-[0.18em]">
-                PNG vs Cylinder
-              </span>
-            </div>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#1e293b] sm:text-3xl">
-              How Domestic Piped Gas Differs From Refill Cylinders
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600">
-              City Gas Distribution (CGD) providers like IGL, MGL, Gujarat Gas, and Adani Total Gas
-              deliver uninterrupted piped gas billed bi-monthly by meter reading, eliminating refill
-              wait times.
-            </p>
-          </div>
+            <Link
+              href="/service-payment/bill-history"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#D9A8BA] px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+            >
+              <ReceiptText size={17} />
+              Bill history
+            </Link>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-orange-100 shadow-md">
-            <Image
-              src="/payouts/payroll-planning.jpg"
-              alt="Reviewing bi-monthly piped gas invoices and billing records"
-              fill
-              sizes="(max-width: 1024px) 90vw, 480px"
-              className="object-cover"
-            />
           </div>
         </div>
 
-        <div className="overflow-x-auto border-t border-orange-100">
-          <table className="w-full min-w-[600px] text-left text-sm">
-            <thead className="bg-orange-50 text-xs uppercase tracking-wider text-[#9a3412]">
-              <tr>
-                <th className="px-6 py-3.5 font-bold">Feature</th>
-                <th className="px-6 py-3.5 font-bold">Piped Natural Gas (PNG)</th>
-                <th className="px-6 py-3.5 font-bold">LPG Cylinder</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-orange-100">
-              {pngVsLpgRows.map(([feature, png, lpg]) => (
-                <tr key={feature} className="hover:bg-orange-50/40">
-                  <th scope="row" className="px-6 py-4 font-bold text-[#1e293b]">
-                    {feature}
-                  </th>
-                  <td className="px-6 py-4 text-slate-600">{png}</td>
-                  <td className="px-6 py-4 text-slate-600">{lpg}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <GasPhoto
+          file="kitchen"
+          alt="Person cooking in a home kitchen on a gas stove"
+          className="min-h-[280px] sm:min-h-[400px]"
+        />
       </section>
 
-      {/* 4. 4-Step PNG Payment Flow */}
-      <section className="rounded-[28px] border border-orange-100 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9a3412]">
-          Simple Payment Flow
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#1e293b]">
-          Pay Your Piped Gas Bill in 4 Steps
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["01", "Select Gas Provider", "Choose IGL, Mahanagar Gas, Gujarat Gas, or Adani Total Gas."],
-            ["02", "Enter BP Number", "Type your Business Partner / Consumer Number and mobile number."],
-            ["03", "Fetch & Review Bill", "Confirm billing period, customer name, and payable amount."],
-            ["04", "Pay & Save Receipt", "Complete payment and store your digital receipt in Bill History."],
-          ].map(([step, title, desc]) => (
-            <article key={step} className="rounded-2xl border border-orange-100 bg-orange-50/40 p-5">
-              <span className="text-xs font-black tracking-[0.16em] text-orange-600">
-                STEP {step}
-              </span>
-              <h3 className="mt-2 text-base font-extrabold text-[#1e293b]">{title}</h3>
-              <p className="mt-1.5 text-xs leading-6 text-slate-600">{desc}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      {/* Meter reading and invoice education */}
 
-      {/* 5. NEW: Self-Meter Reading & Estimated Bills Split */}
-      <section className="grid items-center gap-8 rounded-[28px] border border-orange-100 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-orange-100 shadow-md">
-          <Image
-            src="/about/dis.jpg"
-            alt="Utility meter inspection and verified reading record"
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover object-top"
+      <section
+        id="png-meter-guide"
+        className="scroll-mt-24 overflow-hidden rounded-[28px] border border-[#D5DCCB] bg-[#F2F5EC]"
+      >
+
+        <div className="grid lg:grid-cols-[0.8fr_1.2fr]">
+
+          <GasPhoto
+            file="gas-meter"
+            alt="Gas supply meters and connected pipes on a building wall"
+            className="min-h-[240px] lg:min-h-[520px]"
           />
+
+          <div className="p-6 sm:p-10">
+
+            <div className="flex items-center gap-2 text-[#455637]">
+              <Gauge size={20} />
+              <p className="text-xs font-bold uppercase tracking-widest">
+                Reading your gas invoice
+              </p>
+            </div>
+
+            <h2 className="mt-3 text-2xl font-extrabold text-[#303D28] sm:text-3xl">
+              Know what you are paying for
+            </h2>
+
+            <p className="mt-3 text-sm leading-7 text-[#455340]">
+              Your customer identifier connects the bill to your household.
+              The billing period and readings explain the measured usage;
+              other charges depend on your provider.
+            </p>
+
+            <dl className="mt-6 divide-y divide-[#D5DCCB]">
+              {[
+                [
+                  "BP number / customer ID",
+                  "The unique reference for your gas account. Verify it against your invoice.",
+                ],
+                [
+                  "Meter readings",
+                  "Check the opening and closing readings, meter number and whether the reading is actual or estimated.",
+                ],
+                [
+                  "Amount payable",
+                  "Review consumption charges, applicable fixed charges, taxes and any previous balance.",
+                ],
+              ].map(([title, desc]) => (
+                <div key={title} className="py-4">
+                  <dt className="font-bold text-[#303D28]">{title}</dt>
+
+                  <dd className="mt-1 text-sm leading-6 text-[#455340]">
+                    {desc}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+          </div>
         </div>
 
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9a3412]">
-            Accurate Billing
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold text-[#1e293b] sm:text-3xl">
-            Avoid Estimated Bills by Checking Your Meter
+        {/* Interactive meter reading calculator */}
+
+        <div className="grid gap-6 border-t border-[#D5DCCB] bg-white p-6 sm:p-8 lg:grid-cols-[1fr_1.25fr]">
+
+          <div>
+
+            <h3 className="text-xl font-extrabold text-[#303D28]">
+              Meter reading calculator
+            </h3>
+
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Compare two cumulative meter readings in the same unit.
+              This is a usage calculation, not an official bill estimate.
+            </p>
+
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+
+            <label className="text-sm font-bold text-[#303D28]">
+              Previous reading
+
+              <input
+                type="number"
+                min="0"
+                step="0.001"
+                value={previous}
+                onChange={(e) => setPrevious(e.target.value)}
+                className="mt-2 block w-full min-w-0 rounded-xl border border-[#CBD5BE] bg-[#F9FBF6] p-3 text-base font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#70835E]"
+              />
+            </label>
+
+            <label className="text-sm font-bold text-[#303D28]">
+              Current reading
+
+              <input
+                type="number"
+                min="0"
+                step="0.001"
+                value={current}
+                onChange={(e) => setCurrent(e.target.value)}
+                className="mt-2 block w-full min-w-0 rounded-xl border border-[#CBD5BE] bg-[#F9FBF6] p-3 text-base font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#70835E]"
+              />
+            </label>
+
+            <div
+              aria-live="polite"
+              className="rounded-xl bg-[#455637] p-4 text-white sm:col-span-2"
+            >
+              <p className="text-sm text-[#E4EDDB]">
+                Difference in meter units
+              </p>
+
+              <p className="mt-1 text-3xl font-black">
+                {valid ? (b - a).toFixed(3) : "—"}
+              </p>
+
+              {!valid && (
+                <p className="mt-1 text-sm text-white">
+                  Enter valid readings; the current reading must not be lower.
+                </p>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setPrevious("128.400");
+                setCurrent("132.750");
+              }}
+              className="w-fit text-sm font-bold text-[#455637] underline underline-offset-4"
+            >
+              Reset example
+            </button>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Payment process and household expense records */}
+
+      <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+
+        <div className="rounded-[28px] border border-[#E7D5CB] bg-[#FFF7F0] p-6 sm:p-10">
+
+          <h2 className="text-2xl font-extrabold text-[#713F30] sm:text-3xl">
+            From invoice to payment receipt
           </h2>
-          <p className="mt-3 text-sm leading-7 text-slate-600">
-            If a meter reader cannot access your premise during a bi-monthly cycle, your gas
-            provider may raise an estimated invoice. Submitting an actual SCM photo reading via your
-            provider&apos;s app reconciles the exact consumption on the following bill.
-          </p>
+
+          <ol className="mt-7 space-y-5">
+
+            {[
+              [
+                "Choose your provider",
+                "Match the provider listed on the bill with the options in the payment form above.",
+              ],
+              [
+                "Identify the correct connection",
+                "Enter the customer number or BP number and the requested mobile details.",
+              ],
+              [
+                "Review before confirming",
+                "Check the fetched bill, customer details, due date and payable amount.",
+              ],
+              [
+                "Complete and keep the receipt",
+                "Use the available payment option and retain the transaction reference after confirmation.",
+              ],
+            ].map(([title, desc], i) => (
+
+              <li key={title} className="flex gap-4">
+
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#A95338] font-bold text-white">
+                  {i + 1}
+                </span>
+
+                <div>
+                  <h3 className="font-extrabold text-[#713F30]">
+                    {title}
+                  </h3>
+
+                  <p className="mt-1 text-sm leading-6 text-[#6C554B]">
+                    {desc}
+                  </p>
+                </div>
+
+              </li>
+            ))}
+
+          </ol>
         </div>
+
+        <article className="flex flex-col overflow-hidden rounded-[28px] border border-[#D9CFD9] bg-[#F6EFF4]">
+
+          <GasPhoto
+            file="bill-records"
+            alt="Person reviewing household expenses and invoices at a kitchen table"
+            className="min-h-[230px] grow"
+          />
+
+          <div className="p-6 sm:p-8">
+
+            <h3 className="text-xl font-extrabold text-[#58364C]">
+              Keep track of your household gas expenses
+            </h3>
+
+            <p className="mt-2 text-sm leading-6 text-[#6B5364]">
+              Save your invoice and payment reference together.
+              Comparing billing periods and the type of reading
+              can help you understand changes in the total.
+            </p>
+
+            <Link
+              href="/service-payment/bill-history"
+              className="mt-4 inline-flex items-center gap-2 font-bold text-[#703C52] underline underline-offset-4"
+            >
+              <ReceiptText size={16} />
+              View bill history
+            </Link>
+
+          </div>
+        </article>
+
       </section>
 
-      {/* 6. NEW: Payment Status Reference Strip */}
-      <section className="grid gap-4 md:grid-cols-3">
-        <article className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 text-emerald-900">
-          <CheckCircle2 size={20} aria-hidden="true" />
-          <h3 className="mt-2.5 text-base font-extrabold">Success</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Invoice payment confirmed via BBPS. Save your reference ID inside Bill History.
-          </p>
-        </article>
-        <article className="rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-amber-900">
-          <Clock3 size={20} aria-hidden="true" />
-          <h3 className="mt-2.5 text-base font-extrabold">Pending</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Awaiting gas provider confirmation. Avoid paying twice until final status updates.
-          </p>
-        </article>
-        <article className="rounded-2xl border border-rose-200 bg-rose-50/80 p-5 text-rose-900">
-          <XCircle size={20} aria-hidden="true" />
-          <h3 className="mt-2.5 text-base font-extrabold">Failed</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Eligible debits from failed transactions reverse to your source account per bank norms.
-          </p>
-        </article>
-      </section>
+      {/* Consumer safety guidance */}
 
-      {/* 7. Kitchen Gas Safety Protocol (Dark Slate Section) */}
       <section
         id="gas-safety-rules"
-        className="scroll-mt-24 rounded-[28px] bg-[#0f172a] p-6 text-white shadow-sm sm:p-10"
+        className="scroll-mt-24 grid overflow-hidden rounded-[28px] border border-[#E9C7B4] bg-[#FFF3E9] lg:grid-cols-[1.2fr_0.8fr]"
       >
-        <div className="flex items-center gap-2 text-amber-300">
-          <ShieldAlert size={18} aria-hidden="true" />
-          <span className="text-xs font-extrabold uppercase tracking-[0.18em]">Safety First</span>
+
+        <div className="p-6 sm:p-10">
+
+          <p className="flex items-center gap-2 text-sm font-bold text-[#97442A]">
+            <ShieldAlert size={19} />
+            Gas safety at home
+          </p>
+
+          <h2 className="mt-3 text-2xl font-extrabold text-[#713F30] sm:text-3xl">
+            If you suspect a gas leak
+          </h2>
+
+          <ul className="mt-5 space-y-4">
+
+            {[
+              "Move away from the affected area immediately.",
+              "Avoid flames, electrical switches and phones near the suspected leak.",
+              "From a safe location, call your gas provider's emergency helpline.",
+              "Never attempt to repair a gas pipe or meter yourself.",
+            ].map((text) => (
+
+              <li
+                key={text}
+                className="flex items-start gap-3 text-sm leading-6 text-[#68483D]"
+              >
+                <AlertTriangle
+                  size={17}
+                  className="mt-1 shrink-0 text-[#A95338]"
+                />
+                {text}
+              </li>
+
+            ))}
+
+          </ul>
+
+          <a
+            href="https://ioagpl.com/how-to-detect-a-gas-leakage-in-a-png-pipeline/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-block text-sm font-bold text-[#8F442D] underline underline-offset-4"
+          >
+            Read provider safety guidance
+          </a>
+
         </div>
-        <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-          Safe &amp; Responsible Piped Gas Usage at Home
-        </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {[
-            "Close burner knobs and the appliance isolation valve when away for extended trips.",
-            "Keep flames, sparks, and electrical switches off if you ever detect a gas smell.",
-            "Allow only authorised PNG technicians to alter or service gas pipelines and meters.",
-          ].map((rule) => (
-            <div
-              key={rule}
-              className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-xs leading-6 text-slate-200"
-            >
-              <AlertTriangle
-                size={16}
-                className="mt-0.5 shrink-0 text-amber-300"
-                aria-hidden="true"
-              />
-              <span>{rule}</span>
-            </div>
-          ))}
+
+        <GasPhoto
+          file="kitchen-safety"
+          alt="Pots and pans on a gas stove in a domestic kitchen"
+          className="min-h-[220px]"
+        />
+
+      </section>
+
+      {/* FAQ immediately before footer */}
+
+      <section className="rounded-[28px] border border-[#E6D9E0] bg-white p-6 sm:p-10">
+
+        <div className="grid gap-6 lg:grid-cols-[0.65fr_1.35fr]">
+
+          <div>
+
+            <p className="text-xs font-bold uppercase tracking-widest text-[#964E66]">
+              Frequently asked questions
+            </p>
+
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#452633]">
+              Answers to your piped gas bill questions
+            </h2>
+
+            <p className="mt-3 text-sm leading-6 text-slate-600">
+              Understand your account, meter and payment details before paying.
+            </p>
+
+          </div>
+
+          <div className="space-y-3">
+
+            {faqs.map(([question, answer]) => (
+
+              <details
+                key={question}
+                className="group rounded-xl border border-[#E6D9E0] bg-[#FCF8FA] px-4 py-4 open:border-[#B78096] open:bg-white"
+              >
+
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-[#452633]">
+
+                  <span>{question}</span>
+
+                  <ChevronDown
+                    size={18}
+                    className="shrink-0 text-[#964E66] transition-transform group-open:rotate-180"
+                  />
+
+                </summary>
+
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {answer}
+                </p>
+
+              </details>
+
+            ))}
+
+          </div>
         </div>
       </section>
 
-      {/* 8. Frequently Asked Questions */}
-      <section className="rounded-[28px] border border-orange-100 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9a3412]">
-          Helpful Answers ({gasFaqs.length})
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#1e293b]">
-          Piped Gas Bill Frequently Asked Questions
-        </h2>
-        <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {gasFaqs.map(([q, a]) => (
-            <details
-              key={q}
-              className="group rounded-2xl border border-orange-100 bg-orange-50/40 px-5 py-4 open:border-orange-300 open:bg-white"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#1e293b]">
-                <span>{q}</span>
-                <ChevronDown
-                  size={16}
-                  className="shrink-0 text-[#9a3412] transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-2.5 text-xs leading-6 text-slate-600">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

@@ -1,324 +1,386 @@
 "use client";
-
+import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  ChevronDown,
-  Clock3,
-  FileCheck2,
-  Flame,
-  ReceiptText,
-  ShieldCheck,
-  Truck,
-  XCircle,
-} from "lucide-react";
+import {Flame, CalendarClock, ReceiptText, Truck, ShieldCheck, AlertTriangle, ChevronDown, CheckCircle2} from "lucide-react";
 
-const cylinderTypes = [
-  ["Weight & Purpose", "14.2 kg Domestic (household cooking)", "19 kg Commercial (hotels, cafés, caterers)"],
-  ["Subsidy / PAHAL", "Eligible for DBT / PAHAL where linked", "Non-subsidised commercial tariff"],
-  ["Booking Identifier", "17-digit LPG ID or Registered Mobile", "Commercial Distributor Consumer Code"],
-  ["Refill Limit", "Subject to annual domestic quota norms", "Billed per commercial agency agreement"],
+const base="/utility-bills/lpg/refill-real/";
+
+const providers=[
+ ["Indane (IndianOil)","Find your LPG account identifier on the latest refill invoice or official Indane account. Match the registered details before booking."],
+ ["Bharatgas (BPCL)","Use the account information requested for your Bharatgas connection. Confirm the distributor and consumer details on the fetched record."],
+ ["HP Gas (HPCL)","Check the consumer identifier in your HP Gas records and enter the registered details requested by the form."],
 ];
 
-const lpgFaqs = [
-  [
-    "Which LPG gas providers are supported for cylinder booking?",
-    "You can place refill bookings for Indane (IndianOil), Bharatgas, and HP Gas across supported distributor circles.",
-  ],
-  [
-    "What details do I need to book a refill cylinder?",
-    "Select your LPG provider and enter your Consumer ID or registered 10-digit mobile number associated with your gas agency.",
-  ],
-  [
-    "Can I pay online while booking my LPG cylinder?",
-    "Yes. Where online payment is supported by the distributor, you can complete checkout digitally via UPI, cards, netbanking, or your finUnique wallet.",
-  ],
-  [
-    "How do I confirm that my refill booking is registered?",
-    "You receive an instant booking reference and digital receipt inside your finUnique Bill History and registered SMS.",
-  ],
-  [
-    "What should I check when the delivery person brings the cylinder?",
-    "Verify the intact tamper-evident seal, check the cylinder weight and expiry date on the collar, and inspect the rubber hose for cracks.",
-  ],
-  [
-    "Why should I complete Aadhaar / e-KYC with my gas agency?",
-    "Updated e-KYC and bank linking ensure smooth refill bookings and timely PAHAL/DBT subsidy credits where applicable.",
-  ],
+const bookingStages=[
+ ["Request submitted","Note the transaction or booking reference. Check whether the distributor has accepted a refill request."],
+ ["Payment recorded","Review payment status separately from refill status. Keep the invoice and reference for reconciliation."],
+ ["Delivery scheduled","Follow the distributor's dispatch or delivery information. A payment confirmation does not guarantee a delivery date."],
+ ["Cylinder received","Check the delivered cylinder and invoice with the authorised delivery person before acknowledging receipt."],
 ];
 
-export default function LpgCylinderSectionGuide() {
-  return (
-    <div className="mt-12 space-y-10">
-      {/* 1. Warm Crimson & Cream LPG Hero */}
-      <section className="overflow-hidden rounded-[28px] border border-rose-200 bg-[linear-gradient(135deg,#fff1f2_0%,#ffffff_60%,#fefce8_100%)] shadow-sm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-rose-700 shadow-sm">
-              <Flame size={14} aria-hidden="true" />
-              Domestic LPG Refill Booking
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold leading-tight text-[#1e293b] sm:text-4xl">
-              Book Your LPG Gas Cylinder Online in Seconds
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-              Place domestic refill requests for Indane, Bharatgas, and HP Gas anytime via Bharat
-              Connect (BBPS)—no IVRS wait times, with instant booking confirmation.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/service-payment/bill-history"
-                className="inline-flex items-center gap-2 rounded-xl bg-rose-700 px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-rose-800"
-              >
-                <ReceiptText size={14} aria-hidden="true" />
-                View Booking History
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-5 py-2.5 text-xs font-bold text-rose-800 transition hover:bg-rose-50"
-              >
-                Customer Support
-              </Link>
-            </div>
-          </div>
+const checklist=[
+ "Match the consumer details and refill invoice.",
+ "Ask the delivery person to verify the intact seal and correct cylinder weight.",
+ "Ask the authorised delivery person to check the cylinder condition and applicable test markings.",
+ "Confirm the payable amount and retain the available invoice.",
+ "Acknowledge receipt only after satisfactory delivery checks.",
+];
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-rose-100 shadow-md">
-            <Image
-              src="/bill-payments/custom/lpg-cylinder-kitchen.jpg"
-              alt="Indian home kitchen cooking with a domestic red LPG gas cylinder and regulator"
-              fill
-              sizes="(max-width: 1024px) 90vw, 520px"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
+const faqs=[
+ ["Which LPG providers can I book through this page?","Choose an available provider in the booking form. Listed options include Indane, Bharatgas and HP Gas, subject to current biller and distributor availability."],
+ ["Which number do I enter to book a refill?","Use the Consumer ID or other LPG account identifier requested by the form, along with the registered mobile details where required. Check your latest invoice or official provider account."],
+ ["Is the LPG refill price the same in every city?","Not necessarily. Prices depend on location, cylinder category and applicable provider terms. Check the actual amount shown before making payment."],
+ ["Does a payment confirmation mean my cylinder is already booked?","Not always. Payment and distributor booking statuses can differ. Check the available booking reference and confirm acceptance through the provider."],
+ ["Can I book another refill if a previous booking is pending?","Check the existing request first. Contact support or your distributor before repeating a payment or creating another booking."],
+ ["What if I have changed my delivery address?","Update your registered address through the LPG provider or distributor using its official procedure before booking a refill."],
+ ["Can I use this service to apply for a new LPG connection?","This page is intended for existing supported refill accounts. Follow the provider's official application process for a new connection."],
+ ["When should I share a delivery authentication code?","If your provider requires a delivery code, follow its official instructions and share only that delivery code with authorised personnel after satisfactory receipt. Never share banking OTPs or payment PINs."],
+ ["Is an LPG subsidy part of the booking payment?","Subsidy eligibility and settlement follow applicable scheme and provider rules. Check the official account for your subsidy status rather than assuming a discount at checkout."],
+ ["What happens to the empty cylinder?","Follow your authorised distributor's exchange procedure for your connection and cylinder category. Do not transfer gas between cylinders yourself."],
+];
 
-      {/* 2. 3-Provider Cards */}
-      <section className="grid gap-5 md:grid-cols-3">
-        {[
-          {
-            title: "Indane (IndianOil)",
-            text: "Use your 17-digit LPG ID or registered mobile number to fetch agency details and place a refill request.",
-          },
-          {
-            title: "Bharatgas (BPCL)",
-            text: "Enter your Consumer Number or distributor code with registered phone number for quick booking.",
-          },
-          {
-            title: "HP Gas (HPCL)",
-            text: "Book refills directly using your HP Gas Consumer ID and receive instant booking confirmation.",
-          },
-        ].map((item) => (
-          <article
-            key={item.title}
-            className="rounded-2xl border border-rose-100 bg-white p-6 shadow-sm"
-          >
-            <h3 className="text-base font-extrabold text-[#1e293b]">{item.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
-          </article>
-        ))}
-      </section>
+function Photo({file,alt,style="",contain=false}){
+ return <div className={"relative overflow-hidden "+style}>
+  <Image src={base+file+".jpg"} alt={alt} fill sizes="(max-width:768px) 90vw, 50vw" className={contain?"object-contain":"object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.035]"}/>
+ </div>;
+}
 
-      {/* 3. NEW: 4-Step Refill Booking Guide with Photo */}
-      <section className="grid items-center gap-8 rounded-[28px] border border-rose-100 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-rose-100 shadow-md">
-          <Image
-            src="/identity-kyc/kyc-human-hero.jpg"
-            alt="Customer checking LPG consumer details on smartphone before booking refill"
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover object-top"
-          />
-        </div>
+const field="mt-2 w-full min-w-0 rounded-xl border border-[#D7DDE7] bg-white px-3 py-3 text-base text-[#263653] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#263653]";
 
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-rose-700">
-            Step-by-Step Booking
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold text-[#1e293b] sm:text-3xl">
-            How Online Cylinder Booking Works
-          </h2>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {[
-              ["01", "Choose LPG Company", "Select Indane, Bharatgas, or HP Gas in the form."],
-              ["02", "Enter Consumer / Phone", "Type your 17-digit LPG ID or registered mobile number."],
-              ["03", "Review Agency Details", "Verify distributor name, consumer name, and refill amount."],
-              ["04", "Confirm & Save Receipt", "Complete booking and track your reference in Bill History."],
-            ].map(([step, title, desc]) => (
-              <div key={step} className="rounded-xl border border-rose-100 bg-rose-50/40 p-4">
-                <span className="text-xs font-black text-rose-700">STEP {step}</span>
-                <h3 className="mt-1 text-sm font-extrabold text-[#1e293b]">{title}</h3>
-                <p className="mt-1 text-xs leading-5 text-slate-600">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+const validDays=(v,min,max)=>v.trim()!==""&&Number.isInteger(Number(v))&&Number(v)>=min&&Number(v)<=max;
 
-      {/* 4. NEW: 14.2 kg Domestic vs 19 kg Commercial Cylinder */}
-      <section className="overflow-hidden rounded-[28px] border border-rose-100 bg-white shadow-sm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-rose-700">
-              Cylinder Categories
-            </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#1e293b] sm:text-3xl">
-              14.2 kg Domestic vs 19 kg Commercial Cylinders
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600">
-              Domestic households use 14.2 kg red cylinders under subsidised/non-subsidised norms,
-              while shops, tea stalls, and restaurants require 19 kg commercial blue cylinders.
-            </p>
-          </div>
+export default function LpgCylinderSectionGuide(){
+ const [cycle,setCycle]=useState("35");
+ const [elapsed,setElapsed]=useState("20");
+ const [lead,setLead]=useState("4");
+ const [stage,setStage]=useState(0);
+ const [checked,setChecked]=useState([]);
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-rose-100 shadow-md">
-            <Image
-              src="/dmt/retail-counter-real.jpg"
-              alt="Local Indian shop counter managing commercial utility supplies"
-              fill
-              sizes="(max-width: 1024px) 90vw, 480px"
-              className="object-cover"
-            />
-          </div>
-        </div>
+ const valid=validDays(cycle,1,365)&&validDays(elapsed,0,365)&&validDays(lead,0,365);
 
-        <div className="overflow-x-auto border-t border-rose-100">
-          <table className="w-full min-w-[600px] text-left text-sm">
-            <thead className="bg-rose-50 text-xs uppercase tracking-wider text-rose-900">
-              <tr>
-                <th className="px-6 py-3.5 font-bold">Aspect</th>
-                <th className="px-6 py-3.5 font-bold">14.2 kg Domestic</th>
-                <th className="px-6 py-3.5 font-bold">19 kg Commercial</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-rose-100">
-              {cylinderTypes.map(([aspect, dom, com]) => (
-                <tr key={aspect} className="hover:bg-rose-50/30">
-                  <th scope="row" className="px-6 py-4 font-bold text-[#1e293b]">
-                    {aspect}
-                  </th>
-                  <td className="px-6 py-4 text-slate-600">{dom}</td>
-                  <td className="px-6 py-4 text-slate-600">{com}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+ const remaining=Math.max(0,Number(cycle)-Number(elapsed));
+ const reviewIn=Math.max(0,remaining-Number(lead));
 
-      {/* 5. NEW: PAHAL Subsidy & e-KYC Readiness */}
-      <section className="grid items-center gap-8 rounded-[28px] border border-rose-100 bg-rose-50/40 p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white shadow-md">
-          <Image
-            src="/identity-checks/document-review-real.jpg"
-            alt="Reviewing LPG agency KYC and PAHAL subsidy documentation"
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover"
-          />
-        </div>
+ return <div className="mt-10 space-y-9 sm:space-y-12">
+  <section className="overflow-hidden rounded-[30px] border border-[#EAD3BD] bg-[#FFF7EF]">
 
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-rose-700">
-            <FileCheck2 size={18} aria-hidden="true" />
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em]">
-              PAHAL &amp; e-KYC
-            </span>
-          </div>
-          <h2 className="text-2xl font-extrabold text-[#1e293b] sm:text-3xl">
-            Keep Your e-KYC &amp; Bank Account Linked
-          </h2>
-          <p className="text-sm leading-7 text-slate-600">
-            Ensure your Aadhaar e-KYC and bank account are updated with your gas distributor so
-            refill requests process smoothly and eligible PAHAL subsidy credits reach your linked
-            account without interruption.
-          </p>
-        </div>
-      </section>
+   <div className="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
 
-      {/* 6. NEW: Booking Status Reference Strip */}
-      <section className="grid gap-4 md:grid-cols-3">
-        <article className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 text-emerald-900">
-          <CheckCircle2 size={20} aria-hidden="true" />
-          <h3 className="mt-2.5 text-base font-extrabold">Booking Confirmed</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Refill request registered. Keep the booking reference ID and wait for distributor SMS.
-          </p>
-        </article>
-        <article className="rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-amber-900">
-          <Clock3 size={20} aria-hidden="true" />
-          <h3 className="mt-2.5 text-base font-extrabold">Pending Confirmation</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Awaiting distributor acknowledgement. Check Bill History before placing a repeat order.
-          </p>
-        </article>
-        <article className="rounded-2xl border border-rose-200 bg-rose-50/80 p-5 text-rose-900">
-          <XCircle size={20} aria-hidden="true" />
-          <h3 className="mt-2.5 text-base font-extrabold">Failed / Reversed</h3>
-          <p className="mt-1 text-xs leading-5 opacity-90">
-            Any eligible debit from an unsuccessful booking reverses per bank settlement timelines.
-          </p>
-        </article>
-      </section>
+    <div className="flex flex-col justify-center p-6 sm:p-10">
 
-      {/* 7. Delivery & Kitchen Safety Checklist */}
-      <section className="rounded-[28px] border border-rose-100 bg-white p-6 shadow-sm sm:p-10">
-        <div className="flex items-center gap-2 text-rose-700">
-          <Truck size={18} aria-hidden="true" />
-          <span className="text-xs font-extrabold uppercase tracking-[0.18em]">
-            Delivery &amp; Safety Checks
-          </span>
-        </div>
-        <h2 className="mt-2 text-2xl font-extrabold text-[#1e293b]">
-          What to Verify When Your Cylinder Arrives
-        </h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {[
-            "Check that the tamper-evident plastic seal on the valve is intact.",
-            "Confirm the cylinder's gross weight and due test date on the neck collar.",
-            "Always keep the cylinder upright in a well-ventilated kitchen area.",
-            "Switch off the regulator knob before leaving home for extended travel.",
-          ].map((tip) => (
-            <div
-              key={tip}
-              className="flex items-start gap-2.5 rounded-xl border border-rose-100 bg-rose-50/40 p-4 text-sm text-slate-700"
-            >
-              <ShieldCheck size={17} className="mt-0.5 shrink-0 text-rose-700" aria-hidden="true" />
-              <span>{tip}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#75431D]">
+      <Flame size={18}/> Domestic LPG refill booking
+     </p>
 
-      {/* 8. Frequently Asked Questions */}
-      <section className="rounded-[28px] border border-rose-100 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-rose-700">
-          Helpful Answers ({lpgFaqs.length})
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#1e293b]">
-          LPG Cylinder Booking Frequently Asked Questions
-        </h2>
-        <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {lpgFaqs.map(([q, a]) => (
-            <details
-              key={q}
-              className="group rounded-2xl border border-rose-100 bg-rose-50/30 px-5 py-4 open:border-rose-300 open:bg-white"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#1e293b]">
-                <span>{q}</span>
-                <ChevronDown
-                  size={16}
-                  className="shrink-0 text-rose-700 transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-2.5 text-xs leading-6 text-slate-600">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+     <h2 className="mt-4 text-3xl font-black leading-tight text-[#263653] sm:text-5xl">
+      Keep your kitchen ready for the next meal.
+     </h2>
+
+     <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
+      Book an eligible refill for your existing Indane, Bharatgas or HP Gas connection. Review your registered account, booking status and delivery details before confirming the next cylinder.
+     </p>
+
+     <div className="mt-6 flex flex-wrap gap-3">
+
+      <Link href="/service-payment/bill-history" className="inline-flex items-center gap-2 rounded-xl bg-[#263653] px-5 py-3 text-sm font-bold text-white hover:bg-[#192640]">
+       <ReceiptText size={16}/> Booking history
+      </Link>
+
+      <a href="#lpg-refill-planner" className="rounded-xl bg-[#FFC28B] px-5 py-3 text-sm font-bold text-[#452C19] hover:bg-[#FFD6AB]">
+       Plan next refill
+      </a>
+
+     </div>
     </div>
-  );
+
+    <Photo file="kitchen" alt="Kitchen with a gas stove" style="min-h-[250px] sm:min-h-[350px] lg:min-h-[420px]"/>
+
+   </div>
+
+   <div className="grid gap-4 border-t border-[#EAD3BD] bg-white p-5 text-center sm:grid-cols-3 sm:p-6">
+
+    <a href="#lpg-provider-guide" className="rounded-xl p-3 text-sm font-extrabold text-[#263653] hover:bg-[#FFF7EF]">
+     Find your provider details
+    </a>
+
+    <a href="#lpg-booking-status" className="rounded-xl p-3 text-sm font-extrabold text-[#263653] hover:bg-[#FFF7EF]">
+     Understand booking status
+    </a>
+
+    <a href="#lpg-delivery-check" className="rounded-xl p-3 text-sm font-extrabold text-[#263653] hover:bg-[#FFF7EF]">
+     Check cylinder delivery
+    </a>
+
+   </div>
+  </section>
+
+  <section id="lpg-provider-guide" className="scroll-mt-28 rounded-[28px] border border-[#EAD3BD] bg-white p-5 sm:p-9">
+
+   <h2 className="text-2xl font-black text-[#263653] sm:text-3xl">
+    Identify your existing LPG connection
+   </h2>
+
+   <p className="mt-2 text-sm leading-6 text-slate-600">
+    Choose the provider registered for your cylinder subscription. Use the account identifier requested by the booking form, not a number from an unrelated connection.
+   </p>
+
+   <div className="mt-6 grid gap-6 lg:grid-cols-[0.65fr_1.35fr] lg:items-center">
+
+    <figure className="rounded-2xl bg-[#EDF1F8] p-3">
+
+     <Photo file="cylinder" alt="Photograph of a domestic LPG cylinder in India" style="h-[290px] sm:h-[350px]" contain/>
+
+     <figcaption className="mt-2 text-xs leading-5 text-slate-600">
+      Illustrative cylinder photo: <a className="underline" href="https://commons.wikimedia.org/wiki/File:LPG_cylinder_(2013).jpg" target="_blank" rel="noreferrer">Prabhupuducherry</a>, <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a> (resized for display).
+     </figcaption>
+
+    </figure>
+
+    <div className="divide-y divide-[#EAD3BD]">
+     {providers.map(([t,d])=>
+      <article key={t} className="py-5 first:pt-0 last:pb-0">
+       <h3 className="text-xl font-extrabold text-[#263653]">{t}</h3>
+       <p className="mt-2 text-sm leading-7 text-slate-600">{d}</p>
+      </article>
+     )}
+    </div>
+   </div>
+  </section>
+
+  <section id="lpg-refill-planner" className="scroll-mt-28 rounded-[28px] bg-[#263653] p-5 text-white sm:p-9">
+
+   <h2 className="flex items-center gap-3 text-2xl font-black sm:text-3xl">
+    <CalendarClock size={27} className="shrink-0 text-[#FFC28B]"/> LPG refill planning calculator
+   </h2>
+
+   <p className="mt-2 text-sm leading-6 text-slate-200">
+    Use your previous refill experience to estimate when to review the next booking. This is a reminder estimate, not a measurement of gas remaining in the cylinder.
+   </p>
+
+   <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+
+    <div className="grid gap-4 sm:grid-cols-2">
+
+     <label className="text-sm font-bold text-white">
+      Typical days one cylinder lasts
+      <input type="number" min="1" max="365" step="1" value={cycle} onChange={e=>setCycle(e.target.value)} className={field}/>
+     </label>
+
+     <label className="text-sm font-bold text-white">
+      Days since current cylinder started
+      <input type="number" min="0" max="365" step="1" value={elapsed} onChange={e=>setElapsed(e.target.value)} className={field}/>
+     </label>
+
+     <label className="text-sm font-bold text-white">
+      Usual delivery lead time (days)
+      <input type="number" min="0" max="365" step="1" value={lead} onChange={e=>setLead(e.target.value)} className={field}/>
+     </label>
+
+     <button type="button" onClick={()=>{setCycle("35");setElapsed("20");setLead("4");}} className="self-end rounded-xl border border-white/40 px-4 py-3 text-sm font-bold hover:bg-white/10">
+      Reset example
+     </button>
+
+    </div>
+
+    <div aria-live="polite" className="rounded-2xl bg-[#FFC28B] p-6 text-[#263653]">
+
+     <p className="text-sm font-bold">Suggested time to review your next booking</p>
+
+     <p className="mt-3 break-words text-3xl font-black">
+      {valid?(reviewIn===0?"Review now":"In "+reviewIn+" days"):"—"}
+     </p>
+
+     <p className="mt-3 text-sm leading-6">
+      {valid?"Based only on your typical usage period and entered delivery lead time. Check actual distributor availability and any existing request.":"Enter whole days within the displayed limits."}
+     </p>
+
+    </div>
+   </div>
+
+   <p className="mt-5 text-xs leading-6 text-slate-200">
+    The calculator does not book a cylinder, check quantity remaining or detect gas leaks. Actual LPG consumption and delivery timing may vary.
+   </p>
+
+  </section>
+  <section id="lpg-booking-status" className="scroll-mt-28 rounded-[28px] border border-[#EAD3BD] bg-[#FFF7EF] p-5 sm:p-9">
+
+   <h2 className="text-2xl font-black text-[#263653] sm:text-3xl">
+    From refill request to delivery
+   </h2>
+
+   <p className="mt-2 text-sm leading-6 text-slate-600">
+    Select a stage to read its meaning. This guide does not retrieve your live booking or delivery status.
+   </p>
+
+   <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-stretch">
+
+    <div className="grid gap-2">
+     {bookingStages.map(([t],i)=>
+      <button key={t} type="button" aria-pressed={stage===i} aria-controls="lpg-stage-details" onClick={()=>setStage(i)} className={"flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#263653] "+(stage===i?"bg-[#263653] text-white":"border border-[#EAD3BD] bg-white text-[#263653] hover:bg-[#FFE4CA]")}>
+
+       <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-black "+(stage===i?"bg-[#FFC28B] text-[#263653]":"bg-[#EDF1F8] text-[#263653]")}>
+        {i+1}
+       </span>
+       {t}
+
+      </button>
+     )}
+    </div>
+
+    <div id="lpg-stage-details" aria-live="polite" className="rounded-2xl border border-[#EAD3BD] bg-white p-6">
+
+     <Truck size={27} className="text-[#75431D]"/>
+
+     <h3 className="mt-3 text-xl font-extrabold text-[#263653]">
+      {bookingStages[stage][0]}
+     </h3>
+
+     <p className="mt-3 text-sm leading-7 text-slate-600">
+      {bookingStages[stage][1]}
+     </p>
+
+    </div>
+   </div>
+
+   <div className="mt-6 grid items-center gap-5 rounded-2xl bg-white p-4 sm:grid-cols-[0.9fr_1.1fr] sm:p-5">
+
+    <Photo file="delivery" alt="Gas cylinders being transported for delivery" style="h-[200px] rounded-xl sm:h-[230px]"/>
+
+    <div>
+     <h3 className="text-lg font-extrabold text-[#263653]">
+      If your payment or delivery is pending
+     </h3>
+
+     <p className="mt-2 text-sm leading-7 text-slate-600">
+      Check booking history and the provider account before making a second payment. For a delayed or incorrect refill, keep the reference and contact the authorised distributor or payment support.
+     </p>
+
+     <Link href="/contact" className="mt-4 inline-block rounded-xl border border-[#263653] px-4 py-3 text-sm font-bold text-[#263653] hover:bg-[#EDF1F8]">
+      Contact support
+     </Link>
+
+    </div>
+   </div>
+  </section>
+
+  <section id="lpg-delivery-check" className="scroll-mt-28 rounded-[28px] border border-[#EAD3BD] bg-white p-5 sm:p-9">
+
+   <div className="flex flex-wrap items-center justify-between gap-3">
+
+    <h2 className="flex items-center gap-3 text-2xl font-black text-[#263653] sm:text-3xl">
+     <ShieldCheck size={27} className="shrink-0 text-[#75431D]"/> Cylinder delivery checklist
+    </h2>
+
+    <button type="button" onClick={()=>setChecked([])} className="rounded-xl border border-[#263653] px-4 py-2.5 text-sm font-bold text-[#263653] hover:bg-[#EDF1F8]">
+     Reset checklist
+    </button>
+
+   </div>
+
+   <p className="mt-2 text-sm leading-6 text-slate-600">
+    Complete these checks with the authorised delivery person. A completed checklist is not a technical safety certification.
+   </p>
+
+   <p aria-live="polite" className="mt-5 text-sm font-bold text-[#263653]">
+    {checked.length} of {checklist.length} checks marked
+   </p>
+
+   <div role="progressbar" aria-label="Cylinder delivery checklist progress" aria-valuemin={0} aria-valuemax={checklist.length} aria-valuenow={checked.length} className="mt-2 h-3 overflow-hidden rounded-full bg-[#EDF1F8]">
+
+    <div className="h-full rounded-full bg-[#263653] motion-safe:transition-all" style={{width:checked.length/checklist.length*100+"%"}}/>
+
+   </div>
+
+   <div className="mt-5 grid gap-3 md:grid-cols-2">
+    {checklist.map((tip,i)=>
+     <label key={tip} className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#EAD3BD] bg-[#FFF7EF] p-4 text-sm leading-6 text-slate-700">
+
+      <input type="checkbox" checked={checked.includes(i)} onChange={e=>{const on=e.target.checked;setChecked(old=>on?[...old,i]:old.filter(n=>n!==i));}} className="mt-1 h-5 w-5 shrink-0 accent-[#263653]"/>
+
+      <span>{tip}</span>
+
+     </label>
+    )}
+   </div>
+
+   {checked.length===checklist.length&&
+    <p role="status" className="mt-4 flex items-center gap-2 text-sm font-bold text-[#263653]">
+     <CheckCircle2 size={18}/> All checklist items marked.
+    </p>
+   }
+  </section>
+
+  <section className="overflow-hidden rounded-[28px] border border-[#EAD3BD] bg-white">
+
+   <div className="grid sm:grid-cols-[0.8fr_1.2fr]">
+
+    <Photo file="cooking" alt="Person preparing food on a gas stove at home" style="min-h-[230px]"/>
+
+    <div className="p-6 sm:p-8">
+
+     <h2 className="text-2xl font-black text-[#263653]">Everyday LPG safety</h2>
+
+     <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-700">
+      {[
+       "Keep the cylinder upright in a ventilated area, away from heat and combustible materials.",
+       "Do not leave the stove unattended. Turn off burner controls and the regulator when it is not in use, according to the provider's instructions.",
+       "Ask the authorised distributor to inspect or replace damaged equipment. Do not modify the cylinder, hose or regulator yourself.",
+      ].map(t=>
+       <li key={t} className="flex gap-2">
+        <ShieldCheck size={17} className="mt-0.5 shrink-0 text-[#75431D]"/>
+        {t}
+       </li>
+      )}
+     </ul>
+
+    </div>
+   </div>
+
+   <div className="border-t border-amber-200 bg-[#FFF1DC] p-5 sm:p-8">
+
+    <div className="flex items-center gap-3 text-[#753A18]">
+     <AlertTriangle size={25} className="shrink-0"/>
+     <h3 className="text-xl font-black">If you smell gas or suspect a leak</h3>
+    </div>
+
+    <p className="mt-3 text-sm leading-7 text-[#633A22]">
+     Avoid flames, electrical switches and phone use in the affected area. If safe, switch off the regulator and open doors and windows. Leave the affected area and call the LPG emergency service from a safe place. Do not attempt to locate a leak with a flame or repair the equipment yourself.
+    </p>
+
+    <a href="tel:1906" className="mt-4 inline-block rounded-xl bg-[#753A18] px-5 py-3 text-sm font-bold text-white">
+     LPG leakage helpline: 1906
+    </a>
+
+    <p className="mt-3 text-xs leading-6 text-[#633A22]">
+     Source: <a href="https://www.iocl.com/download/CitizenCharterofLPG21092026.pdf" target="_blank" rel="noreferrer" className="font-bold underline">IndianOil LPG Citizen Charter</a>. Follow the emergency team&apos;s instructions.
+    </p>
+
+   </div>
+  </section>
+
+  <section className="rounded-[28px] border border-[#EAD3BD] bg-[#FFF7EF] p-5 sm:p-9">
+
+   <h2 className="text-2xl font-black text-[#263653] sm:text-3xl">
+    LPG cylinder booking FAQs
+   </h2>
+
+   <div className="mt-5 divide-y divide-[#EAD3BD] rounded-2xl bg-white px-5">
+
+    {faqs.map(([q,a])=>
+     <details key={q} className="group py-4">
+
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#263653]">
+       <span>{q}</span>
+       <ChevronDown size={17} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
+      </summary>
+
+      <p className="mt-3 text-sm leading-7 text-slate-600">{a}</p>
+
+     </details>
+    )}
+   </div>
+  </section>
+
+ </div>;
 }
