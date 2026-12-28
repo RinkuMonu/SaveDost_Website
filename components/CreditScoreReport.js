@@ -1,6 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import CircularScoreIndicator from "./CircularScoreIndicator";
+import PaymentAppModal from "./payments/PaymentAppModal";
+import { usePaymentQr } from "./payments/usePaymentQr";
 import { ArrowRight, CreditCard, LockKeyhole, Phone, ShieldCheck, UserRound } from "lucide-react";
 
 // ✅ Form Component (moved outside to fix React Hooks nesting error)
@@ -12,6 +14,7 @@ function ValidationForm() {
   });
 
   const [errors, setErrors] = useState({});
+  const { qrOpen, qrService, openQr, closeQr } = usePaymentQr();
 
   const handleChange = (e) => {
     let { name, value } = e.target;
@@ -59,13 +62,12 @@ function ValidationForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validateForm()) {
-      alert("Form submitted successfully!");
-      console.log(formData);
+      openQr("Free Credit Score");
     }
   };
 
   return (
-    /* UI REDESIGN ONLY: Form fields and all validation/submit handlers are unchanged. */
+    <>
     <div className="w-full">
       <form
         onSubmit={handleSubmit}
@@ -161,6 +163,8 @@ function ValidationForm() {
         </p>
       </form>
     </div>
+    <PaymentAppModal open={qrOpen} onClose={closeQr} service={qrService} />
+    </>
   );
 }
 
@@ -177,7 +181,6 @@ const CreditScoreReport = () => {
   ];
 
   return (
-    /* UI REDESIGN ONLY: Existing score state and submission behavior remain unchanged. */
     <div className="mx-auto w-full max-w-7xl">
       <div className="grid items-stretch gap-7 lg:grid-cols-[1.08fr_.92fr]">
         {/* Redesigned score preview */}
@@ -214,7 +217,7 @@ const CreditScoreReport = () => {
         </div>
 
         {/* Redesigned form shell; logic lives in ValidationForm unchanged. */}
-        <div className="flex items-center">
+        <div className="flex items-start">
           <ValidationForm />
         </div>
       </div>

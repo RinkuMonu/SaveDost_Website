@@ -4,36 +4,36 @@ import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCat
 
 const healthInsuranceFaqs = [
   [
-    "Does a health policy cover every medical expense?",
-    "No. Coverage depends on the selected plan, sub-limits, room-rent eligibility, co-payments, exclusions, waiting periods, and insurer assessment.",
+    "How much health insurance sum insured should I choose?",
+    "The right sum insured depends on your family size, age, local hospital costs, medical history, and affordability. Review room-rent limits, co-payments, and sub-limits before deciding. Exact benefits depend on the policy terms and the insurer's assessment.",
   ],
   [
-    "Can I use a network hospital for cashless treatment?",
-    "A policy may offer cashless treatment at eligible network hospitals, subject to pre-authorisation and policy conditions. Always confirm the hospital's current status with the insurer.",
+    "What is a waiting period in health insurance?",
+    "A waiting period is the time you must wait after buying the policy before certain coverages become payable, such as for pre-existing diseases, specified illnesses, or maternity. Waiting periods differ by insurer and plan.",
   ],
   [
-    "Can I include family members in one policy?",
-    "Yes, many plans offer family floater cover for eligible spouses, children, and sometimes parents. Keeping senior parents on a separate policy can help protect the rest of the family's limit.",
+    "How do cashless health insurance claims work?",
+    "At an eligible network hospital, the hospital coordinates with the insurer or TPA for pre-authorisation. Approved expenses are settled directly between the insurer and the hospital, subject to policy conditions and sub-limits.",
   ],
   [
-    "What is the difference between a top-up and a super top-up plan?",
-    "A regular top-up applies its deductible to each single hospitalisation bill, whereas a super top-up considers the cumulative total of eligible bills across the entire policy year.",
+    "What does portability mean in health insurance?",
+    "Portability lets you switch from one insurer to another while carrying forward eligible waiting-period credits earned under a continuous retail policy, up to the existing sum insured, subject to insurer underwriting and timelines.",
   ],
   [
-    "What happens to my waiting period if I switch insurers (portability)?",
-    "Eligible portability requests allow waiting-period credits earned under a continuous retail policy to carry over up to the existing sum insured, subject to insurer underwriting and timelines.",
+    "What is hospitalisation cover?",
+    "Hospitalisation cover pays for eligible in-patient treatment, including room rent, ICU, nursing, and doctor fees, up to plan limits. Coverage depends on the selected plan and policy wording.",
   ],
   [
-    "Are consumables and non-medical items covered?",
-    "Standard indemnity policies often exclude disposable non-medical items such as gloves, PPE, and masks. Look for a Consumables Cover add-on if you want eligible items included.",
+    "Are day-care procedures covered?",
+    "Many health plans cover eligible day-care procedures that do not require 24-hour hospital admission. The list of covered procedures and any sub-limits vary by insurer and plan.",
   ],
   [
-    "Should I rely only on my employer's group health insurance?",
-    "Employer plans are helpful while you are employed there, but cover ends or changes when you switch jobs or retire. A personal retail plan helps maintain independent continuity.",
+    "What is the difference between individual and family floater cover?",
+    "An individual plan reserves a separate sum insured for one person. A family floater shares one sum insured across eligible family members under a single policy. Exact terms depend on the policy.",
   ],
   [
-    "How do reimbursement claims work if I visit a non-network hospital?",
-    "Notify the insurer within the required timeframe, pay the hospital bill, and submit original discharge summaries, prescriptions, diagnostic reports, itemised invoices, and claim forms for eligible reimbursement.",
+    "Do pre and post-hospitalisation expenses count toward a claim?",
+    "Some plans cover eligible medical expenses for a stated period before and after an eligible hospital admission, such as consultations, diagnostics, and medicines. Check the policy wording for the applicable window and limits.",
   ],
 ];
 
@@ -259,20 +259,24 @@ export default function Page() {
         showFaq={false}
         guidanceItems={[
           {
-            title: "Hospitalisation benefits",
-            text: "Check inpatient limits, room eligibility, co-payments, and covered medical expenses.",
+            title: "Hospitalisation & day-care cover",
+            text: "Covers eligible in-patient hospitalisation and day-care procedures that do not require 24-hour admission, up to plan limits.",
+          },
+          {
+            title: "Cashless network hospitals",
+            text: "Check whether preferred hospitals are in the insurer's cashless network for direct settlement, subject to pre-authorisation and policy terms.",
           },
           {
             title: "Pre & post-hospital care",
-            text: "Some plans include related expenses for a stated period around an eligible admission.",
+            text: "Some plans include related medical expenses for a stated period around an eligible admission, subject to plan limits.",
           },
           {
-            title: "Family options",
-            text: "Individual and family floater choices may be available; check who can be included.",
+            title: "Room rent limit & waiting period",
+            text: "Understand room-category caps and initial, specified-condition, and pre-existing disease waiting periods before relying on a policy.",
           },
           {
-            title: "Waiting periods",
-            text: "Review initial, specified-condition, and pre-existing disease waiting periods.",
+            title: "Individual vs family floater",
+            text: "Choose between a separate sum insured per member or one shared sum insured for eligible family members under a single policy.",
           },
         ]}
         eligibilitySummary="Insurer rules may consider each member's age, medical history, location, and the answers in the application. Disclose existing conditions and treatment accurately; acceptance and terms are decided by the insurer."

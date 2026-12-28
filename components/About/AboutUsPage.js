@@ -703,7 +703,7 @@ function CtaSection() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/signup"
+                href="https://utility.finuniques.in/signup"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#80bd48] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#6ba638] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Get Started <ArrowRight size={17} />

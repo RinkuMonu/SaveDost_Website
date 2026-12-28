@@ -474,10 +474,10 @@ const accidentAvoidList = [
 
 export default function page() {
   const data = {
-    subheading: "Best Bike Insurance Online",
-    heading: "Har Ride Ke Liye Smart Protection",
+    subheading: "Two-Wheeler Insurance",
+    heading: "Smart Protection for Your Bike or Scooter",
     description:
-      "Insure your bike online quickly. Get protection against accidents, theft, or natural disasters. Compare plans, enjoy instant approval, and ride confidently without any hassle or worry",
+      "Compare third-party liability and comprehensive cover for your bike or scooter, and add optional protections where eligible. Buy or renew online; actual benefits depend on the policy terms and the insurer's assessment.",
     bgImage: "/image/3-1.jpg",
     paymentHref: "/service-payment/bike-insurance",
     paymentLabel: "Pay Bike Insurance Premium",
@@ -487,13 +487,13 @@ export default function page() {
     badge: "About Us",
     heading: "Your Trusted Bike Insurance Partner",
     paragraphs: [
-      "Your bike is more than just a vehicle as it’s your freedom, your passion, and your everyday companion. That’s why we focus on providing bike insurance that truly protects what matters most to you.",
-      "With over 10 years of experience in the insurance industry, we’ve assisted thousands of riders in getting the coverage they need. Our commitment to transparency, fast claim settlements, and customer satisfaction has made us a preferred choice for online bike insurance.",
+      "Your bike is more than just a vehicle—it’s your freedom, your passion, and your everyday companion. That’s why we focus on providing bike insurance that truly protects what matters most to you.",
+      "We work with transparency and customer satisfaction at the core, helping riders select cover that fits their needs. Exact benefits, claim settlements, and terms depend on the policy wording and the insurer's assessment.",
     ],
     stats: [
-      { value: "3.5 Lakh+", label: "Happy Users" },
-      { value: "98%", label: "Claim Success Rate" },
-      { value: "24/7", label: "Support Available" },
+      { value: "Rider-focused service", label: "Happy Users" },
+      { value: "Subject to policy terms", label: "Claim Success Rate" },
+      { value: "Through insurer support channels", label: "Support Available" },
     ],
     image: {
       src: "/insurance/about.jpg",
@@ -501,85 +501,85 @@ export default function page() {
     },
     floatingCard: {
       iconPath: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
-      title: "Instant Policy Activation",
-      desc: "Get covered in minutes with our streamlined digital process",
+      title: "Online Policy Activation",
+      desc: "Complete your purchase online and receive your policy after the insurer assesses and approves your application.",
     },
   };
 
   const whydata = {
     title1: "Why Choose BikeSecure?",
     title2: "India’s Most Trusted Bike Insurance Partner",
-    desc: "We offer comprehensive two-wheeler insurance plans with unmatched benefits and dedicated customer support. Join over 1 million satisfied riders who trust us to protect their bikes.",
+    desc: "Compare third-party liability, own-damage, and comprehensive cover for your bike or scooter, and add optional protections where eligible. Actual benefits depend on the policy terms and the insurer's assessment.",
     features: [
       {
         icon: Shield,
         title: "Comprehensive Coverage",
         description:
-          "Safeguard your bike from accidents, theft, natural events, and third-party liabilities.",
+          "Combines third-party liability with own-damage protection for your bike or scooter from accidents, theft, fire, and listed events. Exact cover depends on the plan and insurer.",
       },
       {
         icon: Clock,
-        title: "Instant Policy Issuance",
+        title: "Simple Online Purchase",
         description:
-          "Get your bike insured online in minutes through a quick, simple, and paperless process",
+          "Choose a plan, share your two-wheeler details, and complete the purchase online. The insurer issues the policy after assessing your application.",
       },
       {
         icon: Headphones,
-        title: "24/7 Customer Support",
+        title: "Customer Support",
         description:
-          "Quick and dependable assistance for claims, policies, and roadside emergencies 24/7.",
+          "Assistance with claims, policy questions, and roadside emergencies, subject to the insurer's support hours and channels.",
       },
       {
         icon: BadgeCheck,
-        title: "Cashless Claims",
+        title: "Cashless Garage Claims",
         description:
-          "Get your bike repaired at 5000+ network garages across India without paying cash.",
+          "Repair your bike or scooter at a network garage where the insurer settles eligible bills directly. You pay only applicable deductibles and non-covered items.",
       },
       {
         icon: Wallet,
-        title: "Affordable Premiums",
-        description: "Get competitive rates with flexible payment options and zero hidden charges.",
+        title: "Clear Premium Details",
+        description: "Review the premium, deductibles, and cover limits in the policy schedule before you buy or renew.",
       },
       {
         icon: FileCheck,
-        title: "Quick Claim Settlement",
-        description: "Get your claims processed quickly with a 95% settlement rate within 7 days.",
+        title: "Smooth Claim Process",
+        description: "Eligible claims are assessed and processed through the insurer's standard procedure. Settlement timelines depend on the insurer.",
       },
     ],
   };
 
   const processdata = {
-    title1: "Simple & Fast Process",
-    title2: "Fast Insurance in 4 Steps",
-    desc: "Paperless, quick, and simple get full two-wheeler coverage online in minutes.",
+    title1: "Simple Online Process",
+    title2: "Four Steps to Your Bike Policy",
+    desc: "Choose a plan, share your bike details, and complete the purchase online. The insurer issues the policy after assessing your application.",
     steps: [
       {
         number: "1",
         icon: FileText,
         title: "Enter Vehicle Details",
         description:
-          "Provide your Vehicle registration number and basic information in our simple, user-friendly form.",
+          "Share your bike's registration number and basic details in a simple online form.",
       },
       {
         number: "2",
         icon: Search,
         title: "Compare Plans",
         description:
-          "Explore and compare various vehicle insurance plans to choose the one that best fits your needs, whether it’s a new policy or renewal.",
+          "Compare third-party liability, own-damage, and comprehensive options to select the cover that suits your two-wheeler.",
       },
       {
         number: "3",
         icon: CreditCard,
         title: "Make Payment",
         description:
-          "Select your preferred plan and complete a secure online payment using multiple convenient options.",
+          "Complete a secure online payment for the plan you choose.",
       },
       {
         number: "4",
         icon: CheckCircle,
-        title: "Get Instant Policy",
+        title: "Get Your Policy",
         description:
-          "Receive your insurance policy immediately via email and SMS. Ride safely and confidently from day one.",
+          "Receive your policy document online once the insurer assesses and approves your application. Ride with confidence from day one.",
       },
     ],
   };
@@ -588,7 +588,7 @@ export default function page() {
     {
       question: "What does bike insurance cover?",
       answer:
-        "Coverage depends on the plan type. Third-party policies cover legal liability for injury, death, or property damage caused to others. Own-damage and comprehensive plans may also cover accidents, theft, fire, and listed natural or man-made events, subject to policy terms and exclusions.",
+        "Coverage depends on the plan type. Third-party policies cover your legal liability for injury, death, or property damage caused to others while riding your two-wheeler. Own-damage and comprehensive plans may additionally cover accidents, theft, fire, and listed natural or man-made events affecting your own bike or scooter, subject to policy terms and exclusions.",
     },
     {
       question: "Is bike insurance mandatory in India?",
@@ -611,9 +611,9 @@ export default function page() {
         "Third-party insurance covers only legal liabilities toward third parties and their property. Comprehensive insurance combines third-party liability with own-damage cover for your own bike or scooter and lets you choose optional add-ons such as Zero Depreciation or Roadside Assistance.",
     },
     {
-      question: "Why do new bikes have a 5-year third-party policy?",
+      question: "Can I transfer my bike insurance when I sell my bike?",
       answer:
-        "For newly registered two-wheelers in India, insurers commonly issue a 5-year mandatory third-party liability cover bundled with a 1-year own-damage cover (or a multi-year comprehensive plan). After the first year, owners often only need to renew the own-damage cover until the 5-year TP term ends.",
+        "Yes, a two-wheeler insurance policy can usually be transferred to the new owner when the bike is sold. The transfer must be completed with the insurer and reflected in the registration records, subject to the insurer's documentation and timelines. The new owner should arrange the transfer promptly after purchase.",
     },
     {
       question: "Is a pillion rider covered under bike insurance?",
@@ -638,7 +638,7 @@ export default function page() {
     {
       question: "Are electric scooters and EV bikes covered differently?",
       answer:
-        "Yes, electric two-wheelers can have different pricing and add-ons compared to petrol models. Check how the battery pack, motor, charger, and cables are covered—and confirm exclusions for water ingression or non-approved charging equipment.",
+        "Yes, electric two-wheelers can have different cover options compared to petrol models. Check how the battery pack, motor, charger, and cables are covered, and confirm exclusions for water ingression or non-approved charging equipment.",
     },
     {
       question: "How can I file a bike insurance claim?",

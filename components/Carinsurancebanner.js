@@ -24,12 +24,13 @@ export default function CarInsuranceBannerSection() {
           </p>
 
           <h1 className="mb-5 max-w-[610px] text-balance text-[clamp(2.15rem,9vw,3rem)] font-bold leading-[1.08] tracking-[-0.04em] text-white lg:text-[clamp(2.65rem,4.4vw,4.15rem)] lg:leading-[1.04] lg:tracking-[-0.045em]">
-            Protect Your Car. Drive With Confidence.
+            Car Insurance That Fits Your Vehicle
           </h1>
 
           <p className="mb-8 max-w-xl text-base leading-7 text-white/90">
-            Choose reliable coverage for accidents, theft, natural events, and third-party
-            liabilities—all through a simple online process.
+            Compare third-party liability and comprehensive cover for your car, and choose
+            optional add-ons where eligible. Buy or renew online; final benefits depend on the
+            policy terms and the insurer&apos;s assessment.
           </p>
 
           <Link href="/service-payment/car-insurance" className="pan-hero-button">
