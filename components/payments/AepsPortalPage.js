@@ -272,10 +272,10 @@ export default function AepsPortalPage() {
     } catch (requestError) {
       if (isKycRequired(requestError)) {
         setKycRequired(true);
-        setError("Complete KYC to use this service");
+        console.warn("AEPS portal load failed:", requestError);
       } else {
         setKycRequired(false);
-        setError(mapPaymentError(requestError));
+        console.warn("AEPS portal load failed:", requestError);
       }
     } finally {
       setLoading(false);
@@ -1076,133 +1076,6 @@ export default function AepsPortalPage() {
           </div>
 
         </div>
-      </section>
-
-      {/* 9. AEPS ACTIVITY REPORT - ORIGINAL FUNCTIONALITY PRESERVED */}
-      <section
-        id="aeps-activity-report"
-        className="scroll-mt-24 rounded-[28px] bg-[#f0f8fa] px-5 py-12 sm:px-9 sm:py-16"
-      >
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
-          <div>
-            <SectionLabel>Transaction History</SectionLabel>
-
-            <h2 className="mt-4 text-3xl font-extrabold text-[#0C3D4C]">
-              AEPS Activity Report
-            </h2>
-
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-              Review your AEPS activity, transaction references,
-              statuses and available records. Aadhaar values remain masked.
-            </p>
-          </div>
-
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#0789a6] shadow-sm">
-            <Activity size={28} />
-          </div>
-        </div>
-
-        {loading ? (
-          <Card>
-            <LoadingSkeleton rows={5} />
-          </Card>
-        ) : (
-          <Card
-            title="AEPS Transaction History"
-            description="Filter, search and export your available AEPS records."
-          >
-            <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
-              <Field label="Duration">
-                <select
-                  value={reportDuration}
-                  onChange={event => setReportDuration(event.target.value)}
-                  className={inputClass}
-                >
-                  <option value="all">All time</option>
-                  <option value="7">Last 7 days</option>
-                  <option value="30">Last 30 days</option>
-                  <option value="90">Last 90 days</option>
-                </select>
-              </Field>
-
-              <Field label="Action">
-                <select
-                  value={reportType}
-                  onChange={event => setReportType(event.target.value)}
-                  className={inputClass}
-                >
-                  <option value="">All actions</option>
-                  <option value="login">Daily verification</option>
-                  <option value="balance">Balance enquiry</option>
-                  <option value="withdrawal">Cash withdrawal</option>
-                  <option value="mini_statement">Mini statement</option>
-                  <option value="aadhaar_pay">Aadhaar Pay</option>
-                </select>
-              </Field>
-
-              <Field label="Status">
-                <select
-                  value={reportStatus}
-                  onChange={event => setReportStatus(event.target.value)}
-                  className={inputClass}
-                >
-                  <option value="">All statuses</option>
-                  <option value="success">Success</option>
-                  <option value="pending">Pending</option>
-                  <option value="failed">Failed</option>
-                </select>
-              </Field>
-
-              <Field label="Search">
-                <input
-                  value={reportSearch}
-                  onChange={event => setReportSearch(event.target.value)}
-                  className={inputClass}
-                  placeholder="Reference or action"
-                />
-              </Field>
-
-            </div>
-
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-slate-600">
-                {visibleReport.length} records found
-              </p>
-
-              <button
-                type="button"
-                onClick={() =>
-                  downloadCsv(
-                    visibleReport,
-                    "aeps-report.csv",
-                    [
-                      "externalRef",
-                      "type",
-                      "aadhaarMasked",
-                      "amount",
-                      "commission",
-                      "status",
-                      "createdAt"
-                    ]
-                  )
-                }
-                disabled={!visibleReport.length}
-                className={secondaryButtonClass}
-              >
-                <Download size={16} />
-                Export CSV
-              </button>
-            </div>
-
-            <HistoryTable
-              columns={reportColumns}
-              rows={visibleReport}
-              emptyTitle="No AEPS activity"
-              emptyDescription="Enquiries and transactions will appear here."
-            />
-          </Card>
-        )}
       </section>
 
       {/* FINAL CTA */}

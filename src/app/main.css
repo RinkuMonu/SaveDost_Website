@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+
 .font-urbanist-sora {
   font-family: "Sora", sans-serif;
 }
@@ -24,7 +26,6 @@
 }
 
 /* main.css - Single central stylesheet for new Finunique sections */
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
 
 .hero-showcase {
   font-family: "Urbanist", sans-serif;
