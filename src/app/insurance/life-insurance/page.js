@@ -243,6 +243,8 @@ export default function Page() {
   return (
     <>
       <InsuranceCategoryPage
+        heroImage="/insurance/hero-real/life-insurance.jpg"
+        heroImageAlt="Family spending time together"
         slug="life-insurance"
         categoryIcon="life"
         subheading="Life Insurance"

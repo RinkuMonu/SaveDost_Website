@@ -208,6 +208,8 @@ export default function Page() {
   return (
     <>
       <InsuranceCategoryPage
+        heroImage="/insurance/hero-real/hospicash.jpg"
+        heroImageAlt="Healthcare professional caring for a hospitalized patient"
         slug="hospicash"
         categoryIcon="hospicash"
         showFaq={false}

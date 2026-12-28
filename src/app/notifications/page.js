@@ -1,5 +1,5 @@
 import { buildApprovedPageMetadata } from "../../../components/SEO/approvedPageSeo";
-import PaymentServiceGuide from "../../../components/payments/PaymentServiceGuide";
+import NotificationsHubGuide from "../../../components/payments/NotificationsHubGuide";
 
 const originalPageMetadata = {
   title: "Notifications | finUnique",
@@ -10,7 +10,7 @@ const originalPageMetadata = {
 export default function Page() {
   return (
     <>
-      <PaymentServiceGuide slug="notifications" />
+      <NotificationsHubGuide />
     </>
   );
 }

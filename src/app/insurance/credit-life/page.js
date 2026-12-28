@@ -269,6 +269,8 @@ export default function Page() {
   return (
     <>
       <InsuranceCategoryPage
+        heroImage="/insurance/hero-real/credit-life.jpg"
+        heroImageAlt="Financial advisor and client reviewing documents"
         slug="credit-life"
         categoryIcon="creditLife"
         showFaq={false}

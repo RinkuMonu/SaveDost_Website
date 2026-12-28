@@ -251,6 +251,8 @@ export default function Page() {
   return (
     <>
       <InsuranceCategoryPage
+        heroImage="/insurance/hero-real/health-insurance.jpg"
+        heroImageAlt="Doctor consulting a patient"
         slug="health-insurance"
         categoryIcon="health"
         subheading="Health Insurance"

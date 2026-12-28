@@ -35,8 +35,8 @@ const bankingData = {
     title: "Savings Account Features, KYC & Safe Usage",
     intro:
       "A savings account keeps your day-to-day money secure while earning bank-declared interest on your balance. It serves as the foundation for receiving salaries or transfers, paying utility bills, linking UPI, and building emergency reserves.",
-    image: "/loan/loan53d.png",
-    imageAlt: "Savings account digital banking illustration",
+    image: "/banking-services/accounts-real/savings-account.jpg",
+    imageAlt: "Person handling Indian rupee banknotes",
     features: [
       {
         title: "Safe Liquid Storage",
@@ -155,8 +155,8 @@ const bankingData = {
     title: "What Is a Demat Account & How It Works",
     intro:
       "A Demat (Dematerialised) account holds financial securities—such as shares, ETFs, mutual fund units (in demat mode), and bonds—in electronic form instead of paper certificates. It works alongside a Trading account and a linked Bank account to buy, hold, and sell investments.",
-    image: "/about/Money3d.png",
-    imageAlt: "Demat account electronic securities illustration",
+    image: "/banking-services/accounts-real/demat-account.jpg",
+    imageAlt: "Person reviewing financial market charts on a laptop",
     features: [
       {
         title: "Paperless Electronic Holding",
@@ -275,8 +275,8 @@ const bankingData = {
     title: "Fixed Deposit (FD) Tenures, Interest & Maturity",
     intro:
       "A Fixed Deposit lets you lock a lump-sum amount with a bank or eligible institution for a fixed tenure at a pre-agreed interest rate announced at booking. Unlike market-linked investments, FD interest is declared upfront for predictable planning.",
-    image: "/loan/per2.png",
-    imageAlt: "Fixed deposit savings and interest growth illustration",
+    image: "/banking-services/accounts-real/fixed-deposit.jpg",
+    imageAlt: "People reviewing financial documents and planning savings",
     features: [
       {
         title: "Pre-Declared Interest Rate",
@@ -570,7 +570,7 @@ export default function BankingServicesGuide() {
                 alt={current.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 90vw, 380px"
-                className="object-contain p-4"
+                className="object-cover object-center"
               />
             </div>
           </div>
