@@ -1332,8 +1332,8 @@ export const serviceGuidesData = {
     heading: "Digital Gold Buying, Purity, Storage & Redemption",
     intro:
       "Digital gold offers a convenient way to purchase small, flexible amounts of partner-backed gold online without arranging a bank locker upfront. Understand karat purity, GST, buy-sell spreads, and redemption terms before placing any order.",
-    image: "/about/Money3d.png",
-    imageAlt: "Digital gold buying, vault storage, and redemption guide",
+    image: "/digital-gold-silver/detail-real/gold-hero.jpg",
+    imageAlt: "Illustrative photograph of gold bullion bars and coins",
     cardsTitle: "Key Pillars of Digital Gold",
     cardsSubtitle:
       "Exact availability, live quotes, taxes, and delivery rules are governed by the participating partner provider.",
@@ -1465,8 +1465,8 @@ export const serviceGuidesData = {
     heading: "Digital Silver Buying, Purity, Storage & Redemption",
     intro:
       "Digital silver lets you accumulate partner-backed silver incrementally without storing bulky silver bars or coins at home. Review purity, GST, spread, and industrial market volatility before buying.",
-    image: "/about/Money3d.png",
-    imageAlt: "Digital silver buying, vault storage, and comparison guide",
+    image: "/digital-gold-silver/detail-real/silver-hero.jpg",
+    imageAlt: "Illustrative photograph of silver bullion coins",
     cardsTitle: "Key Pillars of Digital Silver",
     cardsSubtitle:
       "Live pricing, custody arrangements, and redemption rules depend on the participating partner provider.",

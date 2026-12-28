@@ -137,8 +137,8 @@ const serviceImages = {
   "bank-transfer": "/dmt/dmtbanner.png",
   "upi-qr": "/home/easy-payment3d.png",
   "identity-verification": "/image/panimg-23d.png",
-  "digital-gold": "/financial-payments-hero-v2.png",
-  "digital-silver": "/financial-payments-hero-v2.png",
+  "digital-gold": "/digital-gold-silver/detail-real/gold-hero.jpg",
+  "digital-silver": "/digital-gold-silver/detail-real/silver-hero.jpg",
   "add-money": "/home/easy-payment3d.png",
 
   "car-insurance": "/image/car-insurance.jpg",

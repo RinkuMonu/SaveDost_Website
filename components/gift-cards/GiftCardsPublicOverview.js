@@ -46,7 +46,7 @@ const faqs=[
 
 const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(n);
 
-const field="mt-2 w-full min-w-0 rounded-xl border border-[#E8CBBE] bg-white px-4 py-3 text-base text-[#4B202C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8C3545]";
+const field="mt-2 w-full min-w-0 rounded-xl border border-[#D7E9ED] bg-white px-4 py-3 text-base text-[#0C3D4C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#026381]";
 
 function Photo({file,alt,style="",priority=false}){
  return <div className={"relative overflow-hidden "+style}>
@@ -63,24 +63,24 @@ export default function GiftCardsPublicOverview({resourceLinks=[]}){
  const validValue=value.trim()!==""&&Number.isFinite(Number(value))&&Number(value)>0&&Number(value)<=1000000;
  const valid=validCount&&validValue;
 
- return <div className="bg-[#FFF8EE] text-[#4B202C]">
+ return <div className="bg-[#F3F9FB] text-[#0C3D4C]">
 
-  <section className="overflow-hidden bg-[#8C3545] text-white">
+  <section className="overflow-hidden bg-[#026381] text-white">
    <div className="mx-auto grid max-w-7xl items-center gap-7 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-12">
     <div className="py-3">
-     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FFE1C8]"><Gift size={18}/> finUnique gift cards</p>
+     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E3F3F6]"><Gift size={18}/> finUnique gift cards</p>
 
      <h1 className="mt-5 text-4xl font-black leading-[1.1] tracking-tight sm:text-6xl">A thoughtful gift. Endless ways to enjoy it.</h1>
 
-     <p className="mt-5 max-w-xl text-base leading-8 text-[#FFF0E8]">Make a birthday, festival, team milestone or everyday thank-you special with eligible digital gift cards. Choose a value that fits your budget and let the recipient select what matters to them.</p>
+     <p className="mt-5 max-w-xl text-base leading-8 text-[#EAF7F9]">Make a birthday, festival, team milestone or everyday thank-you special with eligible digital gift cards. Choose a value that fits your budget and let the recipient select what matters to them.</p>
 
      <div className="mt-7 flex flex-wrap gap-3">
-      <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-[#F9D3BB] px-5 py-3.5 text-sm font-bold text-[#4B202C] hover:bg-white">Enquire about gift cards <ArrowRight size={16}/></Link>
+      <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-[#DFF3F7] px-5 py-3.5 text-sm font-bold text-[#0C3D4C] hover:bg-white">Enquire about gift cards <ArrowRight size={16}/></Link>
       <a href="#gift-card-categories" className="rounded-xl border border-white/45 px-5 py-3.5 text-sm font-bold text-white hover:bg-white/10">Explore gift types</a>
      </div>
     </div>
 
-    <div className="rounded-[32px] bg-[#F9D3BB] p-3 sm:p-4">
+    <div className="rounded-[32px] bg-[#DFF3F7] p-3 sm:p-4">
      <Photo file="hero" alt="Elegantly wrapped present and greeting card" style="aspect-[5/4] rounded-[24px]" priority/>
     </div>
    </div>
@@ -90,56 +90,56 @@ export default function GiftCardsPublicOverview({resourceLinks=[]}){
 
    <section id="gift-card-categories" className="scroll-mt-24">
     <h2 className="text-3xl font-black sm:text-4xl">Find a gift for their favourite things</h2>
-    <p className="mt-2 max-w-3xl text-sm leading-7 text-[#674B47]">Explore different ways to gift. Actual brands, card values and redemption options depend on the available catalog and issuer terms.</p>
+    <p className="mt-2 max-w-3xl text-sm leading-7 text-[#28515E]">Explore different ways to gift. Actual brands, card values and redemption options depend on the available catalog and issuer terms.</p>
 
     <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
      {categories.map(([file,title,desc,alt],i)=>
-      <article key={file} className={"overflow-hidden rounded-[24px] border border-[#ECD8CA] bg-white "+(i<2?"lg:col-span-3":"lg:col-span-2")}>
+      <article key={file} className={"overflow-hidden rounded-[24px] border border-[#D7E9ED] bg-white "+(i<2?"lg:col-span-3":"lg:col-span-2")}>
        <Photo file={file} alt={alt} style={i<2?"h-56 sm:h-64":"h-48"}/>
        <div className="p-5 sm:p-6">
         <h3 className="text-xl font-extrabold">{title}</h3>
-        <p className="mt-2 text-sm leading-6 text-[#674B47]">{desc}</p>
+        <p className="mt-2 text-sm leading-6 text-[#28515E]">{desc}</p>
        </div>
       </article>
      )}
     </div>
    </section>
 
-   <section className="rounded-[28px] border border-[#ECD8CA] bg-white p-6 sm:p-9">
+   <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-9">
     <h2 className="text-2xl font-black">Explore popular brand categories</h2>
-    <p className="mt-2 text-sm leading-7 text-[#674B47]">Examples from shopping, dining, travel and entertainment. Confirm current brand availability before placing an order.</p>
+    <p className="mt-2 text-sm leading-7 text-[#28515E]">Examples from shopping, dining, travel and entertainment. Confirm current brand availability before placing an order.</p>
 
     <ul className="mt-5 flex flex-wrap gap-3">
-     {brands.map(brand=><li key={brand} className="rounded-full border border-[#ECD8CA] bg-[#FFF8EE] px-4 py-2.5 text-sm font-bold text-[#8C3545]">{brand}</li>)}
+     {brands.map(brand=><li key={brand} className="rounded-full border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-2.5 text-sm font-bold text-[#026381]">{brand}</li>)}
     </ul>
 
-    <Link href="/contact" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#8C3545] underline">Request current brand list <ArrowRight size={15}/></Link>
+    <Link href="/contact" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#026381] underline">Request current brand list <ArrowRight size={15}/></Link>
    </section>
 
-   <section className="grid overflow-hidden rounded-[30px] border border-[#ECD8CA] bg-[#F9D3BB] lg:grid-cols-[.9fr_1.1fr]">
+   <section className="grid overflow-hidden rounded-[30px] border border-[#D7E9ED] bg-[#DFF3F7] lg:grid-cols-[.9fr_1.1fr]">
 
     <Photo file="occasion" alt="Family celebrating a birthday with gifts" style="min-h-[270px] lg:min-h-[400px]"/>
 
     <div className="flex flex-col justify-center p-6 sm:p-10">
      <h2 className="text-3xl font-black">Make the occasion personal</h2>
-     <p className="mt-3 text-sm leading-7 text-[#674B47]">Choose an occasion to explore a gifting suggestion.</p>
+     <p className="mt-3 text-sm leading-7 text-[#28515E]">Choose an occasion to explore a gifting suggestion.</p>
 
      <div className="mt-5 grid gap-2 sm:grid-cols-2">
-      {occasions.map(([title],i)=><button key={title} type="button" onClick={()=>setOccasion(i)} aria-pressed={occasion===i} className={"rounded-xl px-4 py-3 text-left text-sm font-bold "+(occasion===i?"bg-[#8C3545] text-white":"bg-white text-[#4B202C] hover:bg-[#FFF8EE]")}>{title}</button>)}
+      {occasions.map(([title],i)=><button key={title} type="button" onClick={()=>setOccasion(i)} aria-pressed={occasion===i} className={"rounded-xl px-4 py-3 text-left text-sm font-bold "+(occasion===i?"bg-[#026381] text-white":"bg-white text-[#0C3D4C] hover:bg-[#F3F9FB]")}>{title}</button>)}
      </div>
 
-     <div aria-live="polite" className="mt-4 rounded-2xl bg-[#FFF8EE] p-5">
+     <div aria-live="polite" className="mt-4 rounded-2xl bg-[#F3F9FB] p-5">
       <h3 className="font-extrabold">{occasions[occasion][0]}</h3>
-      <p className="mt-2 text-sm leading-7 text-[#674B47]">{occasions[occasion][1]}</p>
+      <p className="mt-2 text-sm leading-7 text-[#28515E]">{occasions[occasion][1]}</p>
      </div>
     </div>
    </section>
 
-   <section className="grid overflow-hidden rounded-[30px] bg-[#4B202C] text-white lg:grid-cols-[1.15fr_.85fr]">
+   <section className="grid overflow-hidden rounded-[30px] bg-[#0C3D4C] text-white lg:grid-cols-[1.15fr_.85fr]">
     <div className="p-6 sm:p-10">
      <h2 className="text-3xl font-black sm:text-4xl">Gifting that recognises great work</h2>
 
-     <p className="mt-4 text-sm leading-7 text-[#FFE9D8] sm:text-base">Plan employee recognition, partner incentives and customer appreciation campaigns around a clear gifting budget. Discuss available brand selections, distribution options and order requirements with our team.</p>
+     <p className="mt-4 text-sm leading-7 text-[#E3F3F6] sm:text-base">Plan employee recognition, partner incentives and customer appreciation campaigns around a clear gifting budget. Discuss available brand selections, distribution options and order requirements with our team.</p>
 
      <div className="mt-6 grid gap-4 sm:grid-cols-2">
       {[
@@ -147,58 +147,58 @@ export default function GiftCardsPublicOverview({resourceLinks=[]}){
        ["Customer loyalty","Plan meaningful appreciation or campaign rewards."],
        ["Partner incentives","Choose rewards suitable for dealer and channel programmes."],
        ["Bulk gifting & integrations","Discuss fulfilment, reporting and any available integration options before launching."]
-      ].map(([title,desc])=><article key={title} className="border-l-2 border-[#D4AF69] pl-4">
-       <h3 className="font-extrabold text-[#FFE1C8]">{title}</h3>
-       <p className="mt-1 text-sm leading-6 text-[#FFF0E8]">{desc}</p>
+      ].map(([title,desc])=><article key={title} className="border-l-2 border-[#B9E3F4] pl-4">
+       <h3 className="font-extrabold text-[#E3F3F6]">{title}</h3>
+       <p className="mt-1 text-sm leading-6 text-[#EAF7F9]">{desc}</p>
       </article>)}
      </div>
 
-     <Link href="/contact" className="mt-7 inline-flex w-fit items-center gap-2 rounded-xl bg-[#F9D3BB] px-5 py-3 text-sm font-bold text-[#4B202C] hover:bg-white">Talk to the corporate gifting team <ArrowRight size={16}/></Link>
+     <Link href="/contact" className="mt-7 inline-flex w-fit items-center gap-2 rounded-xl bg-[#DFF3F7] px-5 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-white">Talk to the corporate gifting team <ArrowRight size={16}/></Link>
     </div>
 
     <Photo file="corporate" alt="Colleagues exchanging a gift in the office" style="min-h-[280px] lg:min-h-[420px]"/>
    </section>
 
-   <section id="gift-budget" className="scroll-mt-24 rounded-[28px] border border-[#ECD8CA] bg-white p-6 sm:p-9">
+   <section id="gift-budget" className="scroll-mt-24 rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-9">
     <h2 className="text-3xl font-black">Plan your gifting budget</h2>
 
-    <p className="mt-2 text-sm leading-7 text-[#674B47]">Estimate the face-value cost for a personal celebration or team reward before making an enquiry.</p>
+    <p className="mt-2 text-sm leading-7 text-[#28515E]">Estimate the face-value cost for a personal celebration or team reward before making an enquiry.</p>
 
     <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_1fr_1.1fr]">
      <label className="text-sm font-bold">Number of recipients
       <input type="number" min="1" max="10000" step="1" inputMode="numeric" placeholder="e.g. 20" value={count} className={field} onChange={e=>setCount(e.target.value)}/>
-      {count!==""&&!validCount&&<span className="mt-2 block text-xs text-[#8C3545]">Enter a whole number from 1 to 10,000.</span>}
+      {count!==""&&!validCount&&<span className="mt-2 block text-xs text-[#026381]">Enter a whole number from 1 to 10,000.</span>}
      </label>
 
      <label className="text-sm font-bold">Gift value per recipient (₹)
       <input type="number" min="0.01" max="1000000" step="0.01" inputMode="decimal" placeholder="e.g. 500" value={value} className={field} onChange={e=>setValue(e.target.value)}/>
-      {value!==""&&!validValue&&<span className="mt-2 block text-xs text-[#8C3545]">Enter a positive value up to ₹10,00,000.</span>}
+      {value!==""&&!validValue&&<span className="mt-2 block text-xs text-[#026381]">Enter a positive value up to ₹10,00,000.</span>}
      </label>
 
-     <div aria-live="polite" className="rounded-2xl bg-[#8C3545] p-5 text-white">
-      <p className="text-sm font-semibold text-[#FFE1C8]">Estimated voucher value</p>
+     <div aria-live="polite" className="rounded-2xl bg-[#026381] p-5 text-white">
+      <p className="text-sm font-semibold text-[#E3F3F6]">Estimated voucher value</p>
       <p className="mt-2 break-words text-3xl font-black">{valid?money(Number(count)*Number(value)):"—"}</p>
      </div>
     </div>
 
-    <p className="mt-4 text-xs leading-6 text-[#674B47]">Estimate only. Not a checkout or a quotation. Available denominations, order limits, discounts and charges must be confirmed separately.</p>
+    <p className="mt-4 text-xs leading-6 text-[#28515E]">Estimate only. Not a checkout or a quotation. Available denominations, order limits, discounts and charges must be confirmed separately.</p>
 
-    <button type="button" onClick={()=>{setCount("");setValue("");}} className="mt-4 rounded-xl border border-[#E8CBBE] px-4 py-2 text-sm font-bold text-[#8C3545] hover:bg-[#FFF8EE]">Reset calculator</button>
+    <button type="button" onClick={()=>{setCount("");setValue("");}} className="mt-4 rounded-xl border border-[#D7E9ED] px-4 py-2 text-sm font-bold text-[#026381] hover:bg-[#F3F9FB]">Reset calculator</button>
    </section>
 
    <section id="how-it-works" className="scroll-mt-24">
     <h2 className="text-3xl font-black">From selecting to redeeming</h2>
 
     <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-     {steps.map(([title,desc],i)=><article key={title} className="rounded-2xl border border-[#ECD8CA] bg-white p-5">
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#8C3545] font-bold text-white">{i+1}</span>
+     {steps.map(([title,desc],i)=><article key={title} className="rounded-2xl border border-[#D7E9ED] bg-white p-5">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#026381] font-bold text-white">{i+1}</span>
       <h3 className="mt-4 font-extrabold">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-[#674B47]">{desc}</p>
+      <p className="mt-2 text-sm leading-6 text-[#28515E]">{desc}</p>
      </article>)}
     </div>
    </section>
 
-   <section className="grid overflow-hidden rounded-[28px] border border-[#ECD8CA] bg-white lg:grid-cols-[.8fr_1.2fr]">
+   <section className="grid overflow-hidden rounded-[28px] border border-[#D7E9ED] bg-white lg:grid-cols-[.8fr_1.2fr]">
 
     <Photo file="voucher" alt="Gift card or voucher arranged for gifting" style="min-h-[240px] lg:min-h-[330px]"/>
 
@@ -206,22 +206,22 @@ export default function GiftCardsPublicOverview({resourceLinks=[]}){
      <h2 className="text-2xl font-black sm:text-3xl">Choose the right kind of gift card</h2>
 
      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-      <article className="rounded-2xl bg-[#FFF8EE] p-5">
+      <article className="rounded-2xl bg-[#F3F9FB] p-5">
        <h3 className="text-lg font-extrabold">Brand gift card</h3>
-       <p className="mt-2 text-sm leading-6 text-[#674B47]">A tailored gift for a specific brand or merchant. Verify where it can be used, exclusions and expiry conditions.</p>
+       <p className="mt-2 text-sm leading-6 text-[#28515E]">A tailored gift for a specific brand or merchant. Verify where it can be used, exclusions and expiry conditions.</p>
       </article>
 
-      <article className="rounded-2xl bg-[#FBE2D6] p-5">
+      <article className="rounded-2xl bg-[#DFF3F7] p-5">
        <h3 className="text-lg font-extrabold">Bank prepaid card</h3>
-       <p className="mt-2 text-sm leading-6 text-[#674B47]">May support a wider range of eligible merchants, depending on issuing bank and card-network rules.</p>
+       <p className="mt-2 text-sm leading-6 text-[#28515E]">May support a wider range of eligible merchants, depending on issuing bank and card-network rules.</p>
       </article>
      </div>
 
-     <p className="mt-4 text-sm leading-7 text-[#674B47]">Before choosing either card, compare merchant acceptance, expiry, partial redemption and any applicable restrictions.</p>
+     <p className="mt-4 text-sm leading-7 text-[#28515E]">Before choosing either card, compare merchant acceptance, expiry, partial redemption and any applicable restrictions.</p>
     </div>
    </section>
 
-   <section className="rounded-[28px] border border-[#ECD8CA] bg-[#F9D3BB] p-6 sm:p-9">
+   <section className="rounded-[28px] border border-[#D7E9ED] bg-[#DFF3F7] p-6 sm:p-9">
     <h2 className="flex items-center gap-3 text-2xl font-black sm:text-3xl"><ShieldCheck size={28} className="shrink-0"/> Keep gifting safe</h2>
 
     <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -229,42 +229,42 @@ export default function GiftCardsPublicOverview({resourceLinks=[]}){
       ["Verify the terms","Check validity, accepted merchants, region and balance rules before purchasing."],
       ["Protect your voucher code","Share it privately with the intended recipient. Do not give codes or PINs to unknown callers or people demanding gift cards as payment."],
       ["Use official redemption channels","Redeem through the issuer's approved website, app or participating store. Keep your order reference for support."]
-     ].map(([title,desc])=><article key={title} className="rounded-2xl bg-[#FFF8EE] p-5">
+     ].map(([title,desc])=><article key={title} className="rounded-2xl bg-[#F3F9FB] p-5">
       <h3 className="font-extrabold">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-[#674B47]">{desc}</p>
+      <p className="mt-2 text-sm leading-6 text-[#28515E]">{desc}</p>
      </article>)}
     </div>
    </section>
 
-   <section className="flex flex-col justify-between gap-5 rounded-[28px] bg-[#8C3545] p-7 text-white sm:p-10 lg:flex-row lg:items-center">
+   <section className="flex flex-col justify-between gap-5 rounded-[28px] bg-[#026381] p-7 text-white sm:p-10 lg:flex-row lg:items-center">
     <div>
      <h2 className="text-2xl font-black sm:text-3xl">For retailers and business partners</h2>
-     <p className="mt-2 max-w-2xl text-sm leading-7 text-[#FFF0E8]">Discuss gift voucher distribution, supported brands and available business integration options with finUnique.</p>
+     <p className="mt-2 max-w-2xl text-sm leading-7 text-[#EAF7F9]">Discuss gift voucher distribution, supported brands and available business integration options with finUnique.</p>
     </div>
 
-    <Link href="/contact" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl bg-[#F9D3BB] px-5 py-3 text-sm font-bold text-[#4B202C] hover:bg-white">Partner enquiries <ArrowRight size={16}/></Link>
+    <Link href="/contact" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl bg-[#DFF3F7] px-5 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-white">Partner enquiries <ArrowRight size={16}/></Link>
    </section>
 
-   {resourceLinks.length>0&&<section className="rounded-2xl border border-[#ECD8CA] bg-white p-5">
+   {resourceLinks.length>0&&<section className="rounded-2xl border border-[#D7E9ED] bg-white p-5">
     <h2 className="text-xl font-black">More gifting resources</h2>
     <div className="mt-4 flex flex-wrap gap-4">
-     {resourceLinks.map(({href,label})=><Link key={href} href={href} className="font-bold text-[#8C3545] underline">{label}</Link>)}
+     {resourceLinks.map(({href,label})=><Link key={href} href={href} className="font-bold text-[#026381] underline">{label}</Link>)}
     </div>
    </section>}
 
-   <section id="gift-card-faqs" className="scroll-mt-24 rounded-[28px] border border-[#ECD8CA] bg-white p-6 sm:p-9">
+   <section id="gift-card-faqs" className="scroll-mt-24 rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-9">
 
     <h2 className="text-3xl font-black">Gift card frequently asked questions</h2>
 
     <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
-     {faqs.map(([q,a])=><details key={q} className="group rounded-2xl border border-[#ECD8CA] bg-[#FFF8EE] p-5 open:bg-white">
+     {faqs.map(([q,a])=><details key={q} className="group rounded-2xl border border-[#D7E9ED] bg-[#F3F9FB] p-5 open:bg-white">
 
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold">
        <span>{q}</span>
-       <ChevronDown size={18} className="shrink-0 text-[#8C3545] motion-safe:transition-transform group-open:rotate-180"/>
+       <ChevronDown size={18} className="shrink-0 text-[#026381] motion-safe:transition-transform group-open:rotate-180"/>
       </summary>
 
-      <p className="mt-3 text-sm leading-7 text-[#674B47]">{a}</p>
+      <p className="mt-3 text-sm leading-7 text-[#28515E]">{a}</p>
      </details>)}
     </div>
    </section>

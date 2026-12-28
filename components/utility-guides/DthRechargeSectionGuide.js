@@ -137,7 +137,7 @@ export default function DthRechargeSectionGuide(){
 
   {/* Cinematic full-width hero */}
 
-  <section className="relative isolate overflow-hidden rounded-[30px] bg-[#20242C] text-white">
+  <section className="relative isolate overflow-hidden rounded-[30px] bg-[#123D5A] text-white">
 
    <Photo
     file="family"
@@ -147,12 +147,12 @@ export default function DthRechargeSectionGuide(){
 
    <div
     aria-hidden="true"
-    className="absolute inset-0 hidden bg-gradient-to-r from-[#14171D] via-[#20242C]/80 to-transparent lg:block"
+    className="absolute inset-0 hidden bg-gradient-to-r from-[#0C3D4C] via-[#123D5A]/80 to-transparent lg:block"
    />
 
    <div className="relative p-7 sm:p-11 lg:flex lg:min-h-[420px] lg:max-w-[58%] lg:flex-col lg:justify-center">
 
-    <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E5BC65]">
+    <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#B9E3F4]">
      <Tv size={18}/> Direct-to-home television
     </p>
 
@@ -169,7 +169,7 @@ export default function DthRechargeSectionGuide(){
 
      <a
       href="#dth-packs"
-      className="rounded-xl bg-[#E5BC65] px-5 py-3 text-sm font-bold text-[#20242C] hover:bg-[#F6D999]"
+      className="rounded-xl bg-[#B9E3F4] px-5 py-3 text-sm font-bold text-[#123D5A] hover:bg-[#B9E3F4]"
      >
       Explore channel packs
      </a>
@@ -191,10 +191,10 @@ export default function DthRechargeSectionGuide(){
 
   <section
    id="dth-packs"
-   className="scroll-mt-24 rounded-[28px] border border-[#E6D8B9] bg-[#F8F4EA] p-5 sm:p-9"
+   className="scroll-mt-24 rounded-[28px] border border-[#D7E9ED] bg-[#F3F9FB] p-5 sm:p-9"
   >
 
-   <h2 className="text-2xl font-black text-[#272A30] sm:text-3xl">
+   <h2 className="text-2xl font-black text-[#123D5A] sm:text-3xl">
     Choose what belongs on your screen
    </h2>
 
@@ -213,7 +213,7 @@ export default function DthRechargeSectionGuide(){
       aria-pressed={selected===i}
       aria-controls="dth-pack-panel"
       onClick={()=>setSelected(i)}
-      className={"overflow-hidden rounded-2xl border-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#78551A] "+(selected===i?"border-[#B98B37] bg-[#20242C] text-white":"border-transparent bg-white text-[#272A30] hover:border-[#B98B37]")}
+      className={"overflow-hidden rounded-2xl border-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#026381] "+(selected===i?"border-[#0289AD] bg-[#123D5A] text-white":"border-transparent bg-white text-[#123D5A] hover:border-[#0289AD]")}
      >
 
       <Photo
@@ -236,14 +236,14 @@ export default function DthRechargeSectionGuide(){
    <div
     id="dth-pack-panel"
     aria-live="polite"
-    className="mt-5 flex items-start gap-4 rounded-2xl border border-[#E6D8B9] bg-white p-5 sm:p-7"
+    className="mt-5 flex items-start gap-4 rounded-2xl border border-[#D7E9ED] bg-white p-5 sm:p-7"
    >
 
-    <Layers size={24} className="mt-1 shrink-0 text-[#966D2D]"/>
+    <Layers size={24} className="mt-1 shrink-0 text-[#026381]"/>
 
     <div>
 
-     <h3 className="text-xl font-black text-[#272A30]">
+     <h3 className="text-xl font-black text-[#123D5A]">
       {pack[2]}
      </h3>
 
@@ -266,7 +266,7 @@ export default function DthRechargeSectionGuide(){
     href="https://trai.gov.in/sites/default/files/2025-04/FAQ_30042025.pdf"
     target="_blank"
     rel="noopener noreferrer"
-    className="mt-3 inline-block text-sm font-bold text-[#78551A] underline"
+    className="mt-3 inline-block text-sm font-bold text-[#026381] underline"
    >
     Read TRAI&apos;s television subscription FAQs
    </a>
@@ -275,11 +275,11 @@ export default function DthRechargeSectionGuide(){
 
   {/* Working subscription budget planner */}
 
-  <section className="grid overflow-hidden rounded-[28px] border border-[#D8DFE4] bg-white lg:grid-cols-[1.1fr_0.9fr]">
+  <section className="grid overflow-hidden rounded-[28px] border border-[#D7E9ED] bg-white lg:grid-cols-[1.1fr_0.9fr]">
 
    <div className="p-6 sm:p-9">
 
-    <h2 className="text-2xl font-black text-[#273F4E] sm:text-3xl">
+    <h2 className="text-2xl font-black text-[#28515E] sm:text-3xl">
      Plan your television subscription budget
     </h2>
 
@@ -291,7 +291,7 @@ export default function DthRechargeSectionGuide(){
 
     <div className="mt-5 grid gap-4 sm:grid-cols-2">
 
-     <label className="text-sm font-bold text-[#273F4E]">
+     <label className="text-sm font-bold text-[#28515E]">
       Monthly pack (₹)
 
       <input
@@ -300,12 +300,12 @@ export default function DthRechargeSectionGuide(){
        step="0.01"
        value={monthly}
        onChange={e=>setMonthly(e.target.value)}
-       className="mt-2 block w-full min-w-0 rounded-xl border border-[#C9DCE4] p-3 text-slate-900 font-normal"
+       className="mt-2 block w-full min-w-0 rounded-xl border border-[#C6E0E7] p-3 text-slate-900 font-normal"
       />
 
      </label>
 
-     <label className="text-sm font-bold text-[#273F4E]">
+     <label className="text-sm font-bold text-[#28515E]">
       Other monthly fees (₹)
 
       <input
@@ -314,19 +314,19 @@ export default function DthRechargeSectionGuide(){
        step="0.01"
        value={additional}
        onChange={e=>setAdditional(e.target.value)}
-       className="mt-2 block w-full min-w-0 rounded-xl border border-[#C9DCE4] p-3 text-slate-900 font-normal"
+       className="mt-2 block w-full min-w-0 rounded-xl border border-[#C6E0E7] p-3 text-slate-900 font-normal"
       />
 
      </label>
 
-     <label className="text-sm font-bold text-[#273F4E] sm:col-span-2">
+     <label className="text-sm font-bold text-[#28515E] sm:col-span-2">
 
       Planning period
 
       <select
        value={months}
        onChange={e=>setMonths(Number(e.target.value))}
-       className="mt-2 block w-full rounded-xl border border-[#C9DCE4] p-3 font-normal text-slate-900"
+       className="mt-2 block w-full rounded-xl border border-[#C6E0E7] p-3 font-normal text-slate-900"
       >
 
        {[1,3,6,12].map(m=>
@@ -344,7 +344,7 @@ export default function DthRechargeSectionGuide(){
     <button
      type="button"
      onClick={()=>{setMonthly("300");setAdditional("0");setMonths(3);}}
-     className="mt-5 text-sm font-bold text-[#345568] underline"
+     className="mt-5 text-sm font-bold text-[#28515E] underline"
     >
      Reset example
     </button>
@@ -352,11 +352,11 @@ export default function DthRechargeSectionGuide(){
    </div>
 
    <div
-    className="flex flex-col justify-center bg-[#41667A] p-7 text-white sm:p-10"
+    className="flex flex-col justify-center bg-[#3C6271] p-7 text-white sm:p-10"
     aria-live="polite"
    >
 
-    <p className="text-sm font-bold text-[#E7F1F6]">
+    <p className="text-sm font-bold text-[#EAF7F9]">
      Estimated {months}-month budget
     </p>
 
@@ -364,7 +364,7 @@ export default function DthRechargeSectionGuide(){
      {valid?money((a+b)*months):"—"}
     </p>
 
-    <div className="mt-6 border-t border-white/30 pt-5 text-sm leading-7 text-[#E7F1F6]">
+    <div className="mt-6 border-t border-white/30 pt-5 text-sm leading-7 text-[#EAF7F9]">
 
      {valid
       ? <><p>Monthly total: {money(a+b)}</p><p>Based only on your entered amounts.</p></>
@@ -380,7 +380,7 @@ export default function DthRechargeSectionGuide(){
 
   {/* SD, HD and 4K compatibility */}
 
-  <section className="rounded-[28px] bg-[#20242C] p-6 text-white sm:p-10">
+  <section className="rounded-[28px] bg-[#123D5A] p-6 text-white sm:p-10">
 
    <h2 className="text-2xl font-black sm:text-3xl">
     Make the most of your television hardware
@@ -416,7 +416,7 @@ export default function DthRechargeSectionGuide(){
 
      <article key={format} className="rounded-2xl border border-white/15 bg-white/[0.07] p-5">
 
-      <p className="text-4xl font-black text-[#E5BC65]">
+      <p className="text-4xl font-black text-[#B9E3F4]">
        {format}
       </p>
 
@@ -442,7 +442,7 @@ export default function DthRechargeSectionGuide(){
 
   {/* Account activation and signal troubleshooting */}
 
-  <section className="grid overflow-hidden rounded-[28px] border border-[#D4E0E6] bg-[#EDF5F8] lg:grid-cols-[0.85fr_1.15fr]">
+  <section className="grid overflow-hidden rounded-[28px] border border-[#C6E0E7] bg-[#EAF7F9] lg:grid-cols-[0.85fr_1.15fr]">
 
    <Photo
     file="satellite"
@@ -452,15 +452,15 @@ export default function DthRechargeSectionGuide(){
 
    <div className="p-6 sm:p-9">
 
-    <p className="flex items-center gap-2 text-sm font-bold text-[#345568]">
+    <p className="flex items-center gap-2 text-sm font-bold text-[#28515E]">
      <SatelliteDish size={20}/> Account and reception guidance
     </p>
 
-    <h2 className="mt-3 text-2xl font-black text-[#273F4E]">
+    <h2 className="mt-3 text-2xl font-black text-[#28515E]">
      Recharge completed but the TV is not working?
     </h2>
 
-    <div className="mt-5 divide-y divide-[#D4E0E6]">
+    <div className="mt-5 divide-y divide-[#C6E0E7]">
 
      {[
       [
@@ -479,7 +479,7 @@ export default function DthRechargeSectionGuide(){
 
       <div key={h} className="py-4">
 
-       <h3 className="font-black text-[#273F4E]">
+       <h3 className="font-black text-[#28515E]">
         {h}
        </h3>
 
@@ -495,7 +495,7 @@ export default function DthRechargeSectionGuide(){
 
     <Link
      href="/contact"
-     className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#41667A] px-5 py-3 text-sm font-bold text-white hover:bg-[#345568]"
+     className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#3C6271] px-5 py-3 text-sm font-bold text-white hover:bg-[#28515E]"
     >
      <ShieldCheck size={17}/> Contact Support
     </Link>
@@ -506,9 +506,9 @@ export default function DthRechargeSectionGuide(){
 
   {/* Vertical payment process */}
 
-  <section className="rounded-[28px] border border-[#E6D8B9] bg-[#FFF9ED] p-6 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-[#F3F9FB] p-6 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#272A30]">
+   <h2 className="text-2xl font-black text-[#123D5A]">
     Your DTH recharge, step by step
    </h2>
 
@@ -537,11 +537,11 @@ export default function DthRechargeSectionGuide(){
      ]
     ].map(([Icon,h,t],i)=>
 
-     <li key={h} className="flex flex-col gap-3 rounded-xl border border-[#E6D8B9] bg-white p-4 sm:flex-row sm:items-center">
+     <li key={h} className="flex flex-col gap-3 rounded-xl border border-[#D7E9ED] bg-white p-4 sm:flex-row sm:items-center">
 
-      <div className="flex shrink-0 items-center gap-2 text-[#78551A]">
+      <div className="flex shrink-0 items-center gap-2 text-[#026381]">
 
-       <span className="grid h-9 w-9 place-items-center rounded-full bg-[#F3E1B6] font-black">
+       <span className="grid h-9 w-9 place-items-center rounded-full bg-[#DFF3F7] font-black">
         {i+1}
        </span>
 
@@ -551,7 +551,7 @@ export default function DthRechargeSectionGuide(){
 
       <div>
 
-       <h3 className="font-bold text-[#272A30]">
+       <h3 className="font-bold text-[#123D5A]">
         {h}
        </h3>
 
@@ -571,13 +571,13 @@ export default function DthRechargeSectionGuide(){
 
   {/* Footer-adjacent FAQ */}
 
-  <section className="rounded-[28px] border border-[#E2DED5] bg-white p-6 sm:p-10">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-10">
 
    <div className="grid gap-6 lg:grid-cols-[0.65fr_1.35fr]">
 
     <div>
 
-     <h2 className="text-3xl font-black text-[#272A30]">
+     <h2 className="text-3xl font-black text-[#123D5A]">
       DTH questions, answered
      </h2>
 
@@ -587,7 +587,7 @@ export default function DthRechargeSectionGuide(){
 
      <Link
       href="/service-payment/recharge-history"
-      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#78551A] underline"
+      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#026381] underline"
      >
       <ReceiptText size={17}/> Check recharge history
      </Link>
@@ -600,16 +600,16 @@ export default function DthRechargeSectionGuide(){
 
       <details
        key={q}
-       className="group rounded-xl border border-[#E6D8B9] bg-[#FBF8F0] px-5 py-4 open:bg-white"
+       className="group rounded-xl border border-[#D7E9ED] bg-[#F3F9FB] px-5 py-4 open:bg-white"
       >
 
-       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold leading-6 text-[#272A30]">
+       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold leading-6 text-[#123D5A]">
 
         {q}
 
         <ChevronDown
          size={18}
-         className="shrink-0 text-[#78551A] transition-transform group-open:rotate-180"
+         className="shrink-0 text-[#026381] transition-transform group-open:rotate-180"
         />
 
        </summary>

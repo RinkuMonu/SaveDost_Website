@@ -46,7 +46,7 @@ function Photo({file,alt,style="",contain=false}){
  </div>;
 }
 
-const field="mt-2 w-full min-w-0 rounded-xl border border-[#D7DDE7] bg-white px-3 py-3 text-base text-[#263653] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#263653]";
+const field="mt-2 w-full min-w-0 rounded-xl border border-[#D7E9ED] bg-white px-3 py-3 text-base text-[#0C3D4C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0C3D4C]";
 
 const validDays=(v,min,max)=>v.trim()!==""&&Number.isInteger(Number(v))&&Number(v)>=min&&Number(v)<=max;
 
@@ -63,17 +63,17 @@ export default function LpgCylinderSectionGuide(){
  const reviewIn=Math.max(0,remaining-Number(lead));
 
  return <div className="mt-10 space-y-9 sm:space-y-12">
-  <section className="overflow-hidden rounded-[30px] border border-[#EAD3BD] bg-[#FFF7EF]">
+  <section className="overflow-hidden rounded-[30px] border border-[#D7E9ED] bg-[#F3F9FB]">
 
    <div className="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
 
     <div className="flex flex-col justify-center p-6 sm:p-10">
 
-     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#75431D]">
+     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#026381]">
       <Flame size={18}/> Domestic LPG refill booking
      </p>
 
-     <h2 className="mt-4 text-3xl font-black leading-tight text-[#263653] sm:text-5xl">
+     <h2 className="mt-4 text-3xl font-black leading-tight text-[#0C3D4C] sm:text-5xl">
       Keep your kitchen ready for the next meal.
      </h2>
 
@@ -83,11 +83,11 @@ export default function LpgCylinderSectionGuide(){
 
      <div className="mt-6 flex flex-wrap gap-3">
 
-      <Link href="/service-payment/bill-history" className="inline-flex items-center gap-2 rounded-xl bg-[#263653] px-5 py-3 text-sm font-bold text-white hover:bg-[#192640]">
+      <Link href="/service-payment/bill-history" className="inline-flex items-center gap-2 rounded-xl bg-[#0C3D4C] px-5 py-3 text-sm font-bold text-white hover:bg-[#0C3D4C]">
        <ReceiptText size={16}/> Booking history
       </Link>
 
-      <a href="#lpg-refill-planner" className="rounded-xl bg-[#FFC28B] px-5 py-3 text-sm font-bold text-[#452C19] hover:bg-[#FFD6AB]">
+      <a href="#lpg-refill-planner" className="rounded-xl bg-[#B9E3F4] px-5 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-[#DFF3F7]">
        Plan next refill
       </a>
 
@@ -98,26 +98,26 @@ export default function LpgCylinderSectionGuide(){
 
    </div>
 
-   <div className="grid gap-4 border-t border-[#EAD3BD] bg-white p-5 text-center sm:grid-cols-3 sm:p-6">
+   <div className="grid gap-4 border-t border-[#D7E9ED] bg-white p-5 text-center sm:grid-cols-3 sm:p-6">
 
-    <a href="#lpg-provider-guide" className="rounded-xl p-3 text-sm font-extrabold text-[#263653] hover:bg-[#FFF7EF]">
+    <a href="#lpg-provider-guide" className="rounded-xl p-3 text-sm font-extrabold text-[#0C3D4C] hover:bg-[#F3F9FB]">
      Find your provider details
     </a>
 
-    <a href="#lpg-booking-status" className="rounded-xl p-3 text-sm font-extrabold text-[#263653] hover:bg-[#FFF7EF]">
+    <a href="#lpg-booking-status" className="rounded-xl p-3 text-sm font-extrabold text-[#0C3D4C] hover:bg-[#F3F9FB]">
      Understand booking status
     </a>
 
-    <a href="#lpg-delivery-check" className="rounded-xl p-3 text-sm font-extrabold text-[#263653] hover:bg-[#FFF7EF]">
+    <a href="#lpg-delivery-check" className="rounded-xl p-3 text-sm font-extrabold text-[#0C3D4C] hover:bg-[#F3F9FB]">
      Check cylinder delivery
     </a>
 
    </div>
   </section>
 
-  <section id="lpg-provider-guide" className="scroll-mt-28 rounded-[28px] border border-[#EAD3BD] bg-white p-5 sm:p-9">
+  <section id="lpg-provider-guide" className="scroll-mt-28 rounded-[28px] border border-[#D7E9ED] bg-white p-5 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#263653] sm:text-3xl">
+   <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
     Identify your existing LPG connection
    </h2>
 
@@ -127,7 +127,7 @@ export default function LpgCylinderSectionGuide(){
 
    <div className="mt-6 grid gap-6 lg:grid-cols-[0.65fr_1.35fr] lg:items-center">
 
-    <figure className="rounded-2xl bg-[#EDF1F8] p-3">
+    <figure className="rounded-2xl bg-[#EAF7F9] p-3">
 
      <Photo file="cylinder" alt="Photograph of a domestic LPG cylinder in India" style="h-[290px] sm:h-[350px]" contain/>
 
@@ -137,10 +137,10 @@ export default function LpgCylinderSectionGuide(){
 
     </figure>
 
-    <div className="divide-y divide-[#EAD3BD]">
+    <div className="divide-y divide-[#D7E9ED]">
      {providers.map(([t,d])=>
       <article key={t} className="py-5 first:pt-0 last:pb-0">
-       <h3 className="text-xl font-extrabold text-[#263653]">{t}</h3>
+       <h3 className="text-xl font-extrabold text-[#0C3D4C]">{t}</h3>
        <p className="mt-2 text-sm leading-7 text-slate-600">{d}</p>
       </article>
      )}
@@ -148,10 +148,10 @@ export default function LpgCylinderSectionGuide(){
    </div>
   </section>
 
-  <section id="lpg-refill-planner" className="scroll-mt-28 rounded-[28px] bg-[#263653] p-5 text-white sm:p-9">
+  <section id="lpg-refill-planner" className="scroll-mt-28 rounded-[28px] bg-[#0C3D4C] p-5 text-white sm:p-9">
 
    <h2 className="flex items-center gap-3 text-2xl font-black sm:text-3xl">
-    <CalendarClock size={27} className="shrink-0 text-[#FFC28B]"/> LPG refill planning calculator
+    <CalendarClock size={27} className="shrink-0 text-[#B9E3F4]"/> LPG refill planning calculator
    </h2>
 
    <p className="mt-2 text-sm leading-6 text-slate-200">
@@ -183,7 +183,7 @@ export default function LpgCylinderSectionGuide(){
 
     </div>
 
-    <div aria-live="polite" className="rounded-2xl bg-[#FFC28B] p-6 text-[#263653]">
+    <div aria-live="polite" className="rounded-2xl bg-[#B9E3F4] p-6 text-[#0C3D4C]">
 
      <p className="text-sm font-bold">Suggested time to review your next booking</p>
 
@@ -203,9 +203,9 @@ export default function LpgCylinderSectionGuide(){
    </p>
 
   </section>
-  <section id="lpg-booking-status" className="scroll-mt-28 rounded-[28px] border border-[#EAD3BD] bg-[#FFF7EF] p-5 sm:p-9">
+  <section id="lpg-booking-status" className="scroll-mt-28 rounded-[28px] border border-[#D7E9ED] bg-[#F3F9FB] p-5 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#263653] sm:text-3xl">
+   <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
     From refill request to delivery
    </h2>
 
@@ -217,9 +217,9 @@ export default function LpgCylinderSectionGuide(){
 
     <div className="grid gap-2">
      {bookingStages.map(([t],i)=>
-      <button key={t} type="button" aria-pressed={stage===i} aria-controls="lpg-stage-details" onClick={()=>setStage(i)} className={"flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#263653] "+(stage===i?"bg-[#263653] text-white":"border border-[#EAD3BD] bg-white text-[#263653] hover:bg-[#FFE4CA]")}>
+      <button key={t} type="button" aria-pressed={stage===i} aria-controls="lpg-stage-details" onClick={()=>setStage(i)} className={"flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0C3D4C] "+(stage===i?"bg-[#0C3D4C] text-white":"border border-[#D7E9ED] bg-white text-[#0C3D4C] hover:bg-[#EAF7F9]")}>
 
-       <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-black "+(stage===i?"bg-[#FFC28B] text-[#263653]":"bg-[#EDF1F8] text-[#263653]")}>
+       <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-black "+(stage===i?"bg-[#B9E3F4] text-[#0C3D4C]":"bg-[#EAF7F9] text-[#0C3D4C]")}>
         {i+1}
        </span>
        {t}
@@ -228,11 +228,11 @@ export default function LpgCylinderSectionGuide(){
      )}
     </div>
 
-    <div id="lpg-stage-details" aria-live="polite" className="rounded-2xl border border-[#EAD3BD] bg-white p-6">
+    <div id="lpg-stage-details" aria-live="polite" className="rounded-2xl border border-[#D7E9ED] bg-white p-6">
 
-     <Truck size={27} className="text-[#75431D]"/>
+     <Truck size={27} className="text-[#026381]"/>
 
-     <h3 className="mt-3 text-xl font-extrabold text-[#263653]">
+     <h3 className="mt-3 text-xl font-extrabold text-[#0C3D4C]">
       {bookingStages[stage][0]}
      </h3>
 
@@ -248,7 +248,7 @@ export default function LpgCylinderSectionGuide(){
     <Photo file="delivery" alt="Gas cylinders being transported for delivery" style="h-[200px] rounded-xl sm:h-[230px]"/>
 
     <div>
-     <h3 className="text-lg font-extrabold text-[#263653]">
+     <h3 className="text-lg font-extrabold text-[#0C3D4C]">
       If your payment or delivery is pending
      </h3>
 
@@ -256,7 +256,7 @@ export default function LpgCylinderSectionGuide(){
       Check booking history and the provider account before making a second payment. For a delayed or incorrect refill, keep the reference and contact the authorised distributor or payment support.
      </p>
 
-     <Link href="/contact" className="mt-4 inline-block rounded-xl border border-[#263653] px-4 py-3 text-sm font-bold text-[#263653] hover:bg-[#EDF1F8]">
+     <Link href="/contact" className="mt-4 inline-block rounded-xl border border-[#0C3D4C] px-4 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-[#EAF7F9]">
       Contact support
      </Link>
 
@@ -264,15 +264,15 @@ export default function LpgCylinderSectionGuide(){
    </div>
   </section>
 
-  <section id="lpg-delivery-check" className="scroll-mt-28 rounded-[28px] border border-[#EAD3BD] bg-white p-5 sm:p-9">
+  <section id="lpg-delivery-check" className="scroll-mt-28 rounded-[28px] border border-[#D7E9ED] bg-white p-5 sm:p-9">
 
    <div className="flex flex-wrap items-center justify-between gap-3">
 
-    <h2 className="flex items-center gap-3 text-2xl font-black text-[#263653] sm:text-3xl">
-     <ShieldCheck size={27} className="shrink-0 text-[#75431D]"/> Cylinder delivery checklist
+    <h2 className="flex items-center gap-3 text-2xl font-black text-[#0C3D4C] sm:text-3xl">
+     <ShieldCheck size={27} className="shrink-0 text-[#026381]"/> Cylinder delivery checklist
     </h2>
 
-    <button type="button" onClick={()=>setChecked([])} className="rounded-xl border border-[#263653] px-4 py-2.5 text-sm font-bold text-[#263653] hover:bg-[#EDF1F8]">
+    <button type="button" onClick={()=>setChecked([])} className="rounded-xl border border-[#0C3D4C] px-4 py-2.5 text-sm font-bold text-[#0C3D4C] hover:bg-[#EAF7F9]">
      Reset checklist
     </button>
 
@@ -282,21 +282,21 @@ export default function LpgCylinderSectionGuide(){
     Complete these checks with the authorised delivery person. A completed checklist is not a technical safety certification.
    </p>
 
-   <p aria-live="polite" className="mt-5 text-sm font-bold text-[#263653]">
+   <p aria-live="polite" className="mt-5 text-sm font-bold text-[#0C3D4C]">
     {checked.length} of {checklist.length} checks marked
    </p>
 
-   <div role="progressbar" aria-label="Cylinder delivery checklist progress" aria-valuemin={0} aria-valuemax={checklist.length} aria-valuenow={checked.length} className="mt-2 h-3 overflow-hidden rounded-full bg-[#EDF1F8]">
+   <div role="progressbar" aria-label="Cylinder delivery checklist progress" aria-valuemin={0} aria-valuemax={checklist.length} aria-valuenow={checked.length} className="mt-2 h-3 overflow-hidden rounded-full bg-[#EAF7F9]">
 
-    <div className="h-full rounded-full bg-[#263653] motion-safe:transition-all" style={{width:checked.length/checklist.length*100+"%"}}/>
+    <div className="h-full rounded-full bg-[#0C3D4C] motion-safe:transition-all" style={{width:checked.length/checklist.length*100+"%"}}/>
 
    </div>
 
    <div className="mt-5 grid gap-3 md:grid-cols-2">
     {checklist.map((tip,i)=>
-     <label key={tip} className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#EAD3BD] bg-[#FFF7EF] p-4 text-sm leading-6 text-slate-700">
+     <label key={tip} className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#D7E9ED] bg-[#F3F9FB] p-4 text-sm leading-6 text-slate-700">
 
-      <input type="checkbox" checked={checked.includes(i)} onChange={e=>{const on=e.target.checked;setChecked(old=>on?[...old,i]:old.filter(n=>n!==i));}} className="mt-1 h-5 w-5 shrink-0 accent-[#263653]"/>
+      <input type="checkbox" checked={checked.includes(i)} onChange={e=>{const on=e.target.checked;setChecked(old=>on?[...old,i]:old.filter(n=>n!==i));}} className="mt-1 h-5 w-5 shrink-0 accent-[#0C3D4C]"/>
 
       <span>{tip}</span>
 
@@ -305,13 +305,13 @@ export default function LpgCylinderSectionGuide(){
    </div>
 
    {checked.length===checklist.length&&
-    <p role="status" className="mt-4 flex items-center gap-2 text-sm font-bold text-[#263653]">
+    <p role="status" className="mt-4 flex items-center gap-2 text-sm font-bold text-[#0C3D4C]">
      <CheckCircle2 size={18}/> All checklist items marked.
     </p>
    }
   </section>
 
-  <section className="overflow-hidden rounded-[28px] border border-[#EAD3BD] bg-white">
+  <section className="overflow-hidden rounded-[28px] border border-[#D7E9ED] bg-white">
 
    <div className="grid sm:grid-cols-[0.8fr_1.2fr]">
 
@@ -319,7 +319,7 @@ export default function LpgCylinderSectionGuide(){
 
     <div className="p-6 sm:p-8">
 
-     <h2 className="text-2xl font-black text-[#263653]">Everyday LPG safety</h2>
+     <h2 className="text-2xl font-black text-[#0C3D4C]">Everyday LPG safety</h2>
 
      <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-700">
       {[
@@ -328,7 +328,7 @@ export default function LpgCylinderSectionGuide(){
        "Ask the authorised distributor to inspect or replace damaged equipment. Do not modify the cylinder, hose or regulator yourself.",
       ].map(t=>
        <li key={t} className="flex gap-2">
-        <ShieldCheck size={17} className="mt-0.5 shrink-0 text-[#75431D]"/>
+        <ShieldCheck size={17} className="mt-0.5 shrink-0 text-[#026381]"/>
         {t}
        </li>
       )}
@@ -359,18 +359,18 @@ export default function LpgCylinderSectionGuide(){
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-[#EAD3BD] bg-[#FFF7EF] p-5 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-[#F3F9FB] p-5 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#263653] sm:text-3xl">
+   <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
     LPG cylinder booking FAQs
    </h2>
 
-   <div className="mt-5 divide-y divide-[#EAD3BD] rounded-2xl bg-white px-5">
+   <div className="mt-5 divide-y divide-[#D7E9ED] rounded-2xl bg-white px-5">
 
     {faqs.map(([q,a])=>
      <details key={q} className="group py-4">
 
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#263653]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#0C3D4C]">
        <span>{q}</span>
        <ChevronDown size={17} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
       </summary>

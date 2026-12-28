@@ -1,0 +1,10 @@
+Illustrative real stock photographs.
+Pexels license: https://www.pexels.com/license/
+
+home-router.jpg | Home Wi-Fi router | Pexels photo 28348054 | https://www.pexels.com/photo/28348054/
+work-connectivity.jpg | Remote work over broadband | Pexels photo 4474047 | https://www.pexels.com/photo/4474047/
+network-check.jpg | Connected Ethernet equipment | Pexels photo 4818711 | https://www.pexels.com/photo/4818711/
+landline.jpg | Office landline telephone | Pexels photo 7841809 | https://www.pexels.com/photo/7841809/
+offer-router.jpg | Wireless broadband router | Pexels photo 29711663 | https://www.pexels.com/photo/29711663/
+offer-fiber.jpg | Fiber optic connectivity | Pexels photo 4373997 | https://www.pexels.com/photo/4373997/
+offer-payment.jpg | Online payment using laptop and card | Pexels photo 10330116 | https://www.pexels.com/photo/10330116/

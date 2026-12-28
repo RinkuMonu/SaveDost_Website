@@ -241,9 +241,9 @@ const serviceOfferImages = {
     "/utility-bills/water/fresh-real/offer-handwashing.jpg",
   ],
   broadband: [
-    "/image/onboarding-distributor.jpg",
-    "/image/onboarding-whitelabel.jpg",
-    "/image/onboarding-retailer.jpg",
+    "/utility-bills/broadband/connected-real/offer-router.jpg",
+    "/utility-bills/broadband/connected-real/offer-fiber.jpg",
+    "/utility-bills/broadband/connected-real/offer-payment.jpg",
   ],
   challan: ["/fastag/fastag-banner.jpg", "/image/car-insurance.jpg", "/bbps/billpayment.png"],
   nps: [
@@ -347,8 +347,8 @@ const serviceOfferImages = {
     "/upi-qr/qr-food-dining.jpg",
   ],
   "identity-verification": ["/image/panimg-23d.png", "/pan/pan2.png", "/home/easy-payment3d.png"],
-  "digital-gold": ["/about/Money3d.png", "/financial-payments-hero-v2.png", "/home/easy-payment3d.png"],
-  "digital-silver": ["/about/Money3d.png", "/financial-payments-hero-v2.png", "/home/easy-payment3d.png"],
+  "digital-gold": ["/digital-gold-silver/detail-real/gold-offer-bars.jpg", "/digital-gold-silver/detail-real/gold-offer-coins.jpg", "/digital-gold-silver/detail-real/gold-offer-handling.jpg"],
+  "digital-silver": ["/digital-gold-silver/detail-real/silver-offer-bar.jpg", "/digital-gold-silver/detail-real/silver-offer-handling.jpg", "/digital-gold-silver/detail-real/silver-offer-coins.jpg"],
   "add-money": ["/home/easy-payment3d.png", "/financial-payments-hero-v2.png", "/bbps/billpayment.png"],
   more: ["/financial-payments-hero-v2.png", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
 };
@@ -412,7 +412,10 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
   const isPipedGas = serviceSlug === "piped-gas";
   const isLpg = serviceSlug === "cylinder";
   const isOtt = serviceSlug === "ott";
-  const usesPhotos = isOtt || isLpg || isMobile || isDth || isFastag || isElectricity || isWater || isPipedGas;
+  const isDigitalGold = serviceSlug === "digital-gold";
+  const isDigitalSilver = serviceSlug === "digital-silver";
+  const isBroadband = serviceSlug === "broadband";
+  const usesPhotos = isBroadband || isDigitalGold || isDigitalSilver || isOtt || isLpg || isMobile || isDth || isFastag || isElectricity || isWater || isPipedGas;
   const offers = isOtt ? [
     ["Streaming plan offers","Review available promotions for your selected subscription and plan validity.", BadgePercent, "Explore streaming offers", "Plan offers"],
     ["Entertainment app rewards","Check eligibility and reward conditions for OTT subscriptions in the finUnique app.", Gift, "View app rewards", "App rewards"],
@@ -515,7 +518,7 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
 
   return (
     <>
-      <section className={isOtt ? "mt-8 overflow-hidden rounded-[26px] border border-[#E2D5F0] bg-[#F0EDF8] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isLpg ? "mt-8 overflow-hidden rounded-[26px] border border-[#EAD3BD] bg-[#FFF7EF] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isWater ? "mt-8 overflow-hidden rounded-[26px] border border-[#BFDCD1] bg-[#E1F5EE] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isElectricity ? "mt-8 overflow-hidden rounded-[26px] border border-[#E7CBD7] bg-[#FFF0F3] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isFastag ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E3AF] bg-[#F5F8EE] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isDth ? "mt-8 overflow-hidden rounded-[26px] border border-[#E7D6B0] bg-[#F8F4EA] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isMobile ? "mt-8 rounded-[26px] border border-[#E1DAFA] bg-[#F4F1FF] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isPipedGas ? "mt-8 overflow-hidden rounded-[26px] border border-[#E7D5CB] bg-[#FBF5ED] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : "mt-8 overflow-hidden rounded-[26px] border border-[#d4e9ed] bg-[linear-gradient(135deg,#f0fafb,#ffffff_52%,#f2f9ed)] px-4 py-8 shadow-[0_14px_34px_rgba(12,61,76,.07)] sm:px-7 sm:py-10"}>
+      <section className={isOtt ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isLpg ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isWater ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isElectricity ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isFastag ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isDth ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isMobile ? "mt-8 rounded-[26px] border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isPipedGas ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : "mt-8 overflow-hidden rounded-[26px] border border-[#d4e9ed] bg-[linear-gradient(135deg,#f0fafb,#ffffff_52%,#f2f9ed)] px-4 py-8 shadow-[0_14px_34px_rgba(12,61,76,.07)] sm:px-7 sm:py-10"}>
         <ScrollReveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.17em] text-[#0289ad]">
@@ -537,72 +540,72 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
         <div className={isMobile ? "mt-6 grid gap-4 md:grid-cols-[1.2fr_1fr_1fr]" : "mt-6 grid gap-4 md:grid-cols-3"}>
           {offers.map(([title, text, Icon, cta, promo], index) => {
             const theme = isOtt ? [
- {card:"border-[#E2D5F0] bg-[#F0EDF8]",icon:"bg-[#E0D4F2] text-[#482A68]",badge:"bg-[#E0D4F2] text-[#482A68]",glow:"bg-purple-100",link:"text-[#482A68]"},
- {card:"border-[#EDD0DE] bg-[#FFF0F5]",icon:"bg-[#F4D5E3] text-[#8D3159]",badge:"bg-[#F4D5E3] text-[#8D3159]",glow:"bg-pink-100",link:"text-[#8D3159]"},
- {card:"border-[#EADCBE] bg-[#FFF9F2]",icon:"bg-[#F0E2CD] text-[#695033]",badge:"bg-[#F0E2CD] text-[#695033]",glow:"bg-amber-100",link:"text-[#695033]"}
+ {card:"border-[#D7E9ED] bg-[#F3F9FB]",icon:"bg-[#DFF3F7] text-[#026381]",badge:"bg-[#DFF3F7] text-[#026381]",glow:"bg-sky-100",link:"text-[#026381]"},
+ {card:"border-[#CFE6D9] bg-[#EEF8F2]",icon:"bg-[#DDEEE2] text-[#356A42]",badge:"bg-[#DDEEE2] text-[#356A42]",glow:"bg-emerald-100",link:"text-[#356A42]"},
+ {card:"border-[#D3E8F0] bg-[#F7FBFD]",icon:"bg-[#E0F1F8] text-[#12669C]",badge:"bg-[#E0F1F8] text-[#12669C]",glow:"bg-cyan-100",link:"text-[#12669C]"}
  ][index] : isLpg ? [
- {card:"border-[#EAD3BD] bg-[#FFF7EF]",icon:"bg-[#FFDDBB] text-[#75431D]",badge:"bg-[#FFDDBB] text-[#75431D]",glow:"bg-orange-100",link:"text-[#75431D]"},
- {card:"border-[#CCD5E4] bg-[#EDF1F8]",icon:"bg-[#DCE3F0] text-[#263653]",badge:"bg-[#DCE3F0] text-[#263653]",glow:"bg-indigo-100",link:"text-[#263653]"},
- {card:"border-[#E4D5C3] bg-[#F7F2EA]",icon:"bg-[#F0E1CC] text-[#6A4D2F]",badge:"bg-[#F0E1CC] text-[#6A4D2F]",glow:"bg-amber-100",link:"text-[#6A4D2F]"}
+ {card:"border-[#D7E9ED] bg-[#F3F9FB]",icon:"bg-[#DFF3F7] text-[#026381]",badge:"bg-[#DFF3F7] text-[#026381]",glow:"bg-sky-100",link:"text-[#026381]"},
+ {card:"border-[#CFE6D9] bg-[#EEF8F2]",icon:"bg-[#DDEEE2] text-[#356A42]",badge:"bg-[#DDEEE2] text-[#356A42]",glow:"bg-emerald-100",link:"text-[#356A42]"},
+ {card:"border-[#D3E8F0] bg-[#F7FBFD]",icon:"bg-[#E0F1F8] text-[#12669C]",badge:"bg-[#E0F1F8] text-[#12669C]",glow:"bg-cyan-100",link:"text-[#12669C]"}
  ][index] : isFastag ? [
- {card:"border-[#C9D8F2] bg-[#EEF3FF]",icon:"bg-[#D7E4FF] text-[#143D79]",badge:"bg-[#D7E4FF] text-[#143D79]",glow:"bg-blue-100",link:"text-[#143D79]"},
- {card:"border-[#D7E3AF] bg-[#F4F8E5]",icon:"bg-[#E3F1B7] text-[#385111]",badge:"bg-[#E3F1B7] text-[#385111]",glow:"bg-lime-100",link:"text-[#385111]"},
- {card:"border-[#D9DEE8] bg-[#F1F4F8]",icon:"bg-[#E0E6ED] text-[#34465E]",badge:"bg-[#E0E6ED] text-[#34465E]",glow:"bg-slate-200/40",link:"text-[#34465E]"}
+ {card:"border-[#D7E9ED] bg-[#F3F9FB]",icon:"bg-[#DFF3F7] text-[#026381]",badge:"bg-[#DFF3F7] text-[#026381]",glow:"bg-sky-100",link:"text-[#026381]"},
+ {card:"border-[#CFE6D9] bg-[#EEF8F2]",icon:"bg-[#DDEEE2] text-[#356A42]",badge:"bg-[#DDEEE2] text-[#356A42]",glow:"bg-emerald-100",link:"text-[#356A42]"},
+ {card:"border-[#D3E8F0] bg-[#F7FBFD]",icon:"bg-[#E0F1F8] text-[#12669C]",badge:"bg-[#E0F1F8] text-[#12669C]",glow:"bg-cyan-100/40",link:"text-[#12669C]"}
  ][index] : isMobile ? [
- {card:"border-[#DCD5FE] bg-[#F3F0FF]",icon:"bg-[#E6DEFF] text-[#4338CA]",badge:"bg-[#E6DEFF] text-[#4338CA]",glow:"bg-violet-200/30",link:"text-[#4338CA]"},
- {card:"border-[#FED9D0] bg-[#FFF1EB]",icon:"bg-[#FFDDD2] text-[#9B4030]",badge:"bg-[#FFDDD2] text-[#9B4030]",glow:"bg-orange-100",link:"text-[#9B4030]"},
- {card:"border-[#CCE9DB] bg-[#EDF9F3]",icon:"bg-[#DDF5EC] text-[#27634E]",badge:"bg-[#DDF5EC] text-[#27634E]",glow:"bg-emerald-100",link:"text-[#27634E]"}
+ {card:"border-[#D7E9ED] bg-[#F3F9FB]",icon:"bg-[#DFF3F7] text-[#026381]",badge:"bg-[#DFF3F7] text-[#026381]",glow:"bg-sky-100/30",link:"text-[#026381]"},
+ {card:"border-[#CFE6D9] bg-[#EEF8F2]",icon:"bg-[#DDEEE2] text-[#356A42]",badge:"bg-[#DDEEE2] text-[#356A42]",glow:"bg-emerald-100",link:"text-[#356A42]"},
+ {card:"border-[#D3E8F0] bg-[#F7FBFD]",icon:"bg-[#E0F1F8] text-[#12669C]",badge:"bg-[#E0F1F8] text-[#12669C]",glow:"bg-cyan-100",link:"text-[#12669C]"}
  ][index] : isDth ? [
  {
-  card:"border-[#E7D6B0] bg-[#FFF8E7]",
-  icon:"bg-[#F3E1B6] text-[#78551A]",
-  badge:"bg-[#F3E1B6] text-[#78551A]",
-  glow:"bg-amber-100",
-  link:"text-[#78551A]"
- },
- {
-  card:"border-[#C9DCE4] bg-[#EDF5F8]",
-  icon:"bg-[#D8E8EE] text-[#345568]",
-  badge:"bg-[#D8E8EE] text-[#345568]",
+  card:"border-[#D7E9ED] bg-[#F3F9FB]",
+  icon:"bg-[#DFF3F7] text-[#026381]",
+  badge:"bg-[#DFF3F7] text-[#026381]",
   glow:"bg-sky-100",
-  link:"text-[#345568]"
+  link:"text-[#026381]"
  },
  {
-  card:"border-[#DCD9D2] bg-[#F5F3EE]",
-  icon:"bg-[#E7E3DB] text-[#41444B]",
-  badge:"bg-[#E7E3DB] text-[#41444B]",
-  glow:"bg-stone-200/40",
-  link:"text-[#41444B]"
+  card:"border-[#CFE6D9] bg-[#EEF8F2]",
+  icon:"bg-[#DDEEE2] text-[#356A42]",
+  badge:"bg-[#DDEEE2] text-[#356A42]",
+  glow:"bg-emerald-100",
+  link:"text-[#356A42]"
+ },
+ {
+  card:"border-[#D3E8F0] bg-[#F7FBFD]",
+  icon:"bg-[#E0F1F8] text-[#12669C]",
+  badge:"bg-[#E0F1F8] text-[#12669C]",
+  glow:"bg-cyan-100/40",
+  link:"text-[#12669C]"
  }
  ][index] : isElectricity ? [
- {card:"border-[#E7CBD7] bg-[#FFF0F3]",icon:"bg-[#F5DDE5] text-[#63283F]",badge:"bg-[#F5DDE5] text-[#63283F]",glow:"bg-rose-100",link:"text-[#63283F]"},
- {card:"border-[#E8D78C] bg-[#FFFBE3]",icon:"bg-[#FFE36D] text-[#513D14]",badge:"bg-[#FFE36D] text-[#513D14]",glow:"bg-yellow-100",link:"text-[#665116]"},
- {card:"border-[#D8DDE5] bg-[#F5F7FA]",icon:"bg-[#E7EAF0] text-[#475569]",badge:"bg-[#E7EAF0] text-[#475569]",glow:"bg-slate-200/40",link:"text-[#475569]"}
+ {card:"border-[#D7E9ED] bg-[#F3F9FB]",icon:"bg-[#DFF3F7] text-[#026381]",badge:"bg-[#DFF3F7] text-[#026381]",glow:"bg-sky-100",link:"text-[#026381]"},
+ {card:"border-[#CFE6D9] bg-[#EEF8F2]",icon:"bg-[#DDEEE2] text-[#356A42]",badge:"bg-[#DDEEE2] text-[#356A42]",glow:"bg-emerald-100",link:"text-[#356A42]"},
+ {card:"border-[#D3E8F0] bg-[#F7FBFD]",icon:"bg-[#E0F1F8] text-[#12669C]",badge:"bg-[#E0F1F8] text-[#12669C]",glow:"bg-cyan-100/40",link:"text-[#12669C]"}
  ][index] : isWater ? [
- {card:"border-[#BFDCD1] bg-[#E1F5EE]",icon:"bg-[#C9E8DC] text-[#205A4B]",badge:"bg-[#C9E8DC] text-[#205A4B]",glow:"bg-emerald-100",link:"text-[#205A4B]"},
- {card:"border-[#DECDB1] bg-[#F6EAD7]",icon:"bg-[#EAD8B9] text-[#624B2F]",badge:"bg-[#EAD8B9] text-[#624B2F]",glow:"bg-amber-100",link:"text-[#624B2F]"},
- {card:"border-[#D8E1D6] bg-[#F8FAF7]",icon:"bg-[#E4EDE2] text-[#3F614A]",badge:"bg-[#E4EDE2] text-[#3F614A]",glow:"bg-green-100",link:"text-[#3F614A]"}
+ {card:"border-[#D7E9ED] bg-[#F3F9FB]",icon:"bg-[#DFF3F7] text-[#026381]",badge:"bg-[#DFF3F7] text-[#026381]",glow:"bg-sky-100",link:"text-[#026381]"},
+ {card:"border-[#CFE6D9] bg-[#EEF8F2]",icon:"bg-[#DDEEE2] text-[#356A42]",badge:"bg-[#DDEEE2] text-[#356A42]",glow:"bg-emerald-100",link:"text-[#356A42]"},
+ {card:"border-[#D3E8F0] bg-[#F7FBFD]",icon:"bg-[#E0F1F8] text-[#12669C]",badge:"bg-[#E0F1F8] text-[#12669C]",glow:"bg-cyan-100",link:"text-[#12669C]"}
  ][index] : isPipedGas ? [
       {
-        card: "border-[#E7C7B7] bg-[#FFF2E9]",
-        icon: "bg-[#F5D3BF] text-[#8F442D]",
-        badge: "bg-[#F5D3BF] text-[#8F442D]",
-        glow: "bg-orange-100",
-        link: "text-[#8F442D]"
+        card: "border-[#D7E9ED] bg-[#F3F9FB]",
+        icon: "bg-[#DFF3F7] text-[#026381]",
+        badge: "bg-[#DFF3F7] text-[#026381]",
+        glow: "bg-sky-100",
+        link: "text-[#026381]"
       },
       {
-        card: "border-[#D3DCC6] bg-[#F0F4E9]",
-        icon: "bg-[#DFE8D2] text-[#455637]",
-        badge: "bg-[#DFE8D2] text-[#455637]",
-        glow: "bg-lime-100",
-        link: "text-[#455637]"
+        card: "border-[#CFE6D9] bg-[#EEF8F2]",
+        icon: "bg-[#DDEEE2] text-[#356A42]",
+        badge: "bg-[#DDEEE2] text-[#356A42]",
+        glow: "bg-emerald-100",
+        link: "text-[#356A42]"
       },
       {
-        card: "border-[#E2CDD6] bg-[#F8EDF2]",
-        icon: "bg-[#EEDCE5] text-[#703C52]",
-        badge: "bg-[#EEDCE5] text-[#703C52]",
-        glow: "bg-rose-100",
-        link: "text-[#703C52]"
+        card: "border-[#D3E8F0] bg-[#F7FBFD]",
+        icon: "bg-[#E0F1F8] text-[#12669C]",
+        badge: "bg-[#E0F1F8] text-[#12669C]",
+        glow: "bg-cyan-100",
+        link: "text-[#12669C]"
       },
     ][index] : dealThemes[index];
             return (
@@ -616,7 +619,7 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
                   <div className={usesPhotos ? "relative -mx-5 -mt-5 mb-5 h-44 shrink-0 overflow-hidden bg-[#eaf6f8] sm:h-48" : "relative -mx-5 -mt-5 mb-5 h-36 overflow-hidden bg-[radial-gradient(circle_at_center,#ffffff,#eaf6f8)] p-3"}>
                     <Image
                       src={images[index] || "/image/easy-payment.png"}
-                      alt={isOtt ? ["Laptop with a streaming service", "Smartphone displaying streaming content", "Person using a laptop and payment card"][index] : isLpg ? ["Domestic LPG cylinders in Tamil Nadu", "Person using a phone in a home kitchen", "Cooking pot on a gas stove"][index] : isPipedGas ? ["Cooking pots on a gas stove", "Household members reviewing finances using mobile phones", "Smartphone calculator and household expense documents"][index] : isWater ? ["Water treatment facility", "Water flowing from a household tap", "Hands being washed at a sink"][index] : isElectricity ? ["Mounted electricity meters", "Energy-efficient light bulbs", "Electricity transmission towers and power lines"][index] : isFastag ? ["Highway toll booths", "Road seen through a car windscreen", "Person checking a smartphone inside a parked car"][index] : isDth ? ["Television in a modern living room", "Close-up of a television remote control", "Satellite dishes on a rooftop"][index] : isMobile ? ["Smartphone on a desk", "Hands holding a smartphone", "Phone and payment card"][index] : `${serviceName} offer`}
+                      alt={isBroadband ? ["Wireless broadband router", "Fiber optic network equipment", "Person paying online using a laptop and card"][index] : isDigitalGold ? ["Gold bullion bars on currency", "Collection of gold bullion coins", "Gloved hand holding a gold bar"][index] : isDigitalSilver ? ["Packaged silver bullion bar", "Gloved hand holding a silver coin", "Detailed silver bullion coins"][index] : isOtt ? ["Laptop with a streaming service", "Smartphone displaying streaming content", "Person using a laptop and payment card"][index] : isLpg ? ["Domestic LPG cylinders in Tamil Nadu", "Person using a phone in a home kitchen", "Cooking pot on a gas stove"][index] : isPipedGas ? ["Cooking pots on a gas stove", "Household members reviewing finances using mobile phones", "Smartphone calculator and household expense documents"][index] : isWater ? ["Water treatment facility", "Water flowing from a household tap", "Hands being washed at a sink"][index] : isElectricity ? ["Mounted electricity meters", "Energy-efficient light bulbs", "Electricity transmission towers and power lines"][index] : isFastag ? ["Highway toll booths", "Road seen through a car windscreen", "Person checking a smartphone inside a parked car"][index] : isDth ? ["Television in a modern living room", "Close-up of a television remote control", "Satellite dishes on a rooftop"][index] : isMobile ? ["Smartphone on a desk", "Hands holding a smartphone", "Phone and payment card"][index] : `${serviceName} offer`}
                       fill
                       sizes="(max-width: 767px) 100vw, 33vw"
                       className={usesPhotos ? "object-cover motion-safe:transition motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]" : "object-contain p-3 transition duration-500 group-hover:scale-[1.03]"}

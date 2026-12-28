@@ -83,11 +83,11 @@ export default function PipedGasSectionGuide() {
 
       {/* Editorial hero */}
 
-      <section className="grid overflow-hidden rounded-[30px] bg-[#452633] text-white shadow-lg lg:grid-cols-[0.92fr_1.08fr]">
+      <section className="grid overflow-hidden rounded-[30px] bg-[#0C3D4C] text-white shadow-lg lg:grid-cols-[0.92fr_1.08fr]">
 
         <div className="flex flex-col justify-center p-7 sm:p-11 lg:p-14">
 
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FFD0B6]">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#DFF3F7]">
             <Flame size={17} aria-hidden="true" />
             Domestic natural gas
           </p>
@@ -96,7 +96,7 @@ export default function PipedGasSectionGuide() {
             Everyday cooking. Better-managed gas bills.
           </h2>
 
-          <p className="mt-5 text-sm leading-7 text-[#F3DFE6] sm:text-base">
+          <p className="mt-5 text-sm leading-7 text-[#DFF3F7] sm:text-base">
             A piped gas connection supplies natural gas directly to your home.
             With FinUnique, select your listed gas provider, verify your customer
             details and review the latest payable bill before making a payment.
@@ -106,14 +106,14 @@ export default function PipedGasSectionGuide() {
 
             <a
               href="#png-meter-guide"
-              className="rounded-xl bg-[#F7C9AE] px-5 py-3 text-sm font-bold text-[#452633] hover:bg-[#FFE1CB]"
+              className="rounded-xl bg-[#DFF3F7] px-5 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-[#E3F3F6]"
             >
               Understand your bill
             </a>
 
             <Link
               href="/service-payment/bill-history"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#D9A8BA] px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#C6E0E7] px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
             >
               <ReceiptText size={17} />
               Bill history
@@ -133,7 +133,7 @@ export default function PipedGasSectionGuide() {
 
       <section
         id="png-meter-guide"
-        className="scroll-mt-24 overflow-hidden rounded-[28px] border border-[#D5DCCB] bg-[#F2F5EC]"
+        className="scroll-mt-24 overflow-hidden rounded-[28px] border border-[#D7E9ED] bg-[#EAF7F9]"
       >
 
         <div className="grid lg:grid-cols-[0.8fr_1.2fr]">
@@ -146,24 +146,24 @@ export default function PipedGasSectionGuide() {
 
           <div className="p-6 sm:p-10">
 
-            <div className="flex items-center gap-2 text-[#455637]">
+            <div className="flex items-center gap-2 text-[#28515E]">
               <Gauge size={20} />
               <p className="text-xs font-bold uppercase tracking-widest">
                 Reading your gas invoice
               </p>
             </div>
 
-            <h2 className="mt-3 text-2xl font-extrabold text-[#303D28] sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               Know what you are paying for
             </h2>
 
-            <p className="mt-3 text-sm leading-7 text-[#455340]">
+            <p className="mt-3 text-sm leading-7 text-[#28515E]">
               Your customer identifier connects the bill to your household.
               The billing period and readings explain the measured usage;
               other charges depend on your provider.
             </p>
 
-            <dl className="mt-6 divide-y divide-[#D5DCCB]">
+            <dl className="mt-6 divide-y divide-[#D7E9ED]">
               {[
                 [
                   "BP number / customer ID",
@@ -179,9 +179,9 @@ export default function PipedGasSectionGuide() {
                 ],
               ].map(([title, desc]) => (
                 <div key={title} className="py-4">
-                  <dt className="font-bold text-[#303D28]">{title}</dt>
+                  <dt className="font-bold text-[#0C3D4C]">{title}</dt>
 
-                  <dd className="mt-1 text-sm leading-6 text-[#455340]">
+                  <dd className="mt-1 text-sm leading-6 text-[#28515E]">
                     {desc}
                   </dd>
                 </div>
@@ -193,11 +193,11 @@ export default function PipedGasSectionGuide() {
 
         {/* Interactive meter reading calculator */}
 
-        <div className="grid gap-6 border-t border-[#D5DCCB] bg-white p-6 sm:p-8 lg:grid-cols-[1fr_1.25fr]">
+        <div className="grid gap-6 border-t border-[#D7E9ED] bg-white p-6 sm:p-8 lg:grid-cols-[1fr_1.25fr]">
 
           <div>
 
-            <h3 className="text-xl font-extrabold text-[#303D28]">
+            <h3 className="text-xl font-extrabold text-[#0C3D4C]">
               Meter reading calculator
             </h3>
 
@@ -210,7 +210,7 @@ export default function PipedGasSectionGuide() {
 
           <div className="grid gap-4 sm:grid-cols-2">
 
-            <label className="text-sm font-bold text-[#303D28]">
+            <label className="text-sm font-bold text-[#0C3D4C]">
               Previous reading
 
               <input
@@ -219,11 +219,11 @@ export default function PipedGasSectionGuide() {
                 step="0.001"
                 value={previous}
                 onChange={(e) => setPrevious(e.target.value)}
-                className="mt-2 block w-full min-w-0 rounded-xl border border-[#CBD5BE] bg-[#F9FBF6] p-3 text-base font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#70835E]"
+                className="mt-2 block w-full min-w-0 rounded-xl border border-[#D7E9ED] bg-[#F3F9FB] p-3 text-base font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#356A42]"
               />
             </label>
 
-            <label className="text-sm font-bold text-[#303D28]">
+            <label className="text-sm font-bold text-[#0C3D4C]">
               Current reading
 
               <input
@@ -232,15 +232,15 @@ export default function PipedGasSectionGuide() {
                 step="0.001"
                 value={current}
                 onChange={(e) => setCurrent(e.target.value)}
-                className="mt-2 block w-full min-w-0 rounded-xl border border-[#CBD5BE] bg-[#F9FBF6] p-3 text-base font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#70835E]"
+                className="mt-2 block w-full min-w-0 rounded-xl border border-[#D7E9ED] bg-[#F3F9FB] p-3 text-base font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#356A42]"
               />
             </label>
 
             <div
               aria-live="polite"
-              className="rounded-xl bg-[#455637] p-4 text-white sm:col-span-2"
+              className="rounded-xl bg-[#28515E] p-4 text-white sm:col-span-2"
             >
-              <p className="text-sm text-[#E4EDDB]">
+              <p className="text-sm text-[#EAF5ED]">
                 Difference in meter units
               </p>
 
@@ -261,7 +261,7 @@ export default function PipedGasSectionGuide() {
                 setPrevious("128.400");
                 setCurrent("132.750");
               }}
-              className="w-fit text-sm font-bold text-[#455637] underline underline-offset-4"
+              className="w-fit text-sm font-bold text-[#28515E] underline underline-offset-4"
             >
               Reset example
             </button>
@@ -274,9 +274,9 @@ export default function PipedGasSectionGuide() {
 
       <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
 
-        <div className="rounded-[28px] border border-[#E7D5CB] bg-[#FFF7F0] p-6 sm:p-10">
+        <div className="rounded-[28px] border border-[#D7E9ED] bg-[#EAF7F9] p-6 sm:p-10">
 
-          <h2 className="text-2xl font-extrabold text-[#713F30] sm:text-3xl">
+          <h2 className="text-2xl font-extrabold text-[#28515E] sm:text-3xl">
             From invoice to payment receipt
           </h2>
 
@@ -303,16 +303,16 @@ export default function PipedGasSectionGuide() {
 
               <li key={title} className="flex gap-4">
 
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#A95338] font-bold text-white">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#026381] font-bold text-white">
                   {i + 1}
                 </span>
 
                 <div>
-                  <h3 className="font-extrabold text-[#713F30]">
+                  <h3 className="font-extrabold text-[#28515E]">
                     {title}
                   </h3>
 
-                  <p className="mt-1 text-sm leading-6 text-[#6C554B]">
+                  <p className="mt-1 text-sm leading-6 text-[#28515E]">
                     {desc}
                   </p>
                 </div>
@@ -323,7 +323,7 @@ export default function PipedGasSectionGuide() {
           </ol>
         </div>
 
-        <article className="flex flex-col overflow-hidden rounded-[28px] border border-[#D9CFD9] bg-[#F6EFF4]">
+        <article className="flex flex-col overflow-hidden rounded-[28px] border border-[#D7E9ED] bg-[#EAF7F9]">
 
           <GasPhoto
             file="bill-records"
@@ -333,11 +333,11 @@ export default function PipedGasSectionGuide() {
 
           <div className="p-6 sm:p-8">
 
-            <h3 className="text-xl font-extrabold text-[#58364C]">
+            <h3 className="text-xl font-extrabold text-[#0C3D4C]">
               Keep track of your household gas expenses
             </h3>
 
-            <p className="mt-2 text-sm leading-6 text-[#6B5364]">
+            <p className="mt-2 text-sm leading-6 text-[#28515E]">
               Save your invoice and payment reference together.
               Comparing billing periods and the type of reading
               can help you understand changes in the total.
@@ -345,7 +345,7 @@ export default function PipedGasSectionGuide() {
 
             <Link
               href="/service-payment/bill-history"
-              className="mt-4 inline-flex items-center gap-2 font-bold text-[#703C52] underline underline-offset-4"
+              className="mt-4 inline-flex items-center gap-2 font-bold text-[#026381] underline underline-offset-4"
             >
               <ReceiptText size={16} />
               View bill history
@@ -360,17 +360,17 @@ export default function PipedGasSectionGuide() {
 
       <section
         id="gas-safety-rules"
-        className="scroll-mt-24 grid overflow-hidden rounded-[28px] border border-[#E9C7B4] bg-[#FFF3E9] lg:grid-cols-[1.2fr_0.8fr]"
+        className="scroll-mt-24 grid overflow-hidden rounded-[28px] border border-[#C6E0E7] bg-[#EAF7F9] lg:grid-cols-[1.2fr_0.8fr]"
       >
 
         <div className="p-6 sm:p-10">
 
-          <p className="flex items-center gap-2 text-sm font-bold text-[#97442A]">
+          <p className="flex items-center gap-2 text-sm font-bold text-[#026381]">
             <ShieldAlert size={19} />
             Gas safety at home
           </p>
 
-          <h2 className="mt-3 text-2xl font-extrabold text-[#713F30] sm:text-3xl">
+          <h2 className="mt-3 text-2xl font-extrabold text-[#28515E] sm:text-3xl">
             If you suspect a gas leak
           </h2>
 
@@ -385,11 +385,11 @@ export default function PipedGasSectionGuide() {
 
               <li
                 key={text}
-                className="flex items-start gap-3 text-sm leading-6 text-[#68483D]"
+                className="flex items-start gap-3 text-sm leading-6 text-[#28515E]"
               >
                 <AlertTriangle
                   size={17}
-                  className="mt-1 shrink-0 text-[#A95338]"
+                  className="mt-1 shrink-0 text-[#026381]"
                 />
                 {text}
               </li>
@@ -402,7 +402,7 @@ export default function PipedGasSectionGuide() {
             href="https://ioagpl.com/how-to-detect-a-gas-leakage-in-a-png-pipeline/"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-block text-sm font-bold text-[#8F442D] underline underline-offset-4"
+            className="mt-5 inline-block text-sm font-bold text-[#026381] underline underline-offset-4"
           >
             Read provider safety guidance
           </a>
@@ -419,17 +419,17 @@ export default function PipedGasSectionGuide() {
 
       {/* FAQ immediately before footer */}
 
-      <section className="rounded-[28px] border border-[#E6D9E0] bg-white p-6 sm:p-10">
+      <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-10">
 
         <div className="grid gap-6 lg:grid-cols-[0.65fr_1.35fr]">
 
           <div>
 
-            <p className="text-xs font-bold uppercase tracking-widest text-[#964E66]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#026381]">
               Frequently asked questions
             </p>
 
-            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#452633]">
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0C3D4C]">
               Answers to your piped gas bill questions
             </h2>
 
@@ -445,16 +445,16 @@ export default function PipedGasSectionGuide() {
 
               <details
                 key={question}
-                className="group rounded-xl border border-[#E6D9E0] bg-[#FCF8FA] px-4 py-4 open:border-[#B78096] open:bg-white"
+                className="group rounded-xl border border-[#D7E9ED] bg-[#F3F9FB] px-4 py-4 open:border-[#0289AD] open:bg-white"
               >
 
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-[#452633]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-[#0C3D4C]">
 
                   <span>{question}</span>
 
                   <ChevronDown
                     size={18}
-                    className="shrink-0 text-[#964E66] transition-transform group-open:rotate-180"
+                    className="shrink-0 text-[#026381] transition-transform group-open:rotate-180"
                   />
 
                 </summary>
