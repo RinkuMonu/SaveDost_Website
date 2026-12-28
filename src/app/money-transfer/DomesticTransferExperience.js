@@ -523,9 +523,9 @@ export default function DomesticTransferExperience() {
 
             <div className="group relative overflow-hidden rounded-3xl">
               <img
-                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=85"
-                alt="Digital payment and financial transaction using a card"
-                className={`${imageStyle} min-h-[450px]`}
+                src="/dmt/transfer-journey-person.jpg"
+                alt="Smiling customer completing a domestic money transfer on a smartphone"
+                className={`${imageStyle} min-h-[450px] object-top`}
                 loading="lazy"
               />
             </div>
@@ -658,9 +658,9 @@ export default function DomesticTransferExperience() {
 
             <div className="group relative overflow-hidden rounded-3xl">
               <img
-                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
-                alt="Person using digital payment technology on a smartphone"
-                className={`${imageStyle} min-h-[500px]`}
+                src="/dmt/choose-payment-method.jpg"
+                alt="Customer reviewing card and mobile banking details to choose a payment method"
+                className={`${imageStyle} min-h-[500px] object-top`}
                 loading="lazy"
               />
               <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 p-5 text-[#0C3D4C]">
