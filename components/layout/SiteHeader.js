@@ -151,8 +151,13 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
       </button>
 
       <div
-        className={`absolute left-0 top-17 min-w-56 z-50 rounded-lg border border-gray-100 bg-white shadow-[0_12px_35px_rgba(0,38,91,0.16)] transition-all duration-150 [max-height:calc(100vh-108px)] [overflow-y:auto] [overscroll-behavior:contain] ${group.links.length > 12 ? "lg:grid-cols-2 lg:gap-3" : ""} ${isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"} border-t-0 border-r-0 border-b border-l`}
+        className={`absolute left-0 top-full mt-3 min-w-56 z-50 rounded-xl border border-gray-100 bg-white shadow-[0_12px_35px_rgba(0,38,91,0.16)] transition-all duration-150 before:absolute before:-top-3 before:inset-x-0 before:h-3 before:content-[''] ${group.links.length > 12 ? "lg:grid-cols-2 lg:gap-3" : ""} ${isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
       >
+        <span
+          className="pointer-events-none absolute -top-1.5 left-8 h-3 w-3 rotate-45 border-l border-t border-gray-100 bg-white"
+          aria-hidden="true"
+        />
+        <div className="max-h-[calc(100vh-120px)] overflow-y-auto overscroll-contain py-1">
         {group.links.map((link) => {
           const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
           const isMulti = group.links.length > 12;
@@ -179,6 +184,7 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
             </Link>
           );
         })}
+        </div>
       </div>
     </div>
   
@@ -326,6 +332,7 @@ export default function SiteHeader() {
   const accountName = session?.user?.name?.trim() || "finUnique User";
 
   return (
+    <>
     <header
       className={`sticky top-0 border-b transition-all duration-200 ${
         scrolled
@@ -340,7 +347,7 @@ export default function SiteHeader() {
       >
         <span className="header-navigation-progress block h-full w-1/3 rounded-r-full bg-[#00a8e8]" />
       </div>
-      <div className="mx-auto flex h-18 max-w-385 items-center justify-between gap-3 px-5 lg:px-7 xl:gap-5">
+      <div className="width-container-1 mx-auto flex h-18 items-center justify-between gap-3 px-5 lg:px-7 xl:gap-5">
         <Link
           href="/"
           onClick={startNavigation}
@@ -868,6 +875,14 @@ export default function SiteHeader() {
           document.body
         )}
     </header>
+    {activeMenu && (
+      <div
+        className="fixed inset-x-0 top-18 bottom-0 z-40 bg-black/35 transition-opacity"
+        onClick={() => setActiveMenu(null)}
+        aria-hidden="true"
+      />
+    )}
+    </>
   );
 }
 

@@ -96,40 +96,42 @@ export default function BusSearchForm({ onSearch, loading, initialSearch = null 
   };
 
   return (
-    <form onSubmit={submit} className="mt-5 rounded-2xl border border-gray-200 px-5 py-5 sm:px-7">
+    <form onSubmit={submit} className="mt-5 border-b border-slate-200 pb-5">
       {citiesError && (
         <div className="mb-4 flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
           <AlertCircle size={14} /> {citiesError}
         </div>
       )}
-      <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_.9fr_auto]">
+      <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_.9fr_auto]">
         <CitySelect label="From" value={from} onChange={updateFrom} cities={cities} loading={citiesLoading} placeholder="Departure city" error={errors.from} />
-        <div className="flex items-end justify-center md:col-span-2 xl:col-span-1 xl:pb-0.5">
+        <div className="flex items-end justify-center md:col-span-2 xl:col-span-1 xl:pt-5">
           <button
             type="button"
             onClick={swapCities}
             aria-label="Swap departure and destination cities"
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#d8e7ec] bg-white text-[#026381] transition hover:bg-[#f0fafc] focus:outline-none focus:ring-2 focus:ring-[#00a8e8]/30"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#00a8e8]/50 bg-white text-[#00a8e8] transition hover:bg-[#f0fafc] focus:outline-none focus:ring-2 focus:ring-[#00a8e8]/30"
           >
-            <ArrowLeftRight size={18} />
+            <ArrowLeftRight size={16} />
           </button>
         </div>
-        <CitySelect label="To" value={to} onChange={updateTo} cities={cities} loading={citiesLoading} placeholder="Destination city" error={errors.to || (sameCity ? "From and To must be different" : "")} />
-        <label className="block">
-          <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500"><CalendarDays size={14} /> Travel Date</span>
+        <div className="xl:border-r xl:border-slate-200 xl:pr-4">
+          <CitySelect label="To" value={to} onChange={updateTo} cities={cities} loading={citiesLoading} placeholder="Destination city" error={errors.to || (sameCity ? "From and To must be different" : "")} />
+        </div>
+        <label className="block xl:border-r xl:border-slate-200 xl:pr-4">
+          <span className="mb-1 flex items-center gap-1.5 text-xs font-medium text-slate-500"><CalendarDays size={14} /> Travel Date</span>
           <input
             type="date"
             min={minDate}
             value={date}
             onChange={(e) => updateDate(e.target.value)}
-            className={`w-full rounded-xl border bg-[#f7fafb] px-4 py-3 text-sm font-semibold text-[#111827] outline-none ${errors.date || dateInvalid ? "border-red-300" : "border-[#d8e7ec] focus:border-[#00a8e8]"}`}
+            className={`w-full rounded-lg border border-transparent bg-transparent py-2 text-base font-bold text-[#111827] outline-none ${errors.date || dateInvalid ? "text-red-600" : "focus:border-[#00a8e8]"}`}
           />
           {(errors.date || (date && date < minDate)) && <p className="mt-1 text-[11px] text-red-600">{errors.date || "Past dates are not allowed"}</p>}
         </label>
         <button
           type="submit"
           disabled={!canSearch}
-          className="flex min-h-[52px] w-full items-center justify-center gap-2 self-end rounded-xl bg-[#00a8e8] px-7 text-base font-bold text-white shadow-[0_7px_18px_rgba(0,168,232,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#026381] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 md:col-span-2 xl:col-span-1 xl:w-auto"
+          className="flex min-h-[52px] w-full items-center justify-center gap-2 self-center rounded-xl bg-[#026381] px-7 text-base font-bold text-white shadow-[0_8px_20px_rgba(2,99,129,0.24)] transition-all hover:-translate-y-0.5 hover:bg-[#0C3D4C] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 md:col-span-2 xl:col-span-1 xl:w-auto"
         >
           {loading ? <><Loader2 size={18} className="animate-spin" /> Searching...</> : <><Search size={18} /> Search Buses</>}
         </button>

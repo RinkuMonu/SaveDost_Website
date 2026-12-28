@@ -219,8 +219,8 @@ export default function RechargeBillsPreviewPage() {
   };
 
   return (
-    <main className="bg-[#f4f7fb] px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
-      <section className="mx-auto grid max-w-[1760px] gap-4 lg:grid-cols-[minmax(0,1fr)_390px]">
+    <main className="font-urbanist-sora bg-[#f7f9fc] px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
+      <section className="width-container-1 mx-auto pt-[50px] grid gap-4 lg:grid-cols-[minmax(0,1fr)_390px]">
         <div className="rounded-[20px] bg-white px-4 py-5 shadow-[0_10px_35px_rgba(12,61,76,0.04)] sm:rounded-[24px] sm:px-9 sm:py-7 lg:min-h-[310px] lg:px-10 lg:py-7">
           <h1 className="text-xl font-bold tracking-tight text-[#111827] sm:text-[28px]">
             Recharges &amp; Bill Payments
@@ -230,10 +230,10 @@ export default function RechargeBillsPreviewPage() {
             {services.map(({ label, href, action, icon: Icon }) => {
               const tileContent = (
                 <>
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#eef8ff] text-[#075db7] shadow-[inset_0_0_0_1px_rgba(7,93,183,0.06)] transition-transform duration-200 group-hover:-translate-y-1 sm:h-16 sm:w-16 sm:bg-transparent sm:shadow-none">
-                    <Icon className="h-7 w-7 sm:h-10 sm:w-10" strokeWidth={1.55} />
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#f2f8ff] text-[#075db7] transition-transform duration-200 group-hover:-translate-y-1 sm:h-16 sm:w-16">
+                    <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.65} fill="rgba(7, 93, 183, 0.08)" />
                   </span>
-                  <span className="mt-2 max-w-[105px] text-[11px] font-semibold leading-4 text-[#183042] transition-colors group-hover:text-[#026381] sm:mt-4 sm:max-w-[145px] sm:text-[17px] sm:font-medium sm:leading-6 sm:text-black">
+                  <span className="mt-2 max-w-[105px] text-[11px] font-semibold leading-4 text-[#183042] transition-colors group-hover:text-[#026381] sm:mt-3 sm:max-w-[86px] sm:text-[14px] sm:font-medium sm:leading-5 sm:text-black">
                     {label}
                   </span>
                 </>
@@ -262,97 +262,29 @@ export default function RechargeBillsPreviewPage() {
         </div>
 
         <aside className="relative min-h-[245px] overflow-hidden rounded-[20px] bg-[#a9e5f2] sm:min-h-[310px] sm:rounded-[24px]">
-          {promotions.map((slide, index) => {
-            const PromoIcon = slide.icon;
-            return (
-              <div
-                key={slide.title}
-                aria-hidden={activeSlide !== index}
-                className={`absolute inset-0 bg-gradient-to-br ${slide.gradient} px-5 py-5 transition-all duration-700 sm:px-7 sm:py-7 ${
-                  activeSlide === index
-                    ? "visible translate-x-0 opacity-100"
-                    : "invisible translate-x-8 opacity-0"
-                }`}
-              >
-                <div className="relative z-10 max-w-[155px] sm:max-w-[190px]">
-                  <span className="inline-flex rounded-full bg-white/70 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.11em] text-[#026381] sm:px-3 sm:text-[10px] sm:tracking-[0.13em]">
-                    {slide.eyebrow}
-                  </span>
-                  <h2 className="mt-2 text-[16px] font-extrabold leading-[1.12] tracking-tight text-[#073b7a] sm:mt-3 sm:text-[23px] sm:leading-[1.08]">
-                    {slide.title}
-                  </h2>
-                  <p className="mt-1.5 max-w-[150px] text-[10px] font-medium leading-[1.35] text-[#164c5c] sm:mt-3 sm:max-w-[185px] sm:text-[13px] sm:leading-[1.4]">
-                    {slide.description}
-                  </p>
-                  <Link
-                    href={slide.href}
-                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#0C3D4C] px-3 py-1.5 text-[9px] font-semibold text-white shadow-[0_8px_18px_rgba(12,61,76,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#026381] sm:mt-4 sm:gap-2 sm:px-4 sm:py-2 sm:text-[11px]"
-                  >
-                    {slide.button} <ArrowRight size={15} className="sm:h-[17px] sm:w-[17px]" />
-                  </Link>
-                </div>
-
-                <div className="absolute -bottom-12 -right-12 h-56 w-56 rounded-full bg-white/20" />
-
-                <div className="absolute -bottom-52 right-2 h-[410px] w-[140px] rounded-[30px] border-[5px] border-[#26343b] bg-white shadow-[0_12px_28px_rgba(12,61,76,0.28)]">
-                  <div className="mx-auto mt-2 h-2 w-14 rounded-full bg-[#26343b]" />
-                  <div className="mt-4 flex items-center justify-center gap-1 text-[11px] font-extrabold text-[#026381]">
-                    finUnique
-                  </div>
-                  <div className="mt-6 grid place-items-center text-[#026381]">
-                    <PromoIcon size={38} strokeWidth={1.5} />
-                  </div>
-                </div>
-
-                <div className="absolute bottom-[50px] right-1 z-10 hidden w-[145px] items-center gap-2 rounded-lg bg-white px-2.5 py-2 shadow-[0_5px_16px_rgba(12,61,76,0.18)] min-[410px]:flex sm:bottom-[58px] sm:w-[160px]">
-                  <FileSpreadsheet size={22} className="shrink-0 text-[#075db7]" />
-                  <div>
-                    <div className="text-[10px] font-bold text-gray-800">Payment summary</div>
-                    <div className="mt-0.5 text-[8px] text-gray-500">Secure digital record</div>
-                  </div>
-                </div>
-                <div className="absolute bottom-[12px] right-1 z-10 hidden w-[145px] items-center gap-2 rounded-lg bg-white px-2.5 py-2 shadow-[0_5px_16px_rgba(12,61,76,0.18)] min-[410px]:flex sm:bottom-[17px] sm:w-[160px]">
-                  <ShieldCheck size={22} className="shrink-0 text-[#075db7]" />
-                  <div>
-                    <div className="text-[10px] font-bold text-gray-800">Payment protected</div>
-                    <div className="mt-0.5 text-[8px] text-gray-500">Fast and reliable</div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-
-          <div className="absolute bottom-5 left-8 z-20 flex items-center gap-3">
-            {promotions.map((slide, index) => (
+          {["/update-img/slide-1-add.png", "/update-img/slide-2-add.png"].map((imgSrc, index) => (
+            <img
+              key={imgSrc}
+              src={imgSrc}
+              alt={`Finunique Promotion ${index + 1}`}
+              aria-hidden={activeSlide % 2 !== index}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+                activeSlide % 2 === index ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            />
+          ))}
+          <div className="absolute bottom-4 left-5 z-10 flex gap-1.5">
+            {[0, 1].map((idx) => (
               <button
-                key={slide.title}
+                key={idx}
                 type="button"
-                onClick={() => setActiveSlide(index)}
+                aria-label={`Slide ${idx + 1}`}
+                onClick={() => setActiveSlide(idx)}
                 className={`h-2 rounded-full transition-all ${
-                  activeSlide === index ? "w-7 bg-[#0C3D4C]" : "w-2 bg-white/80 hover:bg-white"
+                  activeSlide % 2 === idx ? "w-5 bg-[#0C3D4C]" : "w-2 bg-[#94a3b8]/55"
                 }`}
-                aria-label={`Show promotion ${index + 1}`}
               />
             ))}
-          </div>
-
-          <div className="absolute right-5 top-5 z-20 flex gap-3">
-            <button
-              type="button"
-              onClick={showPrevious}
-              className="grid h-8 w-8 place-items-center rounded-full bg-white/75 text-[#0C3D4C] transition-colors hover:bg-white"
-              aria-label="Previous promotion"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={showNext}
-              className="grid h-8 w-8 place-items-center rounded-full bg-white/75 text-[#0C3D4C] transition-colors hover:bg-white"
-              aria-label="Next promotion"
-            >
-              <ChevronRight size={18} />
-            </button>
           </div>
         </aside>
       </section>

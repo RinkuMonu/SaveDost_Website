@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import PaymentAppModal from "../payments/PaymentAppModal";
 import { usePaymentQr } from "../payments/usePaymentQr";
@@ -51,21 +51,21 @@ export default function BusBookingSummary({ booking, onBack, onResult }) {
 
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="space-y-5">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5">
+          <div className="rounded-2xl border border-[#e2eef5] bg-white shadow-[0_8px_24px_rgba(12,45,62,0.04)] p-5">
             <h3 className="text-base font-bold text-[#0C3D4C]">Bus & Journey</h3>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
               <div><dt className="text-xs text-slate-500">Operator</dt><dd className="font-semibold text-[#111827]">{booking.trip.travels}</dd></div>
-              <div><dt className="text-xs text-slate-500">Bus Type</dt><dd className="font-semibold text-[#111827]">{booking.trip.busType || "—"}</dd></div>
-              <div><dt className="text-xs text-slate-500">Route</dt><dd className="font-semibold text-[#111827]">{booking.from?.name} → {booking.to?.name}</dd></div>
+              <div><dt className="text-xs text-slate-500">Bus Type</dt><dd className="font-semibold text-[#111827]">{booking.trip.busType || "â€”"}</dd></div>
+              <div><dt className="text-xs text-slate-500">Route</dt><dd className="font-semibold text-[#111827]">{booking.from?.name} â†’ {booking.to?.name}</dd></div>
               <div><dt className="text-xs text-slate-500">Date</dt><dd className="font-semibold text-[#111827]">{booking.date}</dd></div>
-              <div><dt className="text-xs text-slate-500">Departure / Arrival</dt><dd className="font-semibold text-[#111827]">{booking.trip.departureTime || "—"} / {booking.trip.arrivalTime || "—"}</dd></div>
+              <div><dt className="text-xs text-slate-500">Departure / Arrival</dt><dd className="font-semibold text-[#111827]">{booking.trip.departureTime || "â€”"} / {booking.trip.arrivalTime || "â€”"}</dd></div>
               <div><dt className="text-xs text-slate-500">Seats</dt><dd className="font-semibold text-[#111827]">{booking.selectedSeats.map((s) => s.name).join(", ")}</dd></div>
-              <div><dt className="text-xs text-slate-500">Boarding</dt><dd className="font-semibold text-[#111827]">{booking.boardingPoint?.location || "—"} {booking.boardingPoint?.time ? `(${booking.boardingPoint.time})` : ""}</dd></div>
-              <div><dt className="text-xs text-slate-500">Dropping</dt><dd className="font-semibold text-[#111827]">{booking.droppingPoint?.location || "—"} {booking.droppingPoint?.time ? `(${booking.droppingPoint.time})` : ""}</dd></div>
+              <div><dt className="text-xs text-slate-500">Boarding</dt><dd className="font-semibold text-[#111827]">{booking.boardingPoint?.location || "â€”"} {booking.boardingPoint?.time ? `(${booking.boardingPoint.time})` : ""}</dd></div>
+              <div><dt className="text-xs text-slate-500">Dropping</dt><dd className="font-semibold text-[#111827]">{booking.droppingPoint?.location || "â€”"} {booking.droppingPoint?.time ? `(${booking.droppingPoint.time})` : ""}</dd></div>
             </dl>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-5">
+          <div className="rounded-2xl border border-[#e2eef5] bg-white shadow-[0_8px_24px_rgba(12,45,62,0.04)] p-5">
             <h3 className="text-base font-bold text-[#0C3D4C]">Passengers</h3>
             <div className="mt-3 space-y-2">
               {booking.passengers.map((p, i) => (
@@ -75,7 +75,7 @@ export default function BusBookingSummary({ booking, onBack, onResult }) {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-slate-500">Contact: {booking.contact.mobile} · {booking.contact.email}</p>
+            <p className="mt-3 text-xs text-slate-500">Contact: {booking.contact.mobile} Â· {booking.contact.email}</p>
           </div>
         </div>
 
@@ -94,7 +94,7 @@ export default function BusBookingSummary({ booking, onBack, onResult }) {
           {error && <p className="mt-3 flex items-center gap-1.5 text-xs text-red-600"><AlertCircle size={13} /> {error}</p>}
 
           <button onClick={payApp} disabled={paying}
-            className="mt-4 w-full rounded-xl bg-[#00a8e8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#026381] disabled:cursor-not-allowed disabled:opacity-60">
+            className="mt-4 w-full rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0C3D4C] disabled:cursor-not-allowed disabled:opacity-60">
             {paying ? <span className="inline-flex items-center gap-2"><Loader2 size={16} className="animate-spin" /> Processing...</span> : `Pay ${formatINR(total)}`}
           </button>
           <p className="mt-2 text-center text-[11px] text-slate-400">No payment is processed on this website.</p>

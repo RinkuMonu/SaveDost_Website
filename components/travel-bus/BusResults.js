@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Filter, Clock, ArrowRight, BusFront, Star, X, SlidersHorizontal } from "lucide-react";
+import { Filter, Clock, ArrowRight, BusFront, Star, X, SlidersHorizontal, LayoutGrid, List } from "lucide-react";
 import { formatINR, timeBucket } from "./busUtils";
 
 const Skeleton = () => (
@@ -25,6 +25,12 @@ const Skeleton = () => (
 );
 
 function FilterControls({ sort, setSort, depFilter, setDepFilter, busType, setBusType, operator, setOperator, maxFare, setMaxFare, types, operators, filteredCount, totalCount, onClear }) {
+  const hasActiveFilters =
+    sort !== "cheapest" ||
+    depFilter !== "any" ||
+    busType !== "all" ||
+    operator !== "all" ||
+    Boolean(maxFare && String(maxFare).trim() !== "");
   return (
     <div className="space-y-4 text-sm">
       <label className="block text-xs font-medium text-slate-500">Sort by
@@ -59,13 +65,21 @@ function FilterControls({ sort, setSort, depFilter, setDepFilter, busType, setBu
       </label>
       <div className="flex items-center justify-between pt-1">
         <p className="text-[11px] text-slate-500">{filteredCount} of {totalCount} buses</p>
-        <button type="button" onClick={onClear} className="text-[11px] font-semibold text-[#026381] hover:underline">Clear</button>
+        <button
+          type="button"
+          onClick={onClear}
+          disabled={!hasActiveFilters}
+          className="inline-flex items-center gap-1 rounded-full border border-[#026381]/25 bg-white px-3 py-1 text-xs font-bold text-[#026381] shadow-xs transition hover:bg-[#026381] hover:text-white disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-white disabled:hover:text-[#026381]"
+        >
+          <X size={12} /> Clear Filter
+        </button>
       </div>
     </div>
   );
 }
 
 export default function BusResults({ trips, loading, error, onSelect, from, to, date }) {
+  const [viewMode, setViewMode] = useState("list");
   const [sort, setSort] = useState("cheapest");
   const [depFilter, setDepFilter] = useState("any");
   const [busType, setBusType] = useState("all");
@@ -122,14 +136,34 @@ export default function BusResults({ trips, loading, error, onSelect, from, to, 
   return (
     <div className="mt-6">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-slate-600"><span className="font-semibold text-[#0C3D4C]">{from?.name}</span> to <span className="font-semibold text-[#0C3D4C]">{to?.name}</span>{date ? ` · ${date}` : ""}</p>
-        <button type="button" onClick={() => setFiltersOpen(true)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d8e7ec] bg-white px-4 py-2.5 text-sm font-semibold text-[#026381] lg:hidden">
-          <SlidersHorizontal size={16} /> Filters & Sort
-        </button>
+        <p className="text-lg sm:text-xl text-slate-600"><span className="font-bold text-[#0C3D4C]">{from?.name}</span> to <span className="font-bold text-[#0C3D4C]">{to?.name}</span>{date ? ` · ${date}` : ""}</p>
+        <div className="flex items-center gap-2">
+          <div className="inline-flex rounded-xl border border-[#d8e7ec] bg-white p-1">
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              aria-label="List view"
+              className={`rounded-lg p-2 transition ${viewMode === "list" ? "bg-[#026381] text-white" : "text-slate-500 hover:text-[#026381]"}`}
+            >
+              <List size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              aria-label="Grid view"
+              className={`rounded-lg p-2 transition ${viewMode === "grid" ? "bg-[#026381] text-white" : "text-slate-500 hover:text-[#026381]"}`}
+            >
+              <LayoutGrid size={16} />
+            </button>
+          </div>
+          <button type="button" onClick={() => setFiltersOpen(true)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d8e7ec] bg-white px-4 py-2.5 text-sm font-semibold text-[#026381] lg:hidden">
+            <SlidersHorizontal size={16} /> Filters & Sort
+          </button>
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-4">
-        <aside className="hidden h-fit rounded-2xl border border-gray-200 bg-white p-4 lg:col-span-1 lg:block">
+        <aside className="hidden h-fit rounded-2xl border border-[#e2eef5] bg-[#f8fbfe] p-5 shadow-[0_8px_24px_rgba(12,45,62,0.04)] lg:sticky lg:top-24 lg:col-span-1 lg:block lg:self-start">
           <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#0C3D4C]"><Filter size={15} /> Filters & Sort</div>
           <FilterControls {...filterProps} />
         </aside>
@@ -143,8 +177,9 @@ export default function BusResults({ trips, loading, error, onSelect, from, to, 
               {trips.length > 0 && <button type="button" onClick={clearFilters} className="mt-4 rounded-lg bg-[#00a8e8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#026381]">Clear filters</button>}
             </div>
           ) : (
-            filtered.map((t) => (
-              <article key={t.id} className="rounded-2xl border border-gray-200 bg-white p-5 transition hover:shadow-[0_8px_24px_rgba(12,61,76,0.06)]">
+            <div className={viewMode === "grid" ? "grid gap-4 sm:grid-cols-2" : "space-y-4"}>
+            {filtered.map((t) => (
+              <article key={t.id} className="group rounded-2xl border border-[#e2eef5] bg-white p-5 shadow-[0_8px_24px_rgba(12,45,62,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#026381]/35 hover:shadow-[0_14px_34px_rgba(2,99,129,0.1)]">
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -156,22 +191,31 @@ export default function BusResults({ trips, loading, error, onSelect, from, to, 
                         </span>
                       )}
                     </div>
-                    <div className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
-                      <div><p className="text-lg font-bold text-[#111827]">{t.departureTime || "—"}</p><p className="text-xs text-slate-500">{from?.name}</p></div>
-                      <div className="text-center text-xs text-slate-500"><Clock size={13} className="mx-auto mb-1" />{t.duration || "—"}</div>
-                      <div className="sm:text-right"><p className="text-lg font-bold text-[#111827]">{t.arrivalTime || "—"}</p><p className="text-xs text-slate-500">{to?.name}</p></div>
+                    <div className="mt-4 grid items-center gap-3 text-sm sm:grid-cols-[auto_1fr_auto]">
+                      <div><p className="text-lg font-bold text-[#0c2d3e]">{t.departureTime || "—"}</p><p className="text-xs text-slate-500">{from?.name}</p></div>
+                      <div className="flex items-center gap-2 px-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#026381]/40" />
+                        <span className="h-px flex-1 border-t border-dashed border-slate-300" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f2f8fc] px-2.5 py-0.5 text-[11px] font-semibold text-[#026381]">
+                          <Clock size={11} /> {t.duration || "—"}
+                        </span>
+                        <span className="h-px flex-1 border-t border-dashed border-slate-300" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#026381]" />
+                      </div>
+                      <div className="sm:text-right"><p className="text-lg font-bold text-[#0c2d3e]">{t.arrivalTime || "—"}</p><p className="text-xs text-slate-500">{to?.name}</p></div>
                     </div>
                     <p className="mt-2 text-xs text-slate-500">{t.availableSeats > 0 ? `${t.availableSeats} seats left` : "Seats info unavailable"}</p>
                   </div>
                   <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-4 md:flex-col md:items-end md:border-0 md:pt-0">
-                    <div className="md:text-right"><p className="text-xl font-extrabold text-[#026381]">{formatINR(t.fare)}</p><p className="text-[11px] text-slate-500">per seat</p></div>
-                    <button onClick={() => onSelect(t)} className="inline-flex items-center gap-2 rounded-xl bg-[#00a8e8] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#026381]">
+                    <div className="md:text-right"><p className="text-xl font-extrabold text-emerald-600">{formatINR(t.fare)}</p><p className="text-[11px] text-slate-500">per seat</p></div>
+                    <button onClick={() => onSelect(t)} className="inline-flex items-center gap-2 rounded-xl bg-[#026381] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_18px_rgba(2,99,129,0.22)] transition hover:-translate-y-0.5 hover:bg-[#0C3D4C]">
                       Select Seats <ArrowRight size={15} />
                     </button>
                   </div>
                 </div>
               </article>
-            ))
+            ))}
+            </div>
           )}
         </div>
       </div>

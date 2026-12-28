@@ -65,32 +65,44 @@ export default function BusBookingFlow() {
 
   return (
     <div className="w-full">
-      <div className="mb-5 flex flex-wrap gap-2">
+
+
+      {(step === 0 || step === 1) && (
+        <BusSearchForm onSearch={handleSearch} loading={loading} initialSearch={search} />
+      )}
+
+      <div className="mt-4 mb-5 flex flex-wrap gap-2.5">
         {STEPS.map((label, i) => {
           const active = i === step;
           const done = i < step;
           const clickable = canGoTo(i);
-          const cls = `rounded-full px-3 py-1 text-[11px] font-semibold transition ${active ? "bg-[#026381] text-white" : done ? "bg-[#d9f0f5] text-[#026381]" : "bg-slate-100 text-slate-400"} ${clickable ? "cursor-pointer hover:brightness-95" : "cursor-default"}`;
+          const subLabels = ["Find route", "Pick bus", "Select seat", "Add details", "Review", "Confirmed"];
+          const cls = `rounded-lg border px-4 py-2 text-left transition ${active ? "border-[#026381] bg-[#026381] text-white" : done ? "border-[#bfe7f3] bg-[#eef8ff] text-[#026381]" : "border-slate-200 bg-white text-[#0c2d3e]"} ${clickable ? "cursor-pointer hover:border-[#0088cc]/40 hover:bg-[#f7fbff]" : "cursor-default"}`;
+          const content = (
+            <>
+              <div className="text-xs font-bold leading-tight">
+                {i + 1}. {label}
+              </div>
+              <div className={`mt-0.5 text-[11px] font-normal leading-tight ${active ? "text-white/85" : "text-slate-500"}`}>
+                {subLabels[i] || ""}
+              </div>
+            </>
+          );
           return clickable ? (
             <button key={label} type="button" onClick={() => setStep(i)} className={cls}>
-              {i + 1}. {label}
+              {content}
             </button>
           ) : (
             <div key={label} className={cls}>
-              {i + 1}. {label}
+              {content}
             </div>
           );
         })}
       </div>
 
-      {step === 0 && <BusSearchForm onSearch={handleSearch} loading={loading} initialSearch={search} />}
-
       {step === 1 && (
-        <>
-          <BusSearchForm onSearch={handleSearch} loading={loading} initialSearch={search} />
-          <BusResults trips={trips} loading={loading} error={searchError} from={search?.from} to={search?.to} date={search?.date}
-            onSelect={(trip) => { setSelectedTrip(trip); goTo(2); }} />
-        </>
+        <BusResults trips={trips} loading={loading} error={searchError} from={search?.from} to={search?.to} date={search?.date}
+          onSelect={(trip) => { setSelectedTrip(trip); goTo(2); }} />
       )}
 
       {step === 2 && selectedTrip && (

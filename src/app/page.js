@@ -19,12 +19,14 @@ import HomeAppDownload from "../../components/HomeAppDownload";
 import ContactBanner from "../../components/ContactBanner";
 import HomeFAQ from "../../components/HomeFAQ";
 import HomePromoBanners from "../../components/HomePromoBanners";
-import AnimatedHeroPreview from "./animated-hero-preview/page";
+import HeroShowcase from "../../components/home/HeroShowcase";
+// import AnimatedHeroPreview from "./animated-hero-preview/page";
 
 export default function Home() {
   return (
     <>
-      <AnimatedHeroPreview />
+      <HeroShowcase />
+      {/* <AnimatedHeroPreview /> */}
       <RechargeBillsPreviewPage />
       <TravelPreviewPage />
       <HomePromoBanners />

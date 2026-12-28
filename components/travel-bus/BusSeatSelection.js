@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, ArrowLeft, MapPin } from "lucide-react";
@@ -109,7 +109,7 @@ export default function BusSeatSelection({ trip, from, to, date, onBack, onConti
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h3 className="text-base font-bold text-[#0C3D4C]">{trip?.travels} <span className="text-sm font-normal text-slate-500">{trip?.busType}</span></h3>
-            <p className="text-xs text-slate-500">{from?.name} → {to?.name} · {date}</p>
+            <p className="text-xs text-slate-500">{from?.name} ? {to?.name} · {date}</p>
           </div>
           <p className="text-xs font-medium text-slate-500">Select up to 6 seats</p>
         </div>
@@ -124,7 +124,7 @@ export default function BusSeatSelection({ trip, from, to, date, onBack, onConti
 
             <div className="overflow-x-auto rounded-2xl border border-[#d8e7ec] bg-[#f7fafb] p-4">
               <div className="mx-auto min-w-[280px] max-w-[360px]">
-                <div className="mb-3 flex justify-end pr-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Driver</div>
+                <div className="mb-3 flex justify-end pr-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">🚌 DRIVER</div>
                 <div className="space-y-2 rounded-xl border border-[#dcecef] bg-white p-3">
                   {seatRows.map(({ row, left, right }) => (
                     <div key={row} className="grid grid-cols-[1fr_28px_1fr] items-center gap-2">
@@ -170,7 +170,7 @@ export default function BusSeatSelection({ trip, from, to, date, onBack, onConti
             </div>
 
             {localError && <p className="flex items-center gap-1.5 text-xs text-red-600"><AlertCircle size={13} /> {localError}</p>}
-            <button onClick={submit} disabled={selectedSeats.length === 0} className="hidden w-full rounded-xl bg-[#00a8e8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#026381] disabled:cursor-not-allowed disabled:opacity-60 xl:block">
+            <button onClick={submit} disabled={selectedSeats.length === 0} className="hidden w-full rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0C3D4C] disabled:cursor-not-allowed disabled:opacity-60 xl:block">
               Continue
             </button>
           </div>
@@ -186,9 +186,9 @@ export default function BusSeatSelection({ trip, from, to, date, onBack, onConti
           <div className="flex items-center justify-between gap-4 sm:justify-end">
             <div className="text-right">
               <p className="text-xs text-slate-500">Total price</p>
-              <p className="text-xl font-extrabold text-[#026381]">{formatINR(totalFare)}</p>
+              <p className="text-xl font-extrabold text-emerald-600">{formatINR(totalFare)}</p>
             </div>
-            <button onClick={submit} disabled={selectedSeats.length === 0} className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#00a8e8] px-6 text-sm font-bold text-white transition hover:bg-[#026381] disabled:cursor-not-allowed disabled:opacity-60">
+            <button onClick={submit} disabled={selectedSeats.length === 0} className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#026381] px-6 text-sm font-bold text-white transition hover:bg-[#0C3D4C] disabled:cursor-not-allowed disabled:opacity-60">
               Continue
             </button>
           </div>

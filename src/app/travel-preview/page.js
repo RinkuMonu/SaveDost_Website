@@ -19,10 +19,10 @@ export default function TravelPreviewPage() {
   const selectedOption = travelOptions.find((option) => option.id === activeOption);
 
   return (
-    <section className="bg-[#f4f7fb] px-3 py-3 sm:px-6 sm:py-5 lg:px-8">
-      <div className="mx-auto max-w-[1760px] overflow-hidden rounded-[20px] bg-white px-4 py-5 shadow-[0_10px_35px_rgba(12,61,76,0.04)] sm:rounded-[24px] sm:px-8 sm:py-6">
-        <div className="flex flex-col gap-5 border-b border-gray-200 lg:flex-row lg:items-end lg:justify-between">
-          <div className="grid w-full grid-cols-2 gap-x-3 gap-y-1 sm:flex sm:w-auto sm:flex-1 sm:gap-0 lg:max-w-[720px]">
+    <section className="font-urbanist-sora bg-[#f7f9fc] px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+      <div className="width-container-1 mx-auto overflow-x-clip rounded-[24px] border border-[#e6f1f8] bg-white px-4 py-5 shadow-[0_18px_50px_rgba(12,61,76,0.06)] sm:rounded-[28px] sm:px-8 sm:py-7">
+        <div className="flex flex-col gap-5 border-b border-slate-100 pb-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-1 sm:gap-3 lg:max-w-[720px]">
             {travelOptions.map(({ id, label, icon: Icon, available }) => {
               const isActive = activeOption === id;
               return (
@@ -30,10 +30,10 @@ export default function TravelPreviewPage() {
                   key={id}
                   type="button"
                   onClick={() => setActiveOption(id)}
-                  className={`group relative flex min-w-0 flex-1 flex-col items-center justify-start gap-2 rounded-xl px-2 pb-3 pt-2 text-center text-sm font-semibold transition-colors duration-200 sm:rounded-none sm:px-3 sm:pb-4 sm:pt-0 sm:text-base ${
+                  className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1.5 rounded-2xl px-3 py-2.5 text-center text-sm font-semibold transition-all duration-200 sm:flex-row sm:gap-2.5 sm:px-4 sm:py-3 sm:text-[15px] ${
                     isActive
-                      ? "text-[#026381]"
-                      : "text-gray-700 hover:bg-[#f4fbfd] hover:text-[#026381] sm:hover:bg-transparent"
+                      ? "bg-[#e8f4ff] text-[#075db7] shadow-[inset_0_0_0_1px_rgba(7,93,183,0.12)]"
+                      : "bg-slate-50/70 text-slate-600 hover:bg-[#f2f8ff] hover:text-[#075db7]"
                   }`}
                 >
                   <span className="relative inline-flex h-10 w-10 items-center justify-center sm:h-11 sm:w-11">
@@ -55,11 +55,6 @@ export default function TravelPreviewPage() {
                     )}
                   </span>
                   <span className="max-w-full break-words leading-tight">{label}</span>
-                  <span
-                    className={`absolute inset-x-3 bottom-0 h-0.5 rounded-full transition-colors duration-200 sm:inset-x-4 ${
-                      isActive ? "bg-[#00a8e8]" : "bg-transparent group-hover:bg-[#bfe7f3]"
-                    }`}
-                  />
                 </button>
               );
             })}

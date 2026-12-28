@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { ArrowLeft, UserRound } from "lucide-react";
@@ -72,7 +72,7 @@ export default function BusPassengerDetails({ booking, onBack, onContinue }) {
     <form onSubmit={submit} className="mt-6 space-y-5">
       <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#026381] hover:underline"><ArrowLeft size={15} /> Back to seats</button>
 
-      <div className="rounded-2xl border border-gray-200 bg-white p-5">
+      <div className="rounded-2xl border border-[#e2eef5] bg-white shadow-[0_8px_24px_rgba(12,45,62,0.04)] p-5">
         <h3 className="text-base font-bold text-[#0C3D4C]">Contact Details</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">
@@ -102,7 +102,7 @@ export default function BusPassengerDetails({ booking, onBack, onContinue }) {
       </div>
 
       {passengers.map((p, i) => (
-        <div key={p.seatName} className="rounded-2xl border border-gray-200 bg-white p-5">
+        <div key={p.seatName} className="rounded-2xl border border-[#e2eef5] bg-white shadow-[0_8px_24px_rgba(12,45,62,0.04)] p-5">
           <h3 className="flex items-center gap-2 text-base font-bold text-[#0C3D4C]"><UserRound size={16} /> Passenger {i + 1} <span className="text-xs font-normal text-slate-500">Seat {p.seatName}</span></h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <label className="block">
@@ -149,8 +149,8 @@ export default function BusPassengerDetails({ booking, onBack, onContinue }) {
       ))}
 
       <div className="flex flex-col gap-3 rounded-2xl border border-[#d8e7ec] bg-[#f7fafb] p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div><p className="text-xs text-slate-500">Total fare</p><p className="text-xl font-extrabold text-[#026381]">{formatINR(totalFare)}</p></div>
-        <button type="submit" className="inline-flex items-center justify-center rounded-xl bg-[#00a8e8] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#026381]">
+        <div><p className="text-xs text-slate-500">Total fare</p><p className="text-xl font-extrabold text-emerald-600">{formatINR(totalFare)}</p></div>
+        <button type="submit" className="inline-flex items-center justify-center rounded-xl bg-[#026381] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#0C3D4C]">
           Continue
         </button>
       </div>
