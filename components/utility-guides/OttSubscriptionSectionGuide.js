@@ -1,357 +1,236 @@
 "use client";
-
+import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  ChevronDown,
-  Film,
-  Music,
-  ReceiptText,
-  Sparkles,
-  Tv,
-} from "lucide-react";
+import {ChevronDown,Film,Music,Tv,ReceiptText} from "lucide-react";
 
-const ottPlatforms = [
-  "Netflix",
-  "Amazon Prime Video",
-  "Disney+ Hotstar",
-  "SonyLIV",
-  "ZEE5",
-  "JioCinema Premium",
-  "Spotify Premium",
-  "YouTube Premium",
+const base="/utility-bills/ott/stream-real/";
+
+const categories=[
+ ["movies","Movies & web series","Choose a plan with the genres, languages and original programmes you actually want to watch.","Friends watching a movie on a laptop"],
+ ["music","Music & podcasts","Check audio quality, offline listening, ads and family account rules before subscribing.","Woman relaxing with headphones"],
+ ["sports","Live sports","Confirm that the selected plan includes your tournament or event, and check live streaming availability.","Friends watching a sports programme"],
 ];
 
-const planChecks = [
-  {
-    tag: "Simultaneous Play",
-    title: "Device & Screen Limits",
-    text: "Entry plans often limit viewing to 1 mobile screen, while standard/premium tiers allow 2–4 simultaneous TV, laptop, or phone streams.",
-  },
-  {
-    tag: "Video Quality",
-    title: "Resolution (HD vs 4K HDR)",
-    text: "Match your plan to your TV—paying for 4K Ultra HD only adds value on compatible 4K TVs with stable 25 Mbps+ broadband.",
-  },
-  {
-    tag: "Experience",
-    title: "Ad-Supported vs Ad-Free",
-    text: "Lower-priced tiers may include ads during movies, shows, or live sports; check whether offline downloads are included.",
-  },
-  {
-    tag: "Save Double Pay",
-    title: "Telecom & Broadband Bundles",
-    text: "Before renewing separately, check if your existing mobile, DTH, or fiber broadband plan already includes that OTT app.",
-  },
+const checks=[
+ ["Screen compatibility","Confirm whether your plan supports a phone, tablet, laptop or smart TV. Device support and simultaneous stream limits can differ."],
+ ["Picture and sound quality","Choose the resolution and audio features that your device and internet connection can support."],
+ ["Downloads and advertisements","Check whether offline viewing, ad-free playback and downloads are included or restricted to certain titles."],
+ ["Existing bundles","Review benefits in your mobile or broadband plan before buying another subscription to the same service."],
 ];
 
-const comparisonRows = [
-  ["Effective monthly price", "Highest", "Moderate", "Usually lowest"],
-  ["Flexibility to pause or switch", "High (cancel anytime)", "Moderate", "Low (paid upfront)"],
-  ["Renewal tracking effort", "Every 30 days", "Every 3 months", "Once a year"],
-  ["Best suited for", "Short series or one-month binges", "Cricket/sports seasons", "Everyday family streaming"],
+const steps=[
+ ["Select your service","Use the available OTT provider in the payment form."],
+ ["Check account and amount","Enter the registered identifier and review the selected plan details and validity."],
+ ["Confirm and save","Use a displayed payment option and keep the transaction reference."],
+ ["Verify access","Open your streaming account and confirm its validity, or follow the official voucher redemption instructions."],
 ];
 
-const renewalSteps = [
-  {
-    step: "01",
-    title: "Choose the Streaming Platform",
-    text: "Pick the supported OTT service you wish to purchase or renew from the list.",
-  },
-  {
-    step: "02",
-    title: "Enter Registered Mobile / Email",
-    text: "Provide the exact mobile number, email, or customer ID linked to your streaming account so validity attaches cleanly.",
-  },
-  {
-    step: "03",
-    title: "Confirm Plan Tier & Amount",
-    text: "Verify resolution, screen count, validity period, and whether the plan is ad-supported before confirming.",
-  },
-  {
-    step: "04",
-    title: "Verify Activation Inside the App",
-    text: "Log out and back into the streaming app if renewed benefits don't show instantly, and save the payment reference.",
-  },
+const issues=[
+ ["Payment pending","Check your transaction status and avoid repeating the payment before the first one is resolved."],
+ ["Paid but access missing","Confirm that the correct streaming account was used, check the provider's subscription page and contact support with your reference if necessary."],
+ ["Voucher not accepted","Check the supported region, expiry, plan eligibility and exact code. Use the official redemption process; never share codes publicly."],
 ];
 
-const smartTips = [
-  "Audit your active OTT apps every quarter—pausing platforms you haven't opened in 30 days easily cuts recurring spend.",
-  "Double-check whether auto-renew (UPI AutoPay or card mandate) is active on another app so you don't pay twice for the same cycle.",
-  "Check account-sharing rules: several streaming platforms now restrict simultaneous streams to devices in the same household.",
-  "For live sports tournaments, compare standalone sports passes against full entertainment bundles before upgrading.",
-  "Always keep the receipt and verify that your email/phone matches your existing profile—especially on email-based logins.",
-  "Use strong, unique passwords and log out of hotel or shared smart TVs after travelling.",
+const checklist=[
+ "Check the upcoming renewal date in the streaming account.",
+ "Review any existing automatic renewal or recurring mandate.",
+ "Remove unused subscriptions from your future budget.",
+ "Confirm that the plan includes the screens and content you need.",
+ "Save the transaction receipt and verify activation.",
 ];
 
-const ottFaqs = [
-  [
-    "How quickly is my OTT subscription activated?",
-    "Most OTT plans and digital voucher codes are delivered and activated immediately after payment confirmation.",
-  ],
-  [
-    "Can I renew an existing OTT plan without losing my watchlist?",
-    "Yes. Enter the same registered mobile number or email address linked to your streaming account to extend validity seamlessly.",
-  ],
-  [
-    "What is the difference between direct plan renewal and a voucher code?",
-    "Direct renewals apply validity straight to your registered mobile/email, while voucher codes are redeemed inside the streaming app's Redeem section.",
-  ],
-  [
-    "What payment methods are accepted?",
-    "You can pay using UPI, debit/credit cards, netbanking, or your finUnique wallet.",
-  ],
-  [
-    "Are there any cashback or bundle deals?",
-    "Check the Offers & Deals section above for eligible first-time user discounts and bank promotions.",
-  ],
-  [
-    "Where can I view my past OTT subscription payments?",
-    "Open Recharge / Bill History in your finUnique account to view dates, platforms, and transaction reference numbers.",
-  ],
+const faqs=[
+ ["Which OTT subscriptions can I purchase on finUnique?","Choose from the providers currently available in the form. Platform and plan availability may change."],
+ ["Do OTT plans work on every smart TV?","Not necessarily. Device compatibility and screen limits depend on the platform, plan and TV operating system."],
+ ["Can I renew the same profile and keep my watchlist?","Use the same registered streaming account. Watchlist and profile retention depend on the provider's account rules."],
+ ["Does an annual plan always cost less?","No. Compare the actual total including any applicable charges and divide it by the number of included months. Consider how long you intend to use the service."],
+ ["Can I use a voucher with an existing subscription?","Check the voucher's terms, eligible plan, region and any restrictions on active accounts before purchase."],
+ ["Will renewing my plan automatically upgrade it?","Not necessarily. Check the selected plan tier and its benefits. Renewal and upgrade rules depend on the provider."],
+ ["Why can I still see advertisements after subscribing?","Some paid plans include ads or have exceptions for live events and certain content. Review the selected plan's terms."],
+ ["Can I switch platforms or cancel after payment?","Cancellation and refund eligibility depend on the provider, payment status and purchase terms. Review those terms before paying."],
+ ["What payment options can I use?","Use the payment methods shown during checkout. Available options may depend on the biller and transaction."],
+ ["Where can I check the payment reference?","Review the receipt or transaction record in your finUnique account. Contact support if you cannot locate the required reference."],
 ];
 
-export default function OttSubscriptionSectionGuide() {
-  return (
-    <div className="mt-12 space-y-10">
-      {/* 1. Cinema Dark-Slate & Magenta OTT Hero */}
-      <section className="overflow-hidden rounded-[28px] border border-fuchsia-900/40 bg-[#18181b] text-white shadow-sm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 shadow-lg">
-            <Image
-              src="/bill-payments/custom/ott-living-room.jpg"
-              alt="Couple relaxing in a modern Indian living room watching a smart TV streaming service"
-              fill
-              sizes="(max-width: 1024px) 90vw, 520px"
-              className="object-cover"
-            />
-          </div>
+function Photo({file,alt,style=""}){
+ return <div className={"relative overflow-hidden "+style}>
+  <Image src={base+file+".jpg"} alt={alt} fill sizes="(max-width:768px) 90vw, 50vw" className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.03]"/>
+ </div>;
+}
 
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-500/15 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-fuchsia-300">
-              <Tv size={14} aria-hidden="true" />
-              Streaming &amp; Entertainment
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold leading-tight sm:text-4xl">
-              Instant OTT Subscriptions &amp; Streaming Renewals
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-zinc-300 sm:text-base">
-              Subscribe to or renew video, live sports, and music streaming plans in seconds—keeping
-              your watchlist, downloads, and family profiles active without interruption.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/service-payment/recharge-history"
-                className="inline-flex items-center gap-2 rounded-xl bg-fuchsia-500 px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-fuchsia-400"
-              >
-                <ReceiptText size={14} aria-hidden="true" />
-                View Subscription History
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-white/10"
-              >
-                Support
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+const field="mt-2 w-full min-w-0 rounded-xl border border-[#D9CCE8] bg-white px-3 py-3 text-base text-[#24143D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8D3159]";
 
-      {/* 2. Supported OTT Platforms */}
-      <section className="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-fuchsia-600">
-          finUnique Entertainment &amp; OTT
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-zinc-900">
-          Supported Streaming &amp; Music Platforms
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600">
-          Renew or purchase eligible subscriptions across India&apos;s popular video, sports, and
-          music platforms in one place.
-        </p>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {ottPlatforms.map((platform) => (
-            <div
-              key={platform}
-              className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3.5 text-sm font-bold text-zinc-900"
-            >
-              {platform}
-            </div>
-          ))}
-        </div>
-      </section>
+const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(n);
 
-      {/* 3. Supported Categories */}
-      <section className="grid gap-5 md:grid-cols-3">
-        {[
-          {
-            icon: Film,
-            title: "Movies & Web Series",
-            text: "Renew Netflix, Amazon Prime Video, Disney+ Hotstar, SonyLIV, ZEE5, and JioCinema plans.",
-          },
-          {
-            icon: Music,
-            title: "Ad-Free Music & Podcasts",
-            text: "Keep Spotify Premium and YouTube Premium active for offline listening and family plans.",
-          },
-          {
-            icon: Sparkles,
-            title: "Instant Code or Direct Top-Up",
-            text: "Receive voucher PINs or direct account validity extensions right after checkout.",
-          },
-        ].map(({ icon: Icon, title, text }) => (
-          <article
-            key={title}
-            className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm"
-          >
-            <Icon size={20} className="text-fuchsia-600" aria-hidden="true" />
-            <h3 className="mt-3 text-base font-extrabold text-zinc-900">{title}</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-          </article>
-        ))}
-      </section>
+const validPrice=v=>v.trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=1000000;
 
-      {/* 4. What to Check Before Choosing an OTT Plan */}
-      <section className="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-fuchsia-600">
-          Plan Comparison Guide
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-zinc-900">
-          What to Check Before Choosing an OTT Plan
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {planChecks.map((card) => (
-            <article
-              key={card.title}
-              className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5"
-            >
-              <span className="inline-block rounded-full bg-fuchsia-100 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-fuchsia-800">
-                {card.tag}
-              </span>
-              <h3 className="mt-3 text-base font-extrabold text-zinc-900">{card.title}</h3>
-              <p className="mt-1.5 text-xs leading-5 text-slate-600">{card.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+export default function OttSubscriptionSectionGuide(){
+ const [prices,setPrices]=useState(["","",""]);
+ const [checked,setChecked]=useState([]);
+ const [issue,setIssue]=useState(0);
+ const valid=prices.map(validPrice);
+ const periods=[1,3,12];
+ const monthly=prices.map((p,i)=>valid[i]?Number(p)/periods[i]:null);
+ const comparable=monthly.filter(v=>v!==null);
+ const best=comparable.length>=2?Math.min(...comparable):null;
 
-      {/* 5. Monthly vs Quarterly vs Annual Comparison */}
-      <section className="overflow-hidden rounded-[28px] border border-zinc-200 bg-white shadow-sm">
-        <div className="bg-[#18181b] px-6 py-6 text-white sm:px-10">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-fuchsia-300">
-            Billing Cycles
-          </p>
-          <h2 className="mt-1 text-2xl font-extrabold">
-            Monthly vs Quarterly vs Annual OTT Subscriptions
-          </h2>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left text-sm">
-            <thead className="bg-zinc-100 text-xs uppercase tracking-wider text-zinc-800">
-              <tr>
-                <th className="px-6 py-3.5 font-bold">Factor</th>
-                <th className="px-6 py-3.5 font-bold">Monthly Plan</th>
-                <th className="px-6 py-3.5 font-bold">Quarterly Plan</th>
-                <th className="px-6 py-3.5 font-bold">Annual Plan</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-200">
-              {comparisonRows.map(([factor, monthly, quarterly, annual]) => (
-                <tr key={factor} className="hover:bg-zinc-50">
-                  <th scope="row" className="px-6 py-4 font-bold text-zinc-900">
-                    {factor}
-                  </th>
-                  <td className="px-6 py-4 text-slate-600">{monthly}</td>
-                  <td className="px-6 py-4 text-slate-600">{quarterly}</td>
-                  <td className="px-6 py-4 text-slate-600">{annual}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+ return <div className="mt-10 space-y-9 sm:space-y-12">
 
-      {/* 6. 4-Step Renewal Process + Tips */}
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-fuchsia-600">
-            Step-by-Step
-          </p>
-          <h2 className="mt-1.5 text-2xl font-extrabold text-zinc-900">
-            How to Pay or Renew an OTT Subscription
-          </h2>
-          <ol className="mt-5 space-y-3">
-            {renewalSteps.map((item) => (
-              <li
-                key={item.step}
-                className="flex gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4"
-              >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#18181b] text-xs font-black text-fuchsia-300">
-                  {item.step}
-                </span>
-                <div>
-                  <h3 className="text-sm font-extrabold text-zinc-900">{item.title}</h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div className="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-fuchsia-600">
-            Best Practices
-          </p>
-          <h2 className="mt-1.5 text-2xl font-extrabold text-zinc-900">
-            Smart Subscription Management Tips
-          </h2>
-          <ul className="mt-5 space-y-2.5">
-            {smartTips.map((tip) => (
-              <li
-                key={tip}
-                className="flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-zinc-50 p-3.5 text-xs leading-5 text-slate-700"
-              >
-                <CheckCircle2
-                  size={15}
-                  className="mt-0.5 shrink-0 text-fuchsia-600"
-                  aria-hidden="true"
-                />
-                <span>{tip}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 7. Frequently Asked Questions */}
-      <section className="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-fuchsia-600">
-          Helpful Answers ({ottFaqs.length})
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-zinc-900">
-          OTT Subscription Frequently Asked Questions
-        </h2>
-        <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {ottFaqs.map(([q, a]) => (
-            <details
-              key={q}
-              className="group rounded-2xl border border-zinc-200 bg-zinc-50 px-5 py-4 open:border-fuchsia-300 open:bg-white"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-zinc-900">
-                <span>{q}</span>
-                <ChevronDown
-                  size={16}
-                  className="shrink-0 text-fuchsia-600 transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-2.5 text-xs leading-6 text-slate-600">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+  <section className="relative isolate overflow-hidden rounded-[32px] bg-[#24143D] text-white">
+   <Image src={base+"hero.jpg"} alt="Cozy movie night at home" fill sizes="(max-width:768px) 100vw, 1200px" className="object-cover"/>
+   <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(36,20,61,.97)_0%,rgba(36,20,61,.90)_42%,rgba(36,20,61,.35)_100%)]"/>
+   <div className="relative flex min-h-[400px] max-w-2xl flex-col justify-center p-7 sm:p-12">
+    <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F4D5E3]"><Film size={18}/> OTT subscriptions</p>
+    <h2 className="mt-4 text-3xl font-black leading-tight sm:text-5xl">Your favourite stories. Your kind of entertainment.</h2>
+    <p className="mt-5 max-w-xl text-sm leading-7 text-[#F0EDF8] sm:text-base">Manage eligible video, music and sports subscriptions with finUnique. Choose the right streaming service, check the account details and keep track of your renewal costs.</p>
+    <div className="mt-7 flex flex-wrap gap-3">
+     <a href="#ott-plan-budget" className="rounded-xl bg-[#F4D5E3] px-5 py-3 text-sm font-bold text-[#24143D] hover:bg-white">Compare plan costs</a>
+     <Link href="/service-payment/recharge-history" className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-[#24143D]/60 px-5 py-3 text-sm font-bold text-white hover:bg-[#24143D]"><ReceiptText size={16}/> Payment history</Link>
     </div>
-  );
+   </div>
+  </section>
+
+  <section>
+   <h2 className="text-2xl font-black text-[#24143D] sm:text-3xl">Entertainment for every mood</h2>
+   <p className="mt-2 text-sm leading-7 text-slate-600">Explore the type of streaming experience you want before choosing from the available providers.</p>
+   <div className="mt-5 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+    {categories.map(([file,title,copy,alt],i)=>
+     <article key={file} className={"overflow-hidden rounded-[24px] border border-[#E2D5F0] bg-white "+(i===0?"lg:row-span-2":"sm:grid sm:grid-cols-[.9fr_1.1fr]")}>
+      <Photo file={file} alt={alt} style={i===0?"h-56 sm:h-72 lg:h-[330px]":"h-44 sm:h-full sm:min-h-[160px]"}/>
+      <div className="p-5 sm:p-6">
+       <h3 className="flex items-center gap-2 text-xl font-extrabold text-[#24143D]">{i===0?<Film size={21}/>:i===1?<Music size={21}/>:<Tv size={21}/>} {title}</h3>
+       <p className="mt-2 text-sm leading-6 text-slate-600">{copy}</p>
+      </div>
+     </article>
+    )}
+   </div>
+  </section>
+
+  <section className="overflow-hidden rounded-[28px] border border-[#E2D5F0] bg-[#F0EDF8]">
+   <div className="grid gap-0 lg:grid-cols-[1.1fr_.9fr]">
+    <div className="p-6 sm:p-9">
+     <h2 className="text-2xl font-black text-[#24143D] sm:text-3xl">Find a streaming plan that fits your devices</h2>
+     <div className="mt-5 grid gap-4 sm:grid-cols-2">
+      {checks.map(([title,copy])=><article key={title} className="border-l-2 border-[#BC4873] pl-3">
+       <h3 className="font-extrabold text-[#24143D]">{title}</h3>
+       <p className="mt-1 text-sm leading-6 text-slate-600">{copy}</p>
+      </article>)}
+     </div>
+    </div>
+    <Photo file="devices" alt="Person watching video on a tablet" style="min-h-[260px] lg:min-h-[340px]"/>
+   </div>
+  </section>
+
+  <section id="ott-plan-budget" className="scroll-mt-28 rounded-[28px] border border-[#E2D5F0] bg-white p-6 sm:p-9">
+   <h2 className="text-2xl font-black text-[#24143D] sm:text-3xl">Compare your OTT subscription budget</h2>
+   <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Enter the actual price of comparable plans for the same service and benefits. See each plan's effective monthly cost and estimated 12-month spending.</p>
+
+   <div className="mt-5 grid gap-4 md:grid-cols-3">
+    {["Monthly","Quarterly","Annual"].map((label,i)=>
+     <div key={label} className="flex flex-col rounded-2xl border border-[#E2D5F0] bg-[#FFF9F2] p-5">
+      <label className="font-bold text-[#24143D]">{label} plan price (₹)
+       <input type="number" min="0" max="1000000" step="0.01" inputMode="decimal" value={prices[i]} onChange={e=>setPrices(old=>old.map((v,j)=>j===i?e.target.value:v))} placeholder="Enter plan price" className={field}/>
+      </label>
+      <p className="mt-4 text-sm text-slate-600">Effective monthly cost</p>
+      <p className="mt-1 break-words text-2xl font-black text-[#24143D]">{valid[i]?money(monthly[i]):"—"}</p>
+      <p className="mt-3 text-sm text-slate-600">Estimated 12-month spend</p>
+      <p className="font-bold text-[#24143D]">{valid[i]?money(monthly[i]*12):"—"}</p>
+      {valid[i]&&best!==null&&monthly[i]===best&&<p className="mt-3 rounded-lg bg-[#E2D5F0] p-2 text-xs font-bold text-[#482A68]">Lowest entered monthly equivalent</p>}
+      {prices[i]!==""&&!valid[i]&&<p className="mt-2 text-xs text-[#8D3159]">Enter a valid non-negative price up to ₹10,00,000.</p>}
+     </div>
+    )}
+   </div>
+
+   <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+    <p className="max-w-3xl text-xs leading-6 text-slate-600">Planning estimate only, not a live price quote. Assumes continuous renewal at the same price, with no price changes. Compare actual validity, taxes and cancellation conditions separately.</p>
+    <button type="button" onClick={()=>setPrices(["","",""])} className="rounded-xl border border-[#D9CCE8] px-4 py-2 text-sm font-bold text-[#482A68] hover:bg-[#F0EDF8]">Reset</button>
+   </div>
+  </section>
+
+  <section className="grid overflow-hidden rounded-[28px] border border-[#E2D5F0] lg:grid-cols-[.95fr_1.05fr]">
+   <div className="bg-[#24143D] p-6 text-white sm:p-9">
+    <h2 className="text-2xl font-black">How to renew your OTT subscription</h2>
+    <ol className="mt-6 space-y-5">
+     {steps.map(([title,copy],i)=><li key={title} className="flex gap-4">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4D5E3] text-sm font-black text-[#24143D]">{i+1}</span>
+      <div>
+       <h3 className="font-bold">{title}</h3>
+       <p className="mt-1 text-sm leading-6 text-[#F0EDF8]">{copy}</p>
+      </div>
+     </li>)}
+    </ol>
+   </div>
+
+   <div className="bg-[#FFF9F2] p-6 sm:p-9">
+    <h2 className="text-2xl font-black text-[#24143D]">Direct renewal or voucher?</h2>
+    <div className="mt-5 space-y-4">
+     <article className="rounded-2xl border border-[#E2D5F0] bg-white p-5">
+      <h3 className="font-extrabold text-[#482A68]">Direct account renewal</h3>
+      <p className="mt-2 text-sm leading-6 text-slate-600">Where supported, the subscription is applied to an eligible registered account. Verify the account and renewal status with the provider.</p>
+     </article>
+     <article className="rounded-2xl border border-[#EDD0DE] bg-white p-5">
+      <h3 className="font-extrabold text-[#8D3159]">Voucher redemption</h3>
+      <p className="mt-2 text-sm leading-6 text-slate-600">Where a voucher is offered, redeem it through the provider's official instructions. Check region, expiration date and eligible plans before payment.</p>
+     </article>
+    </div>
+   </div>
+  </section>
+
+  <section className="rounded-[28px] border border-[#E2D5F0] bg-[#F0EDF8] p-6 sm:p-9">
+   <h2 className="text-2xl font-black text-[#24143D]">Manage recurring subscriptions</h2>
+
+   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <p className="text-sm font-bold text-[#482A68]" aria-live="polite">{checked.length} of {checklist.length} completed</p>
+    <button type="button" onClick={()=>setChecked([])} className="text-sm font-bold text-[#482A68] underline">Reset checklist</button>
+   </div>
+
+   <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#D9CCE8]" role="progressbar" aria-label="Checklist progress" aria-valuenow={checked.length} aria-valuemin={0} aria-valuemax={checklist.length}>
+    <div className="h-full rounded-full bg-[#8D3159] motion-safe:transition-all" style={{width:(checked.length/checklist.length*100)+"%"}}/>
+   </div>
+
+   <div className="mt-5 grid gap-3 sm:grid-cols-2">
+    {checklist.map((task,i)=>
+     <label key={task} className="flex cursor-pointer items-start gap-3 rounded-xl bg-white p-4 text-sm leading-6 text-[#24143D]">
+      <input type="checkbox" checked={checked.includes(i)} onChange={e=>setChecked(old=>e.target.checked?[...old,i]:old.filter(v=>v!==i))} className="mt-1 h-4 w-4 shrink-0 accent-[#8D3159]"/>
+      {task}
+     </label>
+    )}
+   </div>
+  </section>
+
+  <section className="rounded-[28px] border border-[#E2D5F0] bg-white p-6 sm:p-9">
+   <h2 className="text-2xl font-black text-[#24143D]">Need help with your subscription?</h2>
+   <p className="mt-2 text-sm text-slate-600">Choose the issue you are experiencing.</p>
+
+   <div className="mt-5 flex flex-wrap gap-2">
+    {issues.map(([title],i)=>
+     <button key={title} type="button" aria-pressed={issue===i} onClick={()=>setIssue(i)} className={"rounded-xl px-4 py-3 text-sm font-bold "+(issue===i?"bg-[#24143D] text-white":"bg-[#F0EDF8] text-[#482A68] hover:bg-[#E2D5F0]")}>{title}</button>
+    )}
+   </div>
+
+   <div className="mt-4 rounded-2xl border border-[#E2D5F0] bg-[#FFF9F2] p-5" aria-live="polite">
+    <h3 className="font-extrabold text-[#24143D]">{issues[issue][0]}</h3>
+    <p className="mt-2 text-sm leading-7 text-slate-600">{issues[issue][1]}</p>
+    <Link href="/contact" className="mt-3 inline-block text-sm font-bold text-[#8D3159] underline">Contact support</Link>
+   </div>
+  </section>
+
+  <section className="rounded-[28px] border border-[#E2D5F0] bg-white p-6 sm:p-9">
+   <h2 className="text-2xl font-black text-[#24143D] sm:text-3xl">Frequently asked questions about OTT subscriptions</h2>
+
+   <div className="mt-5 grid items-start gap-3 md:grid-cols-2">
+    {faqs.map(([q,a])=>
+     <details key={q} className="group rounded-2xl border border-[#E2D5F0] bg-[#F0EDF8] p-4 open:bg-white">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[#24143D]">
+       <span>{q}</span>
+       <ChevronDown size={18} className="shrink-0 text-[#8D3159] motion-safe:transition-transform group-open:rotate-180"/>
+      </summary>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{a}</p>
+     </details>
+    )}
+   </div>
+  </section>
+
+ </div>;
 }

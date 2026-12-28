@@ -1,301 +1,420 @@
 "use client";
-
-import { useState } from "react";
+import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  ChevronDown,
-  Droplets,
-  Gauge,
-  ReceiptText,
-  ShieldCheck,
-  Sparkles,
-  Waves,
-} from "lucide-react";
+import {Droplets, Gauge, Waves, ReceiptText, ChevronDown, ShieldCheck, CheckCircle2} from "lucide-react";
 
-const waterTips = [
-  "Check taps and toilet cisterns for visible leaks.",
-  "Turn off the tap while brushing your teeth.",
-  "Use a bucket for cleaning instead of leaving a tap running.",
-  "Use a watering can to water plants without unnecessary runoff.",
+const base="/utility-bills/water/fresh-real/";
+
+const charges=[
+ ["Water supply","Consumption charges may follow metered usage, assessed usage or another tariff method applicable to the connection."],
+ ["Service charges","Fixed or minimum charges may apply independently of the units consumed. Check the provider's current tariff."],
+ ["Sewerage charges","The invoice may include collection and treatment of wastewater where applicable."],
+ ["Other adjustments","Meter rent, arrears, rebates, credits or late fees may appear separately depending on your water board."],
 ];
 
-const waterFaqs = [
-  [
-    "Where is my Water Consumer Number / K.No. printed?",
-    "Look at the top of your municipal water board bill—labels vary by board (e.g., K.No. for Delhi Jal Board, Consumer ID, or CAN number for HMWSSB).",
-  ],
-  [
-    "Why are sewerage charges included in my water bill?",
-    "Your water board may charge for sewage collection and treatment on the same bill. The method of calculation depends on the provider and connection category.",
-  ],
-  [
-    "Can a water bill be based on an estimated reading?",
-    "Some water boards use an assessed or estimated reading when actual meter data is unavailable. Check the reading status and contact your provider if it appears inaccurate.",
-  ],
-  [
-    "How do I confirm my water bill payment succeeded?",
-    "Check the transaction status in Bill History and retain the available receipt or reference number. Contact support if the status remains unresolved.",
-  ],
-  [
-    "Can I pay arrears or overdue water bills online?",
-    "This depends on the water board and bill availability. Check the fetched amount for overdue balances or fees before confirming.",
-  ],
-  [
-    "Which water boards are listed on this page?",
-    "Listed providers include PHED Rajasthan, Delhi Jal Board, and Hyderabad Water Board (HMWSSB), subject to active BBPS biller availability.",
-  ],
+const habits=[
+ "Check visible taps, pipes and toilet cisterns for leaks.",
+ "Turn off the tap while brushing and resume when rinsing.",
+ "Use a suitable bucket for floor and vehicle cleaning.",
+ "Run washing machines with an appropriate load and cycle.",
+ "Water plants only as needed and avoid unnecessary runoff.",
+ "Review water meter readings or billed consumption regularly.",
 ];
 
-export default function WaterBillSectionGuide() {
-  const [checked, setChecked] = useState([]);
+const faqs=[
+ ["Where can I locate my water consumer number?","Look on your water bill or official provider account. It may be labelled Consumer ID, K.No., CAN or another account identifier. Use the one requested by the payment form."],
+ ["Which water boards can I pay through this page?","Check the provider selector above. It lists available billers, which may include PHED Rajasthan, Delhi Jal Board and Hyderabad Water Board, depending on active availability."],
+ ["Is a cubic metre the same as a kilolitre?","Yes. One cubic metre equals one kilolitre, or 1,000 litres. Confirm which unit your meter or invoice uses before comparing readings."],
+ ["What if my property has no individual water meter?","Your provider may use an assessed or fixed billing method, or the property may have a shared connection. Check the official invoice and applicable billing arrangement."],
+ ["Can an invoice contain an estimated meter reading?","Yes, a provider may use an estimate or assessment when an actual reading is unavailable. Ask the provider how it was calculated and how it will be reconciled."],
+ ["Can I pay an overdue water bill online?","This depends on your water board and current bill availability. Check the retrieved amount and any applicable overdue charges before confirming."],
+ ["What if no outstanding amount is displayed?","The bill may already have been settled or a new invoice may not yet be available. Cross-check the status with the official provider account."],
+ ["Can I use the meter calculator to calculate my exact water bill?","No. It estimates volume and daily usage from your entries. Actual bills may include slabs, fixed fees, sewerage charges and other adjustments."],
+ ["What do I do if I paid the wrong water account?","Contact payment support promptly with the transaction reference and submitted account details. Recovery depends on the provider and payment status; reversal is not guaranteed."],
+ ["Where can I review a completed payment?","Open Bill History for available transaction details and keep the reference. Review the corresponding provider account if its balance has not been updated."],
+];
 
-  return (
-    <div className="mt-12 space-y-12">
-      {/* 1. Oceanic Aqua & Deep Navy Hero */}
-      <section className="overflow-hidden rounded-[28px] border border-cyan-200 bg-[linear-gradient(135deg,#083D77_0%,#0369A1_55%,#0284C7_100%)] text-white shadow-sm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="group relative order-2 aspect-[4/3] overflow-hidden rounded-2xl border border-white/20 bg-sky-100 lg:order-none">
-            <Image
-              src="/utility-bills/water/real/household-water.jpg"
-              alt="Woman filling a glass of water in a kitchen"
-              fill
-              sizes="(max-width: 1024px) 90vw, 480px"
-              className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
-            />
-          </div>
+function Photo({file,alt,style=""}){
+ return <div className={"relative overflow-hidden "+style}>
+  <Image src={base+file+".jpg"} alt={alt} fill sizes="(max-width:768px) 90vw, 50vw" className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.035]"/>
+ </div>;
+}
 
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-white/10 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-cyan-200">
-              <Droplets size={14} aria-hidden="true" />
-              Municipal Water Services
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold leading-tight sm:text-4xl">
-              Pay Your Water Bill &amp; Understand Your Usage
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-cyan-50/90 sm:text-base">
-              Select your supported water board, fetch your bill and review the outstanding amount before making a payment. Keep track of your water account and monthly usage in one routine.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/service-payment/bill-history"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#083D77] transition hover:bg-cyan-50"
-              >
-                <ReceiptText size={14} aria-hidden="true" />
-                View Bill History
-              </Link>
-              <a
-                href="#water-conservation"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-              >
-                Conservation Checklist
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+const fmt=n=>n.toLocaleString("en-IN",{maximumFractionDigits:2});
 
-      {/* 2. Understanding Water Consumption & Kilolitre Slabs */}
-      <section className="grid items-center gap-8 rounded-[28px] border border-sky-100 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2">
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0284c7]">
-            Consumption &amp; Billing
-          </p>
-          <h2 className="mt-1.5 text-2xl font-extrabold text-[#083D77] sm:text-3xl">
-            Understanding Your Water Bill
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-slate-600">
-            For metered connections, compare readings from the current and previous billing periods. <strong>1 kL equals 1,000 litres.</strong> Depending on your provider, the bill may include consumption charges, fixed fees, sewerage charges and previous dues.
-          </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {[
-              [Gauge, "Meter readings and usage"],
-              [Waves, "Service and sewerage fees"],
-              [Sparkles, "Billing period and due date"],
-              [ShieldCheck, "Previous outstanding dues"],
-            ].map(([Icon, label]) => (
-              <div
-                key={label}
-                className="flex items-center gap-2.5 rounded-xl border border-sky-100 bg-sky-50/60 px-3.5 py-2.5 text-xs font-bold text-[#083D77]"
-              >
-                <Icon size={15} className="shrink-0 text-[#0284c7]" aria-hidden="true" />
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+const validNum=(v,max,min=0)=>v.trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max;
 
-        <div className="relative aspect-[64/44] overflow-hidden rounded-2xl border border-sky-100 bg-sky-50/30">
-          <Image
-            src="/utility-bills/water/real/meter-reading.jpg"
-            alt="Water meters and connected pipes"
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover"
-          />
-        </div>
-      </section>
+const field="mt-2 w-full min-w-0 rounded-xl border border-[#BFDCD1] bg-white px-3 py-3 text-base text-[#205A4B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#205A4B]";
 
-      <section className="rounded-[28px] border border-[#BCE4F2] bg-[#EAF7FC] p-6 sm:p-10">
-        <h2 className="text-2xl font-extrabold text-[#083D77] sm:text-3xl">
-          Manage Your Water Account With Confidence
-        </h2>
+export default function WaterBillSectionGuide(){
+ const [start,setStart]=useState("120");
+ const [end,setEnd]=useState("138");
+ const [days,setDays]=useState("30");
+ const [previousUsage,setPreviousUsage]=useState("16");
+ const [previousDays,setPreviousDays]=useState("28");
+ const [checked,setChecked]=useState([]);
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {[
-            [
-              Gauge,
-              "Why Has Your Water Bill Increased?",
-              "Compare the number of billing days and water usage with your previous bill. A longer billing period, additional charges or a leak may explain the difference. If a reading looks incorrect, contact your water board."
-            ],
-            [
-              ReceiptText,
-              "Managing Multiple Water Connections",
-              "Keep a separate consumer number and service address for every property. Confirm the selected account before payment and organise receipts by property to make future bill reviews easier."
-            ],
-          ].map(([Icon, title, desc]) => (
-            <article
-              key={title}
-              className="h-full rounded-2xl border border-sky-100 bg-white p-6 shadow-sm motion-safe:transition motion-safe:hover:-translate-y-1"
-            >
-              <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#DCF2FA] text-[#083D77]">
-                <Icon size={23} aria-hidden="true" />
-              </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#083D77]">
-                {title}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">
-                {desc}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
+ const valid=validNum(start,10000000)&&validNum(end,10000000)&&Number(end)>=Number(start)&&validNum(days,365,1)&&Number.isInteger(Number(days));
 
-      {/* 3. Connection Details & Payment Timeline */}
-      <section className="rounded-[28px] border border-sky-100 bg-[#EAF7FC] p-6 sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0284c7]">
-          Payment Process
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#083D77]">
-          4 Steps to Clear Your Water Bill
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["01", "Select Water Board", "Choose your water provider from the available list."],
-            ["02", "Enter Consumer / K.No.", "Type your Consumer Number, CAN, or K.No. exactly as printed."],
-            ["03", "Review Fetched Invoice", "Check connection holder name, billing period, and due amount."],
-            ["04", "Complete Payment", "Complete payment and save the available transaction reference."],
-          ].map(([step, title, desc]) => (
-            <article key={step} className="rounded-2xl border border-white bg-white p-5 shadow-sm">
-              <span className="text-xs font-black tracking-[0.16em] text-[#0284c7]">
-                STEP {step}
-              </span>
-              <h3 className="mt-2 text-base font-extrabold text-[#083D77]">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+ const historicalValid=validNum(previousUsage,10000000)&&validNum(previousDays,365,1)&&Number.isInteger(Number(previousDays));
 
-      {/* 4. Interactive Water Conservation Checklist */}
-      <section
-        id="water-conservation"
-        className="scroll-mt-24 grid items-center gap-8 rounded-[28px] border border-emerald-100 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2"
-      >
-        <div className="relative aspect-[64/44] overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50/40">
-          <Image
-            src="/utility-bills/water/real/watering-plants.jpg"
-            alt="Person watering garden plants with a watering can"
-            fill
-            sizes="(max-width: 1024px) 90vw, 480px"
-            className="object-cover"
-          />
-        </div>
+ const consumption=Number(end)-Number(start);
+ const daily=consumption*1000/Number(days);
+ const historicalDaily=Number(previousUsage)*1000/Number(previousDays);
+ const delta=daily-historicalDaily;
 
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">
-            Responsible Usage
-          </p>
-          <h2 className="mt-1.5 text-2xl font-extrabold text-[#083D77]">
-            Everyday Water Conservation Checklist
-          </h2>
-          <p aria-live="polite" className="mt-3 text-sm font-bold text-emerald-700">
-            {checked.length} of {waterTips.length} habits checked
-          </p>
-          <div
-            role="progressbar"
-            aria-label="Conservation checklist progress"
-            aria-valuemin={0}
-            aria-valuemax={waterTips.length}
-            aria-valuenow={checked.length}
-            className="mt-3 h-2 overflow-hidden rounded-full bg-emerald-100"
-          >
-            <div
-              className="h-full rounded-full bg-emerald-600 motion-safe:transition-all motion-safe:duration-300"
-              style={{ width: `${(checked.length / waterTips.length) * 100}%` }}
-            />
-          </div>
+ return <div className="mt-10 space-y-9 sm:space-y-12">
+  <section className="overflow-hidden rounded-[30px] border border-[#BFDCD1] bg-[#E1F5EE]">
 
-          <div className="mt-4 space-y-2.5">
-            {waterTips.map((tip, idx) => (
-              <label
-                key={tip}
-                className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm leading-6 text-slate-700"
-              >
-                <input
-                  type="checkbox"
-                  checked={checked.includes(idx)}
-                  onChange={(e) =>
-                    setChecked((prev) =>
-                      e.target.checked ? [...prev, idx] : prev.filter((x) => x !== idx)
-                    )
-                  }
-                  className="mt-1 h-5 w-5 shrink-0 accent-[#0284c7]"
-                />
-                <span>{tip}</span>
-              </label>
-            ))}
-          </div>
+   <div className="grid gap-6 p-5 sm:p-9 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
 
-          <button
-            type="button"
-            onClick={() => setChecked([])}
-            className="mt-4 rounded-xl border border-sky-200 px-4 py-2.5 text-sm font-bold text-[#083D77] hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600"
-          >
-            Reset Checklist
-          </button>
-        </div>
-      </section>
+    <div>
+     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#205A4B]">
+      <Droplets size={18}/> Household water bill payments
+     </p>
 
-      {/* 5. Frequently Asked Questions (Bottom) */}
-      <section className="rounded-[28px] border border-sky-100 bg-white p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0284c7]">
-          Water Bill Support
-        </p>
-        <h2 className="mt-1.5 text-2xl font-extrabold text-[#083D77]">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
-          {waterFaqs.map(([q, a]) => (
-            <details
-              key={q}
-              className="group rounded-2xl border border-sky-100 bg-sky-50/40 px-5 py-4 open:border-sky-300 open:bg-white"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#083D77]">
-                <span>{q}</span>
-                <ChevronDown
-                  size={16}
-                  className="shrink-0 text-[#0284c7] transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+     <h2 className="mt-4 text-3xl font-black leading-tight text-[#205A4B] sm:text-5xl">
+      Make every drop count.
+     </h2>
+
+     <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
+      Manage your municipal water account, review billed consumption and pay the correct outstanding amount. Understand how household usage relates to the bill and build a more informed payment routine.
+     </p>
+
+     <div className="mt-6 flex flex-wrap gap-3">
+
+      <Link href="/service-payment/bill-history" className="inline-flex items-center gap-2 rounded-xl bg-[#205A4B] px-5 py-3 text-sm font-bold text-white hover:bg-[#174438]">
+       <ReceiptText size={16}/> View bill history
+      </Link>
+
+      <a href="#water-usage-planner" className="rounded-xl border border-[#205A4B] px-5 py-3 text-sm font-bold text-[#205A4B] hover:bg-white">
+       Calculate water usage
+      </a>
+     </div>
     </div>
-  );
+
+    <div className="relative">
+     <Photo file="home-water" alt="Person filling a container with water at a kitchen faucet" style="h-[285px] rounded-[24px] sm:h-[380px] lg:rounded-tl-[80px]"/>
+
+     <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white p-4 shadow-lg sm:right-auto sm:px-6">
+      <p className="text-2xl font-black text-[#205A4B]">1 kL = 1,000 L</p>
+      <p className="mt-1 text-xs text-slate-600">One kilolitre of water equals one cubic metre.</p>
+     </div>
+    </div>
+   </div>
+
+   <nav aria-label="Water bill guide sections" className="grid gap-2 border-t border-[#BFDCD1] bg-[#F8FAF7] p-4 text-center sm:grid-cols-3">
+
+    {[
+     ["#water-bill-breakdown","Understand bill charges"],
+     ["#water-usage-planner","Monitor consumption"],
+     ["#water-conservation","Conservation checklist"]
+    ].map(([href,label])=>
+     <a key={href} href={href} className="rounded-xl px-3 py-3 text-sm font-bold text-[#205A4B] hover:bg-[#E1F5EE]">
+      {label}
+     </a>
+    )}
+   </nav>
+  </section>
+
+  <section id="water-usage-planner" className="scroll-mt-28 rounded-[28px] border border-[#BFDCD1] bg-white p-5 sm:p-9">
+
+   <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+
+    <div>
+     <Photo file="meter" alt="Water meters and connected supply pipes" style="h-[235px] rounded-2xl sm:h-[310px]"/>
+
+     <div className="mt-4 rounded-2xl bg-[#F6EAD7] p-5 text-[#624B2F]">
+      <h3 className="font-extrabold">Reading your meter</h3>
+      <p className="mt-2 text-sm leading-6">
+       Use readings from the same meter and the same units. Note the reading dates. If the meter was replaced, rolled over or the bill is estimated, ask your water board how usage is calculated.
+      </p>
+     </div>
+    </div>
+
+    <div>
+     <h2 className="text-2xl font-black text-[#205A4B] sm:text-3xl">
+      Water meter consumption calculator
+     </h2>
+
+     <p className="mt-2 text-sm leading-6 text-slate-600">
+      Enter example or actual readings in kilolitres (kL) or cubic metres (m³). If your readings are in litres, divide them by 1,000 first.
+     </p>
+
+     <div className="mt-5 grid gap-4 sm:grid-cols-2">
+
+      <label className="text-sm font-bold text-slate-700">
+       Previous reading (kL)
+       <input type="number" min="0" max="10000000" step="0.001" value={start} onChange={e=>setStart(e.target.value)} className={field}/>
+      </label>
+
+      <label className="text-sm font-bold text-slate-700">
+       Current reading (kL)
+       <input type="number" min="0" max="10000000" step="0.001" value={end} onChange={e=>setEnd(e.target.value)} className={field}/>
+      </label>
+
+      <label className="text-sm font-bold text-slate-700">
+       Days between readings
+       <input type="number" min="1" max="365" step="1" value={days} onChange={e=>setDays(e.target.value)} className={field}/>
+      </label>
+
+      <button type="button" onClick={()=>{setStart("120");setEnd("138");setDays("30");}} className="self-end rounded-xl border border-[#205A4B] px-4 py-3 text-sm font-bold text-[#205A4B] hover:bg-[#E1F5EE]">
+       Reset example
+      </button>
+     </div>
+
+     <div aria-live="polite" className="mt-5 rounded-2xl bg-[#205A4B] p-5 text-white">
+      <p className="text-sm text-emerald-100">Water consumed during the period</p>
+
+      <p className="mt-2 break-words text-3xl font-black">
+       {valid?fmt(consumption)+" kL":"—"}
+      </p>
+
+      <p className="mt-1 text-sm text-emerald-100">
+       {valid?fmt(consumption*1000)+" litres":"Enter valid readings with current reading at least equal to previous reading, and 1–365 whole days."}
+      </p>
+     </div>
+    </div>
+   </div>
+
+   <div aria-live="polite" className="mt-6 grid gap-3 sm:grid-cols-2">
+
+    <div className="rounded-2xl bg-[#E1F5EE] p-5">
+     <p className="text-sm font-bold text-[#205A4B]">Average daily consumption</p>
+     <p className="mt-2 break-words text-2xl font-black text-[#205A4B]">
+      {valid?fmt(daily)+" L/day":"—"}
+     </p>
+    </div>
+
+    <div className="rounded-2xl bg-[#F6EAD7] p-5">
+     <p className="text-sm font-bold text-[#624B2F]">Projected 30-day usage</p>
+     <p className="mt-2 break-words text-2xl font-black text-[#624B2F]">
+      {valid?fmt(daily*30/1000)+" kL":"—"}
+     </p>
+    </div>
+   </div>
+
+   <p className="mt-4 text-xs leading-6 text-slate-600">
+    Planning estimate only: the 30-day projection assumes the same average daily use. Your actual bill and future consumption may differ.
+   </p>
+  </section>
+
+  <section className="rounded-[28px] bg-[#F6EAD7] p-5 sm:p-9">
+
+   <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-center">
+
+    <div>
+     <h2 className="text-2xl font-black text-[#205A4B] sm:text-3xl">
+      Compare with your previous bill
+     </h2>
+
+     <p className="mt-2 text-sm leading-6 text-slate-700">
+      Enter the consumption and billing days from your earlier invoice. We compare its daily average with the current readings above, rather than assuming both periods are the same length.
+     </p>
+
+     <div className="mt-5 grid gap-3 sm:grid-cols-2">
+
+      <label className="text-sm font-bold text-slate-700">
+       Earlier consumption (kL)
+       <input type="number" min="0" max="10000000" step="0.001" value={previousUsage} onChange={e=>setPreviousUsage(e.target.value)} className={field}/>
+      </label>
+
+      <label className="text-sm font-bold text-slate-700">
+       Earlier billing days
+       <input type="number" min="1" max="365" step="1" value={previousDays} onChange={e=>setPreviousDays(e.target.value)} className={field}/>
+      </label>
+     </div>
+    </div>
+
+    <div aria-live="polite" className="rounded-2xl bg-white p-5 sm:p-7">
+
+     <div className="grid grid-cols-2 gap-4">
+      <div>
+       <p className="text-xs font-bold text-slate-600">Previous period</p>
+       <p className="mt-2 break-words text-2xl font-black text-[#624B2F]">{historicalValid?fmt(historicalDaily):"—"}</p>
+       <p className="mt-1 text-xs text-slate-600">litres/day</p>
+      </div>
+
+      <div className="border-l border-slate-200 pl-4">
+       <p className="text-xs font-bold text-slate-600">Current period</p>
+       <p className="mt-2 break-words text-2xl font-black text-[#205A4B]">{valid?fmt(daily):"—"}</p>
+       <p className="mt-1 text-xs text-slate-600">litres/day</p>
+      </div>
+     </div>
+
+     <p className="mt-5 rounded-xl bg-[#E1F5EE] p-4 text-sm font-bold leading-6 text-[#205A4B]">
+      {valid&&historicalValid?(Math.abs(delta)<0.005?"Daily usage is approximately unchanged.":"Current daily consumption is "+fmt(Math.abs(delta))+" litres "+(delta>0?"higher":"lower")+" than the earlier period."):"Enter valid readings and billing periods to compare."}
+     </p>
+    </div>
+   </div>
+  </section>
+  <section id="water-bill-breakdown" className="scroll-mt-28 overflow-hidden rounded-[28px] border border-[#BFDCD1] bg-[#F8FAF7]">
+
+   <div className="grid lg:grid-cols-[1fr_1.2fr]">
+
+    <div className="flex flex-col bg-[#205A4B] text-white">
+
+     <Photo file="supply" alt="Elevated water storage tank" style="h-[240px] sm:h-[300px]"/>
+
+     <div className="flex-1 p-6 sm:p-8">
+      <Waves size={27} className="text-emerald-100"/>
+
+      <h2 className="mt-3 text-2xl font-black">Water supply and service charges</h2>
+
+      <p className="mt-3 text-sm leading-7 text-emerald-100">
+       Your bill can include more than the water passing through the meter. Review each charge according to your provider and connection category.
+      </p>
+     </div>
+    </div>
+
+    <dl className="divide-y divide-[#BFDCD1] p-5 sm:p-8">
+
+     {charges.map(([t,d])=>
+      <div key={t} className="py-5 first:pt-0 last:pb-0">
+       <dt className="text-lg font-extrabold text-[#205A4B]">{t}</dt>
+       <dd className="mt-2 text-sm leading-7 text-slate-600">{d}</dd>
+      </div>
+     )}
+    </dl>
+   </div>
+  </section>
+
+  <section className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9">
+
+   <h2 className="text-2xl font-black text-[#205A4B] sm:text-3xl">
+    Keep your water account organised
+   </h2>
+
+   <div className="mt-6 grid gap-4 sm:grid-cols-2">
+
+    <article className="rounded-2xl border border-[#BFDCD1] bg-[#E1F5EE] p-5">
+     <Gauge size={25} className="text-[#205A4B]"/>
+
+     <h3 className="mt-3 text-lg font-extrabold text-[#205A4B]">Unexpected consumption</h3>
+
+     <p className="mt-2 text-sm leading-7 text-slate-700">
+      Review the billing period, actual or estimated meter reading, occupancy and visible leaks. Ask your provider or a qualified plumber about unusual changes instead of assuming the meter or tariff is incorrect.
+     </p>
+    </article>
+
+    <article className="rounded-2xl border border-[#DECDB1] bg-[#F6EAD7] p-5">
+     <ReceiptText size={25} className="text-[#624B2F]"/>
+
+     <h3 className="mt-3 text-lg font-extrabold text-[#205A4B]">Multiple properties or connections</h3>
+
+     <p className="mt-2 text-sm leading-7 text-slate-700">
+      Maintain separate consumer identifiers and service addresses. Match the fetched bill with the correct property and keep each payment reference separately.
+     </p>
+    </article>
+   </div>
+
+   <div className="mt-6 border-t border-slate-200 pt-5">
+
+    <h3 className="font-extrabold text-[#205A4B]">Before paying your water bill</h3>
+
+    <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+     {[
+      ["Choose water board","Use the provider for the registered connection."],
+      ["Enter account number","Check the Consumer ID, CAN or K.No."],
+      ["Review the invoice","Verify the account, outstanding amount and due date."],
+      ["Complete and record","Save the available payment confirmation."],
+     ].map(([t,d],i)=>
+      <li key={t} className="rounded-xl bg-[#F8FAF7] p-4">
+
+       <span className="text-sm font-black text-[#205A4B]">Step {i+1}</span>
+
+       <h4 className="mt-2 font-bold text-[#205A4B]">{t}</h4>
+
+       <p className="mt-1 text-sm leading-6 text-slate-600">{d}</p>
+      </li>
+     )}
+    </ol>
+   </div>
+  </section>
+
+  <section id="water-conservation" className="scroll-mt-28 overflow-hidden rounded-[28px] bg-[#205A4B] text-white">
+
+   <div className="grid gap-1 sm:grid-cols-2">
+    <Photo file="leak" alt="Water droplet falling from a tap" style="h-[190px] sm:h-[265px]"/>
+    <Photo file="garden" alt="Watering can pouring water on garden plants" style="h-[190px] sm:h-[265px]"/>
+   </div>
+
+   <div className="p-5 sm:p-9">
+
+    <div className="flex flex-wrap items-center justify-between gap-3">
+     <h2 className="text-2xl font-black sm:text-3xl">
+      Everyday water conservation
+     </h2>
+
+     <button type="button" onClick={()=>setChecked([])} className="rounded-xl border border-white/40 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/10">
+      Reset checklist
+     </button>
+    </div>
+
+    <p className="mt-2 text-sm leading-6 text-emerald-100">
+     Use these practical checks to reduce avoidable water waste in your household. Tick the habits you have adopted.
+    </p>
+
+    <p aria-live="polite" className="mt-5 text-sm font-bold text-emerald-100">
+     {checked.length} of {habits.length} habits checked
+    </p>
+
+    <div role="progressbar" aria-label="Water conservation checklist progress" aria-valuemin={0} aria-valuemax={habits.length} aria-valuenow={checked.length} className="mt-2 h-3 overflow-hidden rounded-full bg-white/20">
+
+     <div className="h-full rounded-full bg-[#F6EAD7] motion-safe:transition-all" style={{width:checked.length/habits.length*100+"%"}}/>
+
+    </div>
+
+    <div className="mt-5 grid gap-3 md:grid-cols-2">
+
+     {habits.map((tip,i)=>
+      <label key={tip} className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-4 text-sm leading-6">
+
+       <input type="checkbox" checked={checked.includes(i)} onChange={e=>{const on=e.target.checked;setChecked(old=>on?[...old,i]:old.filter(n=>n!==i));}} className="mt-1 h-5 w-5 shrink-0 accent-[#F6EAD7]"/>
+
+       <span>{tip}</span>
+      </label>
+     )}
+    </div>
+
+    {checked.length===habits.length&&
+     <p className="mt-4 flex items-center gap-2 text-sm font-bold text-[#F6EAD7]" role="status">
+      <CheckCircle2 size={18}/> All six habits checked.
+     </p>
+    }
+   </div>
+  </section>
+
+  <section className="rounded-[28px] border border-[#BFDCD1] bg-white p-5 sm:p-9">
+
+   <div className="flex items-center gap-3">
+    <ShieldCheck size={26} className="shrink-0 text-[#205A4B]"/>
+
+    <h2 className="text-2xl font-black text-[#205A4B] sm:text-3xl">
+     Frequently asked water bill questions
+    </h2>
+   </div>
+
+   <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
+
+    {faqs.map(([q,a])=>
+     <details key={q} className="group rounded-xl border border-[#BFDCD1] bg-[#F8FAF7] p-4 open:bg-[#E1F5EE]">
+
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#205A4B]">
+       <span>{q}</span>
+       <ChevronDown size={17} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
+      </summary>
+
+      <p className="mt-3 text-sm leading-7 text-slate-600">{a}</p>
+     </details>
+    )}
+   </div>
+
+   <p className="mt-5 text-xs leading-6 text-slate-600">
+    For general conservation tips, refer to <a href="https://delhijalboard.delhi.gov.in/jalboard/tips" target="_blank" rel="noreferrer" className="font-bold text-[#205A4B] underline">Delhi Jal Board's water-saving guidance</a>. For billing and tariff queries, consult your own water provider.
+   </p>
+  </section>
+
+ </div>;
 }
