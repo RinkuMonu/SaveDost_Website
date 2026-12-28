@@ -84,7 +84,7 @@ const services = [
       "Review the available balance of an eligible linked bank account through a supported AEPS service.",
     color: "bg-cyan-50 text-cyan-700",
     image:
-      "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=85"
+      "/aeps/Aeps1.webp"
   },
   {
     icon: Banknote,
@@ -94,7 +94,7 @@ const services = [
       "Eligible customers can request cash withdrawals through authorised AEPS banking channels.",
     color: "bg-emerald-50 text-emerald-700",
     image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85"
+      "/aeps/Aeps2.webp"
   },
   {
     icon: ReceiptText,
@@ -104,7 +104,7 @@ const services = [
       "Access a mini statement to review supported recent account transaction information.",
     color: "bg-violet-50 text-violet-700",
     image:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85"
+      "/aeps/Aeps3.webp"
   },
   {
     icon: Smartphone,
@@ -114,7 +114,7 @@ const services = [
       "Explore Aadhaar-based payment acceptance through eligible participating banking services.",
     color: "bg-amber-50 text-amber-700",
     image:
-      "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=900&q=85"
+      "/aeps/Aeps4.webp"
   }
 ];
 
@@ -149,8 +149,8 @@ function isToday(value) {
 function SectionLabel({ children, light = false }) {
   return (
     <span className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[.15em] ${light
-        ? "border border-white/20 bg-white/10 text-cyan-100"
-        : "border border-[#cde8ed] bg-[#eaf7f9] text-[#087e9b]"
+      ? "border border-white/20 bg-white/10 text-cyan-100"
+      : "border border-[#cde8ed] bg-[#eaf7f9] text-[#087e9b]"
       }`}>
       <Sparkles size={13} />
       {children}
@@ -601,7 +601,7 @@ export default function AepsPortalPage() {
 
             <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-3 shadow-2xl backdrop-blur-sm">
               <img
-                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=90"
+                src="/aeps/aeps-hero.webp"
                 alt="Digital financial services on a smartphone"
                 className="h-[320px] w-full rounded-2xl object-cover sm:h-[400px]"
               />
@@ -740,7 +740,7 @@ export default function AepsPortalPage() {
           </div>
 
           <ImageFrame
-            src="https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1200&q=90"
+            src="/aeps/banking-service.webp"
             alt="Customer using a modern banking payment terminal"
             className="h-[340px] sm:h-[470px]"
           />
