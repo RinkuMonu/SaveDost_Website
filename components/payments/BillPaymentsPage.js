@@ -462,7 +462,9 @@ export default function BillPaymentsPage() {
               subtitle="Fetch and pay your household bills."
               actions={
                 <div className="flex flex-col sm:flex-row gap-2">
-                  <Link href="/service-payment/bill-history" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#cfe5eb] bg-white px-4 text-sm font-semibold text-[#026381] hover:bg-[#f1fafb]">Bill History</Link>
+                  <Link href="/service-payment/bill-history" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#cfe5eb] bg-white px-4 text-sm font-semibold text-[#026381] hover:bg-[#f1fafb]">
+                    Bill history <ArrowRight size={14} />
+                  </Link>
                 </div>
               }
             />

@@ -458,7 +458,7 @@ export default function MobileRechargeGuide() {
       </section>
 
       {/* D. Recharge Plans & Features + Interactive Comparator */}
-      <section className="border-t border-[#dcebed] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+      <section className="border-t border-[#dcebed] bg-[#eaf7f9] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
             Plans &amp; Features
@@ -494,7 +494,7 @@ export default function MobileRechargeGuide() {
             </p>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left text-sm">
+            <table className="w-full min-w-[600px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
               <thead className="bg-[#0c3d4c] text-white">
                 <tr>
                   <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>
@@ -527,7 +527,7 @@ export default function MobileRechargeGuide() {
       </section>
 
       {/* E. How to Recharge Online (7 Steps) */}
-      <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+      <section className="border-t border-[#dcebed] bg-[#07566c] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
             Step-by-Step Guide

@@ -144,7 +144,7 @@ export default function Page() {
       </section>
 
       {/* How It Works + Comparison Table */}
-      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="bg-[#eaf7f9] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-12">
           <div>
             <div className="mx-auto max-w-3xl text-center">
@@ -181,7 +181,7 @@ export default function Page() {
               </p>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[680px] text-left text-sm">
+              <table className="w-full min-w-[680px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                 <thead className="bg-[#0c3d4c] text-white">
                   <tr>
                     <th scope="col" className="px-6 py-3.5 font-semibold">Feature</th>

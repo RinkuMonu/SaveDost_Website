@@ -43,7 +43,7 @@ export default function AepsTimeline({ steps }) {
   }, []);
 
   return (
-    <section className="relative w-full px-6 sm:px-10 lg:px-14 py-12" data-timeline-container>
+    <section className="relative w-full bg-[#eaf7f9] px-6 py-12 sm:px-10 lg:px-14" data-timeline-container>
       <div className="mx-auto max-w-[1200px]">
         <div className="max-w-2xl mx-auto text-center mb-12 data-reveal">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">

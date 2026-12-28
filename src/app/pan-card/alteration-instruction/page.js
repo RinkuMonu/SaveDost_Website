@@ -38,7 +38,7 @@ export default function Page() {
               allowed.
             </li>
           </ul>
-          <table className="w-full border border-gray-300 mt-3 text-sm rounded-lg overflow-hidden shadow-sm my-5">
+          <table className="w-full border border-gray-300 mt-3 text-sm rounded-lg overflow-hidden shadow-sm my-5 bg-white">
             <thead className="bg-[#eaf4f5] text-[#0C3D4C]">
               <tr>
                 <th className="p-3 text-left border-b border-gray-200 w-1/3 font-semibold">

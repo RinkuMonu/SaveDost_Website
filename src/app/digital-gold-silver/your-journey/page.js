@@ -113,7 +113,7 @@ export default function YourJourneyPage() {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <section className="bg-[#eaf7f9] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">

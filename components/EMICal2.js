@@ -363,7 +363,7 @@ export default function App() {
                 }).format(emi)}
               </div>
             </div>
-            <table className="w-full min-w-[430px] text-sm border border-gray-200 rounded-xl ">
+            <table className="w-full min-w-[430px] text-sm border border-gray-200 rounded-xl  bg-white shadow-sm">
               <tbody>
                 <tr className="border-b border-gray-200 ">
                   <td className="p-3 w-2/4 text-gray-600 border-r border-gray-200">

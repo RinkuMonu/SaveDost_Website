@@ -485,7 +485,7 @@ export default function IncomeCalculator() {
 
                   {/* Table Version */}
                   <div className="overflow-x-auto w-full">
-                    <table className="w-full min-w-[620px] border-collapse text-sm">
+                    <table className="w-full min-w-[620px] border-collapse text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                       <thead className="border-b border-[#e4f0f3] bg-[#f3f9fa] text-[11px] uppercase tracking-wider text-slate-500">
                         <tr>
                           <th className="px-6 py-3 text-left font-semibold">Service</th>

@@ -172,7 +172,7 @@ export default function PaymentServiceGuide({ slug }) {
 
         {/* Comparison Table */}
         {comparison && (
-          <section className="border-t border-[#dcebed] bg-[#f7fbfc] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+          <section className="border-t border-[#dcebed] bg-[#eaf7f9] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
             <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_8px_22px_rgba(12,61,76,0.05)]">
               <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-6 py-4">
                 <h2 className="text-xl font-extrabold text-[#0C3D4C]">
@@ -187,7 +187,7 @@ export default function PaymentServiceGuide({ slug }) {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left text-sm">
+                <table className="w-full min-w-[640px] text-left text-sm rounded-xl border border-[#d7e9ed] bg-white shadow-sm">
                   <thead className="bg-[#0c3d4c] text-white">
                     <tr>
                       <th scope="col" className="px-6 py-3.5 font-semibold">
@@ -247,7 +247,7 @@ export default function PaymentServiceGuide({ slug }) {
 
         {/* Steps */}
         {steps.length > 0 && (
-          <section className="border-t border-[#dcebed] bg-[#0C3D4C] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
+          <section className="border-t border-[#dcebed] bg-[#07566c] px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
             <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
               Step-by-Step Guide
             </p>

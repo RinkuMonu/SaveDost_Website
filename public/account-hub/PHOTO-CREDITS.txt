@@ -1,0 +1,13 @@
+Account Hub Page - Real Photo Credits
+Illustrative photographs used uniquely on /account (not repeated elsewhere on the site).
+
+hero-account-overview.jpg: Unsplash - https://images.unsplash.com/photo-1551288049-bebda4e38f71
+tab-profile-security.jpg: Unsplash - https://images.unsplash.com/photo-1526948531399-320e7e40f0ca
+tab-balance-settlements.jpg: Unsplash - https://images.unsplash.com/photo-1454165804606-c3d57bc86b40
+tab-invoices-tax.jpg: Unsplash - https://images.unsplash.com/photo-1554224155-6726b3ff858f
+tab-disputes-support.jpg: Unsplash - https://images.unsplash.com/photo-1531482615713-2afd69097998
+group-individual-users.jpg: Unsplash - https://images.unsplash.com/photo-1556761175-b413da4baf72
+group-retailers-partners.jpg: Unsplash - https://images.unsplash.com/photo-1742836531271-98fd8151d257
+group-finance-teams.jpg: Unsplash - https://images.unsplash.com/photo-1522071820081-009f0129c71c
+monthly-checkup.jpg: Unsplash - https://images.unsplash.com/photo-1633949971137-c6402fa083fe
+account-compliance.jpg: Unsplash - https://images.unsplash.com/photo-1521791055366-0d553872125f
