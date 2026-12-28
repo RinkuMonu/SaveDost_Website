@@ -215,7 +215,7 @@ const refundSections = [
       <div className="space-y-4 text-[15px] leading-7 text-slate-600">
         <p>
           To help us investigate a failed payment or unexpected deduction, send your request to{" "}
-          <strong>support@finuniques.in</strong> from your registered email address with:
+          <strong>Help@finuniques.in</strong> from your registered email address with:
         </p>
         <ul className="grid gap-2 sm:grid-cols-2">
           {[
@@ -320,11 +320,11 @@ const refundSections = [
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Email</p>
-          <p className="mt-1 font-bold text-[#026381]">support@finuniques.in</p>
+          <p className="mt-1 font-bold text-[#026381]">Help@finuniques.in</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Phone</p>
-          <p className="mt-1 font-bold text-[#0C3D4C]">0141-4511098</p>
+          <p className="mt-1 font-bold text-[#0C3D4C]">8503886688</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Address</p>
@@ -365,7 +365,7 @@ const refundSections = [
           },
           {
             q: "Whom should I contact if my refund is delayed?",
-            a: "You can email support@finuniques.in or call 0141-4511098. Please provide your original transaction ID so our team can check the refund status.",
+            a: "You can email Help@finuniques.in or call 8503886688. Please provide your original transaction ID so our team can check the refund status.",
           },
           {
             q: "Can I cancel a bill payment after it has been completed?",
@@ -463,7 +463,7 @@ export default function RefundPolicy() {
                   Last Updated &amp; Support
                 </dt>
                 <dd className="mt-2 font-bold text-[#026381]">
-                  23 December 2026 · support@finuniques.in
+                  23 December 2026 · Help@finuniques.in
                 </dd>
               </div>
             </dl>

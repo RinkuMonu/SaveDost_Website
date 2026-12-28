@@ -369,11 +369,11 @@ const kycSections = [
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Email</p>
-            <p className="mt-1 font-bold text-[#026381]">support@finuniques.in</p>
+            <p className="mt-1 font-bold text-[#026381]">Help@finuniques.in</p>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Phone</p>
-            <p className="mt-1 font-bold text-[#0C3D4C]">0141-4511098</p>
+            <p className="mt-1 font-bold text-[#0C3D4C]">8503886688</p>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Address</p>
@@ -519,7 +519,7 @@ export default function KYCPolicy() {
                   Last Updated &amp; Support
                 </dt>
                 <dd className="mt-2 font-bold text-[#026381]">
-                  23 December 2026 · support@finuniques.in
+                  23 December 2026 · Help@finuniques.in
                 </dd>
               </div>
             </dl>

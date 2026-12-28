@@ -154,7 +154,7 @@ const chargebackSections = [
       <div className="space-y-4 text-[15px] leading-7 text-slate-600">
         <p>
           Please report any incorrect transaction as soon as possible to{" "}
-          <strong>support@finuniques.in</strong> with the following details:
+          <strong>Help@finuniques.in</strong> with the following details:
         </p>
         <ul className="grid gap-2 sm:grid-cols-2">
           {[
@@ -325,11 +325,11 @@ const chargebackSections = [
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Email</p>
-          <p className="mt-1 font-bold text-[#026381]">support@finuniques.in</p>
+          <p className="mt-1 font-bold text-[#026381]">Help@finuniques.in</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Phone</p>
-          <p className="mt-1 font-bold text-[#0C3D4C]">0141-4511098</p>
+          <p className="mt-1 font-bold text-[#0C3D4C]">8503886688</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Address</p>
@@ -350,7 +350,7 @@ const chargebackSections = [
         {[
           {
             q: "What should I do if I see an unknown transaction in my account?",
-            a: "Contact your bank or payment provider immediately and report the transaction. You should also email finUnique at support@finuniques.in so that we can review the related account and transaction details.",
+            a: "Contact your bank or payment provider immediately and report the transaction. You should also email finUnique at Help@finuniques.in so that we can review the related account and transaction details.",
           },
           {
             q: "Is a chargeback the same as a refund?",
@@ -370,7 +370,7 @@ const chargebackSections = [
           },
           {
             q: "Whom should I contact for chargeback assistance?",
-            a: "You can email support@finuniques.in or call 0141-4511098. For unauthorised bank or card transactions, you should also contact your issuing bank immediately.",
+            a: "You can email Help@finuniques.in or call 8503886688. For unauthorised bank or card transactions, you should also contact your issuing bank immediately.",
           },
           {
             q: "What happens if my chargeback request is rejected?",
@@ -468,7 +468,7 @@ export default function ChargebackPolicy() {
                   Last Updated &amp; Support
                 </dt>
                 <dd className="mt-2 font-bold text-[#026381]">
-                  23 December 2026 · support@finuniques.in
+                  23 December 2026 · Help@finuniques.in
                 </dd>
               </div>
             </dl>

@@ -328,7 +328,7 @@ const privacySections = [
           ))}
         </ul>
         <p>
-          To submit a request, write to <strong>support@finuniques.in</strong> from your registered
+          To submit a request, write to <strong>Help@finuniques.in</strong> from your registered
           email address. You may also mention your registered mobile number to help us identify your
           account. Before making changes or sharing account information, we may ask for additional
           details to confirm your identity. Please note that withdrawing consent may affect your
@@ -375,11 +375,11 @@ const privacySections = [
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Email</p>
-            <p className="mt-1 font-bold text-[#026381]">support@finuniques.in</p>
+            <p className="mt-1 font-bold text-[#026381]">Help@finuniques.in</p>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Phone</p>
-            <p className="mt-1 font-bold text-[#0C3D4C]">0141-4511098</p>
+            <p className="mt-1 font-bold text-[#0C3D4C]">8503886688</p>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Address</p>
@@ -431,7 +431,7 @@ const privacySections = [
           },
           {
             q: "Can I delete my finUnique account?",
-            a: "Yes. If you no longer wish to use finUnique, you can send an account closure request to support@finuniques.in. Please note that some financial, transaction and KYC records may have to be retained even after account closure.",
+            a: "Yes. If you no longer wish to use finUnique, you can send an account closure request to Help@finuniques.in. Please note that some financial, transaction and KYC records may have to be retained even after account closure.",
           },
           {
             q: "Does finUnique store my fingerprint?",
