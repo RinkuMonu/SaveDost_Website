@@ -1,6 +1,6 @@
 "use client";
+
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { MdOutlineMail } from "react-icons/md";
 import { FaRegClock } from "react-icons/fa6";
@@ -16,9 +16,13 @@ import {
   ShieldAlert,
   ShieldCheck,
   UserCog,
+  Headphones,
+  MessageCircle,
+  Send,
+  Clock3,
+  LockKeyhole,
 } from "lucide-react";
 import FAQ from "../../../components/Bike Insurance/FAQ";
-
 import Swal from "sweetalert2";
 import saveDostData from "../../../save_dost.json";
 
@@ -26,32 +30,38 @@ const supportCategories = [
   {
     icon: ReceiptText,
     title: "Recharge & Bill Payments",
-    text: "Help with mobile/DTH recharges, BBPS utility bills, confirmation delays, or biller fetch errors.",
+    text: "Help with mobile or DTH recharges, BBPS utility bills, confirmation delays, and biller fetch errors.",
+    number: "01",
   },
   {
     icon: CreditCard,
-    title: "Payments, Failed & Refund Requests",
+    title: "Payments, Failed & Refunds",
     text: "Assistance with debited-but-failed transactions, duplicate charges, pending reversals, or Add Money status.",
+    number: "02",
   },
   {
     icon: ShieldCheck,
     title: "Insurance Guidance",
     text: "Questions about car, bike, taxi, commercial vehicle, health, life, hospicash, or credit-life pages.",
+    number: "03",
   },
   {
     icon: Landmark,
     title: "Loans & Credit Cards",
     text: "Queries about loan application facilitation, eligibility steps, or supported credit-card journeys.",
+    number: "04",
   },
   {
     icon: Plane,
-    title: "Travel Bookings & Gift Cards",
+    title: "Travel & Gift Cards",
     text: "Support regarding flight, bus, train, or hotel booking references and branded gift-card queries.",
+    number: "05",
   },
   {
     icon: UserCog,
     title: "Account, Privacy & Grievances",
     text: "Help with account access, KYC updates, privacy requests, technical bugs, or complaint escalation.",
+    number: "06",
   },
 ];
 
@@ -76,7 +86,7 @@ const contactFaqs = [
   {
     question: "What details help support resolve my request faster?",
     answer:
-      "Share your registered mobile number, Transaction ID/Reference Number, transaction date, amount, service name, and a brief description (plus screenshots if helpful—never share OTPs or passwords).",
+      "Share your registered mobile number, Transaction ID/Reference Number, transaction date, amount, service name, and a brief description. You may include screenshots if helpful—never share OTPs or passwords.",
   },
   {
     question: "How do I report a suspected unauthorized transaction?",
@@ -86,22 +96,12 @@ const contactFaqs = [
   {
     question: "How can I escalate an unresolved complaint?",
     answer:
-      "Reply to your existing complaint thread requesting escalation, or review the Grievance Redressal Policy linked above for full complaint-handling details.",
+      "Reply to your existing complaint thread requesting escalation, or review the Grievance Redressal Policy linked on this page for full complaint-handling details.",
   },
   {
     question: "Can I reach out about partnerships or general feedback?",
     answer:
-      "Yes. Use the contact form or email above with your organisation details and query summary, and your message will be routed to the relevant team.",
-  },
-  {
-    question: "What response expectation should I keep in mind after submitting the form?",
-    answer:
-      "Queries received during office hours (Mon–Sat, 9:30 AM – 6:30 PM) are picked up by the relevant team as promptly as possible. Messages sent after hours or on Sundays are reviewed on the next working day.",
-  },
-  {
-    question: "What types of technical issues can I report through Contact Us?",
-    answer:
-      "You can report login issues, OTP delays, page errors, form failures, or broken receipt downloads—mention your browser/device and brief steps so our technical team can reproduce the issue.",
+      "Yes. Use the contact form or email with your organisation details and query summary, and your message will be routed to the relevant team.",
   },
   {
     question: "Should I share OTPs, UPI PINs, or card CVVs when requesting help?",
@@ -110,17 +110,14 @@ const contactFaqs = [
   },
 ];
 
-function Contact() {
-  const data = {
-    id: 1,
-    subheading: "Contact",
-    heading: "We’re Here to Help Get in Touch",
-    description:
-      "If you have any questions or need assistance, send us an email or use the contact form. Our support team will respond as soon as possible.",
-    bgImage: "/image/contact-bg-img.png",
-    centerImage: "/image/contact-support-hero.png",
-  };
+const photo = {
+  hero: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85",
+  support: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85",
+  payment: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1000&q=85",
+  team: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=85",
+};
 
+function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -128,13 +125,12 @@ function Contact() {
     message: "",
     terms: false,
   });
-
   const [errors, setErrors] = useState({});
   const [isMobile, setIsMobile] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const validate = () => {
-    let newErrors = {};
+    const newErrors = {};
 
     if (!formData.name.trim()) newErrors.name = "Full Name is required";
     if (!formData.email.trim()) {
@@ -164,14 +160,10 @@ function Contact() {
     const { name, value, type, checked } = e.target;
 
     if (name === "phone") {
-      const digitsOnly = value.replace(/\D/g, "");
-      setFormData({ ...formData, [name]: digitsOnly });
+      setFormData({ ...formData, [name]: value.replace(/\D/g, "") });
     } else if (name === "name") {
-      // Allow only alphabets and spaces
-      const lettersOnly = value.replace(/[^a-zA-Z\s]/g, "");
-      setFormData({ ...formData, [name]: lettersOnly });
+      setFormData({ ...formData, [name]: value.replace(/[^a-zA-Z\s]/g, "") });
     } else {
-      // Handle all other inputs normally
       setFormData({
         ...formData,
         [name]: type === "checkbox" ? checked : value,
@@ -179,21 +171,6 @@ function Contact() {
     }
   };
 
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-  //   if (validate()) {
-  //     alert("Form submitted successfully!");
-  //     console.log(formData);
-  //     setFormData({
-  //       name: "",
-  //       email: "",
-  //       phone: "",
-  //       message: "",
-  //       terms: false,
-  //     });
-  //     setErrors({});
-  //   }
-  // };
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
@@ -227,7 +204,7 @@ function Contact() {
         icon: "success",
         title: "Thank you!",
         text: data?.message || "Your message has been sent.",
-        confirmButtonColor: "#ffb300",
+        confirmButtonColor: "#087f9b",
       });
 
       setFormData({
@@ -240,14 +217,15 @@ function Contact() {
       setErrors({});
     } catch (error) {
       console.error("Error sending message:", error);
-      const msg = error?.name === "AbortError"
-        ? "The request took too long. Please try again."
-        : (error?.message || "Unable to send your message. Please try again.");
+      const msg =
+        error?.name === "AbortError"
+          ? "The request took too long. Please try again."
+          : error?.message || "Unable to send your message. Please try again.";
       Swal.fire({
         icon: "error",
         title: "Oops!",
         text: msg,
-        confirmButtonColor: "#ffb300",
+        confirmButtonColor: "#087f9b",
       });
     } finally {
       clearTimeout(timeout);
@@ -259,392 +237,271 @@ function Contact() {
     setIsMobile(window.innerWidth < 768);
   }, []);
 
+  const email = saveDostData.contact_us.customer_support_email;
+  const phoneNumber = saveDostData.contact_us.customer_support_phone;
+
   return (
-    <>
-      {/* UI REDESIGN: Contact hero only; form and submission logic are unchanged. */}
-      <section className="overflow-hidden bg-[#eaf6f9] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.88fr_1.12fr]">
-          <div className="text-center lg:text-left">
-            <span className="inline-flex rounded-full border border-[#b9e1e9] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#026381] shadow-sm">
-              Contact finUnique
+    <main className="overflow-hidden bg-white text-slate-800">
+      {/* 1. HERO */}
+      <section className="relative isolate bg-[#082f3d]">
+        <div className="absolute inset-0 -z-10">
+          <img
+            src={photo.hero}
+            alt="Customer support professionals working together"
+            className="h-full w-full object-cover opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#062b38] via-[#073b4c]/95 to-[#073b4c]/65" />
+        </div>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 md:py-20 lg:grid-cols-[1fr_0.85fr] lg:py-24">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-100">
+              <Headphones size={15} /> Contact finUnique
             </span>
-            <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-[#0C3D4C] sm:text-4xl lg:text-[52px] lg:leading-[1.1]">
-              Let&apos;s find the right <span className="text-[#0289ad]">solution together.</span>
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[58px]">
+              We’re here to make things{" "}
+              <span className="text-[#71d5e7]">easier for you.</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 lg:mx-0 lg:text-lg">
-              Questions about our services, partnership opportunities, or your account? Share your
-              query and our support team will help you.
+            <p className="mt-5 max-w-xl text-base leading-8 text-slate-200 sm:text-lg">
+              Need help with a payment, service, booking or your account? Tell us what happened.
+              We’ll help direct your query to the right team.
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <div className="flex flex-col items-center gap-2">
-                <a
-                  href={
-                    isMobile
-                      ? `mailto:${saveDostData.contact_us.customer_support_email}?subject=finUnique%20support`
-                      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(saveDostData.contact_us.customer_support_email)}&su=finUnique%20support`
-                  }
-                  target={isMobile ? undefined : "_blank"}
-                  rel={isMobile ? undefined : "noopener noreferrer"}
-                  className="pan-hero-button gap-2"
-                >
-                  <MdOutlineMail className="text-lg" /> Email Us
-                </a>
-              </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#contact-form"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#f4b942] px-6 py-3.5 text-sm font-extrabold text-[#183744] shadow-lg transition hover:-translate-y-1 hover:bg-[#ffd16f]"
+              >
+                Send an enquiry <ArrowRight size={17} />
+              </a>
+              <a
+                href={isMobile ? `mailto:${email}?subject=finUnique%20support` : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=finUnique%20support`}
+                target={isMobile ? undefined : "_blank"}
+                rel={isMobile ? undefined : "noopener noreferrer"}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/20"
+              >
+                <MdOutlineMail size={18} /> Email support
+              </a>
+            </div>
+            <div className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-cyan-50/90">
+              <span className="inline-flex items-center gap-2"><Clock3 size={16} /> Mon–Sat, 9:30 AM–6:30 PM</span>
+              <span className="inline-flex items-center gap-2"><ShieldCheck size={16} /> Support with care</span>
             </div>
           </div>
-
-          <div className="relative mx-auto w-full max-w-[660px]">
-            <div className="relative h-[330px] sm:h-[420px] lg:h-[460px]">
-              <Image
-                src={data.centerImage}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                alt="finUnique customer support"
-                className="object-contain mix-blend-multiply"
-                priority
+          <div className="relative mx-auto w-full max-w-[520px]">
+            <div className="overflow-hidden rounded-[30px] border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-sm">
+              <img
+                src={photo.support}
+                alt="Support team collaborating in a modern office"
+                className="h-[300px] w-full rounded-[23px] object-cover sm:h-[390px]"
               />
             </div>
-            <div className="absolute bottom-5 left-5 rounded-2xl border border-[#d9edf2] bg-white px-4 py-3 shadow-lg sm:bottom-7 sm:left-7">
-              <p className="text-xs font-extrabold text-[#0C3D4C]">Support hours</p>
-              <p className="mt-1 text-[11px] text-slate-500">Mon–Sat, 9:30 AM–6:30 PM</p>
+            <div className="absolute -bottom-5 -left-2 rounded-2xl bg-white p-4 shadow-xl sm:-left-8 sm:p-5">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e4f6f8] text-[#087f9b]"><MessageCircle size={22} /></span>
+                <div>
+                  <p className="text-sm font-extrabold text-[#0c3d4c]">We’re listening</p>
+                  <p className="mt-0.5 text-xs text-slate-500">Your query matters to us</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* UI REDESIGN: Compact introduction replaces the oversized repeated title. */}
-      <section className="bg-[#f5f9fb] px-4 pt-12 text-center sm:px-6 lg:px-8 lg:pt-16">
-        <div className="mx-auto max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">
-            Send us a message
-          </p>
-          <h2 className="mt-3 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
-            How can we help you today?
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
-            Complete the form or email us. We&apos;ll connect you with the right team.
-          </p>
+      {/* 2. QUICK CONTACT STRIP */}
+      <section className="relative z-10 mx-auto -mt-1 max-w-7xl px-5 sm:px-8">
+        <div className="grid overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_15px_45px_rgba(10,55,70,0.09)] sm:grid-cols-3">
+          <a href={`mailto:${email}`} className="flex items-center gap-4 border-b border-slate-100 p-5 transition hover:bg-[#f3fbfc] sm:border-b-0 sm:border-r sm:p-6">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#e5f6f8] text-[#087f9b]"><MdOutlineMail size={23} /></span>
+            <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-wider text-slate-400">Email us</span><span className="mt-1 block break-all text-sm font-extrabold text-[#0c3d4c]">{email}</span></span>
+          </a>
+          <a href={`tel:${phoneNumber}`} className="flex items-center gap-4 border-b border-slate-100 p-5 transition hover:bg-[#f3fbfc] sm:border-b-0 sm:border-r sm:p-6">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#e5f6f8] text-[#087f9b]"><Phone size={21} /></span>
+            <span><span className="block text-xs font-bold uppercase tracking-wider text-slate-400">Call support</span><span className="mt-1 block text-sm font-extrabold text-[#0c3d4c]">{phoneNumber}</span></span>
+          </a>
+          <div className="flex items-center gap-4 p-5 sm:p-6">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#fff4df] text-[#b77910]"><FaRegClock size={21} /></span>
+            <span><span className="block text-xs font-bold uppercase tracking-wider text-slate-400">Working hours</span><span className="mt-1 block text-sm font-extrabold text-[#0c3d4c]">Mon–Sat · 9:30 AM–6:30 PM</span></span>
+          </div>
         </div>
       </section>
 
-      {/* ----------- FORM + INFO SECTION ----------- */}
-      {/* UI REDESIGN: Existing controlled inputs and submit handler are preserved. */}
-      <section className="bg-[#f5f9fb] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="mx-auto grid max-w-7xl gap-7 lg:grid-cols-[1.05fr_0.95fr]">
-          {/* Left Form */}
-          <div className="rounded-[24px] border border-[#d9edf2] bg-white p-6 shadow-[0_18px_45px_rgba(12,61,76,0.08)] sm:p-8">
-            <h2 className="text-2xl font-extrabold text-[#0C3D4C]">Tell us what you need</h2>
-            <p className="mb-7 mt-2 text-sm leading-6 text-slate-500">
-              Share your details below and our team will get back to you.
+      {/* 3. CONTACT FORM */}
+      <section id="contact-form" className="bg-[#f4f9fb] px-5 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-start gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
+          <div className="lg:sticky lg:top-24">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0786a2]">Let’s talk</span>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0c3d4c] sm:text-4xl">
+              Tell us how we can help.
+            </h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Fill in the details and share a little context about your query. The more clearly you
+              describe it, the easier it is for our team to guide you.
             </p>
-            <form onSubmit={handleSubmit} noValidate>
-              {/* Full Name */}
-              <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-slate-700">Full Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="Enter your full name (letters only)"
-                />
-                {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
+            <div className="mt-7 overflow-hidden rounded-3xl shadow-lg">
+              <img src={photo.payment} alt="Customer making a secure digital payment" className="h-56 w-full object-cover sm:h-64" />
+            </div>
+            <div className="mt-5 rounded-2xl border border-[#d8ebef] bg-white p-5">
+              <div className="flex items-start gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e7f7f9] text-[#087f9b]"><LockKeyhole size={19} /></span>
+                <div>
+                  <p className="font-extrabold text-[#0c3d4c]">Your safety comes first</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-500">Never share OTPs, UPI PINs, card CVVs or passwords in your message.</p>
+                </div>
               </div>
+            </div>
+          </div>
 
-              {/* Business Email */}
-              <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
-                  Email Address
+          <div className="rounded-[28px] border border-[#e0edf0] bg-white p-5 shadow-[0_20px_60px_rgba(9,54,69,0.09)] sm:p-8 lg:p-10">
+            <div className="mb-8 flex items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0786a2]">Contact form</p>
+                <h3 className="mt-2 text-2xl font-extrabold text-[#0c3d4c]">Send us a message</h3>
+                <p className="mt-2 text-sm text-slate-500">Fields marked below are required.</p>
+              </div>
+              <span className="hidden h-12 w-12 place-items-center rounded-2xl bg-[#e7f7f9] text-[#087f9b] sm:grid"><Send size={22} /></span>
+            </div>
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="mb-2 block text-sm font-bold text-slate-700">Full name</label>
+                  <input id="contact-name" type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Enter your full name" className="w-full rounded-xl border border-slate-200 bg-[#fbfdfe] px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0786a2] focus:ring-4 focus:ring-[#0786a2]/10" />
+                  {errors.name && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.name}</p>}
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="mb-2 block text-sm font-bold text-slate-700">Email address</label>
+                  <input id="contact-email" type="email" name="email" value={formData.email} onChange={handleChange} placeholder="you@example.com" className="w-full rounded-xl border border-slate-200 bg-[#fbfdfe] px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0786a2] focus:ring-4 focus:ring-[#0786a2]/10" />
+                  {errors.email && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.email}</p>}
+                </div>
+              </div>
+              <div>
+                <label htmlFor="contact-phone" className="mb-2 block text-sm font-bold text-slate-700">Registered mobile number</label>
+                <input id="contact-phone" type="text" inputMode="numeric" name="phone" value={formData.phone} onChange={handleChange} maxLength={10} placeholder="10-digit Indian mobile number" className="w-full rounded-xl border border-slate-200 bg-[#fbfdfe] px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0786a2] focus:ring-4 focus:ring-[#0786a2]/10" />
+                {errors.phone && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.phone}</p>}
+              </div>
+              <div>
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-bold text-slate-700">How can we help?</label>
+                <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} rows={5} placeholder="Describe your query. Include service name and Transaction ID if applicable..." className="w-full resize-y rounded-xl border border-slate-200 bg-[#fbfdfe] px-4 py-3.5 text-sm leading-6 outline-none transition placeholder:text-slate-400 focus:border-[#0786a2] focus:ring-4 focus:ring-[#0786a2]/10" />
+                {errors.message && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.message}</p>}
+              </div>
+              <div>
+                <label htmlFor="contact-terms" className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-600">
+                  <input id="contact-terms" type="checkbox" name="terms" checked={formData.terms} onChange={handleChange} className="mt-1 h-4 w-4 accent-[#087f9b]" />
+                  <span>I accept the <Link href="/terms-of-use" className="font-bold text-[#087f9b] underline underline-offset-2">Terms &amp; Conditions</Link>.</span>
                 </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="you@example.com"
-                />
-                {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+                {errors.terms && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.terms}</p>}
               </div>
-
-              <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
-                  Registered Mobile Number
-                </label>
-                <input
-                  type="text"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  maxLength="10"
-                  className="w-full rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  placeholder="10-digit Indian mobile number"
-                />
-                {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
-              </div>
-
-              {/* Message */}
-              <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
-                  Message (include service name &amp; Transaction ID if applicable)
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="w-full resize-none rounded-xl border border-[#cfe5eb] bg-[#fbfdfe] px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#00a8e8] focus:ring-2 focus:ring-[#00a8e8]/15"
-                  rows="3"
-                  placeholder="Tell us whether this is a general, service, technical, or business enquiry..."
-                ></textarea>
-                {errors.message && <p className="text-red-500 text-sm">{errors.message}</p>}
-              </div>
-
-              {/* Terms */}
-              <div className="mb-4">
-                <label htmlFor="contact-terms" className="native-choice-label inline-flex items-start gap-2 text-sm text-gray-600">
-                  <input
-                    id="contact-terms"
-                    type="checkbox"
-                    name="terms"
-                    checked={formData.terms}
-                    onChange={handleChange}
-                    className="native-choice mt-0.5"
-                  />
-                  <span>
-                    I accept{" "}
-                    <a href="/terms-of-use" className="font-semibold text-[#026381] underline underline-offset-2">terms &amp; conditions</a>.
-                  </span>
-                </label>
-              </div>
-              {errors.terms && <p className="text-red-500 text-sm mb-4">{errors.terms}</p>}
-
-              {/* Submit */}
-              <button
-                type="submit"
-                disabled={submitting}
-                className={`w-full rounded-xl py-3.5 text-sm font-bold text-white shadow-[0_9px_20px_rgba(2,99,129,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#0C3D4C] disabled:opacity-60 disabled:cursor-not-allowed ${submitting ? "bg-[#0C3D4C]" : "bg-[#026381]"}`}
-              >
-                {submitting ? "Sending..." : "Submit"}
+              <button type="submit" disabled={submitting} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#087f9b] px-6 py-4 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(8,127,155,0.22)] transition hover:-translate-y-0.5 hover:bg-[#075f76] disabled:cursor-not-allowed disabled:opacity-60">
+                {submitting ? "Sending your message..." : "Submit enquiry"} {!submitting && <ArrowRight size={17} />}
               </button>
+              <p className="text-center text-xs leading-5 text-slate-400">Your information will be used to respond to your enquiry.</p>
             </form>
           </div>
-
-          {/* Right Info Section */}
-          <aside className="flex h-full flex-col rounded-[24px] border border-[#c7e5eb] bg-[#dff2f6] p-6 text-[#0C3D4C] shadow-[0_18px_45px_rgba(12,61,76,0.09)] sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">
-              Contact details
-            </p>
-            <h2 className="mt-3 max-w-lg text-2xl font-extrabold leading-tight sm:text-3xl">
-              Reach our support team by email.
-            </h2>
-            <p className="mb-6 mt-3 text-sm leading-6 text-slate-600">
-              Our support team is available to answer service, account and transaction-related
-              questions.
-            </p>
-
-            <ul className="space-y-3.5 text-sm">
-              <li className="flex items-start gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#026381]">
-                  <MdOutlineMail className="text-lg text-white" />
-                </span>
-                <div>
-                  <p className="font-bold">Email</p>
-                   <p className="mt-1 text-sm text-slate-600">
-                     <a href="mailto:Help@finuniques.in" className="hover:underline">
-                       Help@finuniques.in
-                     </a>
-                   </p>
-
-                  {/* <p className="text-gray-500 text-sm">
-                    <a
-                      href="mailto:Help@finuniques.in"
-                      className="hover:underline"
-                    >
-                      Help@finuniques.in
-                    </a>
-                  </p> */}
-                </div>
-              </li>
-
-              <li className="flex items-start gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#026381]">
-                  <Phone className="h-4 w-4 text-white" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-bold">Support Phone</p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    <a
-                      href={`tel:${saveDostData.contact_us.customer_support_phone}`}
-                      className="hover:underline"
-                    >
-                      {saveDostData.contact_us.customer_support_phone}
-                    </a>
-                  </p>
-                </div>
-              </li>
-
-              <li className="flex items-start gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#026381]">
-                  <FaRegClock className="text-white" />
-                </span>
-                <div>
-                  <p className="font-bold">Office Hours: </p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Mon–Sat: 9:30 AM to 6:30 PM <br />
-                    Sun: Closed
-                  </p>
-                </div>
-              </li>
-
-              <li className="flex items-start gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#026381]">
-                  <MdOutlineMail className="text-lg text-white" />
-                </span>
-                <div>
-                  <p className="font-bold">Enquiry &amp; Response Expectations</p>
-                  <p className="mt-1 text-sm leading-5 text-slate-600">
-                    For general, service, technical, or business queries, write to{" "}
-                    <a href="mailto:Help@finuniques.in" className="hover:underline">
-                      Help@finuniques.in
-                    </a>
-                    . Messages outside office hours are reviewed on the next working day.
-                  </p>
-                </div>
-              </li>
-            </ul>
-
-            <div className="mt-auto pt-6">
-              <div className="rounded-2xl bg-[#0C3D4C] p-5 text-white shadow-[0_12px_28px_rgba(12,61,76,0.18)]">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9de4ef]">
-                  Before contacting support
-                </p>
-                <p className="mt-2 text-sm leading-6 text-white/75">
-                  Keep your registered mobile number and transaction reference ready so we can
-                  assist you more efficiently.
-                </p>
-                <div className="mt-4 flex items-center gap-2 text-xs font-semibold">
-                  <FaRegClock className="text-[#8ac954]" />
-                  Support is available during published office hours
-                </div>
-              </div>
-            </div>
-          </aside>
         </div>
       </section>
 
-      {/* ----------- Additional Sections ----------- */}
-      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      {/* 4. SUPPORT TOPICS */}
+      <section className="bg-white px-5 py-16 sm:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">
-              What We Help With
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-4xl">
-              Choose the right topic for your query
-            </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
-              Our team supports questions across everyday payments, bookings, insurance guides, and
-              account concerns.
-            </p>
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0786a2]">How we can assist</span>
+            <h2 className="mt-3 text-3xl font-extrabold text-[#0c3d4c] sm:text-4xl">What would you like help with?</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">Choose the topic closest to your query so you can share the right information with our team.</p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {supportCategories.map(({ icon: Icon, title, text }) => (
-              <article
-                key={title}
-                className="rounded-2xl border border-[#d7e9ed] bg-[#f7fbfc] p-6 shadow-[0_8px_22px_rgba(12,61,76,0.04)]"
-              >
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-lg font-extrabold text-[#0C3D4C]">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {supportCategories.map(({ icon: Icon, title, text, number }) => (
+              <article key={title} className="group rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#a8dce5] hover:shadow-[0_16px_35px_rgba(8,75,94,0.08)]">
+                <div className="flex items-center justify-between">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#e8f7f9] text-[#087f9b] transition group-hover:bg-[#087f9b] group-hover:text-white"><Icon size={22} /></span>
+                  <span className="text-sm font-extrabold tracking-widest text-slate-200">{number}</span>
+                </div>
+                <h3 className="mt-5 text-lg font-extrabold text-[#0c3d4c]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-500">{text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 shadow-[0_10px_28px_rgba(12,61,76,0.05)] sm:p-8">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#027f9f]">
-              <FileText size={21} aria-hidden="true" />
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold text-[#0C3D4C]">
-              Include these details for faster resolution
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              When writing about a transaction or service issue, sharing these details upfront helps
-              our support team look up your record quickly:
-            </p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {saveDostData.contact_us.support_request_details.map((detail) => (
-                <li
-                  key={detail}
-                  className="flex items-start gap-2.5 text-sm leading-6 text-slate-600"
-                >
-                  <CheckCircle2
-                    size={17}
-                    className="mt-1 shrink-0 text-[#0289ad]"
-                    aria-hidden="true"
-                  />
-                  <span>{detail}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <div className="flex flex-col gap-5">
-            <article className="rounded-[24px] border border-[#f2d0d4] bg-[#fff8f8] p-6 sm:p-7">
-              <div className="flex items-start gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-700">
-                  <ShieldAlert size={20} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-lg font-extrabold text-[#0C3D4C]">
-                    Safety reminder: Protect your account
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    finUnique support will <strong>never</strong> ask for your OTP, UPI PIN, card
-                    CVV, or account password. Share only your registered mobile number and
-                    transaction reference when requesting assistance.
-                  </p>
+      {/* 5. SUPPORT JOURNEY */}
+      <section className="bg-[#eff7f9] px-5 py-16 sm:px-8 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="relative">
+            <img src={photo.team} alt="Customer care team discussing how to assist customers" className="h-[300px] w-full rounded-[28px] object-cover shadow-xl sm:h-[430px]" />
+            <div className="absolute -bottom-5 right-4 max-w-[250px] rounded-2xl bg-white p-4 shadow-xl sm:right-8 sm:p-5">
+              <p className="text-sm font-extrabold text-[#0c3d4c]">A clear query helps us help you</p>
+              <p className="mt-1 text-xs leading-5 text-slate-500">Share the relevant details and reference numbers.</p>
+            </div>
+          </div>
+          <div className="pt-3 lg:pt-0">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0786a2]">Simple process</span>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0c3d4c] sm:text-4xl">What happens after you contact us?</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">We use the information you provide to understand your concern and direct it to the appropriate support team.</p>
+            <div className="mt-8 space-y-6">
+              {[
+                ["01", "Share your query", "Fill in the contact form with your details and a clear description."],
+                ["02", "Your request is reviewed", "The relevant team reviews the information you submitted."],
+                ["03", "Get guidance", "The team uses your contact details to respond and guide you further."],
+              ].map(([step, title, text]) => (
+                <div key={step} className="flex gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#b9e1e8] bg-white text-sm font-extrabold text-[#087f9b]">{step}</span>
+                  <div><h3 className="font-extrabold text-[#0c3d4c]">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-500">{text}</p></div>
                 </div>
-              </div>
-            </article>
-
-            <article className="rounded-[24px] border border-[#d7e9ed] bg-white p-6 sm:p-7">
-              <h3 className="text-lg font-extrabold text-[#0C3D4C]">
-                Helpful policy &amp; escalation links
-              </h3>
-              <p className="mt-1 text-sm text-slate-600">
-                Review refund timelines, privacy rights, and complaint escalation procedures:
-              </p>
-              <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                {policyLinks.map(({ label, href }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    className="inline-flex items-center justify-between rounded-xl border border-[#d7e9ed] bg-[#f7fbfc] px-4 py-3 text-sm font-bold text-[#0C3D4C] transition hover:border-[#0289ad] hover:text-[#0289ad]"
-                  >
-                    <span>{label}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
+      {/* 6. PREPARE + SAFETY + POLICIES */}
+      <section className="bg-white px-5 py-16 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <article className="rounded-[26px] border border-[#dcebef] bg-[#f7fbfc] p-6 sm:p-9">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#e2f4f7] text-[#087f9b]"><FileText size={23} /></span>
+              <h2 className="mt-5 text-2xl font-extrabold text-[#0c3d4c]">Keep these details handy</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">For transaction-related requests, these details can help the support team understand the issue more quickly.</p>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {saveDostData.contact_us.support_request_details.map((detail) => (
+                  <li key={detail} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
+                    <CheckCircle2 size={17} className="mt-1 shrink-0 text-[#0786a2]" /> <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <div className="flex flex-col gap-5">
+              <article className="rounded-[26px] border border-rose-100 bg-[#fff8f7] p-6 sm:p-7">
+                <div className="flex items-start gap-3">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-700"><ShieldAlert size={21} /></span>
+                  <div>
+                    <h3 className="text-lg font-extrabold text-[#0c3d4c]">Protect your account</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">finUnique support will <strong>never</strong> ask for your OTP, UPI PIN, card CVV, or account password. Do not share these details with anyone.</p>
+                  </div>
+                </div>
+              </article>
+              <article className="flex-1 rounded-[26px] border border-slate-200 bg-white p-6 sm:p-7">
+                <h3 className="text-lg font-extrabold text-[#0c3d4c]">Policies &amp; complaint support</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-500">Find information about privacy, terms, refunds and complaint escalation.</p>
+                <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {policyLinks.map(({ label, href }) => (
+                    <Link key={href} href={href} className="inline-flex items-center justify-between rounded-xl border border-slate-200 bg-[#f8fbfc] px-4 py-3 text-sm font-bold text-[#0c3d4c] transition hover:border-[#0786a2] hover:text-[#0786a2]">
+                      {label}<ArrowRight size={15} />
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FAQ */}
       <FAQ
         faqs={contactFaqs}
-        label="Support Help"
-        title="Contact & Support FAQs"
-        subheading="Quick answers about office hours, failed payments, required details, safety reminders, and escalations."
+        label="Support help"
+        title="Frequently asked questions"
+        subheading="Quick answers about support hours, failed payments, required details, safety reminders, and complaint escalation."
       />
-    </>
+    </main>
   );
 }
 

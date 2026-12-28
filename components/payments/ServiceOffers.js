@@ -241,9 +241,9 @@ const serviceOfferImages = {
     "/utility-bills/water/fresh-real/offer-handwashing.jpg",
   ],
   broadband: [
-    "/image/onboarding-distributor.jpg",
-    "/image/onboarding-whitelabel.jpg",
-    "/image/onboarding-retailer.jpg",
+    "/utility-bills/broadband/connected-real/offer-router.jpg",
+    "/utility-bills/broadband/connected-real/offer-fiber.jpg",
+    "/utility-bills/broadband/connected-real/offer-payment.jpg",
   ],
   challan: ["/fastag/fastag-banner.jpg", "/image/car-insurance.jpg", "/bbps/billpayment.png"],
   nps: [
@@ -347,8 +347,8 @@ const serviceOfferImages = {
     "/upi-qr/qr-food-dining.jpg",
   ],
   "identity-verification": ["/image/panimg-23d.png", "/pan/pan2.png", "/home/easy-payment3d.png"],
-  "digital-gold": ["/about/Money3d.png", "/financial-payments-hero-v2.png", "/home/easy-payment3d.png"],
-  "digital-silver": ["/about/Money3d.png", "/financial-payments-hero-v2.png", "/home/easy-payment3d.png"],
+  "digital-gold": ["/digital-gold-silver/detail-real/gold-offer-bars.jpg", "/digital-gold-silver/detail-real/gold-offer-coins.jpg", "/digital-gold-silver/detail-real/gold-offer-handling.jpg"],
+  "digital-silver": ["/digital-gold-silver/detail-real/silver-offer-bar.jpg", "/digital-gold-silver/detail-real/silver-offer-handling.jpg", "/digital-gold-silver/detail-real/silver-offer-coins.jpg"],
   "add-money": ["/home/easy-payment3d.png", "/financial-payments-hero-v2.png", "/bbps/billpayment.png"],
   more: ["/financial-payments-hero-v2.png", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
 };
@@ -412,7 +412,10 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
   const isPipedGas = serviceSlug === "piped-gas";
   const isLpg = serviceSlug === "cylinder";
   const isOtt = serviceSlug === "ott";
-  const usesPhotos = isOtt || isLpg || isMobile || isDth || isFastag || isElectricity || isWater || isPipedGas;
+  const isDigitalGold = serviceSlug === "digital-gold";
+  const isDigitalSilver = serviceSlug === "digital-silver";
+  const isBroadband = serviceSlug === "broadband";
+  const usesPhotos = isBroadband || isDigitalGold || isDigitalSilver || isOtt || isLpg || isMobile || isDth || isFastag || isElectricity || isWater || isPipedGas;
   const offers = isOtt ? [
     ["Streaming plan offers","Review available promotions for your selected subscription and plan validity.", BadgePercent, "Explore streaming offers", "Plan offers"],
     ["Entertainment app rewards","Check eligibility and reward conditions for OTT subscriptions in the finUnique app.", Gift, "View app rewards", "App rewards"],
@@ -616,7 +619,7 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
                   <div className={usesPhotos ? "relative -mx-5 -mt-5 mb-5 h-44 shrink-0 overflow-hidden bg-[#eaf6f8] sm:h-48" : "relative -mx-5 -mt-5 mb-5 h-36 overflow-hidden bg-[radial-gradient(circle_at_center,#ffffff,#eaf6f8)] p-3"}>
                     <Image
                       src={images[index] || "/image/easy-payment.png"}
-                      alt={isOtt ? ["Laptop with a streaming service", "Smartphone displaying streaming content", "Person using a laptop and payment card"][index] : isLpg ? ["Domestic LPG cylinders in Tamil Nadu", "Person using a phone in a home kitchen", "Cooking pot on a gas stove"][index] : isPipedGas ? ["Cooking pots on a gas stove", "Household members reviewing finances using mobile phones", "Smartphone calculator and household expense documents"][index] : isWater ? ["Water treatment facility", "Water flowing from a household tap", "Hands being washed at a sink"][index] : isElectricity ? ["Mounted electricity meters", "Energy-efficient light bulbs", "Electricity transmission towers and power lines"][index] : isFastag ? ["Highway toll booths", "Road seen through a car windscreen", "Person checking a smartphone inside a parked car"][index] : isDth ? ["Television in a modern living room", "Close-up of a television remote control", "Satellite dishes on a rooftop"][index] : isMobile ? ["Smartphone on a desk", "Hands holding a smartphone", "Phone and payment card"][index] : `${serviceName} offer`}
+                      alt={isBroadband ? ["Wireless broadband router", "Fiber optic network equipment", "Person paying online using a laptop and card"][index] : isDigitalGold ? ["Gold bullion bars on currency", "Collection of gold bullion coins", "Gloved hand holding a gold bar"][index] : isDigitalSilver ? ["Packaged silver bullion bar", "Gloved hand holding a silver coin", "Detailed silver bullion coins"][index] : isOtt ? ["Laptop with a streaming service", "Smartphone displaying streaming content", "Person using a laptop and payment card"][index] : isLpg ? ["Domestic LPG cylinders in Tamil Nadu", "Person using a phone in a home kitchen", "Cooking pot on a gas stove"][index] : isPipedGas ? ["Cooking pots on a gas stove", "Household members reviewing finances using mobile phones", "Smartphone calculator and household expense documents"][index] : isWater ? ["Water treatment facility", "Water flowing from a household tap", "Hands being washed at a sink"][index] : isElectricity ? ["Mounted electricity meters", "Energy-efficient light bulbs", "Electricity transmission towers and power lines"][index] : isFastag ? ["Highway toll booths", "Road seen through a car windscreen", "Person checking a smartphone inside a parked car"][index] : isDth ? ["Television in a modern living room", "Close-up of a television remote control", "Satellite dishes on a rooftop"][index] : isMobile ? ["Smartphone on a desk", "Hands holding a smartphone", "Phone and payment card"][index] : `${serviceName} offer`}
                       fill
                       sizes="(max-width: 767px) 100vw, 33vw"
                       className={usesPhotos ? "object-cover motion-safe:transition motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]" : "object-contain p-3 transition duration-500 group-hover:scale-[1.03]"}
