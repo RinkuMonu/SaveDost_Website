@@ -42,7 +42,7 @@ const fmt=n=>n.toLocaleString("en-IN",{maximumFractionDigits:2});
 const money=n=>n.toLocaleString("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
 const validNum=(value,max,min=0)=>value.trim()!==""&&Number.isFinite(Number(value))&&Number(value)>=min&&Number(value)<=max;
 
-const field="mt-2 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-[#63283F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#63283F]";
+const field="mt-2 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-[#026381] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#026381]";
 
 export default function ElectricityBillSectionGuide(){
  const [devices,setDevices]=useState(appliances);
@@ -67,11 +67,11 @@ export default function ElectricityBillSectionGuide(){
  const maxDaily=Math.max(before,after,0.01);
 
  return <div className="mt-10 space-y-9 sm:space-y-12">
-  <section className="overflow-hidden rounded-[30px] bg-[#63283F] text-white">
+  <section className="overflow-hidden rounded-[30px] bg-[#026381] text-white">
    <div className="p-6 sm:p-10">
     <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-end">
      <div>
-      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FFE36D]">
+      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#B9E3F4]">
        <Zap size={18}/> Electricity bill payments
       </p>
 
@@ -85,7 +85,7 @@ export default function ElectricityBillSectionGuide(){
        Review your registered connection, understand your electricity charges and plan everyday energy use before making your next bill payment.
       </p>
 
-      <Link href="/service-payment/bill-history" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#FFE36D] px-5 py-3 text-sm font-bold text-[#432134] hover:bg-[#FFF0A3]">
+      <Link href="/service-payment/bill-history" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#B9E3F4] px-5 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-[#DFF3F7]">
        <ReceiptText size={16}/> View bill history
       </Link>
      </div>
@@ -97,7 +97,7 @@ export default function ElectricityBillSectionGuide(){
     </div>
    </div>
 
-   <div className="flex flex-col items-start justify-between gap-3 bg-[#FFE36D] px-6 py-4 text-[#432134] sm:flex-row sm:items-center sm:px-10">
+   <div className="flex flex-col items-start justify-between gap-3 bg-[#B9E3F4] px-6 py-4 text-[#0C3D4C] sm:flex-row sm:items-center sm:px-10">
     <p className="text-sm font-bold">Estimate household energy usage before the next billing cycle.</p>
     <a href="#electricity-calculator" className="shrink-0 text-sm font-extrabold underline underline-offset-4">
      Open consumption calculator
@@ -105,8 +105,8 @@ export default function ElectricityBillSectionGuide(){
    </div>
   </section>
 
-  <section id="electricity-bill-anatomy" className="scroll-mt-28 rounded-[28px] border border-[#E7CBD7] bg-[#FFF0F3] p-5 sm:p-9">
-   <h2 className="text-2xl font-black text-[#63283F] sm:text-3xl">
+  <section id="electricity-bill-anatomy" className="scroll-mt-28 rounded-[28px] border border-[#D7E9ED] bg-[#F3F9FB] p-5 sm:p-9">
+   <h2 className="text-2xl font-black text-[#026381] sm:text-3xl">
     Read your electricity bill, line by line
    </h2>
 
@@ -115,27 +115,27 @@ export default function ElectricityBillSectionGuide(){
    </p>
 
    <div className="mt-6 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
-    <div className="overflow-hidden rounded-2xl bg-[#63283F] text-white">
+    <div className="overflow-hidden rounded-2xl bg-[#026381] text-white">
      <Photo file="bill-records" alt="Person reviewing documents with a calculator" style="h-[230px] sm:h-[260px]"/>
 
      <div className="p-5">
-      <h3 className="text-lg font-extrabold text-[#FFE36D]">1 unit = 1 kWh</h3>
+      <h3 className="text-lg font-extrabold text-[#B9E3F4]">1 unit = 1 kWh</h3>
       <p className="mt-2 text-sm leading-6 text-rose-100">
        A 1,000-watt appliance operating continuously for one hour uses one kilowatt-hour of energy.
       </p>
      </div>
     </div>
 
-    <div className="rounded-2xl border border-[#E7CBD7] bg-white p-5 sm:p-6">
+    <div className="rounded-2xl border border-[#D7E9ED] bg-white p-5 sm:p-6">
      <div className="flex items-center justify-between gap-3 border-b-2 border-dashed border-slate-200 pb-4">
-      <h3 className="text-lg font-black text-[#63283F]">Common bill components</h3>
-      <ReceiptText className="shrink-0 text-[#63283F]" size={24}/>
+      <h3 className="text-lg font-black text-[#026381]">Common bill components</h3>
+      <ReceiptText className="shrink-0 text-[#026381]" size={24}/>
      </div>
 
      <dl className="divide-y divide-slate-200">
       {charges.map(([t,d])=>
        <div key={t} className="py-4">
-        <dt className="font-bold text-[#63283F]">{t}</dt>
+        <dt className="font-bold text-[#026381]">{t}</dt>
         <dd className="mt-1 text-sm leading-6 text-slate-600">{d}</dd>
        </div>
       )}
@@ -146,7 +146,7 @@ export default function ElectricityBillSectionGuide(){
 
   <section id="electricity-calculator" className="scroll-mt-28 rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#63283F] sm:text-3xl">
+   <h2 className="text-2xl font-black text-[#026381] sm:text-3xl">
     Estimate appliance electricity consumption
    </h2>
 
@@ -168,12 +168,12 @@ export default function ElectricityBillSectionGuide(){
 
    <div className="mt-6 grid gap-4 md:grid-cols-3">
     {devices.map(d=>
-     <article key={d.id} className="overflow-hidden rounded-2xl border border-[#E7CBD7] bg-[#FFF0F3]">
+     <article key={d.id} className="overflow-hidden rounded-2xl border border-[#D7E9ED] bg-[#F3F9FB]">
 
       <Photo file={d.file} alt={d.alt} style="h-[180px] sm:h-[210px]"/>
 
       <div className="p-4">
-       <h3 className="text-lg font-extrabold text-[#63283F]">{d.name}</h3>
+       <h3 className="text-lg font-extrabold text-[#026381]">{d.name}</h3>
 
        <label className="mt-3 block text-sm font-bold text-slate-700">
         Average power (watts)
@@ -185,7 +185,7 @@ export default function ElectricityBillSectionGuide(){
         <input aria-label={d.name+" daily hours"} type="number" min="0" max="24" step="0.1" value={d.hours} onChange={e=>update(d.id,"hours",e.target.value)} className={field}/>
        </label>
 
-       <p className="mt-4 rounded-xl bg-white p-3 text-sm font-bold text-[#63283F]">
+       <p className="mt-4 rounded-xl bg-white p-3 text-sm font-bold text-[#026381]">
         {valid?fmt(units(d))+" kWh in "+days+" days":"Enter valid values"}
        </p>
       </div>
@@ -193,15 +193,15 @@ export default function ElectricityBillSectionGuide(){
     )}
    </div>
 
-   <div aria-live="polite" className="mt-5 grid gap-4 rounded-2xl bg-[#63283F] p-5 text-white sm:grid-cols-2 sm:p-7">
+   <div aria-live="polite" className="mt-5 grid gap-4 rounded-2xl bg-[#026381] p-5 text-white sm:grid-cols-2 sm:p-7">
     <div>
      <p className="text-sm text-rose-100">Combined estimated usage</p>
-     <p className="mt-2 break-words text-3xl font-black text-[#FFE36D]">{valid?fmt(total)+" kWh":"—"}</p>
+     <p className="mt-2 break-words text-3xl font-black text-[#B9E3F4]">{valid?fmt(total)+" kWh":"—"}</p>
     </div>
 
     <div>
      <p className="text-sm text-rose-100">Illustrative energy charge</p>
-     <p className="mt-2 break-words text-3xl font-black text-[#FFE36D]">{valid?money(total*Number(rate)):"—"}</p>
+     <p className="mt-2 break-words text-3xl font-black text-[#B9E3F4]">{valid?money(total*Number(rate)):"—"}</p>
     </div>
 
     <p className="text-xs leading-6 text-rose-100 sm:col-span-2">
@@ -209,13 +209,13 @@ export default function ElectricityBillSectionGuide(){
     </p>
    </div>
 
-   <button type="button" onClick={()=>{setDevices(appliances);setDays("30");setRate("7");}} className="mt-4 rounded-xl border border-[#63283F] px-4 py-2.5 text-sm font-bold text-[#63283F] hover:bg-[#FFF0F3]">
+   <button type="button" onClick={()=>{setDevices(appliances);setDays("30");setRate("7");}} className="mt-4 rounded-xl border border-[#026381] px-4 py-2.5 text-sm font-bold text-[#026381] hover:bg-[#F3F9FB]">
     Reset example
    </button>
   </section>
-  <section className="rounded-[28px] border border-slate-200 bg-[#F5F7FA] p-5 sm:p-9">
+  <section className="rounded-[28px] border border-slate-200 bg-[#EAF7F9] p-5 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#63283F] sm:text-3xl">Compare two billing cycles</h2>
+   <h2 className="text-2xl font-black text-[#026381] sm:text-3xl">Compare two billing cycles</h2>
 
    <p className="mt-2 text-sm leading-6 text-slate-600">
     Compare daily consumption when billing periods have different lengths. Use the billed units and number of days from each invoice.
@@ -224,7 +224,7 @@ export default function ElectricityBillSectionGuide(){
    <div className="mt-6 grid gap-4 md:grid-cols-2">
 
     <div className="rounded-2xl border border-slate-200 bg-white p-5">
-     <h3 className="font-extrabold text-[#63283F]">Previous bill</h3>
+     <h3 className="font-extrabold text-[#026381]">Previous bill</h3>
 
      <div className="mt-3 grid grid-cols-2 gap-3">
       <label className="text-sm font-bold text-slate-700">
@@ -239,8 +239,8 @@ export default function ElectricityBillSectionGuide(){
      </div>
     </div>
 
-    <div className="rounded-2xl border border-[#E7CBD7] bg-white p-5">
-     <h3 className="font-extrabold text-[#63283F]">Current bill</h3>
+    <div className="rounded-2xl border border-[#D7E9ED] bg-white p-5">
+     <h3 className="font-extrabold text-[#026381]">Current bill</h3>
 
      <div className="mt-3 grid grid-cols-2 gap-3">
       <label className="text-sm font-bold text-slate-700">
@@ -268,16 +268,16 @@ export default function ElectricityBillSectionGuide(){
       <div className="h-full rounded-full bg-slate-500 motion-safe:transition-all" style={{width:before/maxDaily*100+"%"}}/>
      </div>
 
-     <div className="mt-5 flex justify-between gap-2 text-sm font-bold text-[#63283F]">
+     <div className="mt-5 flex justify-between gap-2 text-sm font-bold text-[#026381]">
       <span>Current daily usage</span>
       <span>{fmt(after)} kWh/day</span>
      </div>
 
      <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-100">
-      <div className="h-full rounded-full bg-[#63283F] motion-safe:transition-all" style={{width:after/maxDaily*100+"%"}}/>
+      <div className="h-full rounded-full bg-[#026381] motion-safe:transition-all" style={{width:after/maxDaily*100+"%"}}/>
      </div>
 
-     <p className="mt-5 rounded-xl bg-[#FFF0F3] p-4 text-sm font-bold text-[#63283F]">
+     <p className="mt-5 rounded-xl bg-[#F3F9FB] p-4 text-sm font-bold text-[#026381]">
       {Math.abs(after-before)<0.005?"Daily usage is approximately the same in both periods.":(after>before?"Daily usage increased by ":"Daily usage decreased by ")+fmt(Math.abs(after-before))+" kWh per day."} Compare tariff changes and earlier dues separately.
      </p>
 
@@ -285,14 +285,14 @@ export default function ElectricityBillSectionGuide(){
    </div>
   </section>
 
-  <section className="overflow-hidden rounded-[28px] border border-[#E7CBD7] bg-white">
+  <section className="overflow-hidden rounded-[28px] border border-[#D7E9ED] bg-white">
 
-   <div className="bg-[#FFE36D] p-6 sm:p-8">
-    <h2 className="flex items-center gap-3 text-2xl font-black text-[#432134]">
+   <div className="bg-[#B9E3F4] p-6 sm:p-8">
+    <h2 className="flex items-center gap-3 text-2xl font-black text-[#0C3D4C]">
      <Lightbulb className="shrink-0" size={27}/> Everyday energy-saving habits
     </h2>
 
-    <p className="mt-2 text-sm leading-6 text-[#513D14]">
+    <p className="mt-2 text-sm leading-6 text-[#28515E]">
      Small changes in usage can help manage consumption without relying on an assumed savings percentage.
     </p>
    </div>
@@ -304,11 +304,11 @@ export default function ElectricityBillSectionGuide(){
      ["Appliance selection","Compare the BEE energy label for similar appliances, including rated consumption and capacity."],
      ["Usage habits","Review your daily consumption and choose suitable appliance cycles for the actual load."],
     ].map(([t,d])=>
-     <article key={t} className="flex gap-3 border-l-4 border-[#FFE36D] py-2 pl-4">
-      <CheckCircle2 className="mt-0.5 shrink-0 text-[#63283F]" size={20}/>
+     <article key={t} className="flex gap-3 border-l-4 border-[#B9E3F4] py-2 pl-4">
+      <CheckCircle2 className="mt-0.5 shrink-0 text-[#026381]" size={20}/>
 
       <div>
-       <h3 className="font-extrabold text-[#63283F]">{t}</h3>
+       <h3 className="font-extrabold text-[#026381]">{t}</h3>
        <p className="mt-1 text-sm leading-6 text-slate-600">{d}</p>
       </div>
      </article>
@@ -316,10 +316,10 @@ export default function ElectricityBillSectionGuide(){
    </div>
   </section>
 
-  <section className="grid gap-5 rounded-[28px] bg-[#63283F] p-6 text-white sm:p-9 lg:grid-cols-[0.8fr_1.2fr]">
+  <section className="grid gap-5 rounded-[28px] bg-[#026381] p-6 text-white sm:p-9 lg:grid-cols-[0.8fr_1.2fr]">
 
    <div>
-    <CalendarClock size={28} className="text-[#FFE36D]"/>
+    <CalendarClock size={28} className="text-[#B9E3F4]"/>
 
     <h2 className="mt-3 text-2xl font-black sm:text-3xl">
      From bill details to payment records
@@ -329,7 +329,7 @@ export default function ElectricityBillSectionGuide(){
      Keep track of the due date and verify the amount on the current bill before confirming.
     </p>
 
-    <Link href="/service-payment/bill-history" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#FFE36D] px-5 py-3 text-sm font-bold text-[#432134] hover:bg-[#FFF0A3]">
+    <Link href="/service-payment/bill-history" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#B9E3F4] px-5 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-[#DFF3F7]">
      <ReceiptText size={16}/> Bill history
     </Link>
    </div>
@@ -343,7 +343,7 @@ export default function ElectricityBillSectionGuide(){
     ].map(([t,d],i)=>
      <li key={t} className="flex gap-3 rounded-xl border border-white/15 bg-white/10 p-4">
 
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFE36D] font-black text-[#432134]">{i+1}</span>
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#B9E3F4] font-black text-[#0C3D4C]">{i+1}</span>
 
       <div>
        <h3 className="font-bold">{t}</h3>
@@ -354,18 +354,18 @@ export default function ElectricityBillSectionGuide(){
    </ol>
   </section>
 
-  <section className="rounded-[28px] border border-[#E7CBD7] bg-white p-5 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-5 sm:p-9">
 
    <div className="flex items-center gap-3">
-    <ShieldCheck className="shrink-0 text-[#63283F]" size={26}/>
-    <h2 className="text-2xl font-black text-[#63283F] sm:text-3xl">Electricity bill FAQs</h2>
+    <ShieldCheck className="shrink-0 text-[#026381]" size={26}/>
+    <h2 className="text-2xl font-black text-[#026381] sm:text-3xl">Electricity bill FAQs</h2>
    </div>
 
    <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
     {faqs.map(([q,a])=>
-     <details key={q} className="group rounded-xl border border-[#E7CBD7] bg-[#FFF0F3] p-4 open:bg-white">
+     <details key={q} className="group rounded-xl border border-[#D7E9ED] bg-[#F3F9FB] p-4 open:bg-white">
 
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#63283F]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#026381]">
        <span>{q}</span>
        <ChevronDown size={17} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
       </summary>
@@ -376,7 +376,7 @@ export default function ElectricityBillSectionGuide(){
    </div>
 
    <p className="mt-5 text-xs leading-6 text-slate-600">
-    Learn more about appliance energy labels from the <a href="https://udit.beeindia.gov.in/standards-labeling/" target="_blank" rel="noreferrer" className="font-bold text-[#63283F] underline">Bureau of Energy Efficiency</a>. For tariff and billing questions, contact your electricity provider.
+    Learn more about appliance energy labels from the <a href="https://udit.beeindia.gov.in/standards-labeling/" target="_blank" rel="noreferrer" className="font-bold text-[#026381] underline">Bureau of Energy Efficiency</a>. For tariff and billing questions, contact your electricity provider.
    </p>
   </section>
 

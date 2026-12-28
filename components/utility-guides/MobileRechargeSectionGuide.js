@@ -56,33 +56,33 @@ export default function MobileRechargeSectionGuide(){
 
  return <div className="mt-10 space-y-9 sm:space-y-12">
 
-  <section className="overflow-hidden rounded-[30px] border border-[#DED8F8] bg-[#F4F1FF]">
+  <section className="overflow-hidden rounded-[30px] border border-[#C6E0E7] bg-[#EAF7F9]">
 
    <div className="grid items-end gap-6 p-6 sm:p-10 lg:grid-cols-2">
 
     <div>
-     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#5143AE]">
+     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#026381]">
       <Smartphone size={17}/> Mobile recharge &amp; postpaid bills
      </p>
 
-     <h2 className="mt-3 text-3xl font-black leading-tight text-[#28235D] sm:text-5xl">
+     <h2 className="mt-3 text-3xl font-black leading-tight text-[#0C3D4C] sm:text-5xl">
       Stay connected on your terms.
      </h2>
     </div>
 
     <div>
-     <p className="text-sm leading-7 text-[#51496E]">
+     <p className="text-sm leading-7 text-[#28515E]">
       Find a mobile plan that fits everyday needs. Explore recharge categories,
       understand postpaid bills and review payment details before confirmation.
      </p>
 
      <div className="mt-4 flex flex-wrap gap-3">
 
-      <a href="#mobile-plan-explorer" className="rounded-xl bg-[#4338CA] px-5 py-3 text-sm font-bold text-white">
+      <a href="#mobile-plan-explorer" className="rounded-xl bg-[#026381] px-5 py-3 text-sm font-bold text-white">
        Compare plan types
       </a>
 
-      <Link href="/service-payment/recharge-history" className="inline-flex items-center gap-2 rounded-xl border border-[#C7BDF1] bg-white px-5 py-3 text-sm font-bold text-[#4338CA]">
+      <Link href="/service-payment/recharge-history" className="inline-flex items-center gap-2 rounded-xl border border-[#C6E0E7] bg-white px-5 py-3 text-sm font-bold text-[#026381]">
        <ReceiptText size={16}/> Recharge history
       </Link>
 
@@ -94,11 +94,11 @@ export default function MobileRechargeSectionGuide(){
 
   </section>
 
-  <section className="overflow-hidden rounded-[28px] border border-[#E1DDF0] bg-white">
+  <section className="overflow-hidden rounded-[28px] border border-[#D7E9ED] bg-white">
 
    <div className="p-6 sm:p-8">
 
-    <h2 className="text-2xl font-black text-[#28235D] sm:text-3xl">
+    <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
      Prepaid or postpaid: what suits your routine?
     </h2>
 
@@ -113,12 +113,12 @@ export default function MobileRechargeSectionGuide(){
     <table className="w-full min-w-[540px] text-left text-sm">
 
      <thead>
-      <tr className="text-[#28235D]">
-       <th scope="col" className="bg-[#F7F6FC] p-4">Compare</th>
-       <th scope="col" className="bg-[#EDE9FE] p-4">
+      <tr className="text-[#0C3D4C]">
+       <th scope="col" className="bg-[#F3F9FB] p-4">Compare</th>
+       <th scope="col" className="bg-[#EAF7F9] p-4">
         <Signal size={18} className="mb-1"/> Prepaid
        </th>
-       <th scope="col" className="bg-[#FFE6DC] p-4">
+       <th scope="col" className="bg-[#E3F3F6] p-4">
         <ReceiptText size={18} className="mb-1"/> Postpaid
        </th>
       </tr>
@@ -131,10 +131,10 @@ export default function MobileRechargeSectionGuide(){
        ["Budgeting","Choose a pack in advance","Review recurring charges"],
        ["What to check","Expiry and add-ons","Due date and previous balance"]
       ].map(([name,a,b])=>
-       <tr key={name} className="border-t border-[#E1DDF0]">
-        <th scope="row" className="bg-[#F7F6FC] p-4 font-bold text-[#28235D]">{name}</th>
-        <td className="bg-[#FCFBFF] p-4 text-slate-700">{a}</td>
-        <td className="bg-[#FFFAF7] p-4 text-slate-700">{b}</td>
+       <tr key={name} className="border-t border-[#D7E9ED]">
+        <th scope="row" className="bg-[#F3F9FB] p-4 font-bold text-[#0C3D4C]">{name}</th>
+        <td className="bg-[#F3F9FB] p-4 text-slate-700">{a}</td>
+        <td className="bg-[#F3F9FB] p-4 text-slate-700">{b}</td>
        </tr>
       )}
      </tbody>
@@ -143,9 +143,9 @@ export default function MobileRechargeSectionGuide(){
    </div>
   </section>
 
-  <section id="mobile-plan-explorer" className="scroll-mt-24 rounded-[28px] bg-[#EEEBFA] p-5 sm:p-9">
+  <section id="mobile-plan-explorer" className="scroll-mt-24 rounded-[28px] bg-[#EAF7F9] p-5 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#28235D] sm:text-3xl">
+   <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
     Find a plan for the way you use your phone
    </h2>
 
@@ -161,7 +161,7 @@ export default function MobileRechargeSectionGuide(){
        aria-pressed={active===i}
        aria-controls="mobile-plan-panel"
        onClick={()=>setActive(i)}
-       className={"flex items-center justify-between gap-3 rounded-2xl border p-4 text-left font-bold transition-colors "+(active===i?"border-[#4338CA] bg-[#312E81] text-white":"border-white bg-white text-[#28235D] hover:border-[#AFA5EF]")}
+       className={"flex items-center justify-between gap-3 rounded-2xl border p-4 text-left font-bold transition-colors "+(active===i?"border-[#026381] bg-[#0C3D4C] text-white":"border-white bg-white text-[#0C3D4C] hover:border-[#B9E3F4]")}
       >
        <span>
         <span className="block text-xs opacity-80">{p[2]}</span>
@@ -180,14 +180,14 @@ export default function MobileRechargeSectionGuide(){
 
      <div className="p-6">
 
-      <h3 className="text-xl font-black text-[#28235D]">{title}</h3>
+      <h3 className="text-xl font-black text-[#0C3D4C]">{title}</h3>
 
       <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
 
       <ul className="mt-4 space-y-2">
        {points.map(p=>
         <li key={p} className="flex gap-2 text-sm leading-6 text-slate-700">
-         <CheckCircle2 size={17} className="mt-1 shrink-0 text-[#5143AE]"/>
+         <CheckCircle2 size={17} className="mt-1 shrink-0 text-[#026381]"/>
          {p}
         </li>
        )}
@@ -199,11 +199,11 @@ export default function MobileRechargeSectionGuide(){
    </div>
   </section>
 
-  <section className="grid items-center gap-8 rounded-[28px] bg-[#272454] p-6 text-white sm:p-10 lg:grid-cols-2">
+  <section className="grid items-center gap-8 rounded-[28px] bg-[#0C3D4C] p-6 text-white sm:p-10 lg:grid-cols-2">
 
    <div>
 
-    <p className="flex items-center gap-2 text-sm font-bold text-[#C7B9FF]">
+    <p className="flex items-center gap-2 text-sm font-bold text-[#B9E3F4]">
      <Wifi size={18}/> Data usage planner
     </p>
 
@@ -211,7 +211,7 @@ export default function MobileRechargeSectionGuide(){
      Plan around your data needs
     </h2>
 
-    <p className="mt-3 text-sm leading-7 text-[#E1DCF8]">
+    <p className="mt-3 text-sm leading-7 text-[#C6E0E7]">
      Choose a daily usage target and a planning period. This calculator
      helps compare allowances; it is not a live telecom plan.
     </p>
@@ -227,7 +227,7 @@ export default function MobileRechargeSectionGuide(){
       step="0.5"
       value={daily}
       onChange={e=>setDaily(Number(e.target.value))}
-      className="mt-4 block w-full accent-[#C4B5FD]"
+      className="mt-4 block w-full accent-[#B9E3F4]"
      />
 
     </label>
@@ -241,7 +241,7 @@ export default function MobileRechargeSectionGuide(){
        type="button"
        aria-pressed={days===d}
        onClick={()=>setDays(d)}
-       className={"rounded-xl border px-4 py-2 text-sm font-bold "+(days===d?"bg-[#FFDDD2] text-[#45263C]":"border-white/30 text-white")}
+       className={"rounded-xl border px-4 py-2 text-sm font-bold "+(days===d?"bg-[#DFF3F7] text-[#0C3D4C]":"border-white/30 text-white")}
       >
        {d} days
       </button>
@@ -251,7 +251,7 @@ export default function MobileRechargeSectionGuide(){
     </div>
    </div>
 
-   <div aria-live="polite" className="rounded-[24px] bg-[#F4F1FF] p-8 text-[#28235D]">
+   <div aria-live="polite" className="rounded-[24px] bg-[#EAF7F9] p-8 text-[#0C3D4C]">
 
     <p className="font-bold">Your total data target</p>
 
@@ -266,7 +266,7 @@ export default function MobileRechargeSectionGuide(){
     <button
      type="button"
      onClick={()=>{setDaily(1.5);setDays(28);}}
-     className="mt-5 text-sm font-bold text-[#4338CA] underline"
+     className="mt-5 text-sm font-bold text-[#026381] underline"
     >
      Reset planner
     </button>
@@ -275,17 +275,17 @@ export default function MobileRechargeSectionGuide(){
   </section>
 
 
-  <section className="grid overflow-hidden rounded-[28px] border border-[#F6D8D0] bg-[#FFF1EB] md:grid-cols-[0.82fr_1.18fr]">
+  <section className="grid overflow-hidden rounded-[28px] border border-[#C6E0E7] bg-[#F3F9FB] md:grid-cols-[0.82fr_1.18fr]">
 
    <Photo file="operator" alt="Mobile phone and SIM card" style="min-h-[240px]"/>
 
    <div className="p-7 sm:p-10">
 
-    <h2 className="text-2xl font-black text-[#78382F]">
+    <h2 className="text-2xl font-black text-[#026381]">
      Changed your network but kept your number?
     </h2>
 
-    <p className="mt-3 text-sm leading-7 text-[#744D45]">
+    <p className="mt-3 text-sm leading-7 text-[#28515E]">
      Mobile Number Portability lets subscribers retain their number when changing
      providers. Confirm the current active operator and applicable telecom circle before recharge.
     </p>
@@ -294,7 +294,7 @@ export default function MobileRechargeSectionGuide(){
      href="https://trai.gov.in/faqcategory/mobile-number-portability"
      target="_blank"
      rel="noopener noreferrer"
-     className="mt-5 inline-block text-sm font-bold text-[#9B4030] underline"
+     className="mt-5 inline-block text-sm font-bold text-[#026381] underline"
     >
      Read TRAI&apos;s mobile number portability guidance
     </a>
@@ -302,9 +302,9 @@ export default function MobileRechargeSectionGuide(){
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-[#E6E3F2] bg-white p-6 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#28235D]">
+   <h2 className="text-2xl font-black text-[#0C3D4C]">
     How to make a mobile recharge
    </h2>
 
@@ -317,11 +317,11 @@ export default function MobileRechargeSectionGuide(){
      ["Receipt","Complete payment and retain its reference."]
     ].map(([h,t],i)=>
 
-     <li key={h} className="border-t-4 border-[#C4B5FD] pt-4">
+     <li key={h} className="border-t-4 border-[#B9E3F4] pt-4">
 
-      <span className="text-2xl font-black text-[#5143AE]">{i+1}</span>
+      <span className="text-2xl font-black text-[#026381]">{i+1}</span>
 
-      <h3 className="mt-2 font-black text-[#28235D]">{h}</h3>
+      <h3 className="mt-2 font-black text-[#0C3D4C]">{h}</h3>
 
       <p className="mt-1 text-sm leading-6 text-slate-600">{t}</p>
 
@@ -334,20 +334,20 @@ export default function MobileRechargeSectionGuide(){
 
   <section className="grid gap-5 lg:grid-cols-2">
 
-   <div className="rounded-[28px] border border-[#CCE9DB] bg-[#EDF9F3] p-6 sm:p-8">
+   <div className="rounded-[28px] border border-[#D7E9ED] bg-[#EAF5ED] p-6 sm:p-8">
 
-    <h2 className="text-2xl font-black text-[#27634E]">
+    <h2 className="text-2xl font-black text-[#356A42]">
      Recharge safety checklist
     </h2>
 
-    <p aria-live="polite" className="mt-2 text-sm font-bold text-[#27634E]">
+    <p aria-live="polite" className="mt-2 text-sm font-bold text-[#356A42]">
      {checked.length} of {tips.length} checks completed
     </p>
 
-    <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#CBE4D8]">
+    <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#D7E9ED]">
 
      <div
-      className="h-full rounded-full bg-[#27634E] transition-all"
+      className="h-full rounded-full bg-[#356A42] transition-all"
       style={{width:(checked.length/tips.length*100)+"%"}}
      />
 
@@ -357,7 +357,7 @@ export default function MobileRechargeSectionGuide(){
 
      {tips.map((tip,i)=>
 
-      <label key={tip} className="flex cursor-pointer items-start gap-3 rounded-xl bg-white p-4 text-sm leading-6 text-[#28584A]">
+      <label key={tip} className="flex cursor-pointer items-start gap-3 rounded-xl bg-white p-4 text-sm leading-6 text-[#28515E]">
 
        <input
         type="checkbox"
@@ -366,7 +366,7 @@ export default function MobileRechargeSectionGuide(){
          const c=e.target.checked;
          setChecked(old=>c?[...old,i]:old.filter(n=>n!==i));
         }}
-        className="mt-1 h-4 w-4 shrink-0 accent-[#27634E]"
+        className="mt-1 h-4 w-4 shrink-0 accent-[#356A42]"
        />
 
        {tip}
@@ -380,16 +380,16 @@ export default function MobileRechargeSectionGuide(){
     <button
      type="button"
      onClick={()=>setChecked([])}
-     className="mt-5 text-sm font-bold text-[#27634E] underline"
+     className="mt-5 text-sm font-bold text-[#356A42] underline"
     >
      Reset checklist
     </button>
 
    </div>
 
-   <div className="rounded-[28px] border border-[#E6E3F2] bg-white p-6 sm:p-8">
+   <div className="rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-8">
 
-    <h2 className="text-2xl font-black text-[#28235D]">
+    <h2 className="text-2xl font-black text-[#0C3D4C]">
      Understand your transaction status
     </h2>
 
@@ -416,16 +416,16 @@ export default function MobileRechargeSectionGuide(){
 
     </div>
 
-    <Link href="/service-payment/recharge-history" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#4338CA]">
+    <Link href="/service-payment/recharge-history" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#026381]">
      <ReceiptText size={17}/> Recharge history
     </Link>
 
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-[#DED8F8] bg-white p-6 sm:p-10">
+  <section className="rounded-[28px] border border-[#C6E0E7] bg-white p-6 sm:p-10">
 
-   <h2 className="text-2xl font-black text-[#28235D] sm:text-3xl">
+   <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
     Mobile recharge questions, answered
    </h2>
 
@@ -433,9 +433,9 @@ export default function MobileRechargeSectionGuide(){
 
     {faqs.map(([q,a])=>
 
-     <details key={q} className="group rounded-xl border border-[#E4DEF8] bg-[#F9F7FF] px-5 py-4 open:bg-white">
+     <details key={q} className="group rounded-xl border border-[#C6E0E7] bg-[#F3F9FB] px-5 py-4 open:bg-white">
 
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#28235D]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#0C3D4C]">
 
        {q}
 

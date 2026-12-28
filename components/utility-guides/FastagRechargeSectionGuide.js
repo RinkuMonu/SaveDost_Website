@@ -7,7 +7,7 @@ import {CarFront, ReceiptText, ChevronDown, CheckCircle2, ShieldCheck, AlertTria
 const base="/utility-bills/fastag/journey-real/";
 
 const states=[
- ["Active","Your tag is ready when the issuer confirms it is active and the usable balance covers the applicable toll.","border-blue-200 bg-blue-50 text-[#143D79]"],
+ ["Active","Your tag is ready when the issuer confirms it is active and the usable balance covers the applicable toll.","border-blue-200 bg-blue-50 text-[#123D5A]"],
  ["Low balance","Top up the linked account, then check that the credit has reached your available balance before travel.","border-amber-200 bg-amber-50 text-amber-900"],
  ["Blocked or inactive","Ask your issuer about the restriction, account verification or replacement. Recharging alone may not restore access.","border-rose-200 bg-rose-50 text-rose-900"],
 ];
@@ -49,7 +49,7 @@ function Photo({file,alt,style=""}){
 
 const money=n=>n.toLocaleString("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
 
-const inputClass="mt-2 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-[#143D79] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#143D79]";
+const inputClass="mt-2 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-[#123D5A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#123D5A]";
 
 export default function FastagRechargeSectionGuide(){
  const [oneWay,setOneWay]=useState("350");
@@ -66,12 +66,12 @@ export default function FastagRechargeSectionGuide(){
  const percentage=checked.length/checklist.length*100;
 
  return <div className="mt-10 space-y-9 sm:space-y-12">
-  <section className="overflow-hidden rounded-[30px] bg-[#143D79] text-white">
+  <section className="overflow-hidden rounded-[30px] bg-[#123D5A] text-white">
    <Photo file="expressway" alt="Vehicles travelling on an Indian highway" style="h-[230px] sm:h-[340px] lg:h-[400px]"/>
 
    <div className="grid gap-6 p-6 sm:p-9 lg:grid-cols-[1.6fr_1fr] lg:items-center">
     <div>
-     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#D8F36D]">
+     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#B9E3F4]">
       <CarFront size={18}/> FASTag recharge &amp; toll payments
      </p>
 
@@ -84,11 +84,11 @@ export default function FastagRechargeSectionGuide(){
      </p>
     </div>
 
-    <div className="rounded-2xl bg-[#D8F36D] p-5 text-[#17325B]">
+    <div className="rounded-2xl bg-[#B9E3F4] p-5 text-[#0C3D4C]">
      <h3 className="text-lg font-extrabold">Plan your next drive</h3>
      <p className="mt-2 text-sm leading-6">Estimate how much to add to your available balance.</p>
 
-     <a href="#fastag-planner" className="mt-4 block rounded-xl bg-[#143D79] px-4 py-3 text-center text-sm font-bold text-white hover:bg-[#102C58]">
+     <a href="#fastag-planner" className="mt-4 block rounded-xl bg-[#123D5A] px-4 py-3 text-center text-sm font-bold text-white hover:bg-[#0C3D4C]">
       Open journey planner
      </a>
 
@@ -99,8 +99,8 @@ export default function FastagRechargeSectionGuide(){
    </div>
   </section>
 
-  <section id="fastag-planner" className="scroll-mt-24 rounded-[28px] border border-[#D7E3AF] bg-[#F5F8EE] p-5 sm:p-9">
-   <h2 className="text-2xl font-black text-[#143D79] sm:text-3xl">Journey budget &amp; top-up planner</h2>
+  <section id="fastag-planner" className="scroll-mt-24 rounded-[28px] border border-[#D7E9ED] bg-[#EAF5ED] p-5 sm:p-9">
+   <h2 className="text-2xl font-black text-[#123D5A] sm:text-3xl">Journey budget &amp; top-up planner</h2>
    <p className="mt-2 text-sm leading-6 text-slate-600">Enter your own estimated toll expenses and usable balance. No payment is initiated here.</p>
 
    <div className="mt-6 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
@@ -122,7 +122,7 @@ export default function FastagRechargeSectionGuide(){
      </label>
 
      <label className="flex items-center gap-3 text-sm font-bold text-slate-700">
-      <input type="checkbox" checked={returnTrip} onChange={e=>setReturnTrip(e.target.checked)} className="h-5 w-5 accent-[#143D79]"/>
+      <input type="checkbox" checked={returnTrip} onChange={e=>setReturnTrip(e.target.checked)} className="h-5 w-5 accent-[#123D5A]"/>
       Include an estimated return trip
      </label>
 
@@ -131,9 +131,9 @@ export default function FastagRechargeSectionGuide(){
      </p>
     </div>
 
-    <div aria-live="polite" className="rounded-2xl bg-[#143D79] p-6 text-white">
+    <div aria-live="polite" className="rounded-2xl bg-[#123D5A] p-6 text-white">
      <p className="text-sm text-blue-100">Estimated additional recharge</p>
-     <p className="mt-2 break-words text-3xl font-black text-[#D8F36D] sm:text-4xl">{valid?money(needed):"—"}</p>
+     <p className="mt-2 break-words text-3xl font-black text-[#B9E3F4] sm:text-4xl">{valid?money(needed):"—"}</p>
 
      {valid?<div className="mt-5 space-y-3 border-t border-white/20 pt-4 text-sm">
       <div className="flex justify-between gap-3"><span>Estimated tolls</span><strong>{money(estimated)}</strong></div>
@@ -148,18 +148,18 @@ export default function FastagRechargeSectionGuide(){
    <Photo file="toll-process" alt="Highway toll plaza and entry lanes" style="min-h-[230px] rounded-2xl lg:min-h-full"/>
 
    <div>
-    <h2 className="text-2xl font-black text-[#143D79] sm:text-3xl">
+    <h2 className="text-2xl font-black text-[#123D5A] sm:text-3xl">
      What happens at an electronic toll?
     </h2>
 
     <ol className="mt-6 space-y-0">
      {steps.map(([title,desc],i)=>
       <li key={title} className="relative flex gap-4 pb-5 last:pb-0">
-       <div aria-hidden="true" className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D8F36D] font-black text-[#143D79]">{i+1}</div>
+       <div aria-hidden="true" className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B9E3F4] font-black text-[#123D5A]">{i+1}</div>
        {i<steps.length-1&&<div aria-hidden="true" className="absolute left-[17px] top-9 h-full border-l-2 border-dashed border-slate-300"/>}
 
        <div className="pb-1">
-        <h3 className="font-bold text-[#143D79]">{title}</h3>
+        <h3 className="font-bold text-[#123D5A]">{title}</h3>
         <p className="mt-1 text-sm leading-6 text-slate-600">{desc}</p>
        </div>
       </li>
@@ -168,14 +168,14 @@ export default function FastagRechargeSectionGuide(){
    </div>
   </section>
 
-  <section id="fastag-status-check" className="scroll-mt-24 rounded-[28px] bg-[#E9EFFB] p-5 sm:p-9">
-   <h2 className="text-2xl font-black text-[#143D79]">Understand your tag status</h2>
+  <section id="fastag-status-check" className="scroll-mt-24 rounded-[28px] bg-[#EAF7F9] p-5 sm:p-9">
+   <h2 className="text-2xl font-black text-[#123D5A]">Understand your tag status</h2>
    <p className="mt-2 text-sm leading-6 text-slate-600">Choose a status below for guidance. This is not a live account lookup.</p>
 
    <div className="mt-5 grid gap-4 md:grid-cols-[0.8fr_1.2fr]">
     <div className="space-y-2">
      {states.map(([label],i)=>
-      <button type="button" key={label} aria-pressed={status===i} aria-controls="fastag-state" onClick={()=>setStatus(i)} className={"block w-full rounded-xl px-4 py-3 text-left text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#143D79] "+(status===i?"bg-[#143D79] text-white":"bg-white text-[#143D79] hover:bg-blue-100")}>{label}</button>
+      <button type="button" key={label} aria-pressed={status===i} aria-controls="fastag-state" onClick={()=>setStatus(i)} className={"block w-full rounded-xl px-4 py-3 text-left text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#123D5A] "+(status===i?"bg-[#123D5A] text-white":"bg-white text-[#123D5A] hover:bg-blue-100")}>{label}</button>
      )}
     </div>
 
@@ -194,7 +194,7 @@ export default function FastagRechargeSectionGuide(){
    </div>
 
    <div className="p-6 sm:p-9">
-    <h2 className="text-2xl font-black text-[#143D79]">Match the vehicle, issuer and tag</h2>
+    <h2 className="text-2xl font-black text-[#123D5A]">Match the vehicle, issuer and tag</h2>
 
     <div className="mt-5 grid gap-5 md:grid-cols-3">
      {[
@@ -202,8 +202,8 @@ export default function FastagRechargeSectionGuide(){
       ["Issuer","Identify the actual issuing bank from its app, statement or original tag information. Select that issuer in the recharge form."],
       ["Windscreen","Keep one active tag for the registered vehicle and follow the issuer's fitting instructions. Do not peel and reuse another vehicle's sticker."],
      ].map(([t,d])=>
-      <article key={t} className="border-t-4 border-[#B8D74D] pt-3">
-       <h3 className="font-extrabold text-[#143D79]">{t}</h3>
+      <article key={t} className="border-t-4 border-[#B9E3F4] pt-3">
+       <h3 className="font-extrabold text-[#123D5A]">{t}</h3>
        <p className="mt-2 text-sm leading-6 text-slate-600">{d}</p>
       </article>
      )}
@@ -212,7 +212,7 @@ export default function FastagRechargeSectionGuide(){
   </section>
 
   <section className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9">
-   <h2 className="text-2xl font-black text-[#143D79]">Recharge and toll transaction support</h2>
+   <h2 className="text-2xl font-black text-[#123D5A]">Recharge and toll transaction support</h2>
 
    <div className="mt-5 divide-y divide-slate-200">
     {[
@@ -221,27 +221,27 @@ export default function FastagRechargeSectionGuide(){
      [AlertTriangle,"Unexpected or duplicate toll charge","Note the plaza, vehicle class, time, amount and transaction references. Raise a dispute with your issuer and retain the acknowledgement."],
     ].map(([Icon,t,d])=>
      <article key={t} className="flex gap-4 py-5">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E9EFFB] text-[#143D79]">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF7F9] text-[#123D5A]">
        <Icon size={21}/>
       </span>
       <div>
-       <h3 className="font-extrabold text-[#143D79]">{t}</h3>
+       <h3 className="font-extrabold text-[#123D5A]">{t}</h3>
        <p className="mt-1 text-sm leading-6 text-slate-600">{d}</p>
       </div>
      </article>
     )}
    </div>
 
-   <Link href="/contact" className="inline-block rounded-xl bg-[#143D79] px-5 py-3 text-sm font-bold text-white hover:bg-[#102C58]">
+   <Link href="/contact" className="inline-block rounded-xl bg-[#123D5A] px-5 py-3 text-sm font-bold text-white hover:bg-[#0C3D4C]">
     Contact support
    </Link>
   </section>
 
-  <section className="grid overflow-hidden rounded-[28px] bg-[#F5F8EE] sm:grid-cols-[0.75fr_1.25fr]">
+  <section className="grid overflow-hidden rounded-[28px] bg-[#EAF5ED] sm:grid-cols-[0.75fr_1.25fr]">
    <Photo file="keys" alt="Hand holding vehicle keys" style="min-h-[210px]"/>
 
    <div className="p-6 sm:p-9">
-    <h2 className="text-2xl font-black text-[#143D79]">
+    <h2 className="text-2xl font-black text-[#123D5A]">
      Selling or replacing your vehicle?
     </h2>
 
@@ -251,7 +251,7 @@ export default function FastagRechargeSectionGuide(){
    </div>
   </section>
 
-  <section className="rounded-[28px] bg-[#143D79] p-5 text-white sm:p-9">
+  <section className="rounded-[28px] bg-[#123D5A] p-5 text-white sm:p-9">
    <div className="flex flex-wrap items-center justify-between gap-3">
     <h2 className="flex items-center gap-2 text-2xl font-black">
      <ShieldCheck className="shrink-0" size={25}/> Before you leave
@@ -267,13 +267,13 @@ export default function FastagRechargeSectionGuide(){
    </p>
 
    <div role="progressbar" aria-label="Travel checklist progress" aria-valuemin={0} aria-valuemax={checklist.length} aria-valuenow={checked.length} className="mt-2 h-2 overflow-hidden rounded-full bg-white/20">
-    <div className="h-full rounded-full bg-[#D8F36D] motion-safe:transition-all" style={{width:percentage+"%"}}/>
+    <div className="h-full rounded-full bg-[#B9E3F4] motion-safe:transition-all" style={{width:percentage+"%"}}/>
    </div>
 
    <div className="mt-5 grid gap-3 md:grid-cols-2">
     {checklist.map((item,i)=>
      <label key={item} className="flex cursor-pointer items-start gap-3 rounded-xl bg-white/10 p-4 text-sm leading-6">
-      <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#D8F36D]" checked={checked.includes(i)} onChange={e=>setChecked(old=>e.target.checked?[...old,i]:old.filter(n=>n!==i))}/>
+      <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#B9E3F4]" checked={checked.includes(i)} onChange={e=>setChecked(old=>e.target.checked?[...old,i]:old.filter(n=>n!==i))}/>
       {item}
      </label>
     )}
@@ -285,12 +285,12 @@ export default function FastagRechargeSectionGuide(){
   </section>
 
   <section className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9">
-   <h2 className="text-2xl font-black text-[#143D79] sm:text-3xl">FASTag recharge FAQs</h2>
+   <h2 className="text-2xl font-black text-[#123D5A] sm:text-3xl">FASTag recharge FAQs</h2>
 
    <div className="mt-5 divide-y divide-slate-200">
     {faqs.map(([q,a])=>
      <details key={q} className="group py-4">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-[#143D79]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-[#123D5A]">
        <span>{q}</span>
        <ChevronDown size={18} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
       </summary>
@@ -300,7 +300,7 @@ export default function FastagRechargeSectionGuide(){
    </div>
 
    <p className="mt-4 text-xs leading-6 text-slate-600">
-    For issuer and account-specific rules, refer to the <a href="https://ihmcl.co.in/fastag-user" target="_blank" rel="noreferrer" className="font-bold text-[#143D79] underline">official IHMCL FASTag guidance</a>.
+    For issuer and account-specific rules, refer to the <a href="https://ihmcl.co.in/fastag-user" target="_blank" rel="noreferrer" className="font-bold text-[#123D5A] underline">official IHMCL FASTag guidance</a>.
    </p>
   </section>
  </div>;

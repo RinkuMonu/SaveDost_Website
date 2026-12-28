@@ -14,8 +14,8 @@ const services = [
     name:"Electricity Bill",
     image:"electricity",
     slug:"electricity",
-    color:"#9A570D",
-    light:"#FFF3DC",
+    color:"#026381",
+    light:"#EAF7F9",
     text:"Manage electricity expenses and review your monthly power consumption.",
     details:"Locate the consumer number on your electricity invoice and review energy charges, fixed charges, billing period and due date.",
     required:["Electricity provider","Consumer number","Latest electricity invoice"]
@@ -24,8 +24,8 @@ const services = [
     name:"Water Bill",
     image:"water",
     slug:"water",
-    color:"#12669C",
-    light:"#EAF6FF",
+    color:"#026381",
+    light:"#EAF7F9",
     text:"Review municipal water bills and household connection details.",
     details:"Check your registered water connection and review consumption charges, service charges and outstanding balances before proceeding.",
     required:["Water authority","Consumer ID","Current billing period"]
@@ -34,8 +34,8 @@ const services = [
     name:"Piped Gas",
     image:"gas",
     slug:"piped-gas",
-    color:"#B14B24",
-    light:"#FFF0E7",
+    color:"#026381",
+    light:"#EAF7F9",
     text:"Manage recurring piped natural gas bills for your household.",
     details:"Review your PNG account reference, meter usage, billing period and payable amount according to your gas provider.",
     required:["PNG provider","Customer or BP number","Latest gas invoice"]
@@ -44,8 +44,8 @@ const services = [
     name:"LPG Cylinder",
     image:"cylinder",
     slug:"cylinder",
-    color:"#A33755",
-    light:"#FFF0F4",
+    color:"#026381",
+    light:"#EAF7F9",
     text:"Explore LPG refill services and manage booking references.",
     details:"Use the consumer information associated with your LPG connection. Check distributor instructions and confirm refill details.",
     required:["LPG distributor","Registered mobile or consumer ID","Refill reference"]
@@ -54,8 +54,8 @@ const services = [
     name:"Broadband",
     image:"broadband",
     slug:"broadband",
-    color:"#6945AB",
-    light:"#F2ECFF",
+    color:"#026381",
+    light:"#EAF7F9",
     text:"Keep track of home internet subscriptions and recurring charges.",
     details:"Review your broadband package, account number, billing cycle and any additional service charges before confirming payment.",
     required:["Internet provider","Subscriber ID","Subscription details"]
@@ -64,8 +64,8 @@ const services = [
     name:"Mobile Recharge",
     image:"mobile",
     slug:"mobile",
-    color:"#24744F",
-    light:"#E8F7ED",
+    color:"#356A42",
+    light:"#EAF5ED",
     text:"Review prepaid recharge plans and postpaid mobile bills.",
     details:"Check your operator, mobile number and applicable plan. Review validity and benefits for prepaid plans or outstanding charges for postpaid bills.",
     required:["Mobile operator","Mobile number","Recharge or bill amount"]
@@ -74,8 +74,8 @@ const services = [
     name:"DTH Recharge",
     image:"dth",
     slug:"dth",
-    color:"#4556AA",
-    light:"#EEF0FF",
+    color:"#026381",
+    light:"#EAF7F9",
     text:"Manage television subscriptions and recharge requirements.",
     details:"Confirm the DTH operator and subscriber number. Review your active television package and applicable renewal information.",
     required:["DTH operator","Subscriber ID","Recharge details"]
@@ -84,8 +84,8 @@ const services = [
     name:"OTT Subscription",
     image:"ott",
     slug:"ott",
-    color:"#A13A78",
-    light:"#FCECF6",
+    color:"#026381",
+    light:"#EAF7F9",
     text:"Explore available digital entertainment subscriptions.",
     details:"Review the available subscription plan, validity and redemption conditions. Subscription availability depends on the provider.",
     required:["Subscription provider","Account details where required","Plan validity"]
@@ -94,8 +94,8 @@ const services = [
     name:"FASTag Recharge",
     image:"fastag",
     slug:"fastag",
-    color:"#08736E",
-    light:"#E5F7F4",
+    color:"#026381",
+    light:"#EAF7F9",
     text:"Keep your FASTag account organised before travelling.",
     details:"Confirm your FASTag issuer, vehicle details and account reference. Review the required recharge amount before your next journey.",
     required:["FASTag issuing bank","Vehicle or account number","Recharge amount"]
@@ -104,8 +104,8 @@ const services = [
     name:"Other Bill Payments",
     image:"other",
     href:"/credit-card",
-    color:"#465C70",
-    light:"#EEF3F7",
+    color:"#28515E",
+    light:"#EAF7F9",
     text:"Organise additional recurring payment obligations.",
     details:"Credit card bills, eligible loan repayments and other obligations have different account references and payment requirements. Check the applicable provider instructions.",
     required:["Bill category","Account reference","Provider instructions"]
@@ -182,17 +182,17 @@ export default function BillPaymentsOverview2026() {
   const progress = Math.round(checked.length / safety.length * 100);
 
   return (
-    <div className="bg-[#F5F7F4] px-4 py-8 text-[#17353D] sm:px-7 lg:px-12">
+    <div className="bg-[#F3F9FB] px-4 py-8 text-[#0C3D4C] sm:px-7 lg:px-12">
       <div className="mx-auto max-w-[1320px] space-y-9">
 
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#176A64]">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#026381]">
           <ArrowLeft size={16}/> Back to Home
         </Link>
 
         {/* Hero */}
-        <section className="grid overflow-hidden rounded-[30px] bg-[#12313F] text-white shadow-lg lg:grid-cols-2">
+        <section className="grid overflow-hidden rounded-[30px] bg-[#0C3D4C] text-white shadow-lg lg:grid-cols-2">
           <div className="flex flex-col justify-center p-7 sm:p-12 lg:p-14">
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-[#B9E3AE]">
+            <p className="text-xs font-bold uppercase tracking-[.16em] text-[#B9E3F4]">
               Everyday Payments
             </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">
@@ -203,7 +203,7 @@ export default function BillPaymentsOverview2026() {
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#bill-category-guide" className="inline-flex items-center gap-2 rounded-xl bg-[#C9E9A7] px-5 py-3 text-sm font-bold text-[#173C30] hover:bg-white">
+              <a href="#bill-category-guide" className="inline-flex items-center gap-2 rounded-xl bg-[#B9E3F4] px-5 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-white">
                 Explore Bill Services <ArrowRight size={17}/>
               </a>
               <a href="#bill-budget" className="rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
@@ -244,7 +244,7 @@ export default function BillPaymentsOverview2026() {
                 className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border text-left transition motion-safe:hover:-translate-y-1 hover:shadow-lg"
                 style={{
                   background:service.light,
-                  borderColor:active===index ? service.color : "#E0E7E5"
+                  borderColor:active===index ? service.color : "#D7E9ED"
                 }}
               >
                 <Photo
@@ -305,7 +305,7 @@ export default function BillPaymentsOverview2026() {
         </section>
 
         {/* Payment timeline */}
-        <section className="grid gap-8 rounded-[28px] border border-emerald-100 bg-[#EAF4EC] p-6 sm:p-10 lg:grid-cols-[.85fr_1.15fr]">
+        <section className="grid gap-8 rounded-[28px] border border-emerald-100 bg-[#EAF5ED] p-6 sm:p-10 lg:grid-cols-[.85fr_1.15fr]">
           <div>
             <h2 className="text-3xl font-extrabold">
               A Simpler Way to Manage Recurring Bills
@@ -325,7 +325,7 @@ export default function BillPaymentsOverview2026() {
               ["Confirm and Save","Use the available payment option and retain the transaction reference."]
             ].map(([title,text],index)=>(
               <li key={title} className="flex items-start gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#176B55] text-lg font-bold text-white">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#356A42] text-lg font-bold text-white">
                   {index+1}
                 </span>
                 <div className="border-b border-emerald-200 pb-5">
@@ -338,7 +338,7 @@ export default function BillPaymentsOverview2026() {
         </section>
 
         {/* Calculator */}
-        <section id="bill-budget" className="scroll-mt-28 rounded-[28px] border border-blue-100 bg-[#EAF0FB] p-6 sm:p-10">
+        <section id="bill-budget" className="scroll-mt-28 rounded-[28px] border border-blue-100 bg-[#EAF7F9] p-6 sm:p-10">
           <h2 className="text-3xl font-extrabold">
             Monthly Household Bill Calculator
           </h2>
@@ -379,7 +379,7 @@ export default function BillPaymentsOverview2026() {
               </button>
             </div>
 
-            <div className="rounded-2xl bg-[#243D69] p-7 text-white">
+            <div className="rounded-2xl bg-[#0C3D4C] p-7 text-white">
               <div className="flex items-center gap-3 text-sm font-bold">
                 <WalletCards size={24}/> Estimated Monthly Budget
               </div>
@@ -394,7 +394,7 @@ export default function BillPaymentsOverview2026() {
                       <span>{money(Number(amounts[field]))}</span>
                     </div>
                     <div className="h-2 overflow-hidden rounded-full bg-white/20">
-                      <div className="h-full rounded-full bg-[#B8E49F] transition-all"
+                      <div className="h-full rounded-full bg-[#B9E3F4] transition-all"
                         style={{width:total ? Number(amounts[field])/total*100+"%" : "0%"}}/>
                     </div>
                   </div>
@@ -409,7 +409,7 @@ export default function BillPaymentsOverview2026() {
         </section>
 
         {/* Original editorial content */}
-        <section className="grid overflow-hidden rounded-[28px] border border-amber-100 bg-[#FCF5E7] lg:grid-cols-[.85fr_1.15fr]">
+        <section className="grid overflow-hidden rounded-[28px] border border-amber-100 bg-[#EAF7F9] lg:grid-cols-[.85fr_1.15fr]">
           <Photo
             name="planning"
             alt="Person planning household expenses with a calendar"
@@ -429,7 +429,7 @@ export default function BillPaymentsOverview2026() {
                 [WalletCards,"Maintain Payment Records","Record the payment date, bill category, amount and available transaction reference."]
               ].map(([Icon,title,text])=>(
                 <article key={title} className="flex items-start gap-4 py-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#9B621A]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#026381]">
                     <Icon size={21}/>
                   </span>
                   <div>
@@ -448,9 +448,9 @@ export default function BillPaymentsOverview2026() {
 
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {[
-              [CheckCircle2,"Successful","Keep your available confirmation and reference number.","#EAF8EF","#237344"],
-              [Clock,"Pending","Review the latest transaction status before paying again.","#FFF6DF","#A36515"],
-              [AlertCircle,"Failed or Unclear","Check your account debit status and contact authorised support if necessary.","#FFF0F0","#A53D45"]
+              [CheckCircle2,"Successful","Keep your available confirmation and reference number.","#EAF5ED","#356A42"],
+              [Clock,"Pending","Review the latest transaction status before paying again.","#EAF7F9","#026381"],
+              [AlertCircle,"Failed or Unclear","Check your account debit status and contact authorised support if necessary.","#EAF7F9","#026381"]
             ].map(([Icon,title,text,bg,color])=>(
               <article key={title} className="rounded-2xl p-6"
                 style={{background:bg,borderLeft:"4px solid "+color}}>
@@ -463,7 +463,7 @@ export default function BillPaymentsOverview2026() {
         </section>
 
         {/* Interactive safety checklist */}
-        <section className="grid gap-8 rounded-[28px] border border-teal-100 bg-[#EAF5F3] p-6 sm:p-10 lg:grid-cols-2">
+        <section className="grid gap-8 rounded-[28px] border border-teal-100 bg-[#EAF7F9] p-6 sm:p-10 lg:grid-cols-2">
           <div>
             <ShieldCheck className="text-teal-700" size={36}/>
             <h2 className="mt-4 text-3xl font-extrabold">Bill Payment Safety Checklist</h2>
@@ -523,7 +523,7 @@ export default function BillPaymentsOverview2026() {
 
           <div className="space-y-3">
             {questions.map(([question,answer])=>(
-              <details key={question} className="group rounded-xl border border-slate-200 bg-[#F8FBFA] p-5 open:border-teal-300 open:bg-teal-50">
+              <details key={question} className="group rounded-xl border border-slate-200 bg-[#F3F9FB] p-5 open:border-teal-300 open:bg-teal-50">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold">
                   {question}
                   <ChevronDown size={20} className="shrink-0 text-teal-700 transition-transform group-open:rotate-180"/>
