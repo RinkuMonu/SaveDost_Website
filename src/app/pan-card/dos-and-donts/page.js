@@ -81,7 +81,7 @@ export default function dosforeign() {
     {
       title: "For Assistance",
       desc: [
-        "Email: support@finuniques.in",
+        "Email: Help@finuniques.in",
         "Website: www.savedost.com",
       ],
     },

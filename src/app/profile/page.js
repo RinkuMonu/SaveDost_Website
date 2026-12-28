@@ -457,8 +457,8 @@ export default function ProfilePage() {
               <SupportLink
                 icon={Mail}
                 label="Email us"
-                text="support@finuniques.in"
-                href="mailto:support@finuniques.in"
+                text="Help@finuniques.in"
+                href="mailto:Help@finuniques.in"
               />
             </div>
           </section>

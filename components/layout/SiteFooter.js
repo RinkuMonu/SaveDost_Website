@@ -137,12 +137,6 @@ export default function SiteFooter() {
             </p>
             <div className="mt-5 space-y-3 text-xs text-[#315f6d]">
               <a
-                href="mailto:support@finuniques.in"
-                className="flex items-center gap-2 transition hover:text-[#00a8e8]"
-              >
-                <Mail size={14} /> support@finuniques.in
-              </a>
-              <a
                 href="mailto:Help@finuniques.in"
                 className="flex items-center gap-2 transition hover:text-[#00a8e8]"
               >

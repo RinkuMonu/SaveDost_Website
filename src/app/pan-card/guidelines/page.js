@@ -18,7 +18,7 @@ export default function Guidelines() {
     },
     {
       title: "Contact Us",
-      desc: `For dependable online PAN service support, email support@finuniques.in.`,
+      desc: `For dependable online PAN service support, email Help@finuniques.in.`,
     },
   ];
 

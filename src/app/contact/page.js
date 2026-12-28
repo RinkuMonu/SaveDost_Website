@@ -458,10 +458,10 @@ function Contact() {
 
                   {/* <p className="text-gray-500 text-sm">
                     <a
-                      href="mailto:support@finuniques.in"
+                      href="mailto:Help@finuniques.in"
                       className="hover:underline"
                     >
-                      support@finuniques.in
+                      Help@finuniques.in
                     </a>
                   </p> */}
                 </div>
