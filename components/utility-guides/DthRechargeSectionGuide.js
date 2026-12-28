@@ -268,7 +268,7 @@ export default function DthRechargeSectionGuide(){
     rel="noopener noreferrer"
     className="mt-3 inline-block text-sm font-bold text-[#78551A] underline"
    >
-    Read TRAI's television subscription FAQs
+    Read TRAI&apos;s television subscription FAQs
    </a>
 
   </section>

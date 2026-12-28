@@ -353,7 +353,7 @@ export default function LpgCylinderSectionGuide(){
     </a>
 
     <p className="mt-3 text-xs leading-6 text-[#633A22]">
-     Source: <a href="https://www.iocl.com/download/CitizenCharterofLPG21092026.pdf" target="_blank" rel="noreferrer" className="font-bold underline">IndianOil LPG Citizen Charter</a>. Follow the emergency team's instructions.
+     Source: <a href="https://www.iocl.com/download/CitizenCharterofLPG21092026.pdf" target="_blank" rel="noreferrer" className="font-bold underline">IndianOil LPG Citizen Charter</a>. Follow the emergency team&apos;s instructions.
     </p>
 
    </div>

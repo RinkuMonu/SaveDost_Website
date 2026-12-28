@@ -246,7 +246,7 @@ export default function FastagRechargeSectionGuide(){
     </h2>
 
     <p className="mt-3 text-sm leading-7 text-slate-700">
-     Contact your issuer to close the old FASTag before handing over the vehicle. Follow its process for remaining balance, deposit settlement and tag removal. For a replacement windscreen or damaged tag, request the issuer's instructions rather than transferring a sticker.
+     Contact your issuer to close the old FASTag before handing over the vehicle. Follow its process for remaining balance, deposit settlement and tag removal. For a replacement windscreen or damaged tag, request the issuer&apos;s instructions rather than transferring a sticker.
     </p>
    </div>
   </section>

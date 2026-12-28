@@ -151,7 +151,7 @@ export default function ElectricityBillSectionGuide(){
    </h2>
 
    <p className="mt-2 text-sm leading-6 text-slate-600">
-    The starting values are examples. Enter each appliance's average operating power and daily usage. Set zero hours for an appliance you do not use.
+    The starting values are examples. Enter each appliance&apos;s average operating power and daily usage. Set zero hours for an appliance you do not use.
    </p>
 
    <div className="mt-5 grid gap-4 sm:grid-cols-2">

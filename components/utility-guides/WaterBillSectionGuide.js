@@ -412,7 +412,7 @@ export default function WaterBillSectionGuide(){
    </div>
 
    <p className="mt-5 text-xs leading-6 text-slate-600">
-    For general conservation tips, refer to <a href="https://delhijalboard.delhi.gov.in/jalboard/tips" target="_blank" rel="noreferrer" className="font-bold text-[#205A4B] underline">Delhi Jal Board's water-saving guidance</a>. For billing and tariff queries, consult your own water provider.
+    For general conservation tips, refer to <a href="https://delhijalboard.delhi.gov.in/jalboard/tips" target="_blank" rel="noreferrer" className="font-bold text-[#205A4B] underline">Delhi Jal Board&apos;s water-saving guidance</a>. For billing and tariff queries, consult your own water provider.
    </p>
   </section>
 

@@ -296,7 +296,7 @@ export default function MobileRechargeSectionGuide(){
      rel="noopener noreferrer"
      className="mt-5 inline-block text-sm font-bold text-[#9B4030] underline"
     >
-     Read TRAI's mobile number portability guidance
+     Read TRAI&apos;s mobile number portability guidance
     </a>
 
    </div>

@@ -153,9 +153,9 @@ export default function DigitalGoldSilverOverview(){
      <div>
       <h2 className="text-xl font-extrabold text-[#4D3B1C]">Important: understand digital gold risks</h2>
 
-      <p className="mt-2 text-sm leading-7 text-[#4D3B1C]">SEBI's 8 November 2025 public caution explains that the digital gold and e-gold products discussed in its notice fall outside SEBI's regulatory framework. They carry possible counterparty and operational risks and lack the protections available for SEBI-regulated securities-market investments. Digital gold differs from regulated gold ETFs and Electronic Gold Receipts. For digital silver, check the particular provider's product terms and regulatory status separately.</p>
+      <p className="mt-2 text-sm leading-7 text-[#4D3B1C]">SEBI&apos;s 8 November 2025 public caution explains that the digital gold and e-gold products discussed in its notice fall outside SEBI&apos;s regulatory framework. They carry possible counterparty and operational risks and lack the protections available for SEBI-regulated securities-market investments. Digital gold differs from regulated gold ETFs and Electronic Gold Receipts. For digital silver, check the particular provider&apos;s product terms and regulatory status separately.</p>
 
-      <a href={sebi} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-bold text-[#6B501E] underline">Read SEBI's official public caution</a>
+      <a href={sebi} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-bold text-[#6B501E] underline">Read SEBI&apos;s official public caution</a>
      </div>
     </div>
    </section>
@@ -171,7 +171,7 @@ export default function DigitalGoldSilverOverview(){
       <div className="p-6 sm:p-8">
        <h3 className="text-2xl font-black">Digital Gold</h3>
 
-       <p className="mt-3 text-sm leading-7 text-slate-700">Review the partner's gold purchase and sell options, fineness disclosure, per-gram pricing and holding conditions. The actual quote and order requirements are shown by the provider.</p>
+       <p className="mt-3 text-sm leading-7 text-slate-700">Review the partner&apos;s gold purchase and sell options, fineness disclosure, per-gram pricing and holding conditions. The actual quote and order requirements are shown by the provider.</p>
 
        <Link href="/service-payment/digital-gold" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#88621F] px-5 py-3 text-sm font-bold text-white hover:bg-[#6B501E]">Explore digital gold <ArrowRight size={16}/></Link>
       </div>
@@ -200,7 +200,7 @@ export default function DigitalGoldSilverOverview(){
 
      <h2 className="text-3xl font-black">Know how holdings are recorded and stored</h2>
 
-     <p className="mt-3 text-sm leading-7 text-slate-600">Digital bullion arrangements vary. Review the provider's description of what you own, whether metal is allocated or otherwise backed, and who is responsible for maintaining the records.</p>
+     <p className="mt-3 text-sm leading-7 text-slate-600">Digital bullion arrangements vary. Review the provider&apos;s description of what you own, whether metal is allocated or otherwise backed, and who is responsible for maintaining the records.</p>
 
      <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-700">
       {["Verify the disclosed custodian and holding arrangement.","Check insurance coverage, exclusions and storage time limits.","Understand provider default, dispute and redemption procedures."].map(t=><li key={t} className="flex gap-3">

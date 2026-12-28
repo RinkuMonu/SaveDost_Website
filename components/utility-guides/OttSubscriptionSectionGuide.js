@@ -124,7 +124,7 @@ export default function OttSubscriptionSectionGuide(){
 
   <section id="ott-plan-budget" className="scroll-mt-28 rounded-[28px] border border-[#E2D5F0] bg-white p-6 sm:p-9">
    <h2 className="text-2xl font-black text-[#24143D] sm:text-3xl">Compare your OTT subscription budget</h2>
-   <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Enter the actual price of comparable plans for the same service and benefits. See each plan's effective monthly cost and estimated 12-month spending.</p>
+   <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Enter the actual price of comparable plans for the same service and benefits. See each plan&apos;s effective monthly cost and estimated 12-month spending.</p>
 
    <div className="mt-5 grid gap-4 md:grid-cols-3">
     {["Monthly","Quarterly","Annual"].map((label,i)=>
@@ -171,7 +171,7 @@ export default function OttSubscriptionSectionGuide(){
      </article>
      <article className="rounded-2xl border border-[#EDD0DE] bg-white p-5">
       <h3 className="font-extrabold text-[#8D3159]">Voucher redemption</h3>
-      <p className="mt-2 text-sm leading-6 text-slate-600">Where a voucher is offered, redeem it through the provider's official instructions. Check region, expiration date and eligible plans before payment.</p>
+      <p className="mt-2 text-sm leading-6 text-slate-600">Where a voucher is offered, redeem it through the provider&apos;s official instructions. Check region, expiration date and eligible plans before payment.</p>
      </article>
     </div>
    </div>
