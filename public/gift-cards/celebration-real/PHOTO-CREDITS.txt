@@ -1,0 +1,10 @@
+Illustrative real photography. Pexels license: https://www.pexels.com/license/
+hero.jpg | Pexels photo 31884819 | https://www.pexels.com/photo/31884819/
+voucher.jpg | Pexels photo 6651190 | https://www.pexels.com/photo/6651190/
+shopping.jpg | Pexels photo 7155936 | https://www.pexels.com/photo/7155936/
+dining.jpg | Pexels photo 9961870 | https://www.pexels.com/photo/9961870/
+travel.jpg | Pexels photo 33808642 | https://www.pexels.com/photo/33808642/
+cinema.jpg | Pexels photo 7234228 | https://www.pexels.com/photo/7234228/
+groceries.jpg | Pexels photo 9070110 | https://www.pexels.com/photo/9070110/
+occasion.jpg | Pexels photo 7489219 | https://www.pexels.com/photo/7489219/
+corporate.jpg | Pexels photo 6690454 | https://www.pexels.com/photo/6690454/

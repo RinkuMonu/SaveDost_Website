@@ -200,24 +200,24 @@ const offerImages = {
 
 const serviceOfferImages = {
   mobile: [
-    "/utility-bills/mobile/real/offer-phone.jpg",
-    "/utility-bills/mobile/real/offer-app.jpg",
-    "/utility-bills/mobile/real/offer-payment.jpg",
+    "/utility-bills/mobile/editorial-real/offer-phone.jpg",
+    "/utility-bills/mobile/editorial-real/offer-app.jpg",
+    "/utility-bills/mobile/editorial-real/offer-payment.jpg",
   ],
   fastag: [
-    "/utility-bills/fastag/real/offer-toll.jpg",
-    "/utility-bills/fastag/real/offer-highway.jpg",
-    "/utility-bills/fastag/real/offer-windscreen.jpg",
+    "/utility-bills/fastag/journey-real/offer-toll.jpg",
+    "/utility-bills/fastag/journey-real/offer-highway.jpg",
+    "/utility-bills/fastag/journey-real/offer-windscreen.jpg",
   ],
   dth: [
-    "/utility-bills/dth/real/offer-tv.jpg",
-    "/utility-bills/dth/real/offer-remote.jpg",
-    "/utility-bills/dth/real/offer-dishes.jpg",
+    "/utility-bills/dth/cinema-real/offer-tv.jpg",
+    "/utility-bills/dth/cinema-real/offer-remote.jpg",
+    "/utility-bills/dth/cinema-real/offer-dishes.jpg",
   ],
   electricity: [
-    "/utility-bills/electricity/real/offer-meter.jpg",
-    "/utility-bills/electricity/real/offer-bulb.jpg",
-    "/utility-bills/electricity/real/offer-grid.jpg",
+    "/utility-bills/electricity/power-real/offer-meter.jpg",
+    "/utility-bills/electricity/power-real/offer-bulb.jpg",
+    "/utility-bills/electricity/power-real/offer-grid.jpg",
   ],
   "loan-emi": ["/financial-payments/loan-emi.png", "/loan/loan2.png", "/image/loan-img.png"],
   insurance: [
@@ -226,19 +226,19 @@ const serviceOfferImages = {
     "/insurance/i3.png",
   ],
   "piped-gas": [
-    "/image/lpg-cylinder.jpg",
-    "/recurring-mandates/autopay-planning.jpg",
-    "/recurring-mandates/enach-records.jpg",
+    "/utility-bills/gas/real/offer-stove.jpg",
+    "/utility-bills/gas/real/offer-app.jpg",
+    "/utility-bills/gas/real/offer-payment.jpg",
   ],
   cylinder: [
-    "/dmt/domestic-transfer-real.jpg",
-    "/expense-cards/business-expenses-real.jpg",
-    "/upi-qr/merchant-payment-records.jpg",
+    "/utility-bills/lpg/refill-real/offer-cylinder.jpg",
+    "/utility-bills/lpg/refill-real/offer-app.jpg",
+    "/utility-bills/lpg/refill-real/offer-payment.jpg",
   ],
   water: [
-    "/utility-bills/water/real/offer-treatment.jpg",
-    "/utility-bills/water/real/offer-tap.jpg",
-    "/utility-bills/water/real/offer-handwashing.jpg",
+    "/utility-bills/water/fresh-real/offer-treatment.jpg",
+    "/utility-bills/water/fresh-real/offer-tap.jpg",
+    "/utility-bills/water/fresh-real/offer-handwashing.jpg",
   ],
   broadband: [
     "/image/onboarding-distributor.jpg",
@@ -325,7 +325,11 @@ const serviceOfferImages = {
     "/upi-cashpoint/offer-zero-card.jpg",
     "/upi-cashpoint/cash-outlet-overview.jpg",
   ],
-  ott: ["/service-providers/subscription/netflix.svg", "/home/easy-payment3d.png", "/bbps/billpayment.png"],
+  ott: [
+    "/utility-bills/ott/stream-real/offer-stream.jpg",
+    "/utility-bills/ott/stream-real/offer-app.jpg",
+    "/utility-bills/ott/stream-real/offer-payment.jpg",
+  ],
   "upi-autopay": [
     "/bill-payments/custom/bill-payments-hero.jpg",
     "/expense-cards/ec-software.jpg",
@@ -405,29 +409,40 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
   const isFastag = serviceSlug === "fastag";
   const isElectricity = serviceSlug === "electricity";
   const isWater = serviceSlug === "water";
-  const usesPhotos = isMobile || isDth || isFastag || isElectricity || isWater;
-  const offers = isMobile ? [
-    ["Recharge offers", "Check the app for offers on eligible prepaid or postpaid transactions.", BadgePercent, "Check recharge offers", "App offers"],
+  const isPipedGas = serviceSlug === "piped-gas";
+  const isLpg = serviceSlug === "cylinder";
+  const isOtt = serviceSlug === "ott";
+  const usesPhotos = isOtt || isLpg || isMobile || isDth || isFastag || isElectricity || isWater || isPipedGas;
+  const offers = isOtt ? [
+    ["Streaming plan offers","Review available promotions for your selected subscription and plan validity.", BadgePercent, "Explore streaming offers", "Plan offers"],
+    ["Entertainment app rewards","Check eligibility and reward conditions for OTT subscriptions in the finUnique app.", Gift, "View app rewards", "App rewards"],
+    ["Subscription payment offers","Compare available payment-method promotions and their terms before renewing.", WalletCards, "Check payment offers", "Payment offers"],
+  ] : isLpg ? [
+    ["LPG refill offers","Review available promotions for your selected LPG provider and refill booking.", BadgePercent, "Explore refill offers", "Refill offers"],
+    ["App rewards","Check the app for eligible cylinder-booking rewards and applicable conditions.", Gift, "View app rewards", "App rewards"],
+    ["Payment offers","Review qualifying payment methods and their terms before paying for a refill.", WalletCards, "Check payment offers", "Payment offers"],
+  ] : isMobile ? [
+    ["Mobile recharge promotions", "Review eligible offers for your operator and selected recharge pack.", BadgePercent, "Check recharge offers", "Recharge offers"],
     ["App rewards", "Review available mobile recharge rewards and their eligibility in the app.", Gift, "View app rewards", "Rewards"],
     ["Payment offers", "Review any eligible payment-method promotions before you confirm.", WalletCards, "Check payment offers", "Payment offers"],
   ] : isDth ? [
     [
       "DTH recharge offers",
-      "Check available promotions for eligible DTH subscription recharges.",
+      "Review current promotions for your DTH provider and subscription amount.",
       BadgePercent,
       "View DTH offers",
       "Recharge offers"
     ],
     [
       "App rewards",
-      "Review any rewards linked to your DTH operator and recharge amount.",
+      "Check eligible DTH recharge rewards and qualifying conditions in the finUnique app.",
       Gift,
       "Check app rewards",
       "App rewards"
     ],
     [
       "Payment offers",
-      "Check whether your chosen payment method has an eligible DTH offer.",
+      "Review payment-method eligibility and offer terms before renewing your TV subscription.",
       WalletCards,
       "View payment offers",
       "Payment offers"
@@ -435,21 +450,21 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
   ] : isFastag ? [
     [
       "FASTag recharge offers",
-      "Review any eligible recharge promotions in the app.",
+      "Check current promotions for your FASTag issuer and eligible recharge amount.",
       BadgePercent,
       "View FASTag offers",
       "Recharge offers"
     ],
     [
       "Travel payment rewards",
-      "Check available rewards for eligible FASTag top-ups.",
+      "Review app reward eligibility and conditions before your next highway trip.",
       Gift,
       "Check app rewards",
       "App rewards"
     ],
     [
       "Payment-method offers",
-      "Review qualifying payment-method promotions before confirming a top-up.",
+      "Compare available payment-method offers and their terms before confirming your recharge.",
       WalletCards,
       "View payment offers",
       "Payment offers"
@@ -457,29 +472,33 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
   ] : isElectricity ? [
     [
       "Electricity bill offers",
-      "Review current promotions for eligible electricity bill payments.",
+      "Review available offers for your selected electricity provider and bill amount.",
       CalendarCheck2,
       "Check bill offers",
       "Bill offers"
     ],
     [
       "App rewards",
-      "Check whether your electricity provider has eligible app rewards.",
+      "Check app reward eligibility and conditions for electricity bill transactions.",
       Gift,
       "View app rewards",
       "App rewards"
     ],
     [
       "Payment-method offers",
-      "Review any payment offers that apply to your electricity bill.",
+      "Compare eligible payment-method offers before confirming your electricity bill payment.",
       WalletCards,
       "Check payment offers",
       "Payment offers"
     ],
   ] : isWater ? [
-    ["Water bill offers", "Check current promotions for eligible water bill payments.", CalendarCheck2, "Check bill offers", "Bill offers"],
-    ["App rewards", "Review whether rewards apply to your selected water provider.", Gift, "View app rewards", "App rewards"],
-    ["Payment-method offers", "Check the terms of available offers for your chosen payment method.", WalletCards, "Check payment offers", "Payment offers"],
+    ["Water bill offers", "Review available payment promotions for your water board and outstanding bill.", CalendarCheck2, "Check bill offers", "Bill offers"],
+    ["App rewards", "Check app reward eligibility for your selected water account and payment.", Gift, "View app rewards", "App rewards"],
+    ["Payment-method offers", "Review qualifying payment options and applicable terms before confirming your water bill.", WalletCards, "Check payment offers", "Payment offers"],
+  ] : isPipedGas ? [
+    ["PNG bill offers", "Check current offers for your selected piped gas provider and bill amount.", CalendarCheck2, "Explore PNG offers", "Bill offers"],
+    ["App payment rewards", "Review gas bill payment rewards and their eligibility in the finUnique app.", Gift, "Check app rewards", "App rewards"],
+    ["Payment-method benefits", "Check the terms of payment-method promotions before confirming your PNG bill.", WalletCards, "View payment offers", "Payment offers"],
   ] : offerGroups[category];
   const images = serviceOfferImages[serviceSlug] || offerImages[category];
 
@@ -496,14 +515,14 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
 
   return (
     <>
-      <section className="mt-8 overflow-hidden rounded-[26px] border border-[#d4e9ed] bg-[linear-gradient(135deg,#f0fafb,#ffffff_52%,#f2f9ed)] px-4 py-8 shadow-[0_14px_34px_rgba(12,61,76,.07)] sm:px-7 sm:py-10">
+      <section className={isOtt ? "mt-8 overflow-hidden rounded-[26px] border border-[#E2D5F0] bg-[#F0EDF8] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isLpg ? "mt-8 overflow-hidden rounded-[26px] border border-[#EAD3BD] bg-[#FFF7EF] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isWater ? "mt-8 overflow-hidden rounded-[26px] border border-[#BFDCD1] bg-[#E1F5EE] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isElectricity ? "mt-8 overflow-hidden rounded-[26px] border border-[#E7CBD7] bg-[#FFF0F3] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isFastag ? "mt-8 overflow-hidden rounded-[26px] border border-[#D7E3AF] bg-[#F5F8EE] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isDth ? "mt-8 overflow-hidden rounded-[26px] border border-[#E7D6B0] bg-[#F8F4EA] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isMobile ? "mt-8 rounded-[26px] border border-[#E1DAFA] bg-[#F4F1FF] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : isPipedGas ? "mt-8 overflow-hidden rounded-[26px] border border-[#E7D5CB] bg-[#FBF5ED] px-4 py-8 shadow-sm sm:px-7 sm:py-10" : "mt-8 overflow-hidden rounded-[26px] border border-[#d4e9ed] bg-[linear-gradient(135deg,#f0fafb,#ffffff_52%,#f2f9ed)] px-4 py-8 shadow-[0_14px_34px_rgba(12,61,76,.07)] sm:px-7 sm:py-10"}>
         <ScrollReveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.17em] text-[#0289ad]">
               <Sparkles size={15} /> Offers & deals
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl">
-              Save more on {serviceName}
+              {isOtt ? "Discover streaming subscription offers" : isLpg ? "Discover LPG refill booking offers" : isWater ? "Discover water bill payment offers" : isElectricity ? "Explore electricity bill payment offers" : isFastag ? "Discover FASTag recharge offers" : isDth ? "Explore DTH subscription offers" : isMobile ? "Discover mobile recharge offers" : isPipedGas ? "Discover piped gas payment offers" : "Save more on " + serviceName}
             </h2>
             <p className="mt-3 text-sm leading-6 text-slate-600">
               Explore rewards and partner promotions that may be available for eligible
@@ -515,53 +534,77 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
           </span>
         </ScrollReveal>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className={isMobile ? "mt-6 grid gap-4 md:grid-cols-[1.2fr_1fr_1fr]" : "mt-6 grid gap-4 md:grid-cols-3"}>
           {offers.map(([title, text, Icon, cta, promo], index) => {
-            const theme = isElectricity ? [
-              {
-                card: "border-amber-200 bg-[#FFF9EB]",
-                icon: "bg-amber-100 text-[#92400E]",
-                badge: "bg-amber-100 text-[#92400E]",
-                glow: "bg-amber-200/30",
-                link: "text-[#92400E]"
-              },
-              {
-                card: "border-[#E4D9C4] bg-[#FFFCF6]",
-                icon: "bg-[#F3E7D1] text-[#805621]",
-                badge: "bg-[#F3E7D1] text-[#805621]",
-                glow: "bg-amber-100/50",
-                link: "text-[#805621]"
-              },
-              {
-                card: "border-[#D5E3E8] bg-[#F5FAFC]",
-                icon: "bg-[#DCECF2] text-[#0C3D4C]",
-                badge: "bg-[#DCECF2] text-[#0C3D4C]",
-                glow: "bg-sky-100/40",
-                link: "text-[#026381]"
-              },
-            ][index] : isWater ? [
-              {
-                card: "border-[#BCE4F2] bg-[#EAF7FC]",
-                icon: "bg-[#CBEAF8] text-[#083D77]",
-                badge: "bg-[#CBEAF8] text-[#083D77]",
-                glow: "bg-sky-200/30",
-                link: "text-[#083D77]"
-              },
-              {
-                card: "border-cyan-200 bg-[#F0FBFC]",
-                icon: "bg-cyan-100 text-cyan-800",
-                badge: "bg-cyan-100 text-cyan-800",
-                glow: "bg-cyan-100",
-                link: "text-cyan-800"
-              },
-              {
-                card: "border-blue-200 bg-[#F3F6FF]",
-                icon: "bg-blue-100 text-blue-900",
-                badge: "bg-blue-100 text-blue-900",
-                glow: "bg-blue-100",
-                link: "text-blue-900"
-              },
-            ][index] : dealThemes[index];
+            const theme = isOtt ? [
+ {card:"border-[#E2D5F0] bg-[#F0EDF8]",icon:"bg-[#E0D4F2] text-[#482A68]",badge:"bg-[#E0D4F2] text-[#482A68]",glow:"bg-purple-100",link:"text-[#482A68]"},
+ {card:"border-[#EDD0DE] bg-[#FFF0F5]",icon:"bg-[#F4D5E3] text-[#8D3159]",badge:"bg-[#F4D5E3] text-[#8D3159]",glow:"bg-pink-100",link:"text-[#8D3159]"},
+ {card:"border-[#EADCBE] bg-[#FFF9F2]",icon:"bg-[#F0E2CD] text-[#695033]",badge:"bg-[#F0E2CD] text-[#695033]",glow:"bg-amber-100",link:"text-[#695033]"}
+ ][index] : isLpg ? [
+ {card:"border-[#EAD3BD] bg-[#FFF7EF]",icon:"bg-[#FFDDBB] text-[#75431D]",badge:"bg-[#FFDDBB] text-[#75431D]",glow:"bg-orange-100",link:"text-[#75431D]"},
+ {card:"border-[#CCD5E4] bg-[#EDF1F8]",icon:"bg-[#DCE3F0] text-[#263653]",badge:"bg-[#DCE3F0] text-[#263653]",glow:"bg-indigo-100",link:"text-[#263653]"},
+ {card:"border-[#E4D5C3] bg-[#F7F2EA]",icon:"bg-[#F0E1CC] text-[#6A4D2F]",badge:"bg-[#F0E1CC] text-[#6A4D2F]",glow:"bg-amber-100",link:"text-[#6A4D2F]"}
+ ][index] : isFastag ? [
+ {card:"border-[#C9D8F2] bg-[#EEF3FF]",icon:"bg-[#D7E4FF] text-[#143D79]",badge:"bg-[#D7E4FF] text-[#143D79]",glow:"bg-blue-100",link:"text-[#143D79]"},
+ {card:"border-[#D7E3AF] bg-[#F4F8E5]",icon:"bg-[#E3F1B7] text-[#385111]",badge:"bg-[#E3F1B7] text-[#385111]",glow:"bg-lime-100",link:"text-[#385111]"},
+ {card:"border-[#D9DEE8] bg-[#F1F4F8]",icon:"bg-[#E0E6ED] text-[#34465E]",badge:"bg-[#E0E6ED] text-[#34465E]",glow:"bg-slate-200/40",link:"text-[#34465E]"}
+ ][index] : isMobile ? [
+ {card:"border-[#DCD5FE] bg-[#F3F0FF]",icon:"bg-[#E6DEFF] text-[#4338CA]",badge:"bg-[#E6DEFF] text-[#4338CA]",glow:"bg-violet-200/30",link:"text-[#4338CA]"},
+ {card:"border-[#FED9D0] bg-[#FFF1EB]",icon:"bg-[#FFDDD2] text-[#9B4030]",badge:"bg-[#FFDDD2] text-[#9B4030]",glow:"bg-orange-100",link:"text-[#9B4030]"},
+ {card:"border-[#CCE9DB] bg-[#EDF9F3]",icon:"bg-[#DDF5EC] text-[#27634E]",badge:"bg-[#DDF5EC] text-[#27634E]",glow:"bg-emerald-100",link:"text-[#27634E]"}
+ ][index] : isDth ? [
+ {
+  card:"border-[#E7D6B0] bg-[#FFF8E7]",
+  icon:"bg-[#F3E1B6] text-[#78551A]",
+  badge:"bg-[#F3E1B6] text-[#78551A]",
+  glow:"bg-amber-100",
+  link:"text-[#78551A]"
+ },
+ {
+  card:"border-[#C9DCE4] bg-[#EDF5F8]",
+  icon:"bg-[#D8E8EE] text-[#345568]",
+  badge:"bg-[#D8E8EE] text-[#345568]",
+  glow:"bg-sky-100",
+  link:"text-[#345568]"
+ },
+ {
+  card:"border-[#DCD9D2] bg-[#F5F3EE]",
+  icon:"bg-[#E7E3DB] text-[#41444B]",
+  badge:"bg-[#E7E3DB] text-[#41444B]",
+  glow:"bg-stone-200/40",
+  link:"text-[#41444B]"
+ }
+ ][index] : isElectricity ? [
+ {card:"border-[#E7CBD7] bg-[#FFF0F3]",icon:"bg-[#F5DDE5] text-[#63283F]",badge:"bg-[#F5DDE5] text-[#63283F]",glow:"bg-rose-100",link:"text-[#63283F]"},
+ {card:"border-[#E8D78C] bg-[#FFFBE3]",icon:"bg-[#FFE36D] text-[#513D14]",badge:"bg-[#FFE36D] text-[#513D14]",glow:"bg-yellow-100",link:"text-[#665116]"},
+ {card:"border-[#D8DDE5] bg-[#F5F7FA]",icon:"bg-[#E7EAF0] text-[#475569]",badge:"bg-[#E7EAF0] text-[#475569]",glow:"bg-slate-200/40",link:"text-[#475569]"}
+ ][index] : isWater ? [
+ {card:"border-[#BFDCD1] bg-[#E1F5EE]",icon:"bg-[#C9E8DC] text-[#205A4B]",badge:"bg-[#C9E8DC] text-[#205A4B]",glow:"bg-emerald-100",link:"text-[#205A4B]"},
+ {card:"border-[#DECDB1] bg-[#F6EAD7]",icon:"bg-[#EAD8B9] text-[#624B2F]",badge:"bg-[#EAD8B9] text-[#624B2F]",glow:"bg-amber-100",link:"text-[#624B2F]"},
+ {card:"border-[#D8E1D6] bg-[#F8FAF7]",icon:"bg-[#E4EDE2] text-[#3F614A]",badge:"bg-[#E4EDE2] text-[#3F614A]",glow:"bg-green-100",link:"text-[#3F614A]"}
+ ][index] : isPipedGas ? [
+      {
+        card: "border-[#E7C7B7] bg-[#FFF2E9]",
+        icon: "bg-[#F5D3BF] text-[#8F442D]",
+        badge: "bg-[#F5D3BF] text-[#8F442D]",
+        glow: "bg-orange-100",
+        link: "text-[#8F442D]"
+      },
+      {
+        card: "border-[#D3DCC6] bg-[#F0F4E9]",
+        icon: "bg-[#DFE8D2] text-[#455637]",
+        badge: "bg-[#DFE8D2] text-[#455637]",
+        glow: "bg-lime-100",
+        link: "text-[#455637]"
+      },
+      {
+        card: "border-[#E2CDD6] bg-[#F8EDF2]",
+        icon: "bg-[#EEDCE5] text-[#703C52]",
+        badge: "bg-[#EEDCE5] text-[#703C52]",
+        glow: "bg-rose-100",
+        link: "text-[#703C52]"
+      },
+    ][index] : dealThemes[index];
             return (
               <ScrollReveal key={title} delay={index * 0.07} className="h-full">
                 <article
@@ -573,7 +616,7 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
                   <div className={usesPhotos ? "relative -mx-5 -mt-5 mb-5 h-44 shrink-0 overflow-hidden bg-[#eaf6f8] sm:h-48" : "relative -mx-5 -mt-5 mb-5 h-36 overflow-hidden bg-[radial-gradient(circle_at_center,#ffffff,#eaf6f8)] p-3"}>
                     <Image
                       src={images[index] || "/image/easy-payment.png"}
-                      alt={isWater ? ["Water treatment tanks and pipes", "Hand operating a household water tap", "Person washing hands at a sink"][index] : isElectricity ? ["Electricity meters used for power monitoring", "Hand holding an LED light bulb", "Power transmission towers"][index] : isFastag ? ["Cars in electronic toll plaza lanes", "Highway traffic in Navi Mumbai", "Road viewed through a car windscreen"][index] : isDth ? ["Television in a modern living room", "Remote control resting on a sofa", "Satellite dishes on a rooftop"][index] : isMobile ? ["Smartphone on a desk", "Hands holding a smartphone", "Phone and payment card"][index] : `${serviceName} offer`}
+                      alt={isOtt ? ["Laptop with a streaming service", "Smartphone displaying streaming content", "Person using a laptop and payment card"][index] : isLpg ? ["Domestic LPG cylinders in Tamil Nadu", "Person using a phone in a home kitchen", "Cooking pot on a gas stove"][index] : isPipedGas ? ["Cooking pots on a gas stove", "Household members reviewing finances using mobile phones", "Smartphone calculator and household expense documents"][index] : isWater ? ["Water treatment facility", "Water flowing from a household tap", "Hands being washed at a sink"][index] : isElectricity ? ["Mounted electricity meters", "Energy-efficient light bulbs", "Electricity transmission towers and power lines"][index] : isFastag ? ["Highway toll booths", "Road seen through a car windscreen", "Person checking a smartphone inside a parked car"][index] : isDth ? ["Television in a modern living room", "Close-up of a television remote control", "Satellite dishes on a rooftop"][index] : isMobile ? ["Smartphone on a desk", "Hands holding a smartphone", "Phone and payment card"][index] : `${serviceName} offer`}
                       fill
                       sizes="(max-width: 767px) 100vw, 33vw"
                       className={usesPhotos ? "object-cover motion-safe:transition motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]" : "object-contain p-3 transition duration-500 group-hover:scale-[1.03]"}
@@ -612,6 +655,7 @@ export default function ServiceOffers({ serviceSlug, serviceName }) {
           Offers are subject to eligibility, partner availability and applicable terms. Review the
           final offer details in the finUnique app before payment.
         </p>
+        {isLpg && <p className="mt-2 text-[11px] leading-5 text-slate-600">Cylinder photograph: <a href="https://commons.wikimedia.org/wiki/File:Indane_LPG_cylinders_of_Tamilnadu.jpg" target="_blank" rel="noreferrer" className="underline">Thamizhpparithi Maari</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY-SA 4.0</a> (resized/cropped for display).</p>}
       </section>
 
       {showDownload &&

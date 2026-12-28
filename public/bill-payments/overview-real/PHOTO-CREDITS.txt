@@ -1,0 +1,14 @@
+Photo sources:
+License: https://www.pexels.com/license/
+hero.jpg: https://www.pexels.com/photo/6963888/
+electricity.jpg: https://www.pexels.com/photo/13785838/
+water.jpg: https://www.pexels.com/photo/31213992/
+gas.jpg: https://www.pexels.com/photo/3722212/
+cylinder.jpg: https://www.pexels.com/photo/36249352/
+broadband.jpg: https://www.pexels.com/photo/32698507/
+mobile.jpg: https://www.pexels.com/photo/7984819/
+dth.jpg: https://www.pexels.com/photo/7991795/
+ott.jpg: https://www.pexels.com/photo/9627169/
+fastag.jpg: https://www.pexels.com/photo/20395359/
+other.jpg: https://www.pexels.com/photo/6609236/
+planning.jpg: https://www.pexels.com/photo/8580728/

@@ -1,5 +1,5 @@
 import { buildApprovedPageMetadata } from "../../../../components/SEO/approvedPageSeo";
-import BillPaymentsInfo from "../../../../components/payments/BillPaymentsInfo";
+import BillPaymentsInfo from "../../../../components/payments/BillPaymentsOverview2026";
 
 const originalPageMetadata = {
   title: "Online Bill Payments & Utility Bills | FinUnique",
