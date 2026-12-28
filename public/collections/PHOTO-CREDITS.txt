@@ -1,0 +1,11 @@
+Collections Page - Real Photo Credits
+Illustrative photographs used uniquely on /collections (not repeated elsewhere on the site).
+
+hero-qr-collection.jpg: Unsplash - https://images.unsplash.com/photo-1556742521-9713bf272865
+daily-reconciliation.jpg: Unsplash - https://images.unsplash.com/photo-1709880945165-d2208c6ad2ec
+merchant-counter-safety.jpg: Unsplash - https://images.unsplash.com/photo-1647427017067-8f33ccbae493
+walkin-retail-counter.jpg: Unsplash - https://images.unsplash.com/photo-1556742504-16b083241fab
+delivery-field-collection.jpg: Pexels - https://www.pexels.com/photo/6869055/
+remote-invoice-seller.jpg: Existing unused workspace asset (public/bill-payments/custom/bill-payments-hero.jpg)
+settlement-ledger.jpg: Unsplash - https://images.unsplash.com/photo-1707902665498-a202981fb5ac
+customer-support-resolution.jpg: Pexels - https://www.pexels.com/photo/6694573/

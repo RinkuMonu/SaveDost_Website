@@ -129,8 +129,8 @@ const businessModels = [
   {
     label: "Walk-In Retail",
     title: "Retail Shops & Service Counters",
-    image: "/about/retailer.jpg",
-    imageAlt: "Retail shop owner accepting digital payments at the counter",
+    image: "/collections/walkin-retail-counter.jpg",
+    imageAlt: "Retail shop checkout counter with digital payment terminal",
     text: "Keep queues moving with a verified static counter QR. Confirm the incoming credit inside your dashboard before handing over goods—especially during peak rush hours.",
     meta: "Best fit: Static QR · Instant counter verification",
     offset: "lg:mt-0",
@@ -138,8 +138,8 @@ const businessModels = [
   {
     label: "Field & Wholesale",
     title: "Distributors & Delivery Teams",
-    image: "/about/dis.jpg",
-    imageAlt: "Distributors and delivery teams managing order collections",
+    image: "/collections/delivery-field-collection.jpg",
+    imageAlt: "Delivery executive handing over parcel orders to a customer",
     text: "Assign a unique collection order ID to each invoice or route manifest. Drivers collect exact amounts digitally so cash-handling risk drops and end-of-day matching takes minutes.",
     meta: "Best fit: Collection Orders · Invoice-tied tracking",
     offset: "lg:mt-8",
@@ -147,8 +147,8 @@ const businessModels = [
   {
     label: "Remote & B2B",
     title: "Online & Remote Sellers",
-    image: "/about/Digital3d.png",
-    imageAlt: "Remote business collecting digital payments online",
+    image: "/collections/remote-invoice-seller.jpg",
+    imageAlt: "Business owner managing remote invoices and payment links on a laptop",
     text: "Send structured payment links over WhatsApp or email with pre-filled invoice amounts. Automated status logs let finance teams track paid, pending, and expired requests in one view.",
     meta: "Best fit: Payment Links · Remote follow-ups",
     offset: "lg:mt-0",
@@ -326,13 +326,13 @@ export default function CollectionsBusinessGuide() {
             <div
               className={`${styles.floating} relative rounded-3xl border border-white/20 bg-white/10 p-5 shadow-2xl backdrop-blur-md`}
             >
-              <div className="relative aspect-square overflow-hidden rounded-2xl bg-white/95 p-4">
+              <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#072933]">
                 <Image
-                  src="/home/easy-payment3d.png"
-                  alt="Digital QR payment collection and settlement management"
+                  src="/collections/hero-qr-collection.jpg"
+                  alt="Customer completing a contactless mobile payment at a retail counter"
                   fill
                   sizes="(max-width: 1024px) 85vw, 420px"
-                  className="object-contain p-3"
+                  className="object-cover"
                   priority
                 />
               </div>
@@ -583,11 +583,11 @@ export default function CollectionsBusinessGuide() {
           <div className="flex flex-col justify-between gap-5 rounded-3xl border border-[#d7e8ec] bg-white p-6 shadow-sm">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#eef8fa]">
               <Image
-                src="/image/easy-payment.png"
-                alt="Digital business payment collection illustration"
+                src="/collections/daily-reconciliation.jpg"
+                alt="Calculator, financial reports, and laptop for daily payment reconciliation"
                 fill
                 sizes="(max-width: 1024px) 90vw, 460px"
-                className="object-contain p-4"
+                className="object-cover"
               />
             </div>
 
@@ -623,8 +623,8 @@ export default function CollectionsBusinessGuide() {
 
             <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-2xl border border-[#d7e8ec] bg-[#eef8fa]">
               <Image
-                src="/image/merchant-banner.jpg"
-                alt="Business merchant services"
+                src="/collections/merchant-counter-safety.jpg"
+                alt="Merchant verifying a payment receipt on a POS terminal at the counter"
                 fill
                 sizes="(max-width: 1024px) 90vw, 520px"
                 className="object-cover"
@@ -762,13 +762,13 @@ export default function CollectionsBusinessGuide() {
               Reviewing each line item keeps your GST and monthly accounting accurate.
             </p>
 
-            <div className="relative mt-6 aspect-[4/3] w-full max-w-sm overflow-hidden rounded-2xl border border-white bg-white/80 p-4 shadow-md">
+            <div className="relative mt-6 aspect-[4/3] w-full max-w-sm overflow-hidden rounded-2xl border border-white bg-white shadow-md">
               <Image
-                src="/about/Money3d.png"
-                alt="Illustration of gross collections and net bank settlement"
+                src="/collections/settlement-ledger.jpg"
+                alt="Reviewing gross collections and net settlement records with a calculator and notebook"
                 fill
                 sizes="(max-width: 1024px) 80vw, 360px"
-                className="object-contain p-3"
+                className="object-cover"
               />
             </div>
           </div>
@@ -835,8 +835,8 @@ export default function CollectionsBusinessGuide() {
             <div className="relative">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/15 bg-white/5 shadow-2xl">
                 <Image
-                  src="/about/trust.jpg"
-                  alt="Secure and trustworthy business payment resolution"
+                  src="/collections/customer-support-resolution.jpg"
+                  alt="Business representative resolving customer payment queries over the phone"
                   fill
                   sizes="(max-width: 1024px) 90vw, 480px"
                   className="object-cover"
