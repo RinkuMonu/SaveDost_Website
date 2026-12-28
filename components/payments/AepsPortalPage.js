@@ -25,7 +25,6 @@ import {
   secondaryButtonClass, ServiceModeNotice, StatusBadge,
   rowsInRange
 } from "./PartTwoShared";
-import { useServiceMode } from "./useServiceMode";
 
 const actionLabels = {
   balance: "Balance enquiry",
@@ -193,14 +192,7 @@ function ImageFrame({ src, alt, className = "" }) {
 }
 
 export default function AepsPortalPage() {
-  const { config, loading: modeLoading, error: modeError } =
-    useServiceMode();
-
-  const mode = config?.services?.aeps?.mode;
-  const active = config?.services?.aeps?.active;
-  const mock = mode === "mock" && active !== false;
-
-  const [loading, setLoading] = useState(true);
+  const [loading] = useState(false);
   const [banks, setBanks] = useState([]);
   const [report, setReport] = useState([]);
   const [error, setError] = useState("");
@@ -281,10 +273,6 @@ export default function AepsPortalPage() {
       setLoading(false);
     }
   }, [bank]);
-
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
 
   const runAction = async (label, actionFn) => {
     if (actionLock.current) return;
@@ -647,22 +635,6 @@ export default function AepsPortalPage() {
 
       {/* SERVICE MODE AND KYC */}
       <div className="mt-6 space-y-3">
-        {!modeLoading && modeError ? (
-          <ErrorNotice>{modeError}</ErrorNotice>
-        ) : null}
-
-        {!modeLoading && mode ? (
-          <ServiceModeNotice
-            mode={mode}
-            active={active}
-            unavailableMessage={
-              mode === "live"
-                ? "Live AEPS is disabled until a supported local biometric-device adapter is supplied."
-                : undefined
-            }
-          />
-        ) : null}
-
         {kycRequired ? (
           <section className="rounded-xl border border-amber-200 bg-amber-50 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
