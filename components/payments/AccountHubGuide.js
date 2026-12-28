@@ -31,8 +31,8 @@ const serviceTabs = [
       "Review business billing and GST address details.",
       "Keep contact info accurate so OTPs and alerts reach you.",
     ],
-    image: "/about/retailer.jpg",
-    imageAlt: "Business user managing verified account profile",
+    image: "/account-hub/tab-profile-security.jpg",
+    imageAlt: "Business users verifying account profile and security details on a laptop",
     icon: UserCheck,
   },
   {
@@ -46,8 +46,8 @@ const serviceTabs = [
       "Inspect settlement status and clearing timelines.",
       "Verify records directly instead of relying on screenshots.",
     ],
-    image: "/about/Money3d.png",
-    imageAlt: "Digital balance and settlement summary illustration",
+    image: "/account-hub/tab-balance-settlements.jpg",
+    imageAlt: "Team reviewing balance activity and settlement statements across laptops",
     icon: Wallet,
   },
   {
@@ -61,8 +61,8 @@ const serviceTabs = [
       "Maintain GST-ready records for monthly bookkeeping.",
       "Keep historical tax documents organised in one hub.",
     ],
-    image: "/about/ccs.jpg",
-    imageAlt: "Finance team reviewing invoices and tax documents",
+    image: "/account-hub/tab-invoices-tax.jpg",
+    imageAlt: "Tax documents and calculator used for GST billing and invoice review",
     icon: FileSpreadsheet,
   },
   {
@@ -76,8 +76,8 @@ const serviceTabs = [
       "Upload supporting documents when requested.",
       "Resolve mismatches before closing monthly books.",
     ],
-    image: "/about/trust.jpg",
-    imageAlt: "Transparent dispute resolution and customer trust",
+    image: "/account-hub/tab-disputes-support.jpg",
+    imageAlt: "Support specialists investigating and resolving transaction queries together",
     icon: ShieldAlert,
   },
 ];
@@ -95,22 +95,22 @@ const userGroups = [
     badge: "Individual Users",
     title: "Simple Control Over Everyday Account Details",
     text: "Keep your mobile number and email updated, check verification status at a glance, and download past payment receipts whenever you need proof of payment.",
-    image: "/about/about1.png",
-    imageAlt: "Individual user managing account details on finUnique",
+    image: "/account-hub/group-individual-users.jpg",
+    imageAlt: "Professionals discussing account settings and everyday financial updates",
   },
   {
     badge: "Retailers & Partners",
     title: "Stay Ready for Settlements & Payouts",
     text: "Monitor settlement summaries, KYC status, and dispute updates from a single organised workspace—helping you spot pending items before they delay payouts.",
-    image: "/about/dis.jpg",
-    imageAlt: "Retailer and partner monitoring settlements",
+    image: "/account-hub/group-retailers-partners.jpg",
+    imageAlt: "Retailer managing orders and settlements on a modern tablet terminal",
   },
   {
     badge: "Business Finance Teams",
     title: "Clean Monthly Closing & GST Records",
     text: "Download GST-ready invoices, verify business billing addresses, and track reconciliation mismatches cleanly without chasing scattered email threads.",
-    image: "/about/Digital3d.png",
-    imageAlt: "Finance team managing digital account invoices",
+    image: "/account-hub/group-finance-teams.jpg",
+    imageAlt: "Finance team collaborating around laptops on monthly closing and GST records",
   },
 ];
 
@@ -239,13 +239,13 @@ export default function AccountHubGuide() {
 
           <div className="relative mx-auto w-full max-w-md">
             <div className="relative rounded-3xl border border-[#d7e8ec] bg-white p-5 shadow-[0_24px_60px_rgba(12,61,76,0.12)]">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-b from-[#eaf6f9] to-[#d9eef4]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#072933]">
                 <Image
-                  src="/about/about2.png"
-                  alt="User account profile, settings and invoices overview"
+                  src="/account-hub/hero-account-overview.jpg"
+                  alt="Account activity dashboard and analytics overview on a laptop screen"
                   fill
                   sizes="(max-width: 1024px) 85vw, 420px"
-                  className="object-contain object-bottom px-2 pt-3"
+                  className="object-cover"
                   priority
                 />
               </div>
@@ -465,8 +465,8 @@ export default function AccountHubGuide() {
 
             <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl border border-white bg-white shadow-md">
               <Image
-                src="/about/whyus.webp"
-                alt="Monthly account review and financial readiness"
+                src="/account-hub/monthly-checkup.jpg"
+                alt="Business owner reviewing monthly account records and notes at the counter"
                 fill
                 sizes="(max-width: 1024px) 90vw, 440px"
                 className="object-cover"
@@ -682,8 +682,8 @@ export default function AccountHubGuide() {
 
           <div className={`${styles.floatGentle} relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 bg-white/5 shadow-2xl`}>
             <Image
-              src="/about/about.jpg"
-              alt="Secure account records and compliance overview"
+              src="/account-hub/account-compliance.jpg"
+              alt="Reviewing and signing account verification and compliance documents"
               fill
               sizes="(max-width: 1024px) 90vw, 480px"
               className="object-cover"
