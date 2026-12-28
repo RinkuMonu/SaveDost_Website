@@ -45,7 +45,7 @@ const fmt=n=>n.toLocaleString("en-IN",{maximumFractionDigits:2});
 
 const validNum=(v,max,min=0)=>v.trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max;
 
-const field="mt-2 w-full min-w-0 rounded-xl border border-[#BFDCD1] bg-white px-3 py-3 text-base text-[#205A4B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#205A4B]";
+const field="mt-2 w-full min-w-0 rounded-xl border border-[#D7E9ED] bg-white px-3 py-3 text-base text-[#0C3D4C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0C3D4C]";
 
 export default function WaterBillSectionGuide(){
  const [start,setStart]=useState("120");
@@ -65,16 +65,16 @@ export default function WaterBillSectionGuide(){
  const delta=daily-historicalDaily;
 
  return <div className="mt-10 space-y-9 sm:space-y-12">
-  <section className="overflow-hidden rounded-[30px] border border-[#BFDCD1] bg-[#E1F5EE]">
+  <section className="overflow-hidden rounded-[30px] border border-[#D7E9ED] bg-[#EAF5ED]">
 
    <div className="grid gap-6 p-5 sm:p-9 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
 
     <div>
-     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#205A4B]">
+     <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0C3D4C]">
       <Droplets size={18}/> Household water bill payments
      </p>
 
-     <h2 className="mt-4 text-3xl font-black leading-tight text-[#205A4B] sm:text-5xl">
+     <h2 className="mt-4 text-3xl font-black leading-tight text-[#0C3D4C] sm:text-5xl">
       Make every drop count.
      </h2>
 
@@ -84,11 +84,11 @@ export default function WaterBillSectionGuide(){
 
      <div className="mt-6 flex flex-wrap gap-3">
 
-      <Link href="/service-payment/bill-history" className="inline-flex items-center gap-2 rounded-xl bg-[#205A4B] px-5 py-3 text-sm font-bold text-white hover:bg-[#174438]">
+      <Link href="/service-payment/bill-history" className="inline-flex items-center gap-2 rounded-xl bg-[#0C3D4C] px-5 py-3 text-sm font-bold text-white hover:bg-[#0C3D4C]">
        <ReceiptText size={16}/> View bill history
       </Link>
 
-      <a href="#water-usage-planner" className="rounded-xl border border-[#205A4B] px-5 py-3 text-sm font-bold text-[#205A4B] hover:bg-white">
+      <a href="#water-usage-planner" className="rounded-xl border border-[#0C3D4C] px-5 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-white">
        Calculate water usage
       </a>
      </div>
@@ -98,34 +98,34 @@ export default function WaterBillSectionGuide(){
      <Photo file="home-water" alt="Person filling a container with water at a kitchen faucet" style="h-[285px] rounded-[24px] sm:h-[380px] lg:rounded-tl-[80px]"/>
 
      <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white p-4 shadow-lg sm:right-auto sm:px-6">
-      <p className="text-2xl font-black text-[#205A4B]">1 kL = 1,000 L</p>
+      <p className="text-2xl font-black text-[#0C3D4C]">1 kL = 1,000 L</p>
       <p className="mt-1 text-xs text-slate-600">One kilolitre of water equals one cubic metre.</p>
      </div>
     </div>
    </div>
 
-   <nav aria-label="Water bill guide sections" className="grid gap-2 border-t border-[#BFDCD1] bg-[#F8FAF7] p-4 text-center sm:grid-cols-3">
+   <nav aria-label="Water bill guide sections" className="grid gap-2 border-t border-[#D7E9ED] bg-[#F3F9FB] p-4 text-center sm:grid-cols-3">
 
     {[
      ["#water-bill-breakdown","Understand bill charges"],
      ["#water-usage-planner","Monitor consumption"],
      ["#water-conservation","Conservation checklist"]
     ].map(([href,label])=>
-     <a key={href} href={href} className="rounded-xl px-3 py-3 text-sm font-bold text-[#205A4B] hover:bg-[#E1F5EE]">
+     <a key={href} href={href} className="rounded-xl px-3 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-[#EAF5ED]">
       {label}
      </a>
     )}
    </nav>
   </section>
 
-  <section id="water-usage-planner" className="scroll-mt-28 rounded-[28px] border border-[#BFDCD1] bg-white p-5 sm:p-9">
+  <section id="water-usage-planner" className="scroll-mt-28 rounded-[28px] border border-[#D7E9ED] bg-white p-5 sm:p-9">
 
    <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
 
     <div>
      <Photo file="meter" alt="Water meters and connected supply pipes" style="h-[235px] rounded-2xl sm:h-[310px]"/>
 
-     <div className="mt-4 rounded-2xl bg-[#F6EAD7] p-5 text-[#624B2F]">
+     <div className="mt-4 rounded-2xl bg-[#EAF7F9] p-5 text-[#28515E]">
       <h3 className="font-extrabold">Reading your meter</h3>
       <p className="mt-2 text-sm leading-6">
        Use readings from the same meter and the same units. Note the reading dates. If the meter was replaced, rolled over or the bill is estimated, ask your water board how usage is calculated.
@@ -134,7 +134,7 @@ export default function WaterBillSectionGuide(){
     </div>
 
     <div>
-     <h2 className="text-2xl font-black text-[#205A4B] sm:text-3xl">
+     <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
       Water meter consumption calculator
      </h2>
 
@@ -159,12 +159,12 @@ export default function WaterBillSectionGuide(){
        <input type="number" min="1" max="365" step="1" value={days} onChange={e=>setDays(e.target.value)} className={field}/>
       </label>
 
-      <button type="button" onClick={()=>{setStart("120");setEnd("138");setDays("30");}} className="self-end rounded-xl border border-[#205A4B] px-4 py-3 text-sm font-bold text-[#205A4B] hover:bg-[#E1F5EE]">
+      <button type="button" onClick={()=>{setStart("120");setEnd("138");setDays("30");}} className="self-end rounded-xl border border-[#0C3D4C] px-4 py-3 text-sm font-bold text-[#0C3D4C] hover:bg-[#EAF5ED]">
        Reset example
       </button>
      </div>
 
-     <div aria-live="polite" className="mt-5 rounded-2xl bg-[#205A4B] p-5 text-white">
+     <div aria-live="polite" className="mt-5 rounded-2xl bg-[#0C3D4C] p-5 text-white">
       <p className="text-sm text-emerald-100">Water consumed during the period</p>
 
       <p className="mt-2 break-words text-3xl font-black">
@@ -180,16 +180,16 @@ export default function WaterBillSectionGuide(){
 
    <div aria-live="polite" className="mt-6 grid gap-3 sm:grid-cols-2">
 
-    <div className="rounded-2xl bg-[#E1F5EE] p-5">
-     <p className="text-sm font-bold text-[#205A4B]">Average daily consumption</p>
-     <p className="mt-2 break-words text-2xl font-black text-[#205A4B]">
+    <div className="rounded-2xl bg-[#EAF5ED] p-5">
+     <p className="text-sm font-bold text-[#0C3D4C]">Average daily consumption</p>
+     <p className="mt-2 break-words text-2xl font-black text-[#0C3D4C]">
       {valid?fmt(daily)+" L/day":"—"}
      </p>
     </div>
 
-    <div className="rounded-2xl bg-[#F6EAD7] p-5">
-     <p className="text-sm font-bold text-[#624B2F]">Projected 30-day usage</p>
-     <p className="mt-2 break-words text-2xl font-black text-[#624B2F]">
+    <div className="rounded-2xl bg-[#EAF7F9] p-5">
+     <p className="text-sm font-bold text-[#28515E]">Projected 30-day usage</p>
+     <p className="mt-2 break-words text-2xl font-black text-[#28515E]">
       {valid?fmt(daily*30/1000)+" kL":"—"}
      </p>
     </div>
@@ -200,12 +200,12 @@ export default function WaterBillSectionGuide(){
    </p>
   </section>
 
-  <section className="rounded-[28px] bg-[#F6EAD7] p-5 sm:p-9">
+  <section className="rounded-[28px] bg-[#EAF7F9] p-5 sm:p-9">
 
    <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-center">
 
     <div>
-     <h2 className="text-2xl font-black text-[#205A4B] sm:text-3xl">
+     <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
       Compare with your previous bill
      </h2>
 
@@ -232,28 +232,28 @@ export default function WaterBillSectionGuide(){
      <div className="grid grid-cols-2 gap-4">
       <div>
        <p className="text-xs font-bold text-slate-600">Previous period</p>
-       <p className="mt-2 break-words text-2xl font-black text-[#624B2F]">{historicalValid?fmt(historicalDaily):"—"}</p>
+       <p className="mt-2 break-words text-2xl font-black text-[#28515E]">{historicalValid?fmt(historicalDaily):"—"}</p>
        <p className="mt-1 text-xs text-slate-600">litres/day</p>
       </div>
 
       <div className="border-l border-slate-200 pl-4">
        <p className="text-xs font-bold text-slate-600">Current period</p>
-       <p className="mt-2 break-words text-2xl font-black text-[#205A4B]">{valid?fmt(daily):"—"}</p>
+       <p className="mt-2 break-words text-2xl font-black text-[#0C3D4C]">{valid?fmt(daily):"—"}</p>
        <p className="mt-1 text-xs text-slate-600">litres/day</p>
       </div>
      </div>
 
-     <p className="mt-5 rounded-xl bg-[#E1F5EE] p-4 text-sm font-bold leading-6 text-[#205A4B]">
+     <p className="mt-5 rounded-xl bg-[#EAF5ED] p-4 text-sm font-bold leading-6 text-[#0C3D4C]">
       {valid&&historicalValid?(Math.abs(delta)<0.005?"Daily usage is approximately unchanged.":"Current daily consumption is "+fmt(Math.abs(delta))+" litres "+(delta>0?"higher":"lower")+" than the earlier period."):"Enter valid readings and billing periods to compare."}
      </p>
     </div>
    </div>
   </section>
-  <section id="water-bill-breakdown" className="scroll-mt-28 overflow-hidden rounded-[28px] border border-[#BFDCD1] bg-[#F8FAF7]">
+  <section id="water-bill-breakdown" className="scroll-mt-28 overflow-hidden rounded-[28px] border border-[#D7E9ED] bg-[#F3F9FB]">
 
    <div className="grid lg:grid-cols-[1fr_1.2fr]">
 
-    <div className="flex flex-col bg-[#205A4B] text-white">
+    <div className="flex flex-col bg-[#0C3D4C] text-white">
 
      <Photo file="supply" alt="Elevated water storage tank" style="h-[240px] sm:h-[300px]"/>
 
@@ -268,11 +268,11 @@ export default function WaterBillSectionGuide(){
      </div>
     </div>
 
-    <dl className="divide-y divide-[#BFDCD1] p-5 sm:p-8">
+    <dl className="divide-y divide-[#D7E9ED] p-5 sm:p-8">
 
      {charges.map(([t,d])=>
       <div key={t} className="py-5 first:pt-0 last:pb-0">
-       <dt className="text-lg font-extrabold text-[#205A4B]">{t}</dt>
+       <dt className="text-lg font-extrabold text-[#0C3D4C]">{t}</dt>
        <dd className="mt-2 text-sm leading-7 text-slate-600">{d}</dd>
       </div>
      )}
@@ -282,26 +282,26 @@ export default function WaterBillSectionGuide(){
 
   <section className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9">
 
-   <h2 className="text-2xl font-black text-[#205A4B] sm:text-3xl">
+   <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
     Keep your water account organised
    </h2>
 
    <div className="mt-6 grid gap-4 sm:grid-cols-2">
 
-    <article className="rounded-2xl border border-[#BFDCD1] bg-[#E1F5EE] p-5">
-     <Gauge size={25} className="text-[#205A4B]"/>
+    <article className="rounded-2xl border border-[#D7E9ED] bg-[#EAF5ED] p-5">
+     <Gauge size={25} className="text-[#0C3D4C]"/>
 
-     <h3 className="mt-3 text-lg font-extrabold text-[#205A4B]">Unexpected consumption</h3>
+     <h3 className="mt-3 text-lg font-extrabold text-[#0C3D4C]">Unexpected consumption</h3>
 
      <p className="mt-2 text-sm leading-7 text-slate-700">
       Review the billing period, actual or estimated meter reading, occupancy and visible leaks. Ask your provider or a qualified plumber about unusual changes instead of assuming the meter or tariff is incorrect.
      </p>
     </article>
 
-    <article className="rounded-2xl border border-[#DECDB1] bg-[#F6EAD7] p-5">
-     <ReceiptText size={25} className="text-[#624B2F]"/>
+    <article className="rounded-2xl border border-[#D7E9ED] bg-[#EAF7F9] p-5">
+     <ReceiptText size={25} className="text-[#28515E]"/>
 
-     <h3 className="mt-3 text-lg font-extrabold text-[#205A4B]">Multiple properties or connections</h3>
+     <h3 className="mt-3 text-lg font-extrabold text-[#0C3D4C]">Multiple properties or connections</h3>
 
      <p className="mt-2 text-sm leading-7 text-slate-700">
       Maintain separate consumer identifiers and service addresses. Match the fetched bill with the correct property and keep each payment reference separately.
@@ -311,7 +311,7 @@ export default function WaterBillSectionGuide(){
 
    <div className="mt-6 border-t border-slate-200 pt-5">
 
-    <h3 className="font-extrabold text-[#205A4B]">Before paying your water bill</h3>
+    <h3 className="font-extrabold text-[#0C3D4C]">Before paying your water bill</h3>
 
     <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
      {[
@@ -320,11 +320,11 @@ export default function WaterBillSectionGuide(){
       ["Review the invoice","Verify the account, outstanding amount and due date."],
       ["Complete and record","Save the available payment confirmation."],
      ].map(([t,d],i)=>
-      <li key={t} className="rounded-xl bg-[#F8FAF7] p-4">
+      <li key={t} className="rounded-xl bg-[#F3F9FB] p-4">
 
-       <span className="text-sm font-black text-[#205A4B]">Step {i+1}</span>
+       <span className="text-sm font-black text-[#0C3D4C]">Step {i+1}</span>
 
-       <h4 className="mt-2 font-bold text-[#205A4B]">{t}</h4>
+       <h4 className="mt-2 font-bold text-[#0C3D4C]">{t}</h4>
 
        <p className="mt-1 text-sm leading-6 text-slate-600">{d}</p>
       </li>
@@ -333,7 +333,7 @@ export default function WaterBillSectionGuide(){
    </div>
   </section>
 
-  <section id="water-conservation" className="scroll-mt-28 overflow-hidden rounded-[28px] bg-[#205A4B] text-white">
+  <section id="water-conservation" className="scroll-mt-28 overflow-hidden rounded-[28px] bg-[#0C3D4C] text-white">
 
    <div className="grid gap-1 sm:grid-cols-2">
     <Photo file="leak" alt="Water droplet falling from a tap" style="h-[190px] sm:h-[265px]"/>
@@ -362,7 +362,7 @@ export default function WaterBillSectionGuide(){
 
     <div role="progressbar" aria-label="Water conservation checklist progress" aria-valuemin={0} aria-valuemax={habits.length} aria-valuenow={checked.length} className="mt-2 h-3 overflow-hidden rounded-full bg-white/20">
 
-     <div className="h-full rounded-full bg-[#F6EAD7] motion-safe:transition-all" style={{width:checked.length/habits.length*100+"%"}}/>
+     <div className="h-full rounded-full bg-[#EAF7F9] motion-safe:transition-all" style={{width:checked.length/habits.length*100+"%"}}/>
 
     </div>
 
@@ -371,7 +371,7 @@ export default function WaterBillSectionGuide(){
      {habits.map((tip,i)=>
       <label key={tip} className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-4 text-sm leading-6">
 
-       <input type="checkbox" checked={checked.includes(i)} onChange={e=>{const on=e.target.checked;setChecked(old=>on?[...old,i]:old.filter(n=>n!==i));}} className="mt-1 h-5 w-5 shrink-0 accent-[#F6EAD7]"/>
+       <input type="checkbox" checked={checked.includes(i)} onChange={e=>{const on=e.target.checked;setChecked(old=>on?[...old,i]:old.filter(n=>n!==i));}} className="mt-1 h-5 w-5 shrink-0 accent-[#EAF7F9]"/>
 
        <span>{tip}</span>
       </label>
@@ -379,19 +379,19 @@ export default function WaterBillSectionGuide(){
     </div>
 
     {checked.length===habits.length&&
-     <p className="mt-4 flex items-center gap-2 text-sm font-bold text-[#F6EAD7]" role="status">
+     <p className="mt-4 flex items-center gap-2 text-sm font-bold text-[#EAF7F9]" role="status">
       <CheckCircle2 size={18}/> All six habits checked.
      </p>
     }
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-[#BFDCD1] bg-white p-5 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-5 sm:p-9">
 
    <div className="flex items-center gap-3">
-    <ShieldCheck size={26} className="shrink-0 text-[#205A4B]"/>
+    <ShieldCheck size={26} className="shrink-0 text-[#0C3D4C]"/>
 
-    <h2 className="text-2xl font-black text-[#205A4B] sm:text-3xl">
+    <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
      Frequently asked water bill questions
     </h2>
    </div>
@@ -399,9 +399,9 @@ export default function WaterBillSectionGuide(){
    <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
 
     {faqs.map(([q,a])=>
-     <details key={q} className="group rounded-xl border border-[#BFDCD1] bg-[#F8FAF7] p-4 open:bg-[#E1F5EE]">
+     <details key={q} className="group rounded-xl border border-[#D7E9ED] bg-[#F3F9FB] p-4 open:bg-[#EAF5ED]">
 
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#205A4B]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-extrabold text-[#0C3D4C]">
        <span>{q}</span>
        <ChevronDown size={17} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
       </summary>
@@ -412,7 +412,7 @@ export default function WaterBillSectionGuide(){
    </div>
 
    <p className="mt-5 text-xs leading-6 text-slate-600">
-    For general conservation tips, refer to <a href="https://delhijalboard.delhi.gov.in/jalboard/tips" target="_blank" rel="noreferrer" className="font-bold text-[#205A4B] underline">Delhi Jal Board&apos;s water-saving guidance</a>. For billing and tariff queries, consult your own water provider.
+    For general conservation tips, refer to <a href="https://delhijalboard.delhi.gov.in/jalboard/tips" target="_blank" rel="noreferrer" className="font-bold text-[#0C3D4C] underline">Delhi Jal Board&apos;s water-saving guidance</a>. For billing and tariff queries, consult your own water provider.
    </p>
   </section>
 
