@@ -33,62 +33,6 @@ const CATEGORY_ICONS = {
 
 const GUIDANCE_ICONS = [ShieldCheck, FileCheck2, BadgeCheck, Headphones];
 
-const DEFAULT_GUIDANCE = [
-  {
-    title: "Coverage & benefits",
-    text: "Check covered events, benefit limits, waiting periods, and optional add-ons.",
-  },
-  {
-    title: "Eligibility & disclosures",
-    text: "Review age, health, asset, or loan criteria and answer application questions accurately.",
-  },
-  {
-    title: "Premium & renewal",
-    text: "Understand the premium, payment schedule, due date, and renewal conditions.",
-  },
-  {
-    title: "Exclusions & claims",
-    text: "Read exclusions and claim conditions, and keep the insurer's support details accessible.",
-  },
-];
-
-const DEFAULT_FAQS = [
-  [
-    "What should I check in a policy?",
-    "Review benefits, limits, premium, exclusions, waiting periods, claim conditions, and renewal rules in the issued policy wording.",
-  ],
-  [
-    "Are the benefits guaranteed?",
-    "Benefits depend on the policy terms, insurer assessment, disclosures, eligibility, and applicable conditions.",
-  ],
-  [
-    "How do I get help?",
-    "Use the contact option on this page for guidance about the available insurance service and next steps.",
-  ],
-];
-
-const DEFAULT_CLAIM_STEPS = [
-  {
-    title: "Notify the insurer",
-    text: "Contact the insurer promptly using the notification process in your policy.",
-  },
-  {
-    title: "Check the requirements",
-    text: "Ask which forms, records, deadlines, and verification steps apply to your claim.",
-  },
-  {
-    title: "Submit and follow up",
-    text: "Send complete information and keep the claim reference for status updates.",
-  },
-];
-
-const DEFAULT_CLAIM_DOCUMENTS = [
-  "Policy or certificate details",
-  "Claimant identity and contact details",
-  "Completed insurer claim form",
-  "Records supporting the insured event",
-];
-
 export default function InsuranceCategoryPage({
   slug,
   categoryIcon = "life",
@@ -110,10 +54,10 @@ export default function InsuranceCategoryPage({
   showFaq = true,
 }) {
   const CategoryIcon = CATEGORY_ICONS[categoryIcon] || ShieldCheck;
-  const guidance = guidanceItems || DEFAULT_GUIDANCE;
-  const faqs = faqItems || DEFAULT_FAQS;
-  const steps = claimSteps || DEFAULT_CLAIM_STEPS;
-  const documents = claimDocuments || DEFAULT_CLAIM_DOCUMENTS;
+  const guidance = guidanceItems;
+  const faqs = faqItems;
+  const steps = claimSteps;
+  const documents = claimDocuments;
 
   return (
     <main className="min-h-screen bg-[#f4f8fa] text-[#0C3D4C]">

@@ -534,77 +534,77 @@ export default function page() {
   const whydata = {
     title1: "Why Choose Us",
     title2: "Why Choose finUnique Insurance ",
-    desc: "Protect your vehicle from all major risks with flexible coverage options designed for stress-free driving.",
+    desc: "Compare third-party liability and comprehensive cover for your car, and add optional protections such as Zero Depreciation, Engine Protect, or Roadside Assistance where eligible. Actual benefits depend on the policy terms and the insurer's assessment.",
     features: [
       {
         icon: Shield,
         title: "Comprehensive Coverage",
         description:
-          "Safeguard your car from accidents, theft, natural events, and third-party liabilities.",
+          "Combines third-party liability with protection for damage to your own car from accidents, theft, fire, and listed events. Exact cover depends on the plan and insurer.",
       },
       {
         icon: Clock,
-        title: "Instant Policy Issuance",
+        title: "Simple Online Purchase",
         description:
-          "Get your car insured online in minutes through a quick, simple, and paperless process.",
+          "Choose a plan, share your car details, and complete the purchase online. The insurer issues the policy after assessing your application.",
       },
       {
         icon: Headphones,
-        title: "24/7 Customer Support",
+        title: "Customer Support",
         description:
-          "Quick and dependable assistance for claims, policies, and roadside emergencies 24/7.",
+          "Assistance with claims, policy questions, and roadside emergencies, subject to the insurer's support hours and channels.",
       },
       {
         icon: BadgeCheck,
-        title: "Cashless Claims",
+        title: "Cashless Garage Claims",
         description:
-          "Get your car repaired at 5000+ network garages across India without paying cash upfront for eligible claims.",
+          "Repair your car at a network garage where the insurer settles eligible bills directly. You pay only applicable deductibles and non-covered items.",
       },
       {
         icon: Wallet,
-        title: "Affordable Premiums",
-        description: "Get competitive rates with flexible payment options and zero hidden charges.",
+        title: "Clear Premium Details",
+        description: "Review the premium, deductibles, and cover limits in the policy schedule before you buy or renew.",
       },
       {
         icon: FileCheck,
-        title: "Quick Claim Settlement",
-        description: "Get your claims processed quickly with a 95% settlement rate within 7 days.",
+        title: "Smooth Claim Process",
+        description: "Eligible claims are assessed and processed through the insurer's standard procedure. Settlement timelines depend on the insurer.",
       },
     ],
   };
 
   const processdata = {
-    title1: "Simple & Fast Process",
-    title2: "Get Insured in 4 Easy Steps",
-    desc: "Paperless, quick, and simple get full four-wheeler coverage online in minutes.",
+    title1: "Simple Online Process",
+    title2: "Four Steps to Your Car Policy",
+    desc: "Choose a plan, share your car details, and complete the purchase online. The insurer issues the policy after assessing your application.",
     steps: [
       {
         number: "1",
         icon: FileText,
         title: "Enter Vehicle Details",
         description:
-          "Provide your Vehicle registration number and basic information in our simple, user-friendly form.",
+          "Share your car's registration number and basic details in a simple online form.",
       },
       {
         number: "2",
         icon: Search,
         title: "Compare Plans",
         description:
-          "Explore and compare various vehicle insurance plans to choose the one that best fits your needs, whether it’s a new policy or renewal.",
+          "Compare third-party liability, own-damage, and comprehensive options to select the cover that suits your car.",
       },
       {
         number: "3",
         icon: CreditCard,
         title: "Make Payment",
         description:
-          "Select your preferred plan and complete a secure online payment using multiple convenient options.",
+          "Complete a secure online payment for the plan you choose.",
       },
       {
         number: "4",
         icon: CheckCircle,
         title: "Get Instant Policy",
         description:
-          "Receive your insurance policy immediately via email and SMS. Ride safely and confidently from day one",
+          "Receive your policy document online once the insurer assesses and approves your application. Drive with confidence from day one.",
       },
     ],
   };
@@ -613,12 +613,12 @@ export default function page() {
     {
       question: "What does car insurance cover?",
       answer:
-        "Coverage depends on the plan you select. Third-party policies cover legal liability for injury, death, or property damage caused to others. Own-damage and comprehensive policies may also cover accidents, theft, fire, and listed natural or man-made events, subject to policy terms and exclusions.",
+        "Coverage depends on the plan you select. Third-party policies cover your legal liability for injury, death, or property damage caused to others. Own-damage and comprehensive policies may additionally cover accidents, theft, fire, and listed natural or man-made events affecting your own car, subject to policy terms and exclusions.",
     },
     {
       question: "Is car insurance mandatory in India?",
       answer:
-        "Yes. At least a valid third-party liability car insurance policy is legally mandatory under the Motor Vehicles Act to drive on Indian roads. Comprehensive cover is optional but widely chosen for wider own-damage protection.",
+        "Yes. A valid third-party liability car insurance policy is legally mandatory under the Motor Vehicles Act to drive on Indian roads. Comprehensive cover is optional but chosen widely for wider own-damage protection.",
     },
     {
       question: "How is the car insurance premium calculated?",
@@ -636,14 +636,19 @@ export default function page() {
         "Third-party insurance covers only your legal liability toward other people and their property. Comprehensive insurance combines third-party liability with own-damage cover for your own car and lets you add optional protections such as Zero Depreciation or Engine Protection.",
     },
     {
-      question: "What is Zero Depreciation cover and who should consider it?",
+      question: "What is Zero Depreciation cover?",
       answer:
-        "Zero Depreciation (bumper-to-bumper) is an optional add-on that reduces depreciation deductions on eligible replaced parts during a claim. It is commonly considered for newer cars, subject to insurer age limits and claim caps.",
+        "Zero Depreciation is an optional add-on that reduces depreciation deductions on eligible replaced parts during a claim. It is commonly considered for newer cars, subject to insurer age limits and claim caps.",
     },
     {
-      question: "How does No Claim Bonus (NCB) work when I switch insurers or buy a new car?",
+      question: "How does No Claim Bonus (NCB) work?",
       answer:
         "NCB is a renewal discount earned on the own-damage portion of your premium for every claim-free policy year. Because NCB belongs to the policyholder rather than the car, you can usually transfer it when switching insurers or purchasing a new vehicle, subject to insurer documentation and continuity timelines.",
+    },
+    {
+      question: "What documents are needed for a claim?",
+      answer:
+        "Typical documents include your active car insurance policy copy or schedule, Vehicle Registration Certificate (RC), valid Driving Licence, owner's KYC or identity and address proof, an incident summary with date, time, location and photos, repair estimate and final GST invoice, payment receipts, and an FIR or police report for theft, third-party injury, or major incidents. Additional documents may be required depending on the policy and incident.",
     },
     {
       question: "What happens if my car insurance policy expires?",
@@ -663,7 +668,7 @@ export default function page() {
     {
       question: "How do I file a car insurance claim?",
       answer:
-        "Prioritise safety, notify your insurer promptly with your policy number and incident details, and follow its inspection instructions before beginning repairs. Submit the requested records (such as RC, driving licence, photos, estimates, and bills) to proceed with a cashless or reimbursement claim.",
+        "Prioritise safety, notify your insurer promptly with your policy number and incident details, and follow its inspection instructions before beginning repairs. Submit the requested records such as RC, driving licence, photos, estimates, and bills to proceed with a cashless or reimbursement claim.",
     },
   ];
 

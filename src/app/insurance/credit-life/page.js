@@ -232,12 +232,20 @@ const additionalFaqs = [
 
 const creditLifeFaqs = [
   [
-    "Will credit-life insurance always repay my entire loan?",
-    "Not necessarily. The payout follows the insured schedule amount, covered event, exclusions, and policy terms—overdue EMI penalties or floating-rate spikes may leave a gap.",
+    "How is credit life insurance different from term insurance?",
+    "Credit life is linked to a specific loan and often decreases as the loan balance reduces, while a standalone term plan offers a fixed cover independent of any lender and pays the nominee directly.",
   ],
   [
-    "Is credit-life insurance mandatory when taking a loan?",
-    "In most retail lending situations, credit-life insurance is optional and chosen by the borrower for added protection. Confirm all terms clearly before opting in.",
+    "Is credit life insurance needed when taking a loan?",
+    "It is generally optional unless stated otherwise under applicable terms. Whether you need it depends on your loan size, repayment ability, and whether your family would be burdened by the outstanding balance.",
+  ],
+  [
+    "How is the premium added to a credit life policy?",
+    "The premium may be paid separately or added to the loan principal, depending on the lender and product. If financed into the loan, you may also pay interest on that additional amount over the tenure.",
+  ],
+  [
+    "Will credit-life insurance always repay my entire loan?",
+    "Not necessarily. The payout follows the insured schedule amount, covered event, exclusions, and policy terms—overdue EMI penalties or floating-rate spikes may leave a gap.",
   ],
   [
     "What happens if I repay or transfer (refinance) my loan early?",
@@ -248,20 +256,12 @@ const creditLifeFaqs = [
     "In loan-linked group or assigned policies, approved benefits are usually applied to the eligible outstanding loan first, with any surplus paid to the nominee or beneficiary per policy terms.",
   ],
   [
-    "Is credit-life insurance the same as a standalone term plan?",
-    "No. Credit life is linked to a specific loan and often decreases over time, while a standalone term plan offers a fixed cover independent of any lender and pays the nominee directly.",
-  ],
-  [
     "Are co-borrowers automatically covered?",
     "No. Only the borrower(s) expressly named and accepted on the certificate of insurance are covered. Confirm joint-life details if multiple people share the loan.",
   ],
   [
     "Does credit-life cover job loss or missed EMIs?",
     "Basic credit-life policies cover specified events such as death (and optionally listed critical illness or disability)—not ordinary unemployment or missed payments.",
-  ],
-  [
-    "What documents do nominees need to file a claim?",
-    "Typically the insurance certificate, current loan account statement, completed claim form, claimant KYC, and official death/disability/medical records requested by the insurer.",
   ],
 ];
 

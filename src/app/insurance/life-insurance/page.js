@@ -138,36 +138,36 @@ const additionalSections = [
 
 const lifeInsuranceFaqs = [
   [
-    "What is the difference between term cover and other life plans?",
-    "Term cover focuses on high, affordable life protection for a chosen period without a standard maturity payout. Savings/endowment plans and ULIPs combine protection with structured or market-linked savings benefits.",
+    "What is the difference between a term plan and a savings plan?",
+    "A term plan focuses on pure life protection for a chosen period, generally with no maturity payout. A savings/endowment plan combines protection with a structured savings element payable on maturity if the insured survives the term. Exact features depend on the policy.",
   ],
   [
-    "Who receives a life insurance benefit?",
-    "Payment is made according to the policy, valid nominee or beneficiary details, and the insurer's claim assessment (or applicable assignment if pledged against a loan).",
+    "Who should be the nominee in a life insurance policy?",
+    "The nominee is the person who receives the benefit payable under the policy, subject to valid nominee details and insurer claim assessment. Choose someone trustworthy and keep nominee details updated after major life changes.",
   ],
   [
-    "Can I change my nominee later?",
-    "Yes, most life policies allow you to update nominee details through the insurer's service process. Keep the written confirmation alongside your policy document.",
+    "Are tax benefits available on life insurance?",
+    "Tax benefits, if any, depend on the prevailing tax laws and the specific policy. Consult a tax advisor or refer to the current tax rules for your situation.",
+  ],
+  [
+    "What riders can be added to a term plan?",
+    "Optional riders such as accidental death benefit and critical illness cover can be added to a base term plan at an additional premium, subject to insurer terms and eligibility.",
+  ],
+  [
+    "What is the premium payment term?",
+    "The premium payment term is the period over which you pay premiums. Options may include regular pay throughout the policy term, limited pay for a shorter period, or single pay as a one-time payment.",
   ],
   [
     "What happens if I stop paying premiums?",
-    "If premiums remain unpaid beyond the grace period, a term policy usually lapses and cover stops. Savings/ULIP plans may convert to paid-up or surrender value subject to lock-in and policy rules.",
+    "If premiums remain unpaid beyond the grace period, a term policy usually lapses and cover stops. Savings or ULIP plans may convert to paid-up or surrender value, subject to lock-in and policy rules.",
   ],
   [
-    "Do I get money back at the end of a term insurance plan?",
-    "Standard term plans pay a benefit only if a covered event occurs during the policy term. Return-of-premium (ROP) variants refund eligible base premiums on survival, generally at a higher cost.",
+    "Do I get money back at the end of a standard term plan?",
+    "Standard term plans pay a benefit only if a covered event occurs during the policy term. Return-of-premium variants may refund eligible base premiums on survival, generally at a higher cost.",
   ],
   [
     "What is the free-look period?",
     "The free-look period lets you review the issued policy terms after delivery and cancel for an eligible refund (after applicable deductions) if you disagree with the policy conditions.",
-  ],
-  [
-    "Why is disclosing smoking or medical history so important?",
-    "Insurers price and underwrite risk based on application disclosures. Concealing relevant facts can affect claim eligibility, especially during the early policy years.",
-  ],
-  [
-    "Should I choose a lump sum or monthly income payout option?",
-    "A lump sum suits families clearing large loans or managing investments directly, while staggered monthly income options may help dependants cover regular household expenses.",
   ],
 ];
 
@@ -251,20 +251,20 @@ export default function Page() {
         showFaq={false}
         guidanceItems={[
           {
-            title: "Benefit & sum assured",
-            text: "Understand who receives the benefit, when it may be payable, and any limits or conditions.",
+            title: "Term plan as pure protection",
+            text: "A term plan provides high life cover for a fixed term at relatively lower premiums, with no maturity payout under standard plans.",
           },
           {
-            title: "Policy term",
-            text: "Choose a term that fits your protection needs and review when the cover ends.",
+            title: "Death benefit & nominee",
+            text: "The death benefit is payable to the valid nominee or beneficiary for covered events during an active policy, subject to insurer assessment.",
           },
           {
-            title: "Nominee details",
-            text: "Provide accurate nominee information and update it if your circumstances change.",
+            title: "Riders: accidental death & critical illness",
+            text: "Optional riders such as accidental death and critical illness attach extra protection to the base policy at an additional premium.",
           },
           {
-            title: "Exclusions & riders",
-            text: "Read exclusions and check whether optional benefits have separate costs or conditions.",
+            title: "Premium payment term",
+            text: "Choose how long you pay premiums—regular, limited, or single pay—based on affordability and the policy term.",
           },
         ]}
         eligibilitySummary="The insurer may assess age, health, occupation, income, and other application details. Provide complete and accurate disclosures; the insurer determines acceptance and any policy conditions."

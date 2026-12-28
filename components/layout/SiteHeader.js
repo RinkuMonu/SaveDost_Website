@@ -122,7 +122,19 @@ const navGroups = [
 function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMenu, startNavigation, pathname, router }) {
   const isOpen = activeMenu === group.label;
   const isLocked = lockMenu === group.label;
+  const [hoveredHref, setHoveredHref] = useState(null);
+  const [isHoverCapable, setIsHoverCapable] = useState(false);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    setIsHoverCapable(mq.matches);
+    const handler = () => setIsHoverCapable(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  const isMulti = group.links.length > 12;
   return (
     <div
       className="relative flex h-full items-center"
@@ -152,16 +164,26 @@ function DesktopDropdown({ group, activeMenu, setActiveMenu, lockMenu, setLockMe
         className={`absolute left-0 top-17 min-w-56 z-50 rounded-lg border border-gray-100 bg-white shadow-[0_12px_35px_rgba(0,38,91,0.16)] transition-all duration-150 [max-height:calc(100vh-108px)] [overflow-y:auto] [overscroll-behavior:contain] ${group.links.length > 12 ? "lg:grid-cols-2 lg:gap-3" : ""} ${isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"} border-t-0 border-r-0 border-b border-l`}
       >
         {group.links.map((link) => {
-          const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
           const isMulti = group.links.length > 12;
+          const linkActive = Boolean(pathname && link.href && pathname === link.href);
+          const isHovered = isHoverCapable && hoveredHref === link.href;
           return (
             <Link
               key={link.href + link.label}
               href={link.href}
-              onMouseEnter={() => router.prefetch(link.href)}
+              onMouseEnter={() => {
+                router.prefetch(link.href);
+                if (isHoverCapable) setHoveredHref(link.href);
+              }}
+              onMouseLeave={() => {
+                if (isHoverCapable) setHoveredHref(null);
+              }}
               onFocus={() => router.prefetch(link.href)}
-              onClick={(event) => startNavigation(event, group.label)}
-              className={`block whitespace-nowrap px-5 py-3 text-sm font-medium transition-colors rounded-md ${isMulti ? "text-left" : ""} ${linkActive ? "bg-[#eff8ff] text-[#003a80]" : "text-gray-700 hover:bg-[#eff8ff] hover:text-[#003a80]"}`}
+              onClick={(event) => {
+                event.currentTarget.blur();
+                startNavigation(event, group.label);
+              }}
+              className={`block whitespace-nowrap px-5 py-3 text-sm font-medium transition-colors rounded-md ${isMulti ? "text-left" : ""} ${linkActive || isHovered ? "bg-[#eff8ff] text-[#003a80]" : "text-gray-700"}`}
             >
               {link.icon ? (
                 <div className="flex items-center gap-2 mb-1">
@@ -554,7 +576,7 @@ export default function SiteHeader() {
                   {navGroups.map((group) => {
                     const isOpen = mobileDropdown === group.label;
                     const groupActive = group.links.some(
-                      (link) => Boolean(link.href && pathname && (pathname === link.href || pathname.startsWith(`${link.href}/`)))
+                      (link) => Boolean(link.href && pathname && pathname === link.href)
                     );
                     return (
                       <div
@@ -588,7 +610,7 @@ export default function SiteHeader() {
                           <div className="overflow-hidden">
                             <div className="mx-3 mb-3 grid gap-1 border-t border-[#e4eff1] pt-2">
                               {group.links.map((link) => {
-                                const linkActive = Boolean(pathname && link.href && (pathname === link.href || pathname.startsWith(link.href + "/")));
+                                const linkActive = Boolean(pathname && link.href && pathname === link.href);
                                 return (
                                   <Link
                                     key={link.href + link.label}
@@ -596,6 +618,7 @@ export default function SiteHeader() {
                                     onMouseEnter={() => router.prefetch(link.href)}
                                     onFocus={() => router.prefetch(link.href)}
                                     onClick={(event) => {
+                                      event.currentTarget.blur();
                                       closeMobileMenu();
                                       startNavigation(event);
                                     }}
