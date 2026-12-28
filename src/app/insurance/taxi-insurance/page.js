@@ -552,9 +552,9 @@ const claimDelayReasons = [
 export default function page() {
   const data = {
     subheading: "TAXI INSURANCE",
-    heading: "Har Ride Secure, Tension Bilkul Door",
+    heading: "Commercial Taxi Insurance for Cabs and Ride-Hailing Vehicles",
     description:
-      "Your taxi works hard every day to make sure it’s protected. Get reliable taxi insurance that covers damages, liabilities, and risks so your income never stops.",
+      "Compare third-party liability and own-damage cover for commercial taxis, cabs, and ride-hailing vehicles, with optional protections where eligible. Buy or renew online; actual benefits depend on the policy terms and the insurer's assessment.",
     bgImage: "/image/4-1.jpg",
     paymentHref: "/service-payment/taxi-insurance",
     paymentLabel: "Pay Taxi Insurance Premium",
@@ -565,13 +565,13 @@ export default function page() {
     badge: "About Us",
     heading: "Insurance That Protects Your Daily Earnings",
     paragraphs: [
-      "Your taxi works hard every day, and so do you. At finUnique, we provide reliable taxi insurance that safeguards your vehicle and your income from unexpected risks like accidents, theft, and legal liabilities.",
-      "We aim to make insurance easy to understand and quick to access, helping drivers stay protected while focusing on their rides and earnings.",
+      "Your commercial taxi works hard every day, and so do you. We help drivers and fleet owners select taxi insurance that addresses the risks of passenger-carrying operations.",
+      "Our goal is to make cover easier to understand and access, so you can focus on your trips. Exact benefits, claim settlements, and terms depend on the policy wording and the insurer's assessment.",
     ],
     stats: [
-      { value: "3.5 Lakh+", label: "Happy Users" },
-      { value: "98%", label: "Claim Success Rate" },
-      { value: "24/7", label: "Support Available" },
+      { value: "Driver-focused service", label: "Happy Users" },
+      { value: "Subject to policy terms", label: "Claim Success Rate" },
+      { value: "Through insurer support channels", label: "Support Available" },
     ],
     image: {
       src: "/insurance/about.jpg",
@@ -579,8 +579,8 @@ export default function page() {
     },
     floatingCard: {
       iconPath: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
-      title: "Instant Policy Activation",
-      desc: "Get covered in minutes with our streamlined digital process",
+      title: "Online Policy Activation",
+      desc: "Complete your purchase online and receive your policy after the insurer assesses and approves your application.",
     },
   };
 
@@ -631,132 +631,131 @@ export default function page() {
   const whydata = {
     title1: "Why Choose Us",
     title2: "Why Choose finUnique Taxi Insurance",
-    desc: "Protect your commercial taxi and daily earnings with coverage options tailored for passenger-carrying vehicles.",
+    desc: "Compare third-party liability and own-damage cover for commercial taxis, cabs, and ride-hailing vehicles, with optional protections where eligible. Actual benefits depend on the policy terms and the insurer's assessment.",
     features: [
       {
         icon: Shield,
         title: "Comprehensive Coverage",
         description:
-          "Safeguard your taxi from accidents, theft, natural events, and third-party liabilities.",
+          "Combines third-party liability with own-damage protection for commercial taxis and cabs from accidents, theft, fire, and listed events. Exact cover depends on the plan and insurer.",
       },
       {
         icon: Clock,
-        title: "Instant Policy Issuance",
+        title: "Simple Online Purchase",
         description:
-          "Get your cab insured online in minutes through a quick, simple, and paperless process.",
+          "Choose a plan, share your commercial vehicle details, and complete the purchase online. The insurer issues the policy after assessing your application.",
       },
       {
         icon: Headphones,
-        title: "24/7 Customer Support",
+        title: "Customer Support",
         description:
-          "Quick and dependable assistance for claims, policies, and roadside emergencies 24/7.",
+          "Assistance with claims, policy questions, and roadside emergencies, subject to the insurer's support hours and channels.",
       },
       {
         icon: BadgeCheck,
-        title: "Cashless Claims",
+        title: "Cashless Garage Claims",
         description:
-          "Get your taxi repaired at network garages across India without paying cash upfront for eligible claims.",
+          "Repair your taxi at a network garage where the insurer settles eligible bills directly. You pay only applicable deductibles and non-covered items.",
       },
       {
         icon: Wallet,
-        title: "Affordable Premiums",
-        description: "Compare competitive rates with transparent terms and zero hidden charges.",
+        title: "Clear Premium Details",
+        description: "Review the premium, deductibles, and cover limits in the policy schedule before you buy or renew.",
       },
       {
         icon: FileCheck,
-        title: "Smooth Claim Guidance",
-        description:
-          "Clear checklist support for permit, licence, and repair records to help avoid claim delays.",
+        title: "Smooth Claim Process",
+        description: "Eligible claims are assessed and processed through the insurer's standard procedure. Settlement timelines depend on the insurer.",
       },
     ],
   };
 
   const processdata = {
-    // title1: "Fast Insurance in 4 Steps",
-    title2: "Get Insured in 4 Easy Steps",
-    desc: "Paperless, quick, and simple get full four-wheeler coverage online in minutes",
+    title1: "Simple Online Process",
+    title2: "Four Steps to Your Taxi Policy",
+    desc: "Choose a plan, share your taxi details, and complete the purchase online. The insurer issues the policy after assessing your application.",
     steps: [
       {
         number: "1",
         icon: FileText,
         title: "Enter Vehicle Details",
         description:
-          "Provide your Vehicle registration number and basic information in our simple, user-friendly form.",
+          "Share your taxi's registration number, permit details, and basic information in a simple online form.",
       },
       {
         number: "2",
         icon: Search,
         title: "Compare Plans",
         description:
-          "Explore and compare various vehicle insurance plans to choose the one that best fits your needs, whether it’s a new policy or renewal.",
+          "Compare third-party liability, own-damage, and comprehensive options to select the cover that suits your commercial cab.",
       },
       {
         number: "3",
         icon: CreditCard,
         title: "Make Payment",
         description:
-          "Select your preferred plan and complete a secure online payment using multiple convenient options.",
+          "Complete a secure online payment for the plan you choose.",
       },
       {
         number: "4",
         icon: CheckCircle,
-        title: "Get Instant Policy",
+        title: "Get Your Policy",
         description:
-          "Receive your insurance policy immediately via email and SMS. Ride safely and confidently from day one.",
+          "Receive your policy document online once the insurer assesses and approves your application. Operate with confidence from day one.",
       },
     ],
   };
 
   const faqs = [
     {
+      question: "What does taxi insurance cover?",
+      answer:
+        "Coverage depends on the plan type. Third-party policies cover your legal liability for injury, death, or property damage caused to third parties or fare-paying passengers. Own-damage and comprehensive policies may additionally cover accidents, theft, fire, and listed events affecting your own taxi, subject to policy terms and exclusions.",
+    },
+    {
       question: "Is taxi insurance mandatory in India?",
       answer:
-        "Yes, third-party commercial insurance is legally mandatory for all taxis and passenger-carrying cabs under the Motor Vehicles Act. It covers liabilities arising from injury, death, or property damage to third parties.",
+        "Yes, third-party commercial insurance is legally mandatory for taxis and passenger-carrying cabs under the Motor Vehicles Act. It covers liabilities arising from injury, death, or property damage to third parties, including fare-paying passengers.",
     },
     {
-      question: "Can I use private car insurance for a commercial taxi or app-based cab?",
+      question: "Can I use private car insurance for a commercial taxi?",
       answer:
-        "No. Using a private car policy for fare-paying passengers violates policy terms and can lead to claim rejection. Commercial cabs (yellow-plate vehicles) require a Passenger Carrying Vehicle (PCV) policy.",
+        "No. A private car policy is not suitable for fare-paying passenger use and can lead to claim rejection. Commercial cabs require a Passenger Carrying Vehicle (PCV) policy that reflects commercial usage.",
     },
     {
-      question: "How is the taxi insurance premium calculated?",
+      question: "Is a commercial permit required for taxi insurance?",
       answer:
-        "Premiums depend on vehicle make, model, fuel type (petrol, diesel, CNG, or EV), age, seating capacity, permit area, Insured Declared Value (IDV), selected add-ons, deductibles, and No Claim Bonus (NCB) eligibility, plus applicable taxes.",
+        "Yes, a valid commercial taxi permit is generally required to operate as a taxi. Insurers typically require the permit, fitness certificate, RC, and commercial driving licence to be valid at the time of an incident or claim.",
     },
     {
-      question: "What is IDV in taxi insurance?",
+      question: "Are fare-paying passengers and hired drivers covered?",
       answer:
-        "IDV (Insured Declared Value) is the estimated current market value of your taxi agreed with the insurer. It represents the maximum amount payable in case of total loss or theft, subject to deductibles and policy conditions.",
+        "Third-party liability covers legal liability toward fare-paying passengers within policy limits. Optional Paid Driver or Passenger Personal Accident (PA) cover may be available depending on the insurer and plan.",
     },
     {
-      question: "Are passengers and a hired driver covered under taxi insurance?",
+      question: "Does taxi insurance cover ride-hailing cabs?",
       answer:
-        "Third-party liability covers legal liability toward fare-paying passengers as per policy limits, while additional Paid Driver or Passenger Personal Accident (PA) options can be checked depending on the insurer and plan.",
+        "Ride-hailing cabs used for commercial fare collection typically need a commercial passenger-carrying policy. You should inform the insurer about app-based or ride-hailing usage so the policy matches actual operations.",
     },
     {
-      question: "What happens if my taxi permit or fitness certificate is expired during a claim?",
+      question: "Is fleet cover available for multiple taxis?",
       answer:
-        "Insurers require valid commercial compliance documents—including permit, fitness certificate, RC, and commercial driving licence—at the time of an incident. Expired documents can delay or result in denial of an own-damage claim.",
+        "Fleet cover may be available for owners operating multiple taxis, allowing coordinated management of policies, renewals, and claims across vehicles. Availability and terms depend on the insurer and the number of vehicles.",
     },
     {
-      question: "What are popular add-on covers for taxis?",
+      question: "What happens if my taxi insurance policy expires?",
       answer:
-        "Commonly chosen add-ons include Zero Depreciation, Engine & Gearbox Protection, Roadside Assistance (RSA), Consumables Cover, Return to Invoice (RTI), and NCB Protection. Availability depends on vehicle age and insurer terms.",
+        "Operating a commercial taxi without valid third-party cover violates the law and leaves you exposed to third-party claims. For own-damage cover, a lapsed policy may require a fresh inspection before renewal, and missing the grace window can reset your accumulated No Claim Bonus.",
     },
     {
-      question: "Does CNG or EV taxi insurance require extra checks?",
+      question: "How does downtime affect a taxi owner?",
       answer:
-        "Yes. Factory-fitted or external CNG/LPG kits should be endorsed on both the RC and policy schedule. For electric taxis, review how the battery pack, motor, charger, and cables are covered.",
-    },
-    {
-      question: "How does No Claim Bonus (NCB) work for taxis?",
-      answer:
-        "NCB is a renewal discount on the own-damage premium earned for consecutive claim-free policy years (up to 50% after 5 years under standard tariff slabs). It applies only to the own-damage component and can be affected by claims or late renewals.",
+        "When a commercial taxi is off the road after an incident, the owner loses earning opportunities until repairs are completed. Cashless garage repairs and prompt claim reporting can help reduce downtime, subject to insurer terms.",
     },
     {
       question: "How do I file a taxi insurance claim?",
       answer:
-        "Ensure safety, notify your insurer promptly, and wait for inspection instructions before repairs. You can opt for a cashless repair at a network garage or submit original GST bills and compliance records for a reimbursement claim.",
+        "Prioritise passenger safety, notify your insurer promptly with your policy number and incident details, and follow its inspection instructions before beginning repairs. Submit commercial compliance documents, estimates, and bills to proceed with a cashless or reimbursement claim.",
     },
   ];
 

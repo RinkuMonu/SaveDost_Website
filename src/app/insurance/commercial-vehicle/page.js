@@ -432,68 +432,73 @@ const policySelectionSteps = [
   },
 ];
 
-const faqs = [
-  {
-    question: "What types of vehicles fall under commercial vehicle insurance?",
-    answer:
-      "Commercial motor insurance covers goods-carrying vehicles such as trucks, tempos, pickups, and tankers; passenger-carrying vehicles such as buses, vans, taxis, and auto-rickshaws; and miscellaneous or special vehicles such as tractors, cranes, excavators, and ambulances.",
-  },
-  {
-    question: "Is commercial vehicle insurance mandatory in India?",
-    answer:
-      "A valid third-party motor insurance policy is generally mandatory for vehicles operating on public roads in India. Additional cover such as own-damage protection may be selected depending on your requirements.",
-  },
-  {
-    question: "How is the commercial vehicle insurance premium calculated?",
-    answer:
-      "Premiums may depend on vehicle category, make, model, GVW or seating capacity, age, registration zone, permit type, IDV, selected add-ons, deductibles, NCB, and applicable taxes.",
-  },
-  {
-    question: "What is IDV in commercial vehicle insurance?",
-    answer:
-      "Insured Declared Value (IDV) is the value assigned to the insured vehicle for the policy period. It is an important factor in eligible theft or total-loss claims and is subject to policy conditions and deductibles.",
-  },
-  {
-    question: "What is IMT-23 cover?",
-    answer:
-      "IMT-23 is an endorsement that may provide cover for eligible damage to certain parts commonly excluded under standard terms, such as lamps, tyres, tubes, mudguards, bonnets, bumpers, and paintwork. Availability and conditions depend on the insurer and vehicle category.",
-  },
-  {
-    question: "Does commercial motor insurance cover goods carried in my truck?",
-    answer:
-      "Standard commercial motor insurance generally covers the vehicle and third-party liability, not the goods being transported. Goods-in-transit or marine insurance may be required for cargo protection.",
-  },
-  {
-    question: "What happens if a vehicle is overloaded?",
-    answer:
-      "Overloading beyond the permitted GVW or passenger capacity can violate legal and policy conditions. It may affect claim assessment or admissibility, depending on the circumstances and policy wording.",
-  },
-  {
-    question: "Are paid drivers, helpers, or cleaners covered?",
-    answer:
-      "Applicable legal liability cover may be available for paid drivers and certain employees. Additional personal accident or other cover may be selected where offered by the insurer and permitted under the policy.",
-  },
-  {
-    question: "Can I transfer my insurance to a new vehicle?",
-    answer:
-      "A motor insurance policy is linked to a specific vehicle. When a vehicle is sold, the policy transfer process must be completed as per applicable rules. NCB eligibility and transfer to a replacement vehicle are subject to insurer terms.",
-  },
-  {
-    question: "How do I file a commercial vehicle claim?",
-    answer:
-      "Secure the accident site, arrange medical help if required, notify the insurer promptly, and follow surveyor instructions. Keep the RC, permit, fitness certificate, driving licence, and relevant trip or load records ready.",
-  },
-  {
-    question: "Can I insure multiple commercial vehicles?",
-    answer:
-      "You can seek insurance for multiple vehicles owned or operated by your business. Ask the insurer or intermediary whether fleet-related arrangements or consolidated servicing options are available for your vehicle categories.",
-  },
-  {
-    question: "Does a comprehensive policy cover every type of damage?",
-    answer:
-      "No. Comprehensive insurance provides broader protection, but exclusions, deductibles, limits, and conditions still apply. Read the policy wording and selected endorsements carefully.",
-  },
-];
+  const faqs = [
+    {
+      question: "What types of vehicles fall under commercial vehicle insurance?",
+      answer:
+        "Commercial motor insurance covers goods-carrying vehicles such as trucks, tempos, pickups, and tankers; passenger-carrying vehicles such as buses, vans, and auto-rickshaws; and miscellaneous or special vehicles such as tractors, cranes, excavators, and ambulances.",
+    },
+    {
+      question: "Is commercial vehicle insurance mandatory in India?",
+      answer:
+        "A valid third-party motor insurance policy is generally mandatory for vehicles operating on public roads in India. Additional cover such as own-damage protection may be selected depending on your requirements.",
+    },
+    {
+      question: "What is Gross Vehicle Weight (GVW)?",
+      answer:
+        "Gross Vehicle Weight (GVW) is the maximum permissible weight of a vehicle, including the vehicle itself and its load, as recorded in the registration documents. It is an important factor in determining applicable premium, permits, and cover for commercial vehicles.",
+    },
+    {
+      question: "Is cover for goods carried in the vehicle separate?",
+      answer:
+        "Standard commercial motor insurance generally covers the vehicle and third-party liability, not the goods being transported. Goods-in-transit or marine insurance may be required for cargo protection, depending on the insurer and policy.",
+    },
+    {
+      question: "What is the difference between goods-carrying and passenger-carrying vehicles?",
+      answer:
+        "Goods-carrying vehicles such as trucks, tempos, and tankers transport materials or goods and are classified by GVW and body type. Passenger-carrying vehicles such as buses, vans, and auto-rickshaws transport people and are classified by seating capacity and permit type. Cover options and conditions can differ between these categories.",
+    },
+    {
+      question: "Can I get cover for an attached trailer?",
+      answer:
+        "Cover for an attached trailer or custom-built body may be available as an endorsement or add-on, subject to the insurer and vehicle category. You should declare trailer details and values accurately in the policy schedule.",
+    },
+    {
+      question: "Are fleet options available for multiple commercial vehicles?",
+      answer:
+        "Fleet-related arrangements may be available for businesses owning or operating multiple commercial vehicles, allowing coordinated management of policies, renewals, and claims. Availability and terms depend on the insurer and the number and type of vehicles.",
+    },
+    {
+      question: "How is the commercial vehicle insurance premium calculated?",
+      answer:
+        "Premiums may depend on vehicle category, make, model, GVW or seating capacity, age, registration zone, permit type, IDV, selected add-ons, deductibles, NCB, and applicable taxes.",
+    },
+    {
+      question: "What is IDV in commercial vehicle insurance?",
+      answer:
+        "Insured Declared Value (IDV) is the value assigned to the insured vehicle for the policy period. It is an important factor in eligible theft or total-loss claims and is subject to policy conditions and deductibles.",
+    },
+    {
+      question: "What happens if a vehicle is overloaded?",
+      answer:
+        "Overloading beyond the permitted GVW or passenger capacity can violate legal and policy conditions. It may affect claim assessment or admissibility, depending on the circumstances and policy wording.",
+    },
+    {
+      question: "How do loading and unloading risks affect a claim?",
+      answer:
+        "Damage occurring during loading or unloading may be treated differently under policy terms, depending on the cause and circumstances. Review your policy wording and applicable endorsements to understand what is covered during these activities.",
+    },
+    {
+      question: "Can I transfer my insurance to a new vehicle?",
+      answer:
+        "A motor insurance policy is linked to a specific vehicle. When a vehicle is sold, the policy transfer process must be completed as per applicable rules. NCB eligibility and transfer to a replacement vehicle are subject to insurer terms.",
+    },
+    {
+      question: "How do I file a commercial vehicle claim?",
+      answer:
+        "Secure the accident site, arrange medical help if required, notify the insurer promptly, and follow surveyor instructions. Keep the RC, permit, fitness certificate, driving licence, and relevant trip or load records ready.",
+    },
+  ];
 
 function SectionHeading({ eyebrow, title, description }) {
   return (
@@ -545,9 +550,9 @@ function IconCard({ icon: Icon, title, text, points }) {
 export default function CommercialVehicleInsurancePage() {
   const data = {
     subheading: "Commercial Vehicle Insurance",
-    heading: "Jab Gadi Safe, To Business Safe",
+    heading: "Commercial Vehicle Insurance for Trucks, Tempos, Buses, and Fleets",
     description:
-      "Protect your business vehicles with insurance coverage that helps safeguard against accidents, damage, theft, and third-party liabilities.",
+      "Compare third-party liability and own-damage cover for goods carriers, passenger vehicles, and special-purpose commercial vehicles, with optional protections where eligible. Buy or renew online; actual benefits depend on the policy terms and the insurer's assessment.",
     bgImage: "/image/1.jpg",
     paymentHref: "/service-payment/commercial-vehicle-insurance",
     paymentLabel: "Pay Commercial Vehicle Premium",
@@ -558,12 +563,12 @@ export default function CommercialVehicleInsurancePage() {
     heading: "Your Reliable Partner in Commercial Vehicle Insurance",
     paragraphs: [
       "Your commercial vehicle is more than a means of transport. It is an important part of your business operations. The right insurance can help protect your vehicle against covered risks and support your business when unexpected incidents occur.",
-      "At finUnique, we help commercial vehicle owners understand policy options, coverage types, add-ons, renewals, and claim requirements. Our aim is to make insurance information easier to understand so you can make informed decisions.",
+      "We help commercial vehicle owners understand policy options, coverage types, add-ons, renewals, and claim requirements. Exact benefits, claim settlements, and terms depend on the policy wording and the insurer's assessment.",
     ],
     stats: [
-      { value: "3.5 Lakh+", label: "Happy Users" },
-      { value: "98%", label: "Claim Success Rate" },
-      { value: "24/7", label: "Support Available" },
+      { value: "Owner-focused service", label: "Happy Users" },
+      { value: "Subject to policy terms", label: "Claim Success Rate" },
+      { value: "Through insurer support channels", label: "Support Available" },
     ],
     image: {
       src: "/insurance/about.jpg",
@@ -571,87 +576,87 @@ export default function CommercialVehicleInsurancePage() {
     },
     floatingCard: {
       iconPath: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
-      title: "Easy Online Process",
-      desc: "Explore policy options through a simple digital process",
+      title: "Online Process",
+      desc: "Explore policy options through a simple digital process.",
     },
   };
 
   const whydata = {
     title1: "Why Choose Us",
     title2: "Why Choose finUnique Commercial Insurance",
-    desc: "Explore commercial vehicle insurance options for trucks, tempos, buses, and business fleets.",
+    desc: "Compare third-party liability and own-damage cover for goods carriers, passenger vehicles, and special-purpose commercial vehicles, with optional protections where eligible. Actual benefits depend on the policy terms and the insurer's assessment.",
     features: [
       {
         icon: Shield,
         title: "Coverage Guidance",
         description:
-          "Understand cover options for accidents, theft, natural events, and third-party liabilities.",
+          "Understand cover options for accidents, theft, natural events, and third-party liabilities for commercial vehicles.",
       },
       {
         icon: Clock,
-        title: "Easy Digital Renewal",
+        title: "Simple Online Process",
         description:
-          "Review and renew commercial vehicle policies through a streamlined online process.",
+          "Choose a plan, share your commercial vehicle details, and complete the purchase online. The insurer issues the policy after assessing your application.",
       },
       {
         icon: Headphones,
         title: "Customer Support",
         description:
-          "Get assistance with policy queries, renewals, and claim-related guidance.",
+          "Get assistance with policy queries, renewals, and claim-related guidance, subject to the insurer's support hours and channels.",
       },
       {
         icon: BadgeCheck,
         title: "Cashless Network Options",
         description:
-          "Explore eligible cashless repairs at participating insurer network garages.",
+          "Explore eligible cashless repairs at participating insurer network garages for commercial vehicles.",
       },
       {
         icon: Wallet,
         title: "Premium Transparency",
         description:
-          "Understand quote factors such as vehicle class, GVW, IDV, and add-ons.",
+          "Understand quote factors such as vehicle class, GVW, IDV, and add-ons before you buy or renew.",
       },
       {
         icon: FileCheck,
         title: "Claim Documentation Guidance",
         description:
-          "Review common document requirements, including permits and fitness certificates.",
+          "Review common document requirements, including permits, fitness certificates, and trip records.",
       },
     ],
   };
 
   const processdata = {
-    title1: "Simple & Fast Process",
-    title2: "Get Commercial Vehicle Insurance in 4 Steps",
-    desc: "Explore policy options and complete the online process with the required vehicle details.",
+    title1: "Simple Online Process",
+    title2: "Four Steps to Your Commercial Vehicle Policy",
+    desc: "Choose a plan, share your commercial vehicle details, and complete the purchase online. The insurer issues the policy after assessing your application.",
     steps: [
       {
         number: "1",
         icon: FileText,
         title: "Enter Vehicle Details",
         description:
-          "Provide your vehicle registration number and basic vehicle information.",
+          "Share your commercial vehicle's registration number, GVW, and basic details in a simple online form.",
       },
       {
         number: "2",
         icon: Search,
         title: "Compare Plans",
         description:
-          "Review available policy options and choose cover that suits your requirements.",
+          "Compare third-party liability, own-damage, and comprehensive options to select the cover that suits your commercial vehicle.",
       },
       {
         number: "3",
         icon: CreditCard,
         title: "Make Payment",
         description:
-          "Select your preferred plan and complete the payment through the available secure payment options.",
+          "Complete a secure online payment for the plan you choose.",
       },
       {
         number: "4",
         icon: CheckCircle,
         title: "Receive Policy",
         description:
-          "Receive your policy documents through the communication channel provided during purchase.",
+          "Receive your policy document online once the insurer assesses and approves your application. Operate with confidence from day one.",
       },
     ],
   };
@@ -949,7 +954,7 @@ export default function CommercialVehicleInsurancePage() {
                 No Claim Bonus (NCB) slab
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                The following is a commonly used private-car NCB illustration. Commercial vehicle
+                The following NCB slab illustration is provided for reference only. Commercial vehicle
                 NCB eligibility and slabs must be confirmed from the specific insurer and policy.
               </p>
               <div className="mt-5 overflow-hidden rounded-xl border border-[#d7e9ed] bg-[#f7fbfc]">

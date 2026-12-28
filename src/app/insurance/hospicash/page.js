@@ -4,28 +4,24 @@ import InsuranceCategoryPage from "../../../../components/insurance/InsuranceCat
 
 const hospicashFaqs = [
   [
-    "Is hospicash the same as medical-bill reimbursement?",
-    "No. Hospicash pays a fixed daily cash benefit for qualifying hospital stays, regardless of your exact medical bill amount, subject to policy rules and day caps.",
+    "Can Hospicash be taken along with a regular health policy?",
+    "Yes. Hospicash is a fixed-benefit plan that pays a set amount per eligible hospital day, while a health policy usually reimburses actual medical bills. They can complement each other, subject to each policy's claim rules.",
+  ],
+  [
+    "How is the daily Hospicash cash paid?",
+    "The insurer pays a fixed cash amount for each eligible hospitalisation day once the claim is approved and day limits are met. The payout is not linked to your actual hospital bill.",
+  ],
+  [
+    "What does the waiting period mean in Hospicash?",
+    "It is the time you must wait after buying the policy before certain benefits become payable, such as for specified illnesses or pre-existing conditions. Waiting periods depend on the insurer and plan.",
   ],
   [
     "Does every hospital stay qualify for hospicash?",
-    "No. Minimum stay duration (such as 24 or 48 continuous hours), eligible medical treatment, waiting periods, exclusions, and annual day caps all apply.",
-  ],
-  [
-    "Can I claim hospicash along with my regular health insurance?",
-    "In many cases yes, because fixed-benefit policies work differently from indemnity bill-reimbursement plans—but always confirm each policy's claim rules and required documents.",
-  ],
-  [
-    "What is a franchise or deductible day in hospicash?",
-    "Some plans require a qualifying minimum stay and skip payout for the first 24 hours (paying from Day 2 onward), while others pay from Day 1 once the threshold is crossed.",
-  ],
-  [
-    "How can I spend the daily cash payout?",
-    "Because it is a fixed benefit paid to you (or the eligible account), it can typically be used for incidental costs such as travel, meals, attendant stays, non-payable consumables, or lost wages.",
+    "No. Minimum stay duration, eligible treatment, exclusions, and annual day caps all apply.",
   ],
   [
     "Is ICU stay paid at a higher rate?",
-    "Many Hospicash plans offer a higher daily benefit (often 2x) for documented ICU days, subject to a separate ICU day limit and policy definition.",
+    "Many Hospicash plans offer a higher daily benefit for documented ICU days, subject to a separate ICU day limit and policy definition.",
   ],
   [
     "Are daycare procedures covered under hospicash?",
@@ -33,7 +29,11 @@ const hospicashFaqs = [
   ],
   [
     "Can I buy hospicash without a base health policy?",
-    "Standalone Hospicash plans are offered by select insurers, while others sell it as a rider attached to health insurance. Still, Hospicash alone does not cover large hospital bills.",
+    "Standalone Hospicash plans are offered by select insurers, while others sell it as a rider attached to health insurance. Hospicash alone does not cover large hospital bills.",
+  ],
+  [
+    "How can I spend the daily cash payout?",
+    "Because it is a fixed benefit paid to you, it can typically be used for incidental costs such as travel, meals, attendant stays, consumables, or lost wages.",
   ],
 ];
 
