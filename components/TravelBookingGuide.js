@@ -417,6 +417,10 @@ const guides = {
 export default function TravelBookingGuide({ service }) {
   const guide = guides[service];
   if (!guide) return null;
+  const isBusBooking = service === "bus-booking";
+  const isTrainBooking = service === "train-booking";
+  const isFlightBooking = service === "flight-booking";
+  const isHotelBooking = service === "hotel-booking";
 
   return (
     <section className="mt-6 overflow-hidden rounded-[26px] border border-[#d7e9ed] bg-white shadow-[0_14px_34px_rgba(12,61,76,0.06)]">
@@ -483,19 +487,187 @@ export default function TravelBookingGuide({ service }) {
       </div>
 
       {/* Step-by-Step Booking Instructions */}
-      <div className="border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+      <div
+        className={
+          isBusBooking
+            ? "relative overflow-hidden border-t border-[#cbb98e] bg-[#F5F1E9] px-5 py-10 text-[#10263f] sm:px-8 lg:px-10 lg:py-12"
+            : isTrainBooking
+            ? "relative overflow-hidden border-t border-[#d9cee9] bg-[#F1ECF8] px-5 py-9 text-[#35284f] sm:px-8 lg:px-10 lg:py-11"
+            : isFlightBooking
+            ? "relative overflow-hidden border-t border-[#b5d4ea] bg-[#EAF4FC] px-5 py-10 text-[#10263f] sm:px-8 lg:px-10 lg:py-12"
+            : isHotelBooking
+            ? "relative overflow-hidden border-t border-[#bdcbbb] bg-[#E9F0E8] px-5 py-10 text-[#26372d] sm:px-8 lg:px-10 lg:py-12"
+            : "border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10"
+        }
+      >
+        {isBusBooking && (
+          <>
+            <span aria-hidden="true" className="absolute -right-24 -top-28 h-72 w-72 rounded-full border-[48px] border-[#b39355]/10" />
+            <span aria-hidden="true" className="absolute -bottom-28 -left-20 h-64 w-64 rounded-full border-[40px] border-[#10263f]/5" />
+          </>
+        )}
+        {isTrainBooking && (
+          <span aria-hidden="true" className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#7c5ca8]/10 blur-3xl" />
+        )}
+        {isFlightBooking && (
+          <>
+            <span aria-hidden="true" className="absolute -right-28 -top-32 h-80 w-80 rounded-full border-[52px] border-[#5f9fc7]/10" />
+            <span aria-hidden="true" className="absolute -bottom-36 left-1/3 h-72 w-72 rounded-full bg-[#7ab8df]/10 blur-3xl" />
+          </>
+        )}
+        {isHotelBooking && (
+          <>
+            <span aria-hidden="true" className="absolute right-8 top-10 h-16 w-16 rounded-full border border-[#668066]/20" />
+            <span aria-hidden="true" className="absolute right-14 top-16 h-4 w-4 rounded-full bg-[#668066]/15" />
+          </>
+        )}
+        <p className={
+          isBusBooking
+            ? "relative text-xs font-extrabold uppercase tracking-[0.24em] text-[#9a7637]"
+            : isTrainBooking
+            ? "relative text-xs font-extrabold uppercase tracking-[0.22em] text-[#7657a6]"
+            : isFlightBooking
+            ? "relative text-xs font-extrabold uppercase tracking-[0.24em] text-[#28678f]"
+            : isHotelBooking
+            ? "relative text-xs font-extrabold uppercase tracking-[0.24em] text-[#668066]"
+            : "text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]"
+        }>
           Step-by-Step Instructions
         </p>
-        <h3 className="mt-1.5 text-xl font-extrabold sm:text-2xl">{guide.stepsHeading}</h3>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <h3 className={
+          isBusBooking
+            ? "relative mt-2 max-w-xl text-xl font-extrabold tracking-tight text-[#10263f] sm:text-2xl"
+            : isTrainBooking
+            ? "relative mt-2 max-w-xl text-xl font-extrabold text-[#35284f] sm:text-2xl"
+            : isFlightBooking
+            ? "relative mt-2 max-w-xl text-xl font-extrabold tracking-tight text-[#10263f] sm:text-2xl"
+            : isHotelBooking
+            ? "relative mt-2 max-w-xl text-xl font-extrabold tracking-tight text-[#26372d] sm:text-2xl"
+            : "mt-1.5 text-xl font-extrabold sm:text-2xl"
+        }>
+          {guide.stepsHeading}
+        </h3>
+        <div className={
+          isBusBooking
+            ? "relative mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-5"
+            : isTrainBooking
+            ? "relative mt-8 grid gap-5 md:grid-cols-5"
+            : isFlightBooking
+            ? "relative mt-10 grid gap-6 lg:grid-cols-5"
+            : isHotelBooking
+            ? "relative mt-10 divide-y divide-[#aebdaf]"
+            : "mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+        }>
+          {isTrainBooking && (
+            <>
+              <span aria-hidden="true" className="absolute bottom-7 left-7 top-7 w-px bg-gradient-to-b from-[#7657a6] via-[#a78bc8] to-[#7657a6] md:left-[10%] md:right-[10%] md:top-7 md:h-px md:w-auto md:bg-gradient-to-r" />
+              <span aria-hidden="true" className="absolute bottom-7 left-7 top-7 w-px bg-gradient-to-b from-transparent via-white/70 to-transparent md:hidden" />
+            </>
+          )}
+          {isFlightBooking && (
+            <span aria-hidden="true" className="absolute left-8 top-7 h-[calc(100%-3.5rem)] w-px bg-gradient-to-b from-[#28678f]/65 to-[#28678f]/15 lg:left-[10%] lg:right-[10%] lg:top-7 lg:h-px lg:w-auto lg:bg-gradient-to-r" />
+          )}
           {guide.steps.map((step, index) => (
-            <article key={step.title} className="rounded-2xl border border-white/12 bg-white/7 p-4">
-              <span className="text-[11px] font-black tracking-[0.14em] text-[#91d05a]">
+            <article
+              key={step.title}
+              className={
+                isBusBooking
+                  ? "group relative overflow-hidden border border-[#cdbd9a] bg-[#fffdf8] px-5 pb-6 pt-16 shadow-[0_14px_34px_rgba(16,38,63,0.09)] transition duration-300 before:absolute before:left-0 before:top-0 before:h-1 before:w-full before:bg-[#b39355] hover:-translate-y-1 hover:border-[#9a7637] hover:shadow-[0_20px_42px_rgba(16,38,63,0.14)]"
+                  : isTrainBooking
+                  ? "relative pl-16 pt-1 md:pl-0 md:pt-[76px]"
+                  : isFlightBooking
+                  ? "relative pl-16 pt-1 lg:pl-0 lg:pt-[76px]"
+                  : isHotelBooking
+                  ? "relative grid gap-5 py-8 sm:grid-cols-[110px_1fr] sm:gap-8 lg:grid-cols-[140px_1fr]"
+                  : "rounded-2xl border border-white/12 bg-white/7 p-4"
+              }
+            >
+              {isBusBooking && (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-5 top-5 grid h-9 w-9 place-items-center border border-[#b39355] bg-[#10263f] text-xs font-black tracking-[0.08em] text-[#f5e7c7] shadow-[0_5px_12px_rgba(16,38,63,0.18)]"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              )}
+              {isTrainBooking && (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-1 z-10 grid h-14 w-14 place-items-center rounded-full border-[5px] border-[#F1ECF8] bg-[#7657a6] text-sm font-black tracking-[0.08em] text-white shadow-[0_8px_20px_rgba(118,87,166,0.28)] md:left-1/2 md:top-0 md:-translate-x-1/2"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              )}
+              {isFlightBooking && (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 z-10 grid h-12 w-12 place-items-center rounded-full border-[4px] border-[#EAF4FC] bg-[#10263f] text-xs font-black tracking-[0.08em] text-white shadow-[0_8px_20px_rgba(16,38,63,0.22)] lg:left-1/2 lg:-translate-x-1/2"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                  <span className="absolute -right-1 top-1 h-2.5 w-2.5 rounded-full bg-[#67add5]" />
+                </span>
+              )}
+              {isHotelBooking && (
+                <span
+                  aria-hidden="true"
+                  className="text-5xl font-serif font-semibold leading-none tracking-[-0.08em] text-[#668066]/45 sm:text-6xl lg:text-7xl"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              )}
+              <span
+                className={
+                  isBusBooking
+                    ? "sr-only"
+                    : isTrainBooking
+                    ? "sr-only"
+                    : isFlightBooking
+                    ? "sr-only"
+                    : isHotelBooking
+                    ? "sr-only"
+                    : "text-[11px] font-black tracking-[0.14em] text-[#91d05a]"
+                }
+              >
                 STEP 0{index + 1}
               </span>
-              <h4 className="mt-2 text-sm font-extrabold text-white">{step.title}</h4>
-              <p className="mt-1.5 text-xs leading-5 text-white/75">{step.text}</p>
+              <div className={
+                isBusBooking
+                  ? "relative"
+                  : isTrainBooking
+                  ? "relative overflow-hidden rounded-2xl border border-[#d8cee7] bg-white/90 p-5 shadow-[0_12px_30px_rgba(74,49,110,0.09)] transition duration-300 hover:-translate-y-1 hover:border-[#7657a6]/45 hover:shadow-[0_18px_36px_rgba(74,49,110,0.14)]"
+                  : isFlightBooking
+                  ? "relative overflow-hidden rounded-[18px] border border-[#91bcd8] bg-white p-5 shadow-[0_12px_28px_rgba(16,38,63,0.10)] transition duration-300 before:absolute before:left-0 before:top-0 before:h-full before:w-1 before:bg-[#28678f] hover:-translate-y-1 hover:border-[#28678f]/60 hover:shadow-[0_18px_36px_rgba(16,38,63,0.16)]"
+                  : isHotelBooking
+                  ? "relative max-w-3xl"
+                  : undefined
+              }>
+                <h4 className={
+                  isBusBooking
+                    ? "border-b border-[#ded3bd] pb-3 text-sm font-extrabold leading-5 tracking-tight text-[#10263f]"
+                    : isTrainBooking
+                    ? "text-sm font-extrabold leading-5 text-[#35284f]"
+                    : isFlightBooking
+                    ? "border-b border-[#d6e6f1] pb-3 text-sm font-extrabold leading-5 tracking-tight text-[#10263f]"
+                    : isHotelBooking
+                    ? "text-lg font-extrabold leading-6 tracking-tight text-[#26372d]"
+                    : "mt-2 text-sm font-extrabold text-white"
+                }>
+                  {step.title}
+                </h4>
+                <p className={
+                  isBusBooking
+                    ? "mt-3 text-xs leading-5 text-[#5f6670]"
+                    : isTrainBooking
+                    ? "mt-2.5 text-xs leading-5 text-[#685d78]"
+                    : isFlightBooking
+                    ? "mt-3 text-xs leading-5 text-[#52697d]"
+                    : isHotelBooking
+                    ? "mt-2.5 max-w-2xl text-sm leading-7 text-[#59685d]"
+                    : "mt-1.5 text-xs leading-5 text-white/75"
+                }>
+                  {step.text}
+                </p>
+              </div>
             </article>
           ))}
         </div>
@@ -615,27 +787,6 @@ export default function TravelBookingGuide({ service }) {
 
       {service === "bus-booking" && <BusBookingExtraGuide />}
 
-      {/* Service-Specific FAQs */}
-      {guide.faqs && (
-        <div className="border-t border-[#e5eff2] bg-white px-5 py-8 sm:px-8 lg:px-10">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
-            Frequently Asked Questions ({guide.faqs.length})
-          </p>
-          <h3 className="mt-1.5 text-xl font-extrabold text-[#0C3D4C]">{guide.faqsTitle}</h3>
-          <div className="mt-4 grid gap-2.5">
-            {guide.faqs.map(([q, a]) => (
-              <details
-                key={q}
-                className="rounded-xl border border-[#dcebed] bg-[#f8fbfc] px-4 py-3 open:bg-white open:shadow-sm"
-              >
-                <summary className="cursor-pointer text-sm font-bold text-[#0C3D4C]">{q}</summary>
-                <p className="mt-2 text-xs leading-6 text-slate-600">{a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      )}
-
       <div className="grid gap-3 border-t border-[#e5eff2] bg-[#f7fbfc] p-5 sm:grid-cols-3 sm:p-7 lg:px-10">
         <div className="flex items-start gap-3">
           <Clock3 size={18} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
@@ -656,6 +807,39 @@ export default function TravelBookingGuide({ service }) {
           </p>
         </div>
       </div>
+
+      {/* Service-Specific FAQs */}
+      {guide.faqs && (
+        <div className="border-t border-[#d8cdb8] bg-[#f7f3e9] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.68fr_1.32fr] lg:gap-16">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">
+                Frequently Asked Questions ({guide.faqs.slice(0, 7).length})
+              </p>
+              <h3 className="mt-4 font-serif text-2xl font-bold tracking-tight text-[#102b3f] sm:text-3xl">
+                {guide.faqsTitle}
+              </h3>
+              <div className="mt-5 h-px w-16 bg-[#b69858]" />
+            </div>
+            <div className="border-y border-[#d8cdb8]">
+              {guide.faqs.slice(0, 7).map(([q, a]) => (
+                <details
+                  key={q}
+                  className="group border-b border-[#d8cdb8] bg-transparent px-1 last:border-b-0 open:bg-[#fffdf8]"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-sm font-bold text-[#102b3f] transition hover:text-[#75612f] sm:py-6 sm:text-base">
+                    <span>{q}</span>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c9b88d] bg-[#fffdf8] text-lg text-[#75612f] transition group-open:border-[#75612f] group-open:bg-[#75612f] group-open:text-white">
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-6 pr-10 pl-1 text-sm leading-7 text-[#53616b]">{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -181,7 +181,7 @@ function page() {
             answer:
               "Avoid recharging twice immediately. Check your transaction status—failed debits are reversed back to your original payment source per bank timelines.",
           },
-        ]}
+        ].slice(0, 7)}
         subheading="Essential answers about FASTag balance checks, issuer banks, blacklisting, and highway rules."
       />
     </>

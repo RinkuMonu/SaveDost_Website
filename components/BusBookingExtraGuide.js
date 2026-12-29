@@ -254,6 +254,7 @@ export default function BusBookingExtraGuide() {
       </section>
 
       <section className="bg-[#f3f9fb] px-5 py-10 sm:px-8 lg:px-10">
+        {/*
         <h3 className="text-2xl font-extrabold text-[#0C3D4C]">
           More Questions About Bus Travel
         </h3>
@@ -273,6 +274,7 @@ export default function BusBookingExtraGuide() {
             </details>
           ))}
         </div>
+        */}
 
         <div className="mt-7 rounded-2xl border border-[#d7e9ed] bg-white p-6">
           <h4 className="text-xl font-extrabold text-[#0C3D4C]">

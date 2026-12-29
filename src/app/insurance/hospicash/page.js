@@ -450,23 +450,25 @@ export default function Page() {
       <AdditionalHospicashContent />
 
       {/* FAQs - kept at the bottom, just before the global footer */}
-      <section className="bg-[#f4f8fa] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="mx-auto max-w-5xl rounded-[24px] border border-[#d9e8ec] bg-white p-5 shadow-[0_8px_22px_rgba(12,61,76,0.05)] sm:p-8">
-          <h2 className="text-2xl font-extrabold text-slate-900">
+      <section className="border-y border-[#dededb] bg-[#FAFAFA] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">Insurance Help Centre</p>
+          <h2 className="mt-3 font-serif text-3xl font-bold text-[#102b3f] sm:text-4xl">
             Frequently asked questions
           </h2>
 
-          <div className="mt-5 grid gap-3">
-            {hospicashFaqs.map(([question, answer]) => (
+          <div className="mt-8 divide-y divide-[#dededb] border-y border-[#dededb]">
+            {hospicashFaqs.slice(0, 7).map(([question, answer]) => (
               <details
                 key={question}
-                className="rounded-xl border border-[#e1edf0] px-4 py-3"
+                className="group px-1 open:bg-white"
               >
-                <summary className="cursor-pointer font-bold text-slate-900">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-base font-bold text-[#102b3f]">
                   {question}
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c9b88d] text-lg text-[#75612f] group-open:bg-[#75612f] group-open:text-white">+</span>
                 </summary>
 
-                <p className="mt-2 text-sm leading-6 text-slate-600">
+                <p className="pb-6 pr-10 text-sm leading-7 text-[#53616b]">
                   {answer}
                 </p>
               </details>

@@ -840,7 +840,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Additional FAQs */}
+      {/* Additional FAQs
       <section className="bg-white px-4 py-16 sm:px-6 lg:py-20">
         <div className="mx-auto max-w-4xl">
           <SectionHeading
@@ -868,6 +868,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      */}
 
       {/* Educational note */}
       <section className="bg-white px-4 pb-16 sm:px-6 lg:pb-20">

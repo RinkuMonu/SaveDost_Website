@@ -406,7 +406,7 @@ export default function LoanOverviewPage() {
       </section>
 
       <FAQ
-        faqs={faqs}
+        faqs={faqs.slice(0, 7)}
         label="Loan Help Centre"
         title="Loan Overview Frequently Asked Questions"
         subheading="Clear answers about selecting a loan, preparing documents, EMI planning and lender decisions."

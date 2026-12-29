@@ -590,7 +590,7 @@ export default function TeamPage() {
       </section>
 
       <FAQ
-        faqs={teamFaqs}
+        faqs={teamFaqs.slice(0, 7)}
         label="Team & Careers"
         title="Frequently Asked Questions"
         subheading="Answers about the teams behind finUnique, internships, hiring, and partnership inquiries."

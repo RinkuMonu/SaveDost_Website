@@ -430,7 +430,7 @@ export default function LoanProductPage({ product, children }) {
       {children}
 
       <FAQ
-        faqs={product.faqs}
+        faqs={product.faqs.slice(0, 7)}
         label={product.faqLabel}
         title={product.faqTitle}
         subheading={product.faqIntro}

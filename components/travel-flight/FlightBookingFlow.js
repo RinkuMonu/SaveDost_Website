@@ -212,6 +212,7 @@ export default function FlightBookingFlow() {
           </div>
         </div>
 
+        {/*
         <div>
           <h3 className="text-lg font-bold text-[#0C3D4C]">Flight Booking FAQs</h3>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -228,6 +229,7 @@ export default function FlightBookingFlow() {
             ))}
           </div>
         </div>
+        */}
       </section>
     </div>
   );

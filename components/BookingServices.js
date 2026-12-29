@@ -8,7 +8,7 @@ const bookingServices = [
     title: "Bus Booking",
     href: "/service-payment/bus-booking",
     desc: "Explore bus services across multiple routes and operators.",
-    img: "/aeps/bus.png",
+    img: "/booking/real-banners/buses.jpg",
     points: [
       "Multiple bus operators & routes",
       "Affordable fares with seat selection",
@@ -21,7 +21,7 @@ const bookingServices = [
     title: "Flight Booking",
     href: "/service-payment/flight-booking",
     desc: "Explore domestic and international flight options with ease.",
-    img: "/aeps/flight-booking.png",
+    img: "/booking/overview-photos/flight-travel.jpg",
     points: [
       "Domestic & international flight bookings",
       "Best fare comparison across airlines",
@@ -34,7 +34,7 @@ const bookingServices = [
     title: "Train Booking",
     href: "/service-payment/train-booking",
     desc: "Review train routes and available travel options.",
-    img: "/aeps/train-booking.png",
+    img: "/booking/real-photos/checklist-train.jpg",
     points: [
       "Live seat & train availability",
       "Quick and easy ticket booking",
@@ -47,7 +47,7 @@ const bookingServices = [
     title: "Hotel Booking",
     href: "/service-payment/hotel-booking",
     desc: "Discover hotel options across destinations and budgets.",
-    img: "/aeps/hotel-booking.png",
+    img: "/booking/real-photos/banner-hotel-bg.jpg",
     points: [
       "Budget to luxury hotel options",
       "Verified hotels & safe booking",
@@ -88,7 +88,7 @@ export default function BookingServicesSection() {
                       src={item.img}
                       alt={item.title}
                       fill
-                      className="object-contain p-4 transition-transform duration-500 hover:scale-105"
+                      className="object-cover object-center transition-transform duration-500 hover:scale-105"
                     />
                   </div>
                 </div>

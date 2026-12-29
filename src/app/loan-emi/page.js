@@ -53,7 +53,7 @@ export default function LoanEMIPage() {
         <ToolscardsContent cardsData={data} />
       </section>
 
-      {/* finUnique Loan EMI Guide & FAQs */}
+      {/* finUnique Loan EMI Guide */}
       <section className="bg-white px-4 py-14 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-6xl space-y-8">
           <div>
@@ -78,21 +78,30 @@ export default function LoanEMIPage() {
             </div>
           </div>
 
-          <div>
-            <h2 className="text-2xl font-bold text-[#0C3D4C] sm:text-3xl">Loan EMI FAQs</h2>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {[
-                { q: "How is monthly EMI calculated?", a: "EMI depends on three factors: loan principal amount, annual interest rate, and repayment tenure in months." },
-                { q: "Does a longer tenure reduce my EMI?", a: "Yes, a longer tenure lowers your monthly EMI, though total interest paid over the loan term is higher." },
-                { q: "Can I use this calculator for Business and Personal Loans?", a: "Yes, you can adjust the amount, interest rate, and tenure to estimate EMIs for any loan type on finUnique." },
-                { q: "Are there any charges for using the EMI calculator?", a: "No, the finUnique Loan EMI Calculator is completely free to use as many times as you like." },
-              ].map((faq) => (
-                <div key={faq.q} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                  <h3 className="text-base font-semibold text-[#0C3D4C]">{faq.q}</h3>
-                  <p className="mt-1.5 text-sm text-[#6B7280]">{faq.a}</p>
-                </div>
-              ))}
-            </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[#dededb] bg-[#FAFAFA] px-4 py-14 sm:px-6 lg:px-12">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">Loan Help Centre</p>
+          <h2 className="mt-3 font-serif text-3xl font-bold text-[#102b3f] sm:text-4xl">Loan EMI FAQs</h2>
+          <div className="mt-8 divide-y divide-[#dededb] border-y border-[#dededb]">
+            {[
+              { q: "How is monthly EMI calculated?", a: "EMI depends on three factors: loan principal amount, annual interest rate, and repayment tenure in months." },
+              { q: "Does a longer tenure reduce my EMI?", a: "Yes, a longer tenure lowers your monthly EMI, though total interest paid over the loan term is higher." },
+              { q: "Can I use this calculator for Business and Personal Loans?", a: "Yes, you can adjust the amount, interest rate, and tenure to estimate EMIs for any loan type on finUnique." },
+              { q: "Are there any charges for using the EMI calculator?", a: "No, the finUnique Loan EMI Calculator is completely free to use as many times as you like." },
+              { q: "Can I change the loan tenure in the EMI calculator?", a: "Yes. Adjust the tenure field to compare how repayment length changes your estimated monthly EMI." },
+              { q: "Does this calculator show the final lender quote?", a: "No. It provides an estimate only; the lending institution determines the approved rate, charges, tenure, and final repayment terms." },
+            ].map((faq) => (
+              <details key={faq.q} className="group px-1 open:bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-base font-bold text-[#102b3f]">
+                  {faq.q}
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c9b88d] text-lg text-[#75612f] group-open:bg-[#75612f] group-open:text-white">+</span>
+                </summary>
+                <p className="pb-6 pr-10 text-sm leading-7 text-[#53616b]">{faq.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

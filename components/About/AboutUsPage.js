@@ -740,7 +740,7 @@ export default function AboutUsPage() {
       <GovernanceSection />
       <CtaSection />
       <FAQ
-        faqs={faqs}
+        faqs={faqs.slice(0, 7)}
         subheading="Clear answers to common questions about finUnique and supported payment services."
       />
     </main>

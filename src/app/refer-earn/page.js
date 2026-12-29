@@ -529,7 +529,7 @@ export default function ReferEarnPage() {
       </section>
 
       <FAQ
-        faqs={faqs}
+        faqs={faqs.slice(0, 7)}
         label="Referral Help"
         title="Refer & Earn FAQs"
         subheading="Clear answers about eligibility, tracking and the ₹99 referral reward."

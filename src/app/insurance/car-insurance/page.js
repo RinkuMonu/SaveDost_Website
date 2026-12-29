@@ -1563,7 +1563,7 @@ export default function page() {
 
       {/* Existing FAQ */}
       <FAQ
-        faqs={faqs}
+        faqs={faqs.slice(0, 7)}
         subheading="Answers to common questions about car insurance plans, add-ons, NCB, renewals, EV/CNG policies, and claims. Exact terms depend on the insurer and policy."
       />
 

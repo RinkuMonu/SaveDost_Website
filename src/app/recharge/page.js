@@ -193,15 +193,15 @@ function page() {
             </article>
           </div>
 
-          <div className="rounded-[28px] border border-[#d7e9ed] bg-white p-6 sm:p-10">
+          <div className="rounded-[28px] border border-[#dededb] bg-[#FAFAFA] p-6 sm:p-10">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
               <ShieldCheck size={16} aria-hidden="true" />
-              Recharge Hub FAQs (8)
+              Recharge Hub FAQs (7)
             </div>
             <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C]">
               Common questions about online recharges
             </h2>
-            <div className="mt-6 grid gap-3">
+            <div className="mt-6 divide-y divide-[#dededb] border-y border-[#dededb]">
               {[
                 ["Which mobile operators are supported for prepaid and postpaid recharges?", "Supported mobile operators include Jio, Airtel, Vi, and BSNL for eligible prepaid plans and postpaid bill payments."],
                 ["Can I recharge DTH and FASTag from the same Recharge & Bills section?", "Yes. Choose DTH Recharge using your Subscriber/VC ID or FASTag Recharge using your vehicle registration number and issuer bank."],
@@ -211,10 +211,13 @@ function page() {
                 ["What if money was deducted but my recharge shows Pending?", "Do not submit a second recharge right away. Wait for status settlement or contact support with your transaction ID."],
                 ["Can a completed recharge sent to the wrong account be reversed online?", "Generally no—once an operator applies credit to an active number or ID, reversal is typically unavailable. Double-check details before paying."],
                 ["Are live recharge prices or promotional offers fixed?", "No. Telecom, DTH, and utility plan availability and pricing are set by each respective provider and may change without notice."],
-              ].map(([q, a]) => (
-                <details key={q} className="rounded-xl border border-[#d9edf2] bg-[#f8fbfc] px-5 py-3.5 open:bg-white">
-                  <summary className="cursor-pointer font-bold text-[#0C3D4C]">{q}</summary>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{a}</p>
+              ].slice(0, 7).map(([q, a]) => (
+                <details key={q} className="group px-1 open:bg-white">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left font-bold text-[#102b3f]">
+                    {q}
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c9b88d] text-lg text-[#75612f] group-open:bg-[#75612f] group-open:text-white">+</span>
+                  </summary>
+                  <p className="pb-6 pr-10 text-sm leading-7 text-[#53616b]">{a}</p>
                 </details>
               ))}
             </div>

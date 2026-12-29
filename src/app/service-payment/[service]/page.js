@@ -565,9 +565,6 @@ export default async function ServicePaymentPage({ params }) {
             </div>
           </div>
         )}
-        {["bus-booking", "train-booking", "flight-booking", "hotel-booking"].includes(service) && (
-          <TravelBookingGuide service={service} />
-        )}
         <ServiceProviderSelector service={service} />
         <ServiceOffers
           serviceSlug={activeService.slug}
@@ -605,6 +602,9 @@ export default async function ServicePaymentPage({ params }) {
               <ServiceInformation service={activeService} />
             )}
           </>
+        )}
+        {["bus-booking", "train-booking", "flight-booking", "hotel-booking"].includes(service) && (
+          <TravelBookingGuide service={service} />
         )}
       </section>
     </main>

@@ -496,7 +496,7 @@ function Contact() {
 
       {/* 7. FAQ */}
       <FAQ
-        faqs={contactFaqs}
+        faqs={contactFaqs.slice(0, 7)}
         label="Support help"
         title="Frequently asked questions"
         subheading="Quick answers about support hours, failed payments, required details, safety reminders, and complaint escalation."

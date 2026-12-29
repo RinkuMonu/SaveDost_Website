@@ -337,7 +337,7 @@ export default function FinancialPaymentsPage() {
       <FinancialPaymentGuide />
 
       <FAQ
-        faqs={faqs}
+        faqs={faqs.slice(0, 7)}
         label="Payment Help"
         title="Frequently Asked Questions"
         subheading="Helpful answers about financial payments."

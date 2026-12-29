@@ -519,26 +519,27 @@ export default function PaymentServiceGuide({ slug }) {
 
         {/* FAQs */}
         {slug !== "expense-cards" && faqs.length > 0 && (
-          <section className="border-t border-[#e1edef] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
-            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
-              Helpful Answers ({faqs.length})
+          <section className="border-y border-[#dededb] bg-[#FAFAFA] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+            <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#75612f]">
+              Helpful Answers ({faqs.slice(0, 7).length})
             </p>
 
-            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
+            <h2 className="mt-3 font-serif text-3xl font-bold text-[#102b3f] sm:text-4xl">
               Frequently Asked Questions
             </h2>
 
-            <div className="mt-6 grid gap-3">
-              {faqs.map(([question, answer], index) => (
+            <div className="mt-8 divide-y divide-[#dededb] border-y border-[#dededb]">
+              {faqs.slice(0, 7).map(([question, answer], index) => (
                 <details
                   key={question || index}
-                  className="rounded-2xl border border-[#d9edf2] bg-white px-5 py-4 open:shadow-[0_8px_22px_rgba(12,61,76,.05)]"
+                  className="group px-1 open:bg-white"
                 >
-                  <summary className="cursor-pointer text-sm font-extrabold text-[#0C3D4C] sm:text-base">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-sm font-bold text-[#102b3f] sm:text-base">
                     {question}
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c9b88d] text-lg text-[#75612f] group-open:bg-[#75612f] group-open:text-white">+</span>
                   </summary>
 
-                  <p className="mt-2.5 text-sm leading-6 text-slate-600">
+                  <p className="pb-6 pr-10 text-sm leading-7 text-[#53616b]">
                     {answer}
                   </p>
                 </details>

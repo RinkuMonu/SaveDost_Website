@@ -395,7 +395,7 @@ function page() {
 
       <div className="w-full bg-[#f3f9fb]">
         <FAQ
-          faqs={faqs}
+          faqs={faqs.slice(0, 7)}
           subheading="Find answers to common questions about BBPS bill payments and support."
         />
       </div>

@@ -277,7 +277,7 @@ export default function FreeCreditScorePage() {
       </section>
 
       {/* FAQs */}
-      <section className="bg-[#f4fafb] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="border-y border-[#dededb] bg-[#FAFAFA] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
@@ -287,7 +287,7 @@ export default function FreeCreditScorePage() {
               Free Credit Score FAQs
             </h2>
           </div>
-          <div className="mt-9 grid gap-4 md:grid-cols-2">
+          <div className="mt-9 divide-y divide-[#dededb] border-y border-[#dededb]">
             {[
               {
                 q: "Does checking my own credit score lower it?",
@@ -305,14 +305,25 @@ export default function FreeCreditScorePage() {
                 q: "Is my personal data safe?",
                 a: "Yes. Your details are processed through encrypted verification channels and never sold to third parties.",
               },
+              {
+                q: "How do I understand the factors affecting my credit score?",
+                a: "Review repayment history, credit utilization, credit type, credit age, and recent credit enquiries shown in your credit report.",
+              },
+              {
+                q: "How can I improve my credit score?",
+                a: "Pay dues on time, keep credit utilization low, avoid unnecessary enquiries, and review your credit report for errors.",
+              },
             ].map((faq) => (
-              <article
+              <details
                 key={faq.q}
-                className="rounded-2xl border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_22px_rgba(12,61,76,0.05)]"
+                className="group px-1 open:bg-white"
               >
-                <h3 className="text-base font-extrabold text-[#0C3D4C]">{faq.q}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{faq.a}</p>
-              </article>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-base font-bold text-[#102b3f]">
+                  {faq.q}
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c9b88d] text-lg text-[#75612f] group-open:bg-[#75612f] group-open:text-white">+</span>
+                </summary>
+                <p className="pb-6 pr-10 text-sm leading-7 text-[#53616b]">{faq.a}</p>
+              </details>
             ))}
           </div>
         </div>

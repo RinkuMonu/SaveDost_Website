@@ -518,9 +518,9 @@ export default function InstantLoanPage() {
                 Simple digital journey
               </span>
               <Image
-                src="/loan/per2.png"
+                src="/loan/instant-loan-prepare.jpg"
                 fill
-                alt="Digital instant loan application checklist"
+                alt="Person reviewing and signing loan preparation documents"
                 className="object-contain p-8 pt-16 transition duration-500 hover:scale-105"
               />
             </div>
@@ -627,7 +627,7 @@ export default function InstantLoanPage() {
       </section>
 
       <FAQ
-        faqs={faqs}
+        faqs={faqs.slice(0, 7)}
         label="Instant Loan Help"
         title="Instant Loan Frequently Asked Questions"
         subheading="Clear answers about eligibility, lender decisions, timelines, documents and responsible borrowing."
