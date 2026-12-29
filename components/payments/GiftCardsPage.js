@@ -823,7 +823,7 @@ export default function GiftCardsPage() {
           </div>
         </div>
 
-        <div id="gift-card-faqs" className="scroll-mt-24 mt-6 grid gap-2 rounded-2xl border border-[#e6decb] bg-[#faf7f0] p-4 text-sm text-slate-600">
+        <div id="gift-card-faqs" className="scroll-mt-24 mt-6 grid gap-2 rounded-2xl border border-[#e6decb] bg-[#EEF4F8] p-4 text-sm text-slate-600">
           {[
             [
               "What is a gift card?",

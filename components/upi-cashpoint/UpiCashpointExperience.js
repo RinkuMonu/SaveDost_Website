@@ -588,7 +588,7 @@ export default function UpiCashpointExperience() {
       </section>
 
       {/* Section: FAQs */}
-      <section className="rounded-[28px] border border-[#dcebed] bg-white p-6 sm:p-10">
+      <section className="rounded-[28px] border border-[#dcebed] bg-[#EEF4F8] p-6 sm:p-10">
         <Heading>Frequently Asked Questions</Heading>
 
         <div className="mt-6 space-y-3">

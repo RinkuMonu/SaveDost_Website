@@ -688,7 +688,7 @@ export default function AccountHubGuide() {
         {/* 9. Frequently Asked Questions — ONLY ONCE, at the very bottom */}
         <section
           id="account-faq"
-          className="rounded-3xl border border-[#d7e8ec] bg-white p-6 shadow-sm sm:p-10"
+          className="rounded-3xl border border-[#d7e8ec] bg-[#F3F0F8] p-6 shadow-sm sm:p-10"
         >
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">

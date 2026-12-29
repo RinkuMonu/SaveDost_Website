@@ -702,7 +702,7 @@ export default function BankingServicesGuide() {
           </div>
 
           {/* FAQs */}
-          <div className="border-t border-[#e3f0f3] bg-[#f6fafb] p-6 sm:p-10">
+          <div className="border-t border-[#e3f0f3] bg-[#F3F0F8] p-6 sm:p-10">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">

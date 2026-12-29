@@ -740,7 +740,7 @@ export default function IdentityChecksExperience() {
       </section>
 
       {/* Single FAQ section */}
-      <section className="border-t border-[#dcebee] bg-[#f7fbfc]">
+      <section className="border-t border-[#dcebee] bg-[#FFF2EA]">
 
         <div className="mx-auto max-w-5xl px-6 py-16">
 

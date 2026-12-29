@@ -227,7 +227,7 @@ export default function DthRechargeOverviewGuide() {
       {/* 2. How DTH Recharge Works */}
       <section
         id="dth-how-it-works"
-        className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_12px_30px_rgba(12,61,76,0.06)] sm:p-10"
+        className="scroll-mt-24 rounded-[28px] border border-[#d7e9ed] bg-[#FAF8F2] p-6 shadow-[0_12px_30px_rgba(12,61,76,0.06)] sm:p-10"
       >
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">

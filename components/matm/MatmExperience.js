@@ -556,7 +556,7 @@ export default function MatmExperience() {
         {faqSection && (
           <section
             id="matm-faq"
-            className="rounded-3xl border border-[#d6e4ec] bg-white p-6 shadow-sm sm:p-10"
+            className="rounded-3xl border border-[#d6e4ec] bg-[#FFF2EA] p-6 shadow-sm sm:p-10"
           >
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">

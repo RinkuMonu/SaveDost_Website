@@ -692,7 +692,7 @@ export default function DmtRetailExperience() {
       </section>
 
       {/* Single FAQ section */}
-      <section className="border-t border-[#dcebee] bg-[#f4fafb]">
+      <section className="border-t border-[#dcebee] bg-[#EFF3ED]">
 
         <div className="mx-auto max-w-5xl px-6 py-16">
 

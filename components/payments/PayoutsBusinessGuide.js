@@ -167,7 +167,7 @@ export default function PayoutsBusinessGuide() {
     <div className="mx-auto mb-12 max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="overflow-hidden rounded-[26px] border border-[#d7e9ed] bg-white shadow-sm">
 
-        <section className="bg-[#f3f9fb] px-6 py-10 sm:px-10">
+        <section className="bg-[#EEF4F8] px-6 py-10 sm:px-10">
           <h2 className="text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
             Business Payout Solutions for Every Payment Need
           </h2>

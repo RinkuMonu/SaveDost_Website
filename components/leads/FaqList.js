@@ -9,7 +9,7 @@ export function FaqList({ faqList }) {
   const [open, setOpen] = useState(null);
   if (items.length === 0) return null;
   return (
-    <section className="mt-8 bg-[#F8FAFC] rounded-3xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+    <section className="mt-8 bg-[#FFF2EA] rounded-3xl border border-[#E2E8F0] shadow-sm overflow-hidden">
       <div className="px-6 sm:px-8 py-5 border-b border-[#F1F5F9] bg-[#F1F5F9]">
         <h3 className="text-sm font-bold text-[#0C3D4C] uppercase tracking-wider">FAQs</h3>
       </div>

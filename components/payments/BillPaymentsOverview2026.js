@@ -513,7 +513,7 @@ export default function BillPaymentsOverview2026() {
         </section>
 
         {/* FAQ near the footer */}
-        <section className="grid gap-8 rounded-[28px] border border-slate-200 bg-white p-6 sm:p-10 lg:grid-cols-[.7fr_1.3fr]" id="bill-faqs">
+        <section className="grid gap-8 rounded-[28px] border border-slate-200 bg-[#FAF8F2] p-6 sm:p-10 lg:grid-cols-[.7fr_1.3fr]" id="bill-faqs">
           <div>
             <h2 className="text-3xl font-extrabold">Frequently Asked Questions</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">

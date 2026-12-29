@@ -386,7 +386,7 @@ export default function WaterBillSectionGuide(){
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-5 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-[#FFF2EA] p-5 sm:p-9">
 
    <div className="flex items-center gap-3">
     <ShieldCheck size={26} className="shrink-0 text-[#0C3D4C]"/>

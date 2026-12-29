@@ -252,7 +252,7 @@ export default function GiftCardsPublicOverview({resourceLinks=[]}){
     </div>
    </section>}
 
-   <section id="gift-card-faqs" className="scroll-mt-24 rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-9">
+   <section id="gift-card-faqs" className="scroll-mt-24 rounded-[28px] border border-[#D7E9ED] bg-[#FAF8F2] p-6 sm:p-9">
 
     <h2 className="text-3xl font-black">Gift card frequently asked questions</h2>
 

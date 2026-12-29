@@ -462,7 +462,7 @@ export default function IdentityChecksGuide() {
 
         </section>
 
-        <section className="border-t border-[#d9e9ec] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14">
+        <section className="border-t border-[#d9e9ec] bg-[#F3F0F8] px-6 py-12 sm:px-10 lg:px-14">
 
           <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
             Frequently Asked Questions About Identity Checks

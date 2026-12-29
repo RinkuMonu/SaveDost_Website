@@ -886,7 +886,7 @@ export default function Page() {
       </section>
 
       {/* Main FAQs - last section before global footer */}
-      <section className="bg-[#f4f8fa] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <section className="bg-[#FAF8F2] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-5xl rounded-[24px] border border-[#d9e8ec] bg-white p-5 shadow-[0_8px_22px_rgba(12,61,76,0.05)] sm:p-8">
           <h2 className="text-2xl font-extrabold text-slate-900">
             Frequently asked questions

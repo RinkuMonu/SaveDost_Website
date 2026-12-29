@@ -931,7 +931,7 @@ export default function ExpenseCardsExperience() {
         </section>
 
         {/* 8. Two-Column FAQ Accordion + Compact Gradient CTA */}
-        <section className="border-t border-[#dcebed] bg-[#f4fafb] py-20">
+        <section className="border-t border-[#dcebed] bg-[#F3F0F8] py-20">
           <div className="mx-auto max-w-7xl px-6 lg:px-12">
             <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
               <div>

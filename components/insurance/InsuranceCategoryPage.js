@@ -335,7 +335,7 @@ export default function InsuranceCategoryPage({
       )}
 
       {inclusionsExclusions && (
-        <section className="bg-[#f4f8fa] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <section className="bg-[#F3F0F8] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0289ad]">

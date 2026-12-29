@@ -419,7 +419,7 @@ export default function PipedGasSectionGuide() {
 
       {/* FAQ immediately before footer */}
 
-      <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-10">
+      <section className="rounded-[28px] border border-[#D7E9ED] bg-[#EFF3ED] p-6 sm:p-10">
 
         <div className="grid gap-6 lg:grid-cols-[0.65fr_1.35fr]">
 

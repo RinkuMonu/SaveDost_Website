@@ -658,7 +658,7 @@ export default function UpiQrExperience() {
       </section>
 
       {/* Section 7: FAQs */}
-      <section className="rounded-[28px] border border-[#dcebed] bg-white p-6 sm:p-10">
+      <section className="rounded-[28px] border border-[#dcebed] bg-[#FAF8F2] p-6 sm:p-10">
         <Heading>UPI QR Payment FAQs</Heading>
 
         <div className="mt-6 space-y-3">

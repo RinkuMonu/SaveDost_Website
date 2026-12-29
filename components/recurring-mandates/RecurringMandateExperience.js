@@ -273,7 +273,7 @@ export default function RecurringMandateExperience({ serviceSlug }) {
       </section>
 
       {/* Section 2: UPI AutoPay vs eNACH */}
-      <section className="rounded-[28px] border border-[#d9e9ec] bg-white p-6 sm:p-9">
+      <section className="rounded-[28px] border border-[#d9e9ec] bg-[#FFF2EA] p-6 sm:p-9">
         <ScrollReveal>
           <Heading subtitle="Understand the two authorization methods before setting up a recurring payment.">
             UPI AutoPay vs eNACH

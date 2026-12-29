@@ -51,7 +51,7 @@ export default function HomeFAQ() {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section className="bg-white px-3 py-9 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+    <section className="bg-[#EEF4F8] px-3 py-9 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0289ad]">

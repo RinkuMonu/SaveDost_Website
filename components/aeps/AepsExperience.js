@@ -744,7 +744,7 @@ export default function AepsExperience() {
         {/* 14. Frequently Asked Questions — ONLY ONCE at the very bottom */}
         <section
           id="aeps-faq"
-          className="rounded-3xl border border-[#d8e5df] bg-white p-6 shadow-sm sm:p-10"
+          className="rounded-3xl border border-[#d8e5df] bg-[#F3F0F8] p-6 shadow-sm sm:p-10"
         >
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">

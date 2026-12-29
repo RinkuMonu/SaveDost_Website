@@ -158,7 +158,7 @@ export default function BankTransferExperience() {
 
       {/* Interactive transfer mode comparison */}
 
-      <section className="rounded-[28px] border border-[#dcebed] bg-white p-6 sm:p-10">
+      <section className="rounded-[28px] border border-[#dcebed] bg-[#EFF3ED] p-6 sm:p-10">
 
         <ScrollReveal>
 

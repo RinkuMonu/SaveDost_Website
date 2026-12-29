@@ -113,7 +113,7 @@ export default function ServiceGuidePage({
           </ol>
         </section>
 
-        <section aria-labelledby="guide-faqs" className="mt-8 rounded-[28px] border border-[#d7e9ed] bg-white p-6 shadow-[0_8px_24px_rgba(12,61,76,0.05)] sm:p-9">
+        <section aria-labelledby="guide-faqs" className="mt-8 rounded-[28px] border border-[#d7e9ed] bg-[#F3F0F8] p-6 shadow-[0_8px_24px_rgba(12,61,76,0.05)] sm:p-9">
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#dff3f7] text-[#026381]">
               <CircleHelp size={21} aria-hidden="true" />

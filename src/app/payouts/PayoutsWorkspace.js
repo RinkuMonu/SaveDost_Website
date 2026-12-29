@@ -408,7 +408,7 @@ export default function PayoutsWorkspace() {
       </section>
 
       {/* One FAQ section only */}
-      <section className="mx-auto max-w-5xl px-6 py-16">
+      <section className="mx-auto max-w-5xl bg-[#EEF4F8] px-6 py-16">
         <h2 className="text-center text-3xl font-extrabold">
           Frequently Asked Questions About Payouts
         </h2>

@@ -519,7 +519,7 @@ export default function PaymentServiceGuide({ slug }) {
 
         {/* FAQs */}
         {slug !== "expense-cards" && faqs.length > 0 && (
-          <section className="border-y border-[#dededb] bg-[#FAFAFA] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <section className="border-y border-[#dededb] bg-[#FFF2EA] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
             <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#75612f]">
               Helpful Answers ({faqs.slice(0, 7).length})
             </p>

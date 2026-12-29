@@ -149,7 +149,7 @@ export default function DigiKendraPage() {
       </section>
 
       {/* Services Offered */}
-      <section className="border-t border-[#E2E8F0] bg-white py-14 px-4 sm:px-6">
+      <section className="border-t border-[#E2E8F0] bg-[#FAF8F2] py-14 px-4 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="mb-8">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#0C3D4C]/70">

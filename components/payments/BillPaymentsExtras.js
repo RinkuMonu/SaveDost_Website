@@ -427,7 +427,7 @@ export default function BillPaymentsExtras({ additionalQuestions = [] }) {
         </div>
       </section>
 
-      <section data-bill-section="faq" className="border-t border-[#dcebed] bg-[#f6fafb] px-6 py-12 sm:px-10 lg:px-14">
+      <section data-bill-section="faq" className="border-t border-[#dcebed] bg-[#FFF2EA] px-6 py-12 sm:px-10 lg:px-14">
 
         <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
           Frequently Asked Questions

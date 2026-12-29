@@ -354,7 +354,7 @@ export default function ElectricityBillSectionGuide(){
    </ol>
   </section>
 
-  <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-5 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-[#FFF2EA] p-5 sm:p-9">
 
    <div className="flex items-center gap-3">
     <ShieldCheck className="shrink-0 text-[#026381]" size={26}/>

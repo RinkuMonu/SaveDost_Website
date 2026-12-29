@@ -490,7 +490,7 @@ export default function TravelBookingGuide({ service }) {
       <div
         className={
           isBusBooking
-            ? "relative overflow-hidden border-t border-[#cbb98e] bg-[#F5F1E9] px-5 py-10 text-[#10263f] sm:px-8 lg:px-10 lg:py-12"
+            ? "relative overflow-hidden border-t border-[#dce7ed] bg-[linear-gradient(135deg,#FAF8F2_0%,#EEF4F8_100%)] px-5 py-10 text-[#10263f] sm:px-8 lg:px-10 lg:py-12"
             : isTrainBooking
             ? "relative overflow-hidden border-t border-[#d9cee9] bg-[#F1ECF8] px-5 py-9 text-[#35284f] sm:px-8 lg:px-10 lg:py-11"
             : isFlightBooking
@@ -673,38 +673,108 @@ export default function TravelBookingGuide({ service }) {
         </div>
       </div>
 
-      {/* Service-Specific Comparison Table */}
+      {/* Service-Specific Comparison */}
       {guide.comparison && (
-        <div className="border-t border-[#e5eff2] bg-[#f7fbfc] px-5 py-8 sm:px-8 lg:px-10">
-          <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_6px_18px_rgba(12,61,76,0.04)]">
-            <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-5 py-3.5">
-              <h3 className="text-lg font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h3>
-              {guide.comparison.subheading && (
-                <p className="mt-0.5 text-xs text-slate-600">{guide.comparison.subheading}</p>
-              )}
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[600px] text-left text-sm">
-                <thead className="bg-[#0c3d4c] text-white">
-                  <tr>
-                    <th scope="col" className="px-5 py-3 font-semibold">Feature</th>
-                    {guide.comparison.columns.map((col) => (
-                      <th key={col} scope="col" className="px-5 py-3 font-semibold">{col}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#e3f0f3]">
+        <div
+          className={
+            isBusBooking
+                ? "border-t border-[#dce7ed] bg-[linear-gradient(135deg,#FAF8F2_0%,#EEF4F8_100%)] px-5 py-9 text-[#243746] sm:px-8 lg:px-10 lg:py-11"
+                : isFlightBooking
+                ? "border-t border-[#cbdfea] bg-[#EEF5FA] px-5 py-10 text-[#10263f] sm:px-8 lg:px-10 lg:py-12"
+              : "border-t border-[#e5eff2] bg-[#f7fbfc] px-5 py-8 sm:px-8 lg:px-10"
+          }
+        >
+          <div className={
+            isBusBooking
+                ? "mx-auto max-w-6xl"
+                : isFlightBooking
+                  ? "mx-auto max-w-6xl"
+                  : "overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_6px_18px_rgba(12,61,76,0.04)]"
+          }>
+            {isBusBooking ? (
+              <>
+                <div className="max-w-2xl">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#4f7185]">Coach comparison</p>
+                  <h3 className="mt-2 font-serif text-2xl font-bold tracking-tight text-[#243746] sm:text-3xl">{guide.comparison.heading}</h3>
+                  {guide.comparison.subheading && (
+                    <p className="mt-3 text-sm leading-6 text-[#5f6670]">{guide.comparison.subheading}</p>
+                  )}
+                </div>
+                <div className="mt-8 border-t border-[#d6e2e8]">
                   {guide.comparison.rows.map((row) => (
-                    <tr key={row.feature} className="hover:bg-[#f7fbfc]">
-                      <th scope="row" className="px-5 py-3.5 font-bold text-[#0C3D4C]">{row.feature}</th>
-                      {row.values.map((v, i) => (
-                        <td key={`${row.feature}-${i}`} className="px-5 py-3.5 text-slate-600">{v}</td>
+                    <div key={row.feature} className="grid gap-4 border-b border-[#d6e2e8] py-6 even:bg-[#eef4f8]/55 sm:grid-cols-[180px_1fr] lg:grid-cols-[220px_repeat(3,minmax(0,1fr))]">
+                      <h4 className="font-serif text-base font-bold text-[#243746]">{row.feature}</h4>
+                      {row.values.map((value, index) => (
+                        <div key={`${row.feature}-${index}`} className="border-l-0 sm:border-l sm:border-[#d6e2e8] sm:pl-4">
+                          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5f7f92]">{guide.comparison.columns[index]}</p>
+                          <p className="mt-1.5 text-sm leading-6 text-[#536570]">{value}</p>
+                        </div>
                       ))}
-                    </tr>
+                    </div>
                   ))}
-                </tbody>
-              </table>
-            </div>
+                </div>
+              </>
+            ) : isFlightBooking ? (
+              <>
+                <div className="grid gap-5 border-b border-[#bfd5e4] pb-7 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-[#28678f]">Fare comparison</p>
+                    <h3 className="mt-2 font-serif text-2xl font-bold tracking-tight text-[#10263f] sm:text-3xl">{guide.comparison.heading}</h3>
+                  </div>
+                  {guide.comparison.subheading && (
+                    <p className="max-w-2xl text-sm leading-7 text-[#52697d] lg:justify-self-end">{guide.comparison.subheading}</p>
+                  )}
+                </div>
+                <div className="mt-7 grid gap-4 md:grid-cols-3">
+                  {guide.comparison.columns.map((column, columnIndex) => (
+                    <section key={column} className="relative overflow-hidden border border-[#bfd5e4] bg-white px-5 py-6 shadow-[0_10px_26px_rgba(16,38,63,0.08)]">
+                      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#28678f]" />
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#28678f]">Fare type</p>
+                      <h4 className="mt-2 font-serif text-xl font-bold text-[#10263f]">{column}</h4>
+                      <div className="mt-5 divide-y divide-[#dce9f1]">
+                        {guide.comparison.rows.map((row) => (
+                          <div key={row.feature} className="py-4 first:pt-0">
+                            <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#52697d]">{row.feature}</p>
+                            <p className="mt-1.5 text-sm leading-6 text-[#52697d]">{row.values[columnIndex]}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-5 py-3.5">
+                  <h3 className="text-lg font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h3>
+                  {guide.comparison.subheading && (
+                    <p className="mt-0.5 text-xs text-slate-600">{guide.comparison.subheading}</p>
+                  )}
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[600px] text-left text-sm">
+                    <thead className="bg-[#0c3d4c] text-white">
+                      <tr>
+                        <th scope="col" className="px-5 py-3 font-semibold">Feature</th>
+                        {guide.comparison.columns.map((col) => (
+                          <th key={col} scope="col" className="px-5 py-3 font-semibold">{col}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#e3f0f3]">
+                      {guide.comparison.rows.map((row) => (
+                        <tr key={row.feature} className="hover:bg-[#f7fbfc]">
+                          <th scope="row" className="px-5 py-3.5 font-bold text-[#0C3D4C]">{row.feature}</th>
+                          {row.values.map((v, i) => (
+                            <td key={`${row.feature}-${i}`} className="px-5 py-3.5 text-slate-600">{v}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
@@ -810,7 +880,7 @@ export default function TravelBookingGuide({ service }) {
 
       {/* Service-Specific FAQs */}
       {guide.faqs && (
-        <div className="border-t border-[#d8cdb8] bg-[#f7f3e9] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+        <div className="border-t border-[#d8cdb8] bg-[#FAF8F2] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.68fr_1.32fr] lg:gap-16">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">

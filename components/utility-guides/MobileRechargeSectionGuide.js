@@ -423,7 +423,7 @@ export default function MobileRechargeSectionGuide(){
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-[#C6E0E7] bg-white p-6 sm:p-10">
+  <section className="rounded-[28px] border border-[#C6E0E7] bg-[#EEF4F8] p-6 sm:p-10">
 
    <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
     Mobile recharge questions, answered

@@ -364,7 +364,7 @@ export default function BroadbandSectionGuide() {
       </section>
 
       {/* 7. Frequently Asked Questions */}
-      <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-6 shadow-sm sm:p-10">
+      <section className="rounded-[28px] border border-[#D7E9ED] bg-[#EFF3ED] p-6 shadow-sm sm:p-10">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
           Helpful Answers ({broadbandFaqs.length})
         </p>

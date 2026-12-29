@@ -802,7 +802,7 @@ export default function RewardsExperience() {
       </section>
 
       {/* Single FAQ section */}
-      <section className="mx-auto max-w-5xl px-6 py-16">
+      <section className="mx-auto max-w-5xl bg-[#EEF4F8] px-6 py-16">
 
         <h2 className="text-3xl font-extrabold">
           Frequently Asked Questions About Rewards

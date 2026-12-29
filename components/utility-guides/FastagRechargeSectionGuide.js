@@ -211,7 +211,7 @@ export default function FastagRechargeSectionGuide(){
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-slate-200 bg-white p-5 sm:p-9">
+  <section className="rounded-[28px] border border-slate-200 bg-[#FAF8F2] p-5 sm:p-9">
    <h2 className="text-2xl font-black text-[#123D5A]">Recharge and toll transaction support</h2>
 
    <div className="mt-5 divide-y divide-slate-200">

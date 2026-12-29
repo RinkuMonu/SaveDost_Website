@@ -90,7 +90,7 @@ export default function ExpenseCardsBusinessGuide() {
     <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
       <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
 
-        <div className="bg-[#edf8fa] p-6 md:p-10">
+        <div className="bg-[#F3F0F8] p-6 md:p-10">
           <h2 className="text-2xl font-bold text-[#103f4d] md:text-3xl">
             Expense Cards for Every Business Need
           </h2>

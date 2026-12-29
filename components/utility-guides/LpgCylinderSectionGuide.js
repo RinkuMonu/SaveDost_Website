@@ -359,7 +359,7 @@ export default function LpgCylinderSectionGuide(){
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-[#D7E9ED] bg-[#F3F9FB] p-5 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-[#EEF4F8] p-5 sm:p-9">
 
    <h2 className="text-2xl font-black text-[#0C3D4C] sm:text-3xl">
     LPG cylinder booking FAQs

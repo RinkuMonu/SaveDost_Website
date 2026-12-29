@@ -199,7 +199,7 @@ export default function OttSubscriptionSectionGuide(){
    </div>
   </section>
 
-  <section className="rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-9">
+  <section className="rounded-[28px] border border-[#D7E9ED] bg-[#F3F0F8] p-6 sm:p-9">
    <h2 className="text-2xl font-black text-[#0C3D4C]">Need help with your subscription?</h2>
    <p className="mt-2 text-sm text-slate-600">Choose the issue you are experiencing.</p>
 

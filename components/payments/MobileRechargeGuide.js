@@ -753,7 +753,7 @@ export default function MobileRechargeGuide() {
       </section>
 
       {/* J. Frequently Asked Questions */}
-      <section className="border-t border-[#e1edef] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+      <section className="border-t border-[#e1edef] bg-[#EFF3ED] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
             Help Centre
