@@ -500,6 +500,7 @@ function Contact() {
         label="Support help"
         title="Frequently asked questions"
         subheading="Quick answers about support hours, failed payments, required details, safety reminders, and complaint escalation."
+        backgroundClass="bg-[#EEF4F8]"
       />
     </main>
   );

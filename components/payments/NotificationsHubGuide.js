@@ -913,7 +913,7 @@ export default function NotificationsHubGuide() {
         {/* 8. Frequently Asked Questions */}
         <section
           id="notifications-faq"
-          className="rounded-3xl border border-[#d7e8ec] bg-[#EFF3ED] p-6 shadow-sm sm:p-10"
+          className="rounded-3xl border border-[#d7e8ec] bg-[#F3F0F8] p-6 shadow-sm sm:p-10"
         >
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">

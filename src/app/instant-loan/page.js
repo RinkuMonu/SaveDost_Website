@@ -631,6 +631,7 @@ export default function InstantLoanPage() {
         label="Instant Loan Help"
         title="Instant Loan Frequently Asked Questions"
         subheading="Clear answers about eligibility, lender decisions, timelines, documents and responsible borrowing."
+        backgroundClass="bg-[#F3F0F8]"
       />
     </>
   );

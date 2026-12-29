@@ -1260,6 +1260,7 @@ export default function CommercialVehicleInsurancePage() {
       {/* FAQ kept as the last content section */}
       <FAQ
         faqs={faqs.slice(0, 7)}
+        backgroundClass="bg-[#F3F0F8]"
         subheading="Find answers to common questions about goods carriers, passenger vehicles, special vehicles, coverage options, add-ons, premiums, permits, NCB, and commercial vehicle claims. Actual coverage depends on the insurer and policy wording."
       />
     </main>

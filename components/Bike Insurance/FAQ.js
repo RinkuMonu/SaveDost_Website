@@ -8,12 +8,13 @@ export default function FAQ({
   subheading = "Clear answers to common questions about finUnique and supported services.",
   label = "Help Centre",
   title = "Frequently Asked Questions",
+  backgroundClass = "bg-[#FAFAFA]",
 }) {
   const [openIndex, setOpenIndex] = useState(0);
   const sectionId = useId().replace(/:/g, "");
 
   return (
-    <section id="faq" className="border-y border-[#e1e1df] bg-[#FAF8F2] px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
+    <section id="faq" className={`border-y border-[#e1e1df] ${backgroundClass} px-4 py-12 sm:px-8 sm:py-16 lg:py-20`}>
       <div className="mx-auto grid max-w-7xl gap-9 lg:grid-cols-[.68fr_1.32fr] lg:gap-16">
         <div className="max-w-xl lg:pt-4">
           <span className="inline-flex border border-[#c9b88d] bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-[.22em] text-[#75612f]">

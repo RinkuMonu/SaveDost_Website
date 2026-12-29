@@ -989,6 +989,7 @@ export default function InsurancePage() {
       <div className="bg-white lg:px-16">
         <FAQ
           faqs={faqs.slice(0, 7)}
+          backgroundClass="bg-[#EFF3ED]"
           subheading="Understand insurance categories, policy selection, premiums, renewals, and claims. Exact terms and requirements depend on the insurer and policy."
         />
       </div>

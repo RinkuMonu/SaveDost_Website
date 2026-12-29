@@ -742,6 +742,7 @@ export default function AboutUsPage() {
       <FAQ
         faqs={faqs.slice(0, 7)}
         subheading="Clear answers to common questions about finUnique and supported payment services."
+        backgroundClass="bg-[#FAF8F2]"
       />
     </main>
   );

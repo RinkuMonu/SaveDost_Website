@@ -1394,6 +1394,7 @@ export default function page() {
       <DynamicTable headers={headers} rows={rows} />
       <FAQ
         faqs={faqs.slice(0, 7)}
+        backgroundClass="bg-[#FAF8F2]"
         subheading="Answers to common questions about two-wheeler plans, multi-year policies, pillion cover, NCB, EV scooters, renewals, and claims. Exact terms depend on the insurer and policy."
       />
       <ContactBanner />

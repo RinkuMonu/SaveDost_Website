@@ -880,7 +880,7 @@ export default function TravelBookingGuide({ service }) {
 
       {/* Service-Specific FAQs */}
       {guide.faqs && (
-        <div className="border-t border-[#d8cdb8] bg-[#FAF8F2] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+        <div className="border-t border-[#d8cdb8] bg-[#EEF4F8] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.68fr_1.32fr] lg:gap-16">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">

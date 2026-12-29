@@ -594,6 +594,7 @@ export default function TeamPage() {
         label="Team & Careers"
         title="Frequently Asked Questions"
         subheading="Answers about the teams behind finUnique, internships, hiring, and partnership inquiries."
+        backgroundClass="bg-[#F3F0F8]"
       />
     </main>
   );

@@ -383,7 +383,7 @@ export default function DigitalGoldSilverOverview(){
 
 export function DigitalBullionFaq(){
 
- return <section id="bullion-faqs" className="bg-[#EEF4F8] px-5 py-12 text-[#0C3D4C] sm:px-8">
+ return <section id="bullion-faqs" className="bg-[#EFF3ED] px-5 py-12 text-[#0C3D4C] sm:px-8">
 
   <div className="mx-auto max-w-7xl rounded-[28px] border border-[#D7E9ED] bg-white p-6 sm:p-9">
 

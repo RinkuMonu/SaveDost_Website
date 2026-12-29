@@ -491,7 +491,7 @@ export default function Page() {
       <AdditionalLifeInsuranceContent />
 
       {/* FAQs at the very bottom, immediately before the global footer */}
-      <section className="border-y border-[#dededb] bg-[#FFF2EA] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <section className="border-y border-[#dededb] bg-[#EFF3ED] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-5xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">Insurance Help Centre</p>
           <h2 className="mt-3 font-serif text-3xl font-bold text-[#102b3f] sm:text-4xl">

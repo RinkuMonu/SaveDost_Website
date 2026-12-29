@@ -193,7 +193,7 @@ function page() {
             </article>
           </div>
 
-          <div className="rounded-[28px] border border-[#dededb] bg-[#FAFAFA] p-6 sm:p-10">
+          <div className="rounded-[28px] border border-[#dededb] bg-[#EEF4F8] p-6 sm:p-10">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">
               <ShieldCheck size={16} aria-hidden="true" />
               Recharge Hub FAQs (7)

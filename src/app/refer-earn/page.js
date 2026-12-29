@@ -533,6 +533,7 @@ export default function ReferEarnPage() {
         label="Referral Help"
         title="Refer & Earn FAQs"
         subheading="Clear answers about eligibility, tracking and the ₹99 referral reward."
+        backgroundClass="bg-[#EFF3ED]"
       />
     </main>
   );

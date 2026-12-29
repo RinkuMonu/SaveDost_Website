@@ -81,7 +81,7 @@ export default function LoanEMIPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#dededb] bg-[#EEF4F8] px-4 py-14 sm:px-6 lg:px-12">
+      <section className="border-y border-[#dededb] bg-[#F3F0F8] px-4 py-14 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">Loan Help Centre</p>
           <h2 className="mt-3 font-serif text-3xl font-bold text-[#102b3f] sm:text-4xl">Loan EMI FAQs</h2>

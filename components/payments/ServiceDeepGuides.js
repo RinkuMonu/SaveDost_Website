@@ -410,7 +410,7 @@ export default function ServiceDeepGuides({ slug }) {
       )}
 
       {/* Service-Specific FAQs */}
-      <section className="border-t border-[#e1edef] bg-[#EEF4F8] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+      <section className="border-t border-[#e1edef] bg-[#EFF3ED] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#0289ad]">
             Frequently Asked Questions ({guide.faqs.length})

@@ -277,7 +277,7 @@ export default function FreeCreditScorePage() {
       </section>
 
       {/* FAQs */}
-      <section className="border-y border-[#dededb] bg-[#EEF4F8] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="border-y border-[#dededb] bg-[#EFF3ED] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">

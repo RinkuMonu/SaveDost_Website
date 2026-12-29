@@ -434,6 +434,7 @@ export default function LoanProductPage({ product, children }) {
         label={product.faqLabel}
         title={product.faqTitle}
         subheading={product.faqIntro}
+        backgroundClass="bg-[#EEF4F8]"
       />
     </>
   );

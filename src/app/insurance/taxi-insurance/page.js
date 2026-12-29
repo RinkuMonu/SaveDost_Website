@@ -1696,6 +1696,7 @@ export default function page() {
       {/* FAQ KEPT AT THE END */}
       <FAQ
         faqs={faqs.slice(0, 7)}
+        backgroundClass="bg-[#FFF2EA]"
         subheading="Clear answers about commercial taxi plans, permits, passenger liability, CNG/EV cabs, NCB, renewals, and claims. Exact terms depend on the insurer and policy."
       />
     </main>
