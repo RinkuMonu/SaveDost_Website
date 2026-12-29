@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock3,
+  Globe2,
   Headphones,
   Layers,
   Mail,
@@ -240,6 +241,52 @@ const audiences = [
     alt: "Business professional reviewing financial documents",
     title: "Business and finance teams",
     text: "Use available settlement updates and transaction references to support reconciliation and follow up on exceptions.",
+  },
+];
+
+const benefits = [
+  {
+    title: "Real-time alerts",
+    text: "See important payment and settlement updates as they happen.",
+    icon: BellRing,
+  },
+  {
+    title: "Transaction updates",
+    text: "Track status changes and references for each transaction.",
+    icon: ReceiptText,
+  },
+  {
+    title: "Security alerts",
+    text: "Get notified about account-access events that need attention.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Reminders",
+    text: "Receive timely reminders for pending requests and follow-ups.",
+    icon: Clock3,
+  },
+];
+
+const manageSteps = [
+  {
+    step: "01",
+    title: "Check Unread Priority Alerts",
+    text: "Review security warnings and failed-transaction notices first whenever you sign in.",
+  },
+  {
+    step: "02",
+    title: "Open Reference Details",
+    text: "Click through to the linked transaction or statement page to verify live status before acting.",
+  },
+  {
+    step: "03",
+    title: "Keep Contact Channels Active",
+    text: "Confirm your registered email and mobile number aren't blocking alerts in spam or DND folders.",
+  },
+  {
+    step: "04",
+    title: "Clear Processed Items",
+    text: "Mark resolved items as read so new actionable notifications always stand out clearly.",
   },
 ];
 
