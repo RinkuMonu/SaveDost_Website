@@ -12,6 +12,8 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock3,
+  Eye,
+  Globe2,
   Headphones,
   Layers,
   Mail,
@@ -22,6 +24,7 @@ import {
   Smartphone,
   Sparkles,
   Wallet,
+  Zap,
 } from "lucide-react";
 import styles from "./NotificationsHubGuide.module.css";
 
@@ -240,6 +243,52 @@ const audiences = [
     alt: "Business professional reviewing financial documents",
     title: "Business and finance teams",
     text: "Use available settlement updates and transaction references to support reconciliation and follow up on exceptions.",
+  },
+];
+
+const benefits = [
+  {
+    title: "Instant Clarity",
+    text: "Spot successful, pending, or failed payment attempts without refreshing dashboards repeatedly.",
+    icon: Zap,
+  },
+  {
+    title: "Full Transparency",
+    text: "Every critical payout, settlement, and account event leaves a clear, timestamped trail.",
+    icon: Eye,
+  },
+  {
+    title: "Faster Resolution",
+    text: "Catch rejected beneficiaries, pending bills, or document requests before delays build up.",
+    icon: Clock3,
+  },
+  {
+    title: "Stronger Awareness",
+    text: "Immediate security prompts help you act fast if an unrecognised login ever occurs.",
+    icon: ShieldCheck,
+  },
+];
+
+const manageSteps = [
+  {
+    step: "01",
+    title: "Check Unread Priority Alerts",
+    text: "Review security warnings and failed-transaction notices first whenever you sign in.",
+  },
+  {
+    step: "02",
+    title: "Open Reference Details",
+    text: "Click through to the linked transaction or statement page to verify live status before acting.",
+  },
+  {
+    step: "03",
+    title: "Keep Contact Channels Active",
+    text: "Confirm your registered email and mobile number aren't blocking alerts in spam or DND folders.",
+  },
+  {
+    step: "04",
+    title: "Clear Processed Items",
+    text: "Mark resolved items as read so new actionable notifications always stand out clearly.",
   },
 ];
 
