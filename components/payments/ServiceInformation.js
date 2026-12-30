@@ -553,54 +553,116 @@ export default function ServiceInformation({ service }) {
         </div>
       </section>
 
-      <section className="border-t border-[#e1edef] bg-[#0C3D4C] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-18">
-        <ScrollReveal className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
-            The finUnique advantage
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
-            A clearer way to manage everyday payments
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-white/65">
-            Useful tools, supported services and helpful guidance come together in one convenient
-            digital experience.
-          </p>
-        </ScrollReveal>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            [
-              LayoutGrid,
-              "Services in one place",
-              "Move between supported recharges and bill categories without a complicated journey.",
-            ],
-            [
-              Zap,
-              "Simple digital steps",
-              "Clear service fields help you enter the required customer and provider information.",
-            ],
-            [
-              RefreshCw,
-              "Convenient access",
-              "Use the finUnique app to continue eligible payment requests when it suits you.",
-            ],
-            [
-              Headphones,
-              "Helpful support",
-              "Reach finUnique support when you need guidance about an account or transaction.",
-            ],
-          ].map(([BenefitIcon, title, text], index) => (
-            <ScrollReveal key={title} delay={index * 0.07} className="h-full">
-              <article className="h-full rounded-2xl border border-white/10 bg-white/7 p-6">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-[#91d05a]">
-                  <BenefitIcon size={22} />
-                </span>
-                <h3 className="mt-5 text-lg font-extrabold">{title}</h3>
-                <p className="mt-3 text-sm leading-6 text-white/65">{text}</p>
-              </article>
-            </ScrollReveal>
-          ))}
-        </div>
-      </section>
+      {service.slug === "flight-booking" ? (
+        <section className="border-t border-[#dce5eb] bg-[linear-gradient(135deg,#F8F7F2,#EEF4F8)] px-6 py-16 text-[#183746] sm:px-10 lg:px-14 lg:py-20">
+          <ScrollReveal className="grid gap-8 border-b border-[#cbd9e2] pb-10 lg:grid-cols-[.75fr_1.25fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[.18em] text-[#315b72]">
+                <span className="h-px w-10 bg-[#315b72]" />
+                The finUnique advantage
+              </p>
+              <h2 className="mt-5 max-w-md text-3xl font-extrabold leading-tight tracking-[-0.025em] sm:text-4xl">
+                A clearer way to manage everyday payments
+              </h2>
+            </div>
+            <p className="max-w-2xl text-sm leading-7 text-[#526d7a] sm:text-base sm:leading-8">
+              Useful tools, supported services and helpful guidance come together in one convenient
+              digital experience.
+            </p>
+          </ScrollReveal>
+          <div className="mt-10 grid border-t border-[#d5e1e8] sm:grid-cols-2 lg:mt-12">
+            {[
+              [
+                LayoutGrid,
+                "Services in one place",
+                "Move between supported recharges and bill categories without a complicated journey.",
+              ],
+              [
+                Zap,
+                "Simple digital steps",
+                "Clear service fields help you enter the required customer and provider information.",
+              ],
+              [
+                RefreshCw,
+                "Convenient access",
+                "Use the finUnique app to continue eligible payment requests when it suits you.",
+              ],
+              [
+                Headphones,
+                "Helpful support",
+                "Reach finUnique support when you need guidance about an account or transaction.",
+              ],
+            ].map(([BenefitIcon, title, text], index) => (
+              <ScrollReveal key={title} delay={index * 0.07} className="h-full">
+                <article
+                  className={`h-full px-1 py-8 sm:px-6 sm:py-10 lg:px-10 ${
+                    index % 2 === 0 ? "sm:border-r sm:border-[#d5e1e8]" : ""
+                  } ${index > 1 ? "border-t border-[#d5e1e8]" : ""}`}
+                >
+                  <div className="flex items-start gap-5">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center border border-[#bcd0dc] bg-[#EEF4F8] text-[#315b72]">
+                      <BenefitIcon size={21} />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-extrabold leading-snug text-[#183746]">{title}</h3>
+                      <p className="mt-3 max-w-lg text-sm leading-6 text-[#526d7a]">{text}</p>
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section className="border-t border-[#e1edef] bg-[#0C3D4C] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-18">
+          <ScrollReveal className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#9de4ef]">
+              The finUnique advantage
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
+              A clearer way to manage everyday payments
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-white/65">
+              Useful tools, supported services and helpful guidance come together in one convenient
+              digital experience.
+            </p>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              [
+                LayoutGrid,
+                "Services in one place",
+                "Move between supported recharges and bill categories without a complicated journey.",
+              ],
+              [
+                Zap,
+                "Simple digital steps",
+                "Clear service fields help you enter the required customer and provider information.",
+              ],
+              [
+                RefreshCw,
+                "Convenient access",
+                "Use the finUnique app to continue eligible payment requests when it suits you.",
+              ],
+              [
+                Headphones,
+                "Helpful support",
+                "Reach finUnique support when you need guidance about an account or transaction.",
+              ],
+            ].map(([BenefitIcon, title, text], index) => (
+              <ScrollReveal key={title} delay={index * 0.07} className="h-full">
+                <article className="h-full rounded-2xl border border-white/10 bg-white/7 p-6">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-[#91d05a]">
+                    <BenefitIcon size={22} />
+                  </span>
+                  <h3 className="mt-5 text-lg font-extrabold">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-white/65">{text}</p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="grid gap-10 border-t border-[#e1edef] px-6 py-14 sm:px-10 lg:grid-cols-[.9fr_1.1fr] lg:px-14 lg:py-16">
         <ScrollReveal direction="left">
