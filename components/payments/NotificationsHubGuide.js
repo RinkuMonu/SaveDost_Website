@@ -267,6 +267,26 @@ const benefits = [
     text: "Immediate security prompts help you act fast if an unrecognised login ever occurs.",
     icon: ShieldCheck,
   },
+  {
+    title: "Real-time alerts",
+    text: "See important payment and settlement updates as they happen.",
+    icon: BellRing,
+  },
+  {
+    title: "Transaction updates",
+    text: "Track status changes and references for each transaction.",
+    icon: ReceiptText,
+  },
+  {
+    title: "Security alerts",
+    text: "Get notified about account-access events that need attention.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Reminders",
+    text: "Receive timely reminders for pending requests and follow-ups.",
+    icon: Clock3,
+  },
 ];
 
 const manageSteps = [
