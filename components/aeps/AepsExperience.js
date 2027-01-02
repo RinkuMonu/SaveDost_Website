@@ -168,15 +168,15 @@ const aepsFaqs = [
 
 export default function AepsExperience() {
   return (
-    <div className="bg-[#f4f7f5] pb-16">
+    <div className="bg-[#f2f9fa] pb-16">
       <AepsScrollProgress />
 
       {/* 1. AEPS Hero Section — Warm Ivory & Forest Emerald */}
-      <section className={`${styles.heroSurface} border-b border-[#dce7e2]`}>
+      <section className={`${styles.heroSurface} border-b border-[#dcebee]`}>
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-20 lg:pt-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064e3b] transition hover:text-[#0f766e]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0C3D4C] transition hover:text-[#026381]"
           >
             <ArrowLeft size={14} aria-hidden="true" />
             Back to Home
@@ -184,12 +184,12 @@ export default function AepsExperience() {
 
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
             <div className={styles.fadeInUp}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#064e3b] shadow-sm">
-                <Fingerprint size={14} className="text-[#0f766e]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#b8dce3] bg-white px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#0C3D4C] shadow-sm">
+                <Fingerprint size={14} className="text-[#026381]" aria-hidden="true" />
                 Aadhaar-Enabled Banking Access
               </span>
 
-              <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#062c22] sm:text-5xl">
+              <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#0C3D4C] sm:text-5xl">
                 Bring Essential Banking Closer with AEPS
               </h1>
 
@@ -201,20 +201,20 @@ export default function AepsExperience() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#how-aeps-works"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#064e3b] px-6 py-3 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#0f766e]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0C3D4C] px-6 py-3 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#026381]"
                 >
                   Explore How AEPS Works
                   <ArrowRight size={16} aria-hidden="true" />
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#b7d4c9] bg-white px-6 py-3 text-sm font-bold text-[#064e3b] transition hover:border-[#064e3b]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#b8dce3] bg-white px-6 py-3 text-sm font-bold text-[#0C3D4C] transition hover:border-[#0C3D4C]"
                 >
                   Get Onboarded
                 </Link>
               </div>
 
-              <div className="mt-8 grid max-w-xl grid-cols-2 gap-3 border-t border-[#d8e6df] pt-6 sm:grid-cols-4">
+              <div className="mt-8 grid max-w-xl grid-cols-2 gap-3 border-t border-[#dcebee] pt-6 sm:grid-cols-4">
                 {[
                   ["API", "Ready integration"],
                   ["24/7", "Service access"],
@@ -222,7 +222,7 @@ export default function AepsExperience() {
                   ["Secure", "Biometric flow"],
                 ].map(([val, label]) => (
                   <div key={val}>
-                    <p className="text-lg font-black text-[#064e3b]">{val}</p>
+                    <p className="text-lg font-black text-[#0C3D4C]">{val}</p>
                     <p className="text-[11px] font-semibold text-slate-500">{label}</p>
                   </div>
                 ))}
@@ -231,9 +231,9 @@ export default function AepsExperience() {
 
             <div className="relative mx-auto w-full max-w-lg">
               <div
-                className={`${styles.floatSlow} overflow-hidden rounded-3xl border border-[#d6e5de] bg-white p-3 shadow-[0_24px_55px_rgba(6,78,59,0.12)]`}
+                className={`${styles.floatSlow} overflow-hidden rounded-3xl border border-[#dcebee] bg-white p-3 shadow-[0_24px_55px_rgba(12,61,76,0.12)]`}
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f7faf8]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f7fbfc]">
                   <Image
                     src="/aeps/custom/aeps-hero.jpg"
                     alt="Biometric fingerprint scanner connected to tablet showing AEPS banking confirmation"
@@ -251,8 +251,8 @@ export default function AepsExperience() {
 
       <main className="mx-auto max-w-7xl space-y-14 px-4 pt-14 sm:px-6 lg:px-8">
         {/* 2. What is AEPS? — Editorial Photo Split */}
-        <section className="grid items-center gap-10 rounded-3xl border border-[#d8e5df] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#d8e5df] shadow-md">
+        <section className="grid items-center gap-10 rounded-3xl border border-[#dcebee] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#dcebee] shadow-md">
             <Image
               src="/aeps/custom/aeps-inclusion.jpg"
               alt="Customer completing an Aadhaar-enabled fingerprint banking transaction at a neighbourhood center"
@@ -263,10 +263,10 @@ export default function AepsExperience() {
           </div>
 
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               Simple Explanation
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               What is AEPS?
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
@@ -279,16 +279,16 @@ export default function AepsExperience() {
               while giving operators real-time visibility into every transaction request.
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#064e3b]">
+              <div className="rounded-xl border border-[#b8dce3] bg-[#eef7f8] p-4">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#0C3D4C]">
                   For End Users
                 </p>
                 <p className="mt-1 text-xs leading-5 text-slate-600">
                   Simple guided journeys, cardless access, and transparent transaction status.
                 </p>
               </div>
-              <div className="rounded-xl border border-[#d8e5df] bg-[#f5faf7] p-4">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#0f766e]">
+              <div className="rounded-xl border border-[#dcebee] bg-[#f7fbfc] p-4">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#026381]">
                   For Businesses
                 </p>
                 <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -302,14 +302,14 @@ export default function AepsExperience() {
         {/* 3. How AEPS Works — Horizontal Numbered Flow */}
         <section
           id="how-aeps-works"
-          className="scroll-mt-24 rounded-3xl bg-[#064e3b] p-6 text-white shadow-sm sm:p-10"
+          className="scroll-mt-24 rounded-3xl bg-[#0C3D4C] p-6 text-white shadow-sm sm:p-10"
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-300">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#FFF2EA]">
               Step-by-Step Journey
             </p>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">How AEPS Works</h2>
-            <p className="mt-2 text-sm text-emerald-50/80">
+            <p className="mt-2 text-sm text-white/80">
               Five clear steps from selecting a service at an authorised outlet to receiving an
               instant transaction receipt.
             </p>
@@ -321,23 +321,23 @@ export default function AepsExperience() {
                 key={item.step}
                 className={`${styles.lift} rounded-2xl border border-white/12 bg-white/[0.08] p-5`}
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400 text-xs font-black text-[#062c22]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF2EA] text-xs font-black text-[#0C3D4C]">
                   {item.step}
                 </span>
                 <h3 className="mt-4 text-sm font-extrabold leading-snug">{item.title}</h3>
-                <p className="mt-2 text-xs leading-5 text-emerald-50/80">{item.text}</p>
+                <p className="mt-2 text-xs leading-5 text-white/80">{item.text}</p>
               </article>
             ))}
           </div>
         </section>
 
         {/* 4. AEPS Services & Features */}
-        <section className="rounded-3xl border border-[#d8e5df] bg-white p-6 shadow-sm sm:p-10">
+        <section className="rounded-3xl border border-[#dcebee] bg-white p-6 shadow-sm sm:p-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               Core Capabilities
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               AEPS Services &amp; Features
             </h2>
           </div>
@@ -346,18 +346,18 @@ export default function AepsExperience() {
             {coreServices.map(({ tag, title, text, icon: Icon }) => (
               <article
                 key={title}
-                className={`${styles.lift} flex flex-col justify-between rounded-2xl border border-[#dce7e2] bg-[#f7faf8] p-5 hover:border-[#0f766e] hover:bg-white`}
+                className={`${styles.lift} flex flex-col justify-between rounded-2xl border border-[#dcebee] bg-[#f7fbfc] p-5 hover:border-[#026381] hover:bg-white`}
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#dff2ec] text-[#064e3b]">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e7f5f7] text-[#0C3D4C]">
                       <Icon size={18} aria-hidden="true" />
                     </span>
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0f766e]">
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#026381]">
                       {tag}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-extrabold text-[#062c22]">{title}</h3>
+                  <h3 className="mt-4 text-base font-extrabold text-[#0C3D4C]">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
                 </div>
               </article>
@@ -366,12 +366,12 @@ export default function AepsExperience() {
         </section>
 
         {/* 5. Aadhaar-Based Biometric Authentication — Split Visual */}
-        <section className="grid items-center gap-10 rounded-3xl border border-[#d8e5df] bg-[#edf6f2] p-6 shadow-sm sm:p-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <section className="grid items-center gap-10 rounded-3xl border border-[#dcebee] bg-[#eef7f8] p-6 shadow-sm sm:p-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               Authentication Process
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               Aadhaar-Based Biometric Verification
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
@@ -388,7 +388,7 @@ export default function AepsExperience() {
                 <li key={line} className="flex items-start gap-2.5">
                   <CheckCircle2
                     size={17}
-                    className="mt-0.5 shrink-0 text-[#0f766e]"
+                    className="mt-0.5 shrink-0 text-[#026381]"
                     aria-hidden="true"
                   />
                   <span>{line}</span>
@@ -409,12 +409,12 @@ export default function AepsExperience() {
         </section>
 
         {/* 6. Benefits of AEPS */}
-        <section className="rounded-3xl border border-[#d8e5df] bg-white p-6 shadow-sm sm:p-10">
+        <section className="rounded-3xl border border-[#dcebee] bg-white p-6 shadow-sm sm:p-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               Key Advantages
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               Benefits of AEPS Banking
             </h2>
           </div>
@@ -423,10 +423,10 @@ export default function AepsExperience() {
             {benefits.map(({ title, text, icon: Icon }) => (
               <div
                 key={title}
-                className={`${styles.lift} rounded-2xl border border-[#dce7e2] bg-[#f7faf8] p-5`}
+                className={`${styles.lift} rounded-2xl border border-[#dcebee] bg-[#f7fbfc] p-5`}
               >
-                <Icon size={22} className="text-[#064e3b]" aria-hidden="true" />
-                <h3 className="mt-3 text-base font-extrabold text-[#062c22]">{title}</h3>
+                <Icon size={22} className="text-[#0C3D4C]" aria-hidden="true" />
+                <h3 className="mt-3 text-base font-extrabold text-[#0C3D4C]">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
               </div>
             ))}
@@ -434,8 +434,8 @@ export default function AepsExperience() {
         </section>
 
         {/* 7. AEPS for Retailers & Business Partners */}
-        <section className="grid items-center gap-10 rounded-3xl border border-[#d8e5df] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#d8e5df] shadow-md">
+        <section className="grid items-center gap-10 rounded-3xl border border-[#dcebee] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#dcebee] shadow-md">
             <Image
               src="/aeps/aeps-retail.jpg"
               alt="Indian retail partner operating a tablet and biometric scanner for AEPS services"
@@ -446,10 +446,10 @@ export default function AepsExperience() {
           </div>
 
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               For Retailers &amp; Partners
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               Expand Essential Banking From Your Outlet
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
@@ -466,9 +466,9 @@ export default function AepsExperience() {
               ].map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="flex items-center gap-2.5 rounded-xl border border-[#dce7e2] bg-[#f7faf8] px-3.5 py-3 text-sm font-semibold text-[#062c22]"
+                  className="flex items-center gap-2.5 rounded-xl border border-[#dcebee] bg-[#f7fbfc] px-3.5 py-3 text-sm font-semibold text-[#0C3D4C]"
                 >
-                  <Icon size={16} className="shrink-0 text-[#0f766e]" aria-hidden="true" />
+                  <Icon size={16} className="shrink-0 text-[#026381]" aria-hidden="true" />
                   <span>{label}</span>
                 </div>
               ))}
@@ -477,15 +477,15 @@ export default function AepsExperience() {
         </section>
 
         {/* 8. AEPS Transaction Security */}
-        <section className="grid items-center gap-10 rounded-3xl border border-[#d8e5df] bg-[#062c22] p-6 text-white shadow-sm sm:p-10 lg:grid-cols-2">
+        <section className="grid items-center gap-10 rounded-3xl border border-[#dcebee] bg-[#0C3D4C] p-6 text-white shadow-sm sm:p-10 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-300">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#FFF2EA]">
               Safety &amp; Verification
             </p>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
               AEPS Transaction Security
             </h2>
-            <p className="mt-3 text-sm leading-7 text-emerald-50/80">
+            <p className="mt-3 text-sm leading-7 text-white/80">
               Responsible usage and biometric authentication help keep every customer transaction
               safe, traceable, and transparent.
             </p>
@@ -494,11 +494,11 @@ export default function AepsExperience() {
               {securityPractices.map((tip) => (
                 <li
                   key={tip}
-                  className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3.5 text-sm leading-6 text-emerald-50/90"
+                  className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3.5 text-sm leading-6 text-white/90"
                 >
                   <ShieldCheck
                     size={17}
-                    className="mt-0.5 shrink-0 text-emerald-300"
+                    className="mt-0.5 shrink-0 text-[#9ce1da]"
                     aria-hidden="true"
                   />
                   <span>{tip}</span>
@@ -519,13 +519,13 @@ export default function AepsExperience() {
         </section>
 
         {/* 9. Who Can Use AEPS? */}
-        <section className="rounded-3xl border border-[#d8e5df] bg-white p-6 shadow-sm sm:p-10">
+        <section className="rounded-3xl border border-[#dcebee] bg-white p-6 shadow-sm sm:p-10">
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
                 Eligibility
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
                 Who Can Use AEPS Services?
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -546,9 +546,9 @@ export default function AepsExperience() {
               ].map(([title, text]) => (
                 <div
                   key={title}
-                  className="rounded-2xl border border-[#dce7e2] bg-[#f7faf8] p-5"
+                  className="rounded-2xl border border-[#dcebee] bg-[#f7fbfc] p-5"
                 >
-                  <h3 className="text-base font-extrabold text-[#062c22]">{title}</h3>
+                  <h3 className="text-base font-extrabold text-[#0C3D4C]">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
                 </div>
               ))}
@@ -557,12 +557,12 @@ export default function AepsExperience() {
         </section>
 
         {/* 10. Why Choose Finunique for AEPS? */}
-        <section className="rounded-3xl border border-[#d8e5df] bg-[#edf6f2] p-6 shadow-sm sm:p-10">
+        <section className="rounded-3xl border border-[#dcebee] bg-[#eef7f8] p-6 shadow-sm sm:p-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               Platform Strengths
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               Why Choose Finunique for AEPS?
             </h2>
           </div>
@@ -573,10 +573,10 @@ export default function AepsExperience() {
                 key={item.num}
                 className={`${styles.lift} rounded-2xl border border-white bg-white p-5 shadow-sm`}
               >
-                <span className="text-xs font-black tracking-[0.16em] text-[#d97706]">
+                <span className="text-xs font-black tracking-[0.16em] text-[#0789a6]">
                   {item.num}
                 </span>
-                <h3 className="mt-2.5 text-base font-extrabold text-[#062c22]">{item.title}</h3>
+                <h3 className="mt-2.5 text-base font-extrabold text-[#0C3D4C]">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
               </div>
             ))}
@@ -584,12 +584,12 @@ export default function AepsExperience() {
         </section>
 
         {/* 11. Supported AEPS Use Cases (3-Column Visual Strip) */}
-        <section className="rounded-3xl border border-[#d8e5df] bg-white p-6 shadow-sm sm:p-10">
+        <section className="rounded-3xl border border-[#dcebee] bg-white p-6 shadow-sm sm:p-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               Real-World Scenarios
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               Everyday AEPS Use Cases
             </h2>
           </div>
@@ -620,9 +620,9 @@ export default function AepsExperience() {
             ].map((item) => (
               <article
                 key={item.title}
-                className={`${styles.lift} overflow-hidden rounded-2xl border border-[#dce7e2] bg-[#f7faf8]`}
+                className={`${styles.lift} overflow-hidden rounded-2xl border border-[#dcebee] bg-[#f7fbfc]`}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#edf6f2]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eef7f8]">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
@@ -632,12 +632,12 @@ export default function AepsExperience() {
                       item.image.endsWith(".png") ? "object-contain p-4" : "object-cover"
                     }
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#064e3b] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-100">
+                  <span className="absolute left-3 top-3 rounded-full bg-[#0C3D4C] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#e7f5f7]">
                     {item.tag}
                   </span>
                 </div>
                 <div className="p-5">
-                  <h3 className="text-base font-extrabold text-[#062c22]">{item.title}</h3>
+                  <h3 className="text-base font-extrabold text-[#0C3D4C]">{item.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
                 </div>
               </article>
@@ -646,12 +646,12 @@ export default function AepsExperience() {
         </section>
 
         {/* 12. Agent Onboarding Readiness Split */}
-        <section className="grid items-center gap-10 rounded-3xl border border-[#d8e5df] bg-[#edf6f2] p-6 shadow-sm sm:p-10 lg:grid-cols-2">
+        <section className="grid items-center gap-10 rounded-3xl border border-[#dcebee] bg-[#eef7f8] p-6 shadow-sm sm:p-10 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               Getting Started
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               Simple Onboarding Checklist for Agents
             </h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -671,7 +671,7 @@ export default function AepsExperience() {
                 >
                   <CheckCircle2
                     size={17}
-                    className="mt-0.5 shrink-0 text-[#0f766e]"
+                    className="mt-0.5 shrink-0 text-[#026381]"
                     aria-hidden="true"
                   />
                   <span>{line}</span>
@@ -680,7 +680,7 @@ export default function AepsExperience() {
             </ul>
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#064e3b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0f766e]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0C3D4C] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#026381]"
             >
               Start Onboarding
               <ArrowRight size={15} aria-hidden="true" />
@@ -699,9 +699,9 @@ export default function AepsExperience() {
         </section>
 
         {/* 13. AEPS vs ATM vs Bank Branch Matrix */}
-        <section className="overflow-hidden rounded-3xl border border-[#d8e5df] bg-white shadow-sm">
-          <div className="bg-[#064e3b] px-6 py-7 text-white sm:px-10">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-300">
+        <section className="overflow-hidden rounded-3xl border border-[#dcebee] bg-white shadow-sm">
+          <div className="bg-[#0C3D4C] px-6 py-7 text-white sm:px-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#FFF2EA]">
               Quick Comparison
             </p>
             <h2 className="mt-1.5 text-2xl font-extrabold sm:text-3xl">
@@ -711,15 +711,15 @@ export default function AepsExperience() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[620px] text-left text-sm">
-              <thead className="bg-[#edf6f2] text-xs uppercase tracking-wider text-[#062c22]">
+              <thead className="bg-[#eef7f8] text-xs uppercase tracking-wider text-[#0C3D4C]">
                 <tr>
                   <th className="px-6 py-4 font-bold">Feature</th>
-                  <th className="px-6 py-4 font-bold text-[#064e3b]">Finunique AEPS</th>
+                  <th className="px-6 py-4 font-bold text-[#0C3D4C]">Finunique AEPS</th>
                   <th className="px-6 py-4 font-bold">Regular ATM</th>
                   <th className="px-6 py-4 font-bold">Bank Branch</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e3ece8]">
+              <tbody className="divide-y divide-[#dcebee]">
                 {[
                   ["Authentication", "Aadhaar + Biometric", "Debit Card + PIN", "Passbook / ID / Form"],
                   ["Debit Card Needed?", "No", "Yes", "No"],
@@ -727,11 +727,11 @@ export default function AepsExperience() {
                   ["Balance Enquiry", "Yes", "Yes", "Yes"],
                   ["Where Available", "Neighbourhood agent points", "ATM kiosks", "Branch locations"],
                 ].map(([feature, aepsVal, atmVal, branchVal]) => (
-                  <tr key={feature} className="hover:bg-[#f7faf8]">
-                    <th scope="row" className="px-6 py-4 font-bold text-[#062c22]">
+                  <tr key={feature} className="hover:bg-[#f7fbfc]">
+                    <th scope="row" className="px-6 py-4 font-bold text-[#0C3D4C]">
                       {feature}
                     </th>
-                    <td className="px-6 py-4 font-semibold text-[#064e3b]">{aepsVal}</td>
+                    <td className="px-6 py-4 font-semibold text-[#0C3D4C]">{aepsVal}</td>
                     <td className="px-6 py-4 text-slate-600">{atmVal}</td>
                     <td className="px-6 py-4 text-slate-600">{branchVal}</td>
                   </tr>
@@ -744,13 +744,13 @@ export default function AepsExperience() {
         {/* 14. Frequently Asked Questions — ONLY ONCE at the very bottom */}
         <section
           id="aeps-faq"
-          className="rounded-3xl border border-[#d8e5df] bg-[#F3F0F8] p-6 shadow-sm sm:p-10"
+          className="rounded-3xl border border-[#dcebee] bg-[#fff8f0] p-6 shadow-sm sm:p-10"
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0f766e]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#026381]">
               Helpful Answers ({aepsFaqs.length})
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#062c22] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0C3D4C] sm:text-3xl">
               Frequently Asked Questions About AEPS
             </h2>
           </div>

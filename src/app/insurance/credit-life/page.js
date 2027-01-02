@@ -10,32 +10,32 @@ const originalPageMetadata = {
 
 const SectionHeading = ({ eyebrow, title, description }) => (
   <div className="mx-auto mb-10 max-w-3xl text-center">
-    <span className="mb-3 inline-flex rounded-full border border-amber-200 bg-amber-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-800">
+    <span className="mb-3 inline-flex rounded-full border border-[#d9e8ec] bg-[#e3f3f6] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#026381]">
       {eyebrow}
     </span>
-    <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+    <h2 className="text-2xl font-bold tracking-tight text-[#0C3D4C] sm:text-3xl lg:text-4xl">
       {title}
     </h2>
-    <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+    <p className="mt-4 text-sm leading-7 text-[#53616b] sm:text-base">
       {description}
     </p>
   </div>
 );
 
 const InfoCard = ({ number, title, description, points }) => (
-  <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-md">
+  <div className="h-full rounded-2xl border border-[#d9e8ec] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#84d5eb] hover:shadow-md">
     {number && (
-      <span className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-sm font-semibold text-amber-800">
+      <span className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#e3f3f6] text-sm font-semibold text-[#026381]">
         {number}
       </span>
     )}
-    <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-    <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
+    <h3 className="text-lg font-semibold text-[#0C3D4C]">{title}</h3>
+    <p className="mt-3 text-sm leading-7 text-[#53616b]">{description}</p>
     {points?.length > 0 && (
       <ul className="mt-4 space-y-2">
         {points.map((point) => (
-          <li key={point} className="flex gap-2 text-sm leading-6 text-slate-600">
-            <span className="text-amber-600">✓</span>
+          <li key={point} className="flex gap-2 text-sm leading-6 text-[#53616b]">
+            <span className="text-[#0289ad]">✓</span>
             <span>{point}</span>
           </li>
         ))}
@@ -269,6 +269,8 @@ export default function Page() {
   return (
     <>
       <InsuranceCategoryPage
+        heroImage="/insurance/hero-real/credit-life.jpg"
+        heroImageAlt="Financial advisor and client reviewing documents"
         slug="credit-life"
         categoryIcon="creditLife"
         showFaq={false}
@@ -508,7 +510,7 @@ export default function Page() {
       />
 
       {/* Real-life examples */}
-      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:py-20">
+      <section className="bg-[#f4f8fa] px-4 py-16 sm:px-6 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Practical examples"
@@ -547,8 +549,8 @@ export default function Page() {
               ]}
             />
           </div>
-          <p className="mt-6 rounded-xl border border-amber-200 bg-white p-4 text-sm leading-7 text-slate-600">
-            <strong className="text-slate-900">Note:</strong> These are illustrative
+          <p className="mt-6 rounded-xl border border-[#d9e8ec] bg-white p-4 text-sm leading-7 text-[#53616b]">
+            <strong className="text-[#0C3D4C]">Note:</strong> These are illustrative
             examples only. They do not represent an actual policy, claim approval,
             payout promise or insurance quotation. Actual outcomes depend on the
             policy certificate and insurer assessment.
@@ -577,7 +579,7 @@ export default function Page() {
       </section>
 
       {/* Loan journey */}
-      <section className="bg-slate-900 px-4 py-16 text-white sm:px-6 lg:py-20">
+      <section className="bg-[#f4f8fa] px-4 py-16 sm:px-6 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <SectionHeading
             eyebrow="Your loan journey"
@@ -588,14 +590,14 @@ export default function Page() {
             {journey.map((item, index) => (
               <div
                 key={item.title}
-                className="flex gap-5 rounded-xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-amber-400/40 sm:p-6"
+                className="flex gap-5 rounded-xl border border-[#d9e8ec] bg-white p-5 transition hover:border-[#84d5eb] hover:bg-[#f5fafb] sm:p-6"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-amber-400/10 text-sm font-semibold text-amber-300">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#e3f3f6] text-sm font-semibold text-[#026381]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="font-semibold text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-300">
+                  <h3 className="font-semibold text-[#0C3D4C]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-[#53616b]">
                     {item.text}
                   </p>
                 </div>
@@ -606,7 +608,7 @@ export default function Page() {
       </section>
 
       {/* Premium guide */}
-      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:py-20">
+      <section className="bg-[#f4f8fa] px-4 py-16 sm:px-6 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Understand the cost"
@@ -624,22 +626,22 @@ export default function Page() {
             ))}
           </div>
 
-          <div className="mt-8 grid gap-6 rounded-2xl bg-slate-900 p-6 text-white sm:grid-cols-2 sm:p-8">
+          <div className="mt-8 grid gap-6 rounded-2xl border border-[#d9e8ec] bg-white p-6 sm:grid-cols-2 sm:p-8">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-amber-300">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#0289ad]">
                 Cost illustration
               </span>
-              <h3 className="mt-3 text-2xl font-bold">
+              <h3 className="mt-3 text-2xl font-bold text-[#0C3D4C]">
                 Look beyond the first premium amount
               </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">
+              <p className="mt-3 text-sm leading-7 text-[#53616b]">
                 If a one-time insurance premium is added to your loan principal,
                 you may also pay interest on that additional borrowing. Compare
                 the total cost before accepting.
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
-              <p className="text-sm text-slate-300">Illustrative example</p>
+            <div className="rounded-xl border border-[#d9e8ec] bg-[#f5fafb] p-5">
+              <p className="text-sm text-[#53616b]">Illustrative example</p>
               {[
                 ["Loan amount", "₹10,00,000"],
                 ["Hypothetical premium", "₹20,000"],
@@ -647,18 +649,18 @@ export default function Page() {
               ].map(([label, value], index) => (
                 <div
                   key={label}
-                  className={`flex items-center justify-between gap-3 py-3 ${index !== 2 ? "border-b border-white/10" : ""
+                  className={`flex items-center justify-between gap-3 py-3 ${index !== 2 ? "border-b border-[#d9e8ec]" : ""
                     }`}
                 >
-                  <span className="text-sm text-slate-300">{label}</span>
+                  <span className="text-sm text-[#53616b]">{label}</span>
                   <strong
-                    className={index === 2 ? "text-amber-300" : "text-white"}
+                    className={index === 2 ? "text-[#026381]" : "text-[#0C3D4C]"}
                   >
                     {value}
                   </strong>
                 </div>
               ))}
-              <p className="mt-3 text-xs leading-6 text-slate-400">
+              <p className="mt-3 text-xs leading-6 text-[#53616b]">
                 Sample figures only. This is not an actual insurer quote or EMI
                 calculation. Applicable taxes and loan interest are not included.
               </p>
@@ -679,28 +681,28 @@ export default function Page() {
             {insuranceComparisons.map((item, index) => (
               <div
                 key={item.name}
-                className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-amber-300 hover:shadow-sm"
+                className="rounded-2xl border border-[#d9e8ec] bg-white p-6 transition hover:border-[#84d5eb] hover:shadow-sm"
               >
-                <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#0289ad]">
                   Option {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 text-lg font-semibold text-slate-900">
+                <h3 className="mt-2 text-lg font-semibold text-[#0C3D4C]">
                   {item.name}
                 </h3>
                 <div className="mt-4 space-y-4">
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#53616b]">
                       Main purpose
                     </span>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
+                    <p className="mt-1 text-sm leading-6 text-[#53616b]">
                       {item.purpose}
                     </p>
                   </div>
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#53616b]">
                       How benefits work
                     </span>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
+                    <p className="mt-1 text-sm leading-6 text-[#53616b]">
                       {item.benefit}
                     </p>
                   </div>
@@ -708,7 +710,7 @@ export default function Page() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs leading-6 text-slate-500">
+          <p className="mt-6 text-center text-xs leading-6 text-[#53616b]">
             This is a general educational comparison, not a substitute for
             reading the individual policy documents.
           </p>
@@ -716,52 +718,52 @@ export default function Page() {
       </section>
 
       {/* Family awareness */}
-      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:py-20">
+      <section className="bg-[#f4f8fa] px-4 py-16 sm:px-6 lg:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2">
           <div>
-            <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-800">
+            <span className="inline-flex rounded-full border border-[#d9e8ec] bg-[#e3f3f6] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#026381]">
               Family awareness
             </span>
-            <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#0C3D4C] sm:text-3xl">
               Make sure your family knows about the policy
             </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-[#53616b] sm:text-base">
               Insurance information is useful only when the right people know
               where to find it. Keep important policy and loan details organised
               and accessible to your nominee or family.
             </p>
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
-              <h3 className="font-semibold text-slate-900">
+            <div className="mt-6 rounded-2xl border border-[#d9e8ec] bg-white p-6">
+              <h3 className="font-semibold text-[#0C3D4C]">
                 Important details to share
               </h3>
               <ul className="mt-4 space-y-3">
                 {familyChecklist.map((item) => (
                   <li
                     key={item}
-                    className="flex gap-3 text-sm leading-6 text-slate-600"
+                    className="flex gap-3 text-sm leading-6 text-[#53616b]"
                   >
-                    <span className="text-amber-600">✓</span>
+                    <span className="text-[#0289ad]">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-xl text-amber-800">
+          <div className="rounded-2xl border border-[#d9e8ec] bg-white p-7 shadow-sm sm:p-9">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e3f3f6] text-xl text-[#026381]">
               <span aria-hidden="true">i</span>
             </div>
-            <h3 className="mt-5 text-2xl font-bold text-slate-900">
+            <h3 className="mt-5 text-2xl font-bold text-[#0C3D4C]">
               A little preparation can make a difference
             </h3>
-            <p className="mt-4 text-sm leading-7 text-slate-600">
+            <p className="mt-4 text-sm leading-7 text-[#53616b]">
               Your family should know which insurer to contact, where the
               certificate is stored and which loan account is covered. Clear
               information can help them understand the next steps when they
               need to contact the insurer.
             </p>
-            <div className="mt-7 border-t border-slate-100 pt-6">
-              <p className="text-sm font-semibold text-slate-900">
+            <div className="mt-7 border-t border-[#d9e8ec] pt-6">
+              <p className="text-sm font-semibold text-[#0C3D4C]">
                 Keep these three details handy
               </p>
               <div className="mt-4 grid grid-cols-3 gap-3">
@@ -769,7 +771,7 @@ export default function Page() {
                   (item) => (
                     <div
                       key={item}
-                      className="rounded-xl bg-slate-50 p-3 text-center text-xs font-medium leading-5 text-slate-600"
+                      className="rounded-xl bg-[#f4f8fa] p-3 text-center text-xs font-medium leading-5 text-[#53616b]"
                     >
                       {item}
                     </div>
@@ -803,7 +805,7 @@ export default function Page() {
       </section>
 
       {/* Myths and facts */}
-      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:py-20">
+      <section className="bg-[#f4f8fa] px-4 py-16 sm:px-6 lg:py-20">
         <div className="mx-auto max-w-5xl">
           <SectionHeading
             eyebrow="Clear the confusion"
@@ -814,22 +816,22 @@ export default function Page() {
             {myths.map((item, index) => (
               <div
                 key={item.myth}
-                className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+                className="rounded-2xl border border-[#d9e8ec] bg-white p-5 sm:p-6"
               >
                 <div className="grid gap-5 sm:grid-cols-2 sm:gap-8">
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#0289ad]">
                       Myth {String(index + 1).padStart(2, "0")}
                     </span>
-                    <p className="mt-2 font-semibold leading-7 text-slate-900">
+                    <p className="mt-2 font-semibold leading-7 text-[#0C3D4C]">
                       {item.myth}
                     </p>
                   </div>
-                  <div className="sm:border-l sm:border-slate-100 sm:pl-7">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                  <div className="sm:border-l sm:border-[#d9e8ec] sm:pl-7">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#026381]">
                       Fact
                     </span>
-                    <p className="mt-2 text-sm leading-7 text-slate-600">
+                    <p className="mt-2 text-sm leading-7 text-[#53616b]">
                       {item.fact}
                     </p>
                   </div>
@@ -872,11 +874,11 @@ export default function Page() {
 
       {/* Educational note */}
       <section className="bg-white px-4 pb-16 sm:px-6 lg:pb-20">
-        <div className="mx-auto max-w-7xl rounded-2xl border border-amber-200 bg-amber-50/60 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-slate-900">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-[#d9e8ec] bg-[#f5fafb] p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-[#0C3D4C]">
             Understand first. Decide with confidence.
           </h2>
-          <p className="mt-3 text-sm leading-7 text-slate-600">
+          <p className="mt-3 text-sm leading-7 text-[#53616b]">
             Credit life insurance is a financial protection product. Review
             the policy certificate, premium, exclusions, insured events and
             loan conditions carefully. For actual coverage details, always
@@ -886,9 +888,9 @@ export default function Page() {
       </section>
 
       {/* Main FAQs - last section before global footer */}
-      <section className="bg-[#FAF8F2] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <section className="border-y border-[#d9e8ec] bg-[#f4f8fa] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-5xl rounded-[24px] border border-[#d9e8ec] bg-white p-5 shadow-[0_8px_22px_rgba(12,61,76,0.05)] sm:p-8">
-          <h2 className="text-2xl font-extrabold text-slate-900">
+          <h2 className="text-2xl font-extrabold text-[#0C3D4C]">
             Frequently asked questions
           </h2>
 
@@ -896,12 +898,15 @@ export default function Page() {
             {creditLifeFaqs.map(([question, answer]) => (
               <details
                 key={question}
-                className="rounded-xl border border-[#e1edf0] px-4 py-3"
+                className="group rounded-xl border border-[#d9e8ec] bg-white px-4 py-3 transition hover:border-[#84d5eb] hover:bg-[#f5fafb] open:border-[#84d5eb] open:bg-[#f5fafb]"
               >
-                <summary className="cursor-pointer font-bold text-slate-900">
-                  {question}
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#0C3D4C] transition hover:text-[#026381]">
+                  <span>{question}</span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#84d5eb] bg-[#e3f3f6] text-lg leading-none text-[#026381] transition group-open:rotate-45 group-open:border-[#026381] group-open:bg-[#026381] group-open:text-white">
+                    +
+                  </span>
                 </summary>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
+                <p className="mt-3 border-t border-[#d9e8ec] pt-3 text-sm leading-6 text-[#53616b]">
                   {answer}
                 </p>
               </details>

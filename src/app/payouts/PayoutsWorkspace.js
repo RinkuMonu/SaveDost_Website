@@ -108,6 +108,22 @@ const faqs = [
   [
     "Where can I check payout availability and charges?",
     "Review the options and applicable terms available through your FinUnique account or contact support before initiating a payment."
+  ],
+  [
+    "What is the difference between a bank transfer and a UPI payout?",
+    "A bank transfer uses beneficiary bank account and IFSC details through an available transfer rail. A UPI payout uses a verified UPI ID and follows the rules of the UPI system. The available method, settlement timing and charges can differ."
+  ],
+  [
+    "Can a business automate recurring supplier or payroll payments?",
+    "Recurring payments can be organised through scheduled or approved automated workflows where the service is enabled. The business should still review beneficiary changes, available funding, approval limits and exception reports."
+  ],
+  [
+    "What should a reconciliation report contain?",
+    "It should connect each approved payment with its recipient, amount, date, payment reference or UTR, final status and the related invoice or payroll record. Exceptions should identify pending, failed, reversed or unmatched transactions."
+  ],
+  [
+    "How can businesses reduce payout fraud?",
+    "Use verified beneficiaries, maker-checker approval, access controls, secure account change procedures and transaction alerts. Confirm changed bank details independently and never accept one-time passwords or login credentials from a payment recipient."
   ]
 ];
 
@@ -364,6 +380,261 @@ export default function PayoutsWorkspace() {
               </p>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Expanded payout education */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+          <div className="max-w-4xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0789a6]">
+              Payout services explained
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold">
+              What Are Business Payout Services?
+            </h2>
+            <p className="mt-4 leading-8 text-slate-600">
+              Payout services move approved business funds to employees,
+              suppliers, contractors, partners or customers. A payout
+              request includes the recipient, destination, amount and
+              payment reference. The service validates the request,
+              routes it through an available payment rail and provides a
+              status that the business can use for accounting and
+              reconciliation. Collections receive money into a business;
+              payouts send money out.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Payroll", "A retailer can pay 60 employees on the last working day by matching approved net salaries with verified bank accounts."],
+              ["Vendor settlement", "A distributor can settle an approved ₹85,000 invoice to a supplier after matching the payment with the invoice number."],
+              ["Partner commission", "An agency can release a monthly commission to a verified agent after checking the agreed commission statement."],
+              ["Refund or reimbursement", "A marketplace can return an approved ₹2,499 refund using the original order reference and the customer's verified destination."]
+            ].map(([title, text]) => (
+              <article key={title}
+                className="rounded-2xl border border-[#dcebee] bg-[#f7fbfc] p-6">
+                <h3 className="font-extrabold">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#eef7f8]">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+          <h2 className="text-3xl font-extrabold">
+            Bank Transfers, UPI Payouts and Digital Disbursement
+          </h2>
+          <p className="mt-4 max-w-4xl leading-8 text-slate-600">
+            Digital payout methods should be selected according to the
+            verified recipient details, urgency and the options enabled
+            for the business account. Bank account and IFSC information
+            must be validated before bank transfers, while UPI payouts
+            rely on an approved UPI ID. Electronic settlement records make
+            both methods easier to track than cash or cheque disbursement.
+          </p>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            {[
+              {
+                title: "NEFT and bank transfer",
+                text: "Suitable for supplier, payroll or partner payments where a verified bank account and IFSC code are available. Processing windows and availability can vary by bank and payment network."
+              },
+              {
+                title: "UPI payout",
+                text: "Uses a verified UPI ID for eligible recipients. A business should confirm the displayed recipient name and retain the UPI reference, especially for frequent contractor or customer reimbursements."
+              },
+              {
+                title: "Digital disbursement",
+                text: "A broader term for electronic payment to a recipient. It can include account transfers, UPI or another supported digital method, with a transaction reference for later review."
+              }
+            ].map(item => (
+              <article key={item.title}
+                className="rounded-2xl border border-[#d4e7eb] bg-white p-6">
+                <h3 className="text-lg font-extrabold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{item.text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-[#bcdde4] bg-white p-6">
+            <h3 className="font-extrabold">Practical example</h3>
+            <p className="mt-2 text-sm leading-7 text-slate-600">
+              A Pune coaching institute pays 12 trainers using UPI IDs
+              collected through a verified onboarding form, and pays its
+              annual software vendor by bank transfer. The institute keeps
+              trainer-wise UPI references and the vendor invoice number
+              in the same payout register, rather than treating both
+              payments as an unclassified expense.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+          <h2 className="text-3xl font-extrabold">
+            Step-by-Step Payout Process
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["1. Approve the obligation", "Confirm the salary, invoice, commission or refund that is eligible for payment and the approved amount."],
+              ["2. Verify the recipient", "Check the beneficiary name, bank account or UPI ID and applicable IFSC details through an approved verification process."],
+              ["3. Choose the payout method", "Select an enabled method based on recipient availability, urgency, limits and applicable charges."],
+              ["4. Review and approve", "Check the destination, amount, payment reference and available funding. Apply maker-checker approval where required."],
+              ["5. Submit and track", "Submit the payout and save the reference, request ID or UTR. Monitor status without creating a duplicate transaction."],
+              ["6. Reconcile and close", "Match the final outcome with payroll, vendor or refund records and investigate exceptions before closing the cycle."]
+            ].map(([title, text], index) => (
+              <article key={title}
+                className="rounded-2xl border border-[#dcebee] p-6">
+                <p className="text-xs font-bold text-[#0789a6]">
+                  STAGE {index + 1}
+                </p>
+                <h3 className="mt-2 font-extrabold">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#0C3D4C] text-white">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+          <h2 className="text-3xl font-extrabold">
+            Bulk Payouts and Automated Payment Management
+          </h2>
+          <p className="mt-4 max-w-4xl leading-8 text-slate-200">
+            Bulk payout files help a finance team process multiple
+            approved recipients in an organised batch. Automation can
+            schedule recurring payroll or supplier obligations, but it
+            should include validation, approval, funding checks and
+            exception handling. A monthly salary batch for 180 employees,
+            for example, should remain traceable at employee level even
+            when submitted together.
+          </p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {[
+              ["Before submission", "Remove duplicate beneficiary IDs, correct missing IFSC or UPI details, confirm approved amounts and reconcile the file total with the finance approval."],
+              ["During processing", "Use a unique batch reference and preserve individual row results. Review rejected rows separately instead of resubmitting the entire batch."],
+              ["For scheduled payments", "Set an execution date, available funding date and responsible approver. Revalidate changed bank details before the next recurring run."],
+              ["For exception management", "Route failed, pending or returned payments to a named reviewer. Record the reason and keep the original transaction reference until the issue is closed."]
+            ].map(([title, text]) => (
+              <article key={title}
+                className="rounded-2xl border border-white/15 bg-white/10 p-6">
+                <h3 className="font-extrabold">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-200">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f7fbfc]">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+          <h2 className="text-3xl font-extrabold">
+            Payout Tracking, Transaction Status and Reconciliation
+          </h2>
+          <p className="mt-4 max-w-4xl leading-8 text-slate-600">
+            A useful payout record includes the recipient, amount,
+            payment method, requested date, final status and a unique
+            transaction reference. Status should be updated from the
+            available provider result; a dashboard label alone is not
+            sufficient evidence for an accounting entry.
+          </p>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {[
+              ["Pending", "The bank or payment network has not yet confirmed the final outcome. Retain the original reference and check again before retrying."],
+              ["Completed", "The provider reports a successful settlement. Match the amount and reference with the invoice, payroll or refund record."],
+              ["Failed or reversed", "The amount did not reach the recipient or was returned. Review the reason, funding status and beneficiary details before taking corrective action."]
+            ].map(([title, text]) => (
+              <article key={title}
+                className="rounded-2xl border border-[#dcebee] bg-white p-6">
+                <h3 className="font-extrabold">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 rounded-2xl bg-[#e7f5f7] p-5 text-sm leading-7 text-slate-700">
+            <strong>Reconciliation example:</strong> A Jaipur retailer
+            issued 25 supplier payouts and matched 23 completed
+            transactions to invoice numbers. One payout remained pending
+            and another failed because the IFSC code was incorrect.
+            The retailer kept both in an exception register and did not
+            create replacement payments until the original outcomes were
+            confirmed.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+          <div className="grid gap-8 lg:grid-cols-2">
+            <article className="rounded-3xl border border-[#dcebee] p-7 sm:p-9">
+              <ShieldCheck size={30} className="text-[#0789a6]"/>
+              <h2 className="mt-5 text-2xl font-extrabold">
+                Security, Verification and Fraud Prevention
+              </h2>
+              <p className="mt-4 leading-8 text-slate-600">
+                Strong controls apply to both recipient setup and the
+                payment itself. Verify account ownership, require approval
+                for high-value batches and restrict who can add,
+                edit or approve beneficiaries. Alert authorised users
+                to large payments and account-detail changes.
+              </p>
+              <ul className="mt-5 space-y-3 text-sm leading-7 text-slate-600">
+                <li>Confirm changed bank details using an existing, independently verified contact channel.</li>
+                <li>Use role-based access and separate request, approval and review responsibilities.</li>
+                <li>Do not share passwords, OTPs or account credentials with recipients or callers.</li>
+                <li>Preserve audit records for beneficiary changes, approvals and payout submissions.</li>
+              </ul>
+            </article>
+
+            <article className="rounded-3xl border border-[#dcebee] bg-[#eef7f8] p-7 sm:p-9">
+              <CheckCircle2 size={30} className="text-[#168b75]"/>
+              <h2 className="mt-5 text-2xl font-extrabold">
+                Benefits of Digital Payouts
+              </h2>
+              <p className="mt-4 leading-8 text-slate-600">
+                Digital payouts reduce dependence on cash handling and
+                provide clearer records for employees, suppliers and
+                finance teams. Businesses can organise payments by
+                due date, batch, recipient or payment reference and
+                use transaction history to support reconciliation.
+              </p>
+              <ul className="mt-5 space-y-3 text-sm leading-7 text-slate-600">
+                <li>Faster preparation of payroll and supplier settlements.</li>
+                <li>Recipient-wise references for accounting and support queries.</li>
+                <li>Reduced manual entry through structured bulk and scheduled workflows.</li>
+                <li>More consistent approval and status review across payment cycles.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#eef7f8]">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+          <h2 className="text-3xl font-extrabold">
+            Common Payout Issues and Practical Solutions
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {[
+              ["Incorrect bank account or IFSC", "Pause the payout and verify the destination with the recipient through a trusted channel. Update the beneficiary record only after validation."],
+              ["Payout remains pending", "Check the existing provider status and retain the transaction reference. Do not repeat the payment until the original outcome is clear."],
+              ["Duplicate payout", "Stop further submissions, identify the earlier reference and reconcile both entries. Ask support to review the duplicate before any corrective transfer."],
+              ["Insufficient business balance", "Review the available payout balance and approved funding. Reschedule the obligation rather than submitting a partial or duplicate batch."],
+              ["Bulk file rejected", "Check required columns, number formats, duplicate beneficiary records and invalid amounts. Correct and validate the file before resubmitting eligible rows."],
+              ["Recipient did not receive funds", "Confirm the final status, beneficiary details and reference. If reported completed, ask the recipient and bank to investigate using the transaction reference."]
+            ].map(([title, text]) => (
+              <article key={title}
+                className="rounded-2xl border border-[#d4e7eb] bg-white p-6">
+                <h3 className="font-extrabold">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

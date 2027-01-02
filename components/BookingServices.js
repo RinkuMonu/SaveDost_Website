@@ -85,10 +85,13 @@ export default function BookingServicesSection() {
                 <div className={`${i % 2 !== 0 ? "md:order-2" : ""}`}>
                   <div className="relative h-[220px] w-full overflow-hidden rounded-2xl bg-[#eaf6f9] md:h-[300px]">
                     <Image
-                      src={item.img}
-                      alt={item.title}
+                      src={BOOKING_CARD_PHOTOS[item.title]?.src || item.img}
+                      alt={BOOKING_CARD_PHOTOS[item.title]?.alt || item.title}
                       fill
-                      className="object-cover object-center transition-transform duration-500 hover:scale-105"
+                      sizes="(max-width: 768px) 90vw, 45vw"
+                      className={BOOKING_CARD_PHOTOS[item.title]
+                        ? "object-cover object-center transition-transform duration-500 hover:scale-105"
+                        : "object-contain p-4 transition-transform duration-500 hover:scale-105"}
                     />
                   </div>
                 </div>
@@ -130,3 +133,23 @@ export default function BookingServicesSection() {
     </section>
   );
 }
+
+
+const BOOKING_CARD_PHOTOS = {
+  "Bus Booking": {
+    "src": "/booking/service-real/bus.jpg",
+    "alt": "Passenger bus travelling in India"
+  },
+  "Flight Booking": {
+    "src": "/booking/service-real/flight.jpg",
+    "alt": "Commercial passenger airplane at an airport"
+  },
+  "Train Booking": {
+    "src": "/booking/service-real/train.jpg",
+    "alt": "Indian Railways passenger train"
+  },
+  "Hotel Booking": {
+    "src": "/booking/service-real/hotel.jpg",
+    "alt": "Comfortable modern hotel room"
+  }
+};

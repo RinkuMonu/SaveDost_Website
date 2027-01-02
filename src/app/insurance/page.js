@@ -7,7 +7,7 @@ import GetInsurance from "../../../components/GetInsurance";
 import InsuranceProcessSteps from "../../../components/InsuranceProcessSteps";
 import InsuranceDocumentsSection from "../../../components/InsuranceDocumentsSection";
 import InsuranceBenefitsSection from "../../../components/InsuranceBenefitsSection";
-import PartnersSection from "../../../components/PartnersSection";
+// import PartnersSection from "../../../components/PartnersSection";
 import ContactBanner from "../../../components/ContactBanner";
 import FAQ from "../../../components/Bike Insurance/FAQ";
 import {
@@ -984,12 +984,17 @@ export default function InsurancePage() {
       <InsuranceProcessSteps />
       <InsuranceDocumentsSection />
       <InsuranceBenefitsSection />
-      <PartnersSection />
+      {/* <PartnersSection /> */}
 
-      <div className="bg-white lg:px-16">
+      <div className="bg-[#f3f9fb] lg:px-16">
         <FAQ
           faqs={faqs.slice(0, 7)}
-          backgroundClass="bg-[#EFF3ED]"
+          backgroundClass="bg-[#f3f9fb]"
+          theme={{
+            expandedBackground: "bg-[#f3f9fb]",
+            collapsedBackground: "bg-[#f3f9fb]",
+            rowHover: "hover:bg-[#eaf5f7]",
+          }}
           subheading="Understand insurance categories, policy selection, premiums, renewals, and claims. Exact terms and requirements depend on the insurer and policy."
         />
       </div>

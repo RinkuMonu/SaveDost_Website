@@ -410,7 +410,7 @@ export default function LoanOverviewPage() {
         label="Loan Help Centre"
         title="Loan Overview Frequently Asked Questions"
         subheading="Clear answers about selecting a loan, preparing documents, EMI planning and lender decisions."
-        backgroundClass="bg-[#FAF8F2]"
+        backgroundClass="bg-[#EEF4F8]"
       />
     </>
   );

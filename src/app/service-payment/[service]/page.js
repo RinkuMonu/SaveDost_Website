@@ -20,7 +20,12 @@ import FlightBookingFlow from "../../../../components/travel-flight/FlightBookin
 import HotelBookingFlow from "../../../../components/travel-hotel/HotelBookingFlow";
 import GiftCardsPage from "../../../../components/payments/GiftCardsPage";
 import TrainBookingPage from "../../../../components/payments/TrainBookingPage";
-import TravelBookingGuide from "../../../../components/TravelBookingGuide";
+import TrainBookingGuide from "../../../../components/travel-train/TrainBookingGuide";
+import TrainServiceInformation from "../../../../components/travel-train/TrainServiceInformation";
+import BusBookingGuide from "../../../../components/travel-bus/BusBookingGuide";
+import FlightBookingGuide from "../../../../components/travel-flight/FlightBookingGuide";
+import HotelBookingGuide from "../../../../components/travel-hotel/HotelBookingGuide";
+import HotelServiceInformation from "../../../../components/travel-hotel/HotelServiceInformation";
 import MobileRechargeSectionGuide from "../../../../components/utility-guides/MobileRechargeSectionGuide";
 import DthRechargeSectionGuide from "../../../../components/utility-guides/DthRechargeSectionGuide";
 import FastagRechargeSectionGuide from "../../../../components/utility-guides/FastagRechargeSectionGuide";
@@ -570,6 +575,8 @@ export default async function ServicePaymentPage({ params }) {
           serviceSlug={activeService.slug}
           serviceName={activeService.label || activeService.title}
         />
+        {service === "flight-booking" && <FlightBookingGuide />}
+        {service === "bus-booking" && <BusBookingGuide />}
         {service === "mobile" ? (
           <MobileRechargeSectionGuide />
         ) : service === "dth" ? (
@@ -588,7 +595,7 @@ export default async function ServicePaymentPage({ params }) {
           <LpgCylinderSectionGuide />
         ) : service === "ott" ? (
           <OttSubscriptionSectionGuide />
-        ) : (
+        ) : service === "bus-booking" || service === "flight-booking" || service === "hotel-booking" ? null : (
           <>
             {activeService.slug === "upi-cashpoint" ? (
               <UpiCashpointExperience />
@@ -598,14 +605,16 @@ export default async function ServicePaymentPage({ params }) {
               <UpiQrExperience />
             ) : ["upi-autopay", "enach", "e-nach", "upi-autopay-enach"].includes(activeService.slug) ? (
               <RecurringMandateExperience serviceSlug={activeService.slug} />
+            ) : service === "train-booking" ? (
+              <TrainServiceInformation service={activeService} />
             ) : (
               <ServiceInformation service={activeService} />
             )}
           </>
         )}
-        {["bus-booking", "train-booking", "flight-booking", "hotel-booking"].includes(service) && (
-          <TravelBookingGuide service={service} />
-        )}
+        {service === "train-booking" && <TrainBookingGuide />}
+        {service === "hotel-booking" && <HotelServiceInformation />}
+        {service === "hotel-booking" && <HotelBookingGuide />}
       </section>
     </main>
   );

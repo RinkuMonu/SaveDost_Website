@@ -213,6 +213,7 @@ const guides = {
       "CNF means confirmed berth/seat; RAC lets you board with a shared seat; WL means waitlisted pending cancellations.",
       "Do not submit another booking immediately if confirmation shows Pending—check My bookings and your transaction status first.",
       "Refund percentages shown during cancellation depend on hours remaining before scheduled departure and active service rules.",
+      "Keep payment credentials private: never share an OTP, password or payment credential with another person.",
     ],
     faqsTitle: "Train booking FAQs",
     faqs: [
@@ -861,7 +862,9 @@ export default function TravelBookingGuide({ service }) {
         <div className="flex items-start gap-3">
           <Clock3 size={18} className="mt-0.5 shrink-0 text-[#0289ad]" aria-hidden="true" />
           <p className="text-xs leading-5 text-slate-600">
-            Fares, room rates, and seat inventory change dynamically based on date and provider rules.
+            {isTrainBooking
+              ? "Fares and seat inventory change dynamically based on date and provider rules."
+              : "Fares, room rates, and seat inventory change dynamically based on date and provider rules."}
           </p>
         </div>
         <div className="flex items-start gap-3">
@@ -880,30 +883,84 @@ export default function TravelBookingGuide({ service }) {
 
       {/* Service-Specific FAQs */}
       {guide.faqs && (
-        <div className="border-t border-[#d8cdb8] bg-[#EEF4F8] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+        <div
+          className={
+            isTrainBooking
+              ? "border-t border-[#d7e9ed] bg-[linear-gradient(135deg,#eef8fa_0%,#f8fcfd_70%,#eff8ec_100%)] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16"
+              : "border-t border-[#d8cdb8] bg-[#EEF4F8] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16"
+          }
+        >
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.68fr_1.32fr] lg:gap-16">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">
+              <p
+                className={
+                  isTrainBooking
+                    ? "text-xs font-extrabold uppercase tracking-[0.22em] text-[#0289ad]"
+                    : "text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]"
+                }
+              >
                 Frequently Asked Questions ({guide.faqs.slice(0, 7).length})
               </p>
-              <h3 className="mt-4 font-serif text-2xl font-bold tracking-tight text-[#102b3f] sm:text-3xl">
+              <h3
+                className={
+                  isTrainBooking
+                    ? "mt-4 text-2xl font-extrabold tracking-tight text-[#0C3D4C] sm:text-3xl"
+                    : "mt-4 font-serif text-2xl font-bold tracking-tight text-[#102b3f] sm:text-3xl"
+                }
+              >
                 {guide.faqsTitle}
               </h3>
-              <div className="mt-5 h-px w-16 bg-[#b69858]" />
+              <div
+                className={
+                  isTrainBooking
+                    ? "mt-5 h-px w-16 bg-[#0289ad]"
+                    : "mt-5 h-px w-16 bg-[#b69858]"
+                }
+              />
             </div>
-            <div className="border-y border-[#d8cdb8]">
+            <div
+              className={
+                isTrainBooking
+                  ? "border-y border-[#cfe6eb]"
+                  : "border-y border-[#d8cdb8]"
+              }
+            >
               {guide.faqs.slice(0, 7).map(([q, a]) => (
                 <details
                   key={q}
-                  className="group border-b border-[#d8cdb8] bg-transparent px-1 last:border-b-0 open:bg-[#fffdf8]"
+                  className={
+                    isTrainBooking
+                      ? "group border-b border-[#cfe6eb] bg-transparent px-1 last:border-b-0 open:bg-white"
+                      : "group border-b border-[#d8cdb8] bg-transparent px-1 last:border-b-0 open:bg-[#fffdf8]"
+                  }
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-sm font-bold text-[#102b3f] transition hover:text-[#75612f] sm:py-6 sm:text-base">
+                  <summary
+                    className={
+                      isTrainBooking
+                        ? "flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-sm font-bold text-[#0C3D4C] transition hover:text-[#0289ad] sm:py-6 sm:text-base"
+                        : "flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-sm font-bold text-[#102b3f] transition hover:text-[#75612f] sm:py-6 sm:text-base"
+                    }
+                  >
                     <span>{q}</span>
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c9b88d] bg-[#fffdf8] text-lg text-[#75612f] transition group-open:border-[#75612f] group-open:bg-[#75612f] group-open:text-white">
+                    <span
+                      className={
+                        isTrainBooking
+                          ? "grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#b9dce5] bg-white text-lg text-[#026381] transition group-open:border-[#0289ad] group-open:bg-[#0289ad] group-open:text-white"
+                          : "grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c9b88d] bg-[#fffdf8] text-lg text-[#75612f] transition group-open:border-[#75612f] group-open:bg-[#75612f] group-open:text-white"
+                      }
+                    >
                       +
                     </span>
                   </summary>
-                  <p className="pb-6 pr-10 pl-1 text-sm leading-7 text-[#53616b]">{a}</p>
+                  <p
+                    className={
+                      isTrainBooking
+                        ? "pb-6 pl-1 pr-10 text-sm leading-7 text-slate-600"
+                        : "pb-6 pr-10 pl-1 text-sm leading-7 text-[#53616b]"
+                    }
+                  >
+                    {a}
+                  </p>
                 </details>
               ))}
             </div>

@@ -574,7 +574,7 @@ export default function page() {
       { value: "Through insurer support channels", label: "Support Available" },
     ],
     image: {
-      src: "/insurance/about.jpg",
+      src: "/insurance/taxi-insurance-about.png",
       alt: "Taxi Insurance",
     },
     floatingCard: {
@@ -1696,8 +1696,32 @@ export default function page() {
       {/* FAQ KEPT AT THE END */}
       <FAQ
         faqs={faqs.slice(0, 7)}
-        backgroundClass="bg-[#FFF2EA]"
+        backgroundClass="bg-[#f3f9fb]"
         subheading="Clear answers about commercial taxi plans, permits, passenger liability, CNG/EV cabs, NCB, renewals, and claims. Exact terms depend on the insurer and policy."
+        theme={{
+          sectionBorder: "border-[#d7e9ed]",
+          labelBorder: "border-[#7ac9d6]",
+          labelBackground: "bg-white",
+          labelText: "text-[#027f9f]",
+          titleText: "text-[#0C3D4C]",
+          divider: "bg-[#0289ad]",
+          subheadingText: "text-slate-600",
+          accordionBorder: "border-[#d7e9ed]",
+          expandedBackground: "bg-white",
+          collapsedBackground: "bg-[#f7fbfc]",
+          questionText: "text-[#0C3D4C]",
+          questionHover: "hover:text-[#0289ad]",
+          iconBorder: "border-[#7ac9d6]",
+          iconBackground: "bg-white",
+          iconText: "text-[#027f9f]",
+          expandedIconBorder: "border-[#0289ad]",
+          expandedIconBackground: "bg-[#0289ad]",
+          expandedIconText: "text-white",
+          iconHover: "group-hover:border-[#027f9f] group-hover:bg-[#e5f5f8] group-hover:text-[#027f9f]",
+          rowHover: "hover:bg-[#f7fbfc]",
+          answerText: "text-slate-600",
+          focusOutline: "focus-visible:outline-[#0289ad]",
+        }}
       />
     </main>
   );

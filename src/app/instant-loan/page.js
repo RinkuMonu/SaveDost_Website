@@ -353,7 +353,7 @@ export default function InstantLoanPage() {
               </p>
               <div className="relative mt-6 h-[210px] sm:mt-8 sm:h-[280px]">
                 <Image
-                  src="/loan/loan2.png"
+                  src="/loan/instant-loan-process.png"
                   fill
                   alt="Digital instant loan process"
                   className="object-contain"
@@ -631,7 +631,7 @@ export default function InstantLoanPage() {
         label="Instant Loan Help"
         title="Instant Loan Frequently Asked Questions"
         subheading="Clear answers about eligibility, lender decisions, timelines, documents and responsible borrowing."
-        backgroundClass="bg-[#F3F0F8]"
+        backgroundClass="bg-[#EEF4F8]"
       />
     </>
   );

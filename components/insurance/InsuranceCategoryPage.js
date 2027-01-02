@@ -40,6 +40,7 @@ export default function InsuranceCategoryPage({
   heading,
   description,
   heroImage,
+  heroImageAlt,
   guidanceItems,
   eligibilitySummary,
   premiumSummary,
@@ -101,9 +102,9 @@ export default function InsuranceCategoryPage({
               {heroImage ? (
                 <Image
                   src={heroImage}
-                  alt={`${subheading} guidance`}
+                  alt={heroImageAlt || `${subheading} guidance`}
                   fill
-                  className="object-contain p-8"
+                  className={heroImageAlt ? "object-cover object-center" : "object-contain p-8"}
                   sizes="(max-width: 1024px) 90vw, 40vw"
                 />
               ) : (

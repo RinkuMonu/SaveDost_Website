@@ -7,7 +7,6 @@ import Features from "../../../../components/Bike Insurance/Features";
 import WhyChooseUs from "../../../../components/Bike Insurance/WhyChooseUs";
 import FAQ from "../../../../components/Bike Insurance/FAQ";
 import Process from "../../../../components/Bike Insurance/Process";
-import ContactBanner from "../../../../components/ContactBanner";
 import AboutSection from "../../../../components/Bike Insurance/AboutSection";
 import {
   AlertTriangle,
@@ -37,7 +36,6 @@ import {
   Wrench,
   XCircle,
 } from "lucide-react";
-import DynamicTable from "../../../../components/DynamicTable";
 import CarInsuranceBannerSection from "../../../../components/Carinsurancebanner";
 
 const originalPageMetadata = {
@@ -484,7 +482,7 @@ export default function page() {
       { value: "24/7", label: "Support Available" },
     ],
     image: {
-      src: "/insurance/about.jpg",
+      src: "/insurance/car-insurance-about.png",
       alt: "Car Insurance",
     },
     floatingCard: {
@@ -669,57 +667,6 @@ export default function page() {
       question: "How do I file a car insurance claim?",
       answer:
         "Prioritise safety, notify your insurer promptly with your policy number and incident details, and follow its inspection instructions before beginning repairs. Submit the requested records such as RC, driving licence, photos, estimates, and bills to proceed with a cashless or reimbursement claim.",
-    },
-  ];
-
-  const headers = [
-    { key: "rep", label: "Sales Rep" },
-    { key: "dealId", label: "Deal ID" },
-    { key: "amount", label: "Amount" },
-    { key: "payout", label: "Payout" },
-    { key: "status", label: "Status" },
-  ];
-
-  const rows = [
-    {
-      id: 1,
-      rep: "Raghu Sharma",
-      dealId: "D-9A3BEE",
-      amount: "₹1000",
-      payout: "₹2000",
-      status: "Paid",
-    },
-    {
-      id: 2,
-      rep: "Ramkesh Meena",
-      dealId: "D-8C1FDD",
-      amount: "₹720",
-      payout: "₹1400",
-      status: "Paid",
-    },
-    {
-      id: 3,
-      rep: "Kelash Singh",
-      dealId: "D-7G2HFF",
-      amount: "₹680",
-      payout: "₹2200",
-      status: "Pending",
-    },
-    {
-      id: 4,
-      rep: "Ramesh Jaat",
-      dealId: "D-6K5LMM",
-      amount: "₹900",
-      payout: "₹1300",
-      status: "Unpaid",
-    },
-    {
-      id: 5,
-      rep: "Rajesh Yadav",
-      dealId: "D-5N4PQR",
-      amount: "₹1370",
-      payout: "₹615",
-      status: "Paid",
     },
   ];
 
@@ -1567,10 +1514,6 @@ export default function page() {
         backgroundClass="bg-[#EEF4F8]"
         subheading="Answers to common questions about car insurance plans, add-ons, NCB, renewals, EV/CNG policies, and claims. Exact terms depend on the insurer and policy."
       />
-
-      {/* Existing Components */}
-      <DynamicTable headers={headers} rows={rows} />
-      <ContactBanner />
     </main>
   );
 }

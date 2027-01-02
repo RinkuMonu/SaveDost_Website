@@ -2401,7 +2401,7 @@ export const serviceGuidesData = {
       },
       {
         question: "Can businesses use eNACH for larger EMI or B2B collections?",
-        answer:
+         answer:
           "Yes—eNACH is commonly chosen for higher-value scheduled collections (like EMIs, insurance, or recurring invoices) subject to partner bank eligibility.",
       },
     ],

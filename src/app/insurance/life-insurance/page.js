@@ -243,6 +243,8 @@ export default function Page() {
   return (
     <>
       <InsuranceCategoryPage
+        heroImage="/insurance/hero-real/life-insurance.jpg"
+        heroImageAlt="Family spending time together"
         slug="life-insurance"
         categoryIcon="life"
         subheading="Life Insurance"
@@ -491,7 +493,7 @@ export default function Page() {
       <AdditionalLifeInsuranceContent />
 
       {/* FAQs at the very bottom, immediately before the global footer */}
-      <section className="border-y border-[#dededb] bg-[#EFF3ED] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <section className="border-y border-[#dededb] bg-[#f3f9fb] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-5xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#75612f]">Insurance Help Centre</p>
           <h2 className="mt-3 font-serif text-3xl font-bold text-[#102b3f] sm:text-4xl">
@@ -502,7 +504,7 @@ export default function Page() {
             {lifeInsuranceFaqs.slice(0, 7).map(([question, answer]) => (
               <details
                 key={question}
-                className="group px-1 open:bg-white"
+                className="group px-1 bg-[#f3f9fb] open:bg-[#f3f9fb]"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-base font-bold text-[#102b3f]">
                   {question}
