@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import BusBookingExtraGuide from "./BusBookingExtraGuide";
@@ -417,6 +418,7 @@ const guides = {
 
 export default function TravelBookingGuide({ service }) {
   const guide = guides[service];
+  const [activeFlightStep, setActiveFlightStep] = useState(0);
   if (!guide) return null;
   const isBusBooking = service === "bus-booking";
   const isTrainBooking = service === "train-booking";
