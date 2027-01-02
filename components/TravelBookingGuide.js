@@ -490,296 +490,219 @@ export default function TravelBookingGuide({ service }) {
       </div>
 
       {/* Step-by-Step Booking Instructions */}
-      <div
-        className={
-          isBusBooking
-            ? "relative overflow-hidden border-t border-[#dce7ed] bg-[linear-gradient(135deg,#FAF8F2_0%,#EEF4F8_100%)] px-5 py-10 text-[#10263f] sm:px-8 lg:px-10 lg:py-12"
-            : isTrainBooking
-            ? "relative overflow-hidden border-t border-[#d9cee9] bg-[#F1ECF8] px-5 py-9 text-[#35284f] sm:px-8 lg:px-10 lg:py-11"
-            : isFlightBooking
-            ? "relative overflow-hidden border-t border-[#b5d4ea] bg-[#EAF4FC] px-5 py-10 text-[#10263f] sm:px-8 lg:px-10 lg:py-12"
-            : isHotelBooking
-            ? "relative overflow-hidden border-t border-[#bdcbbb] bg-[#E9F0E8] px-5 py-10 text-[#26372d] sm:px-8 lg:px-10 lg:py-12"
-            : "border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10"
-        }
-      >
-        {isBusBooking && (
-          <>
-            <span aria-hidden="true" className="absolute -right-24 -top-28 h-72 w-72 rounded-full border-[48px] border-[#b39355]/10" />
-            <span aria-hidden="true" className="absolute -bottom-28 -left-20 h-64 w-64 rounded-full border-[40px] border-[#10263f]/5" />
-          </>
-        )}
-        {isTrainBooking && (
-          <span aria-hidden="true" className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#7c5ca8]/10 blur-3xl" />
-        )}
-        {isFlightBooking && (
-          <>
-            <span aria-hidden="true" className="absolute -right-28 -top-32 h-80 w-80 rounded-full border-[52px] border-[#5f9fc7]/10" />
-            <span aria-hidden="true" className="absolute -bottom-36 left-1/3 h-72 w-72 rounded-full bg-[#7ab8df]/10 blur-3xl" />
-          </>
-        )}
-        {isHotelBooking && (
-          <>
-            <span aria-hidden="true" className="absolute right-8 top-10 h-16 w-16 rounded-full border border-[#668066]/20" />
-            <span aria-hidden="true" className="absolute right-14 top-16 h-4 w-4 rounded-full bg-[#668066]/15" />
-          </>
-        )}
-        <p className={
-          isBusBooking
-            ? "relative text-xs font-extrabold uppercase tracking-[0.24em] text-[#9a7637]"
-            : isTrainBooking
-            ? "relative text-xs font-extrabold uppercase tracking-[0.22em] text-[#7657a6]"
-            : isFlightBooking
-            ? "relative text-xs font-extrabold uppercase tracking-[0.24em] text-[#28678f]"
-            : isHotelBooking
-            ? "relative text-xs font-extrabold uppercase tracking-[0.24em] text-[#668066]"
-            : "text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]"
-        }>
-          Step-by-Step Instructions
-        </p>
-        <h3 className={
-          isBusBooking
-            ? "relative mt-2 max-w-xl text-xl font-extrabold tracking-tight text-[#10263f] sm:text-2xl"
-            : isTrainBooking
-            ? "relative mt-2 max-w-xl text-xl font-extrabold text-[#35284f] sm:text-2xl"
-            : isFlightBooking
-            ? "relative mt-2 max-w-xl text-xl font-extrabold tracking-tight text-[#10263f] sm:text-2xl"
-            : isHotelBooking
-            ? "relative mt-2 max-w-xl text-xl font-extrabold tracking-tight text-[#26372d] sm:text-2xl"
-            : "mt-1.5 text-xl font-extrabold sm:text-2xl"
-        }>
-          {guide.stepsHeading}
-        </h3>
-        <div className={
-          isBusBooking
-            ? "relative mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-5"
-            : isTrainBooking
-            ? "relative mt-8 grid gap-5 md:grid-cols-5"
-            : isFlightBooking
-            ? "relative mt-10 grid gap-6 lg:grid-cols-5"
-            : isHotelBooking
-            ? "relative mt-10 divide-y divide-[#aebdaf]"
-            : "mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
-        }>
-          {isTrainBooking && (
-            <>
-              <span aria-hidden="true" className="absolute bottom-7 left-7 top-7 w-px bg-gradient-to-b from-[#7657a6] via-[#a78bc8] to-[#7657a6] md:left-[10%] md:right-[10%] md:top-7 md:h-px md:w-auto md:bg-gradient-to-r" />
-              <span aria-hidden="true" className="absolute bottom-7 left-7 top-7 w-px bg-gradient-to-b from-transparent via-white/70 to-transparent md:hidden" />
-            </>
-          )}
-          {isFlightBooking && (
-            <span aria-hidden="true" className="absolute left-8 top-7 h-[calc(100%-3.5rem)] w-px bg-gradient-to-b from-[#28678f]/65 to-[#28678f]/15 lg:left-[10%] lg:right-[10%] lg:top-7 lg:h-px lg:w-auto lg:bg-gradient-to-r" />
-          )}
-          {guide.steps.map((step, index) => (
-            <article
-              key={step.title}
-              className={
-                isBusBooking
-                  ? "group relative overflow-hidden border border-[#cdbd9a] bg-[#fffdf8] px-5 pb-6 pt-16 shadow-[0_14px_34px_rgba(16,38,63,0.09)] transition duration-300 before:absolute before:left-0 before:top-0 before:h-1 before:w-full before:bg-[#b39355] hover:-translate-y-1 hover:border-[#9a7637] hover:shadow-[0_20px_42px_rgba(16,38,63,0.14)]"
-                  : isTrainBooking
-                  ? "relative pl-16 pt-1 md:pl-0 md:pt-[76px]"
-                  : isFlightBooking
-                  ? "relative pl-16 pt-1 lg:pl-0 lg:pt-[76px]"
-                  : isHotelBooking
-                  ? "relative grid gap-5 py-8 sm:grid-cols-[110px_1fr] sm:gap-8 lg:grid-cols-[140px_1fr]"
-                  : "rounded-2xl border border-white/12 bg-white/7 p-4"
-              }
-            >
-              {isBusBooking && (
-                <span
-                  aria-hidden="true"
-                  className="absolute left-5 top-5 grid h-9 w-9 place-items-center border border-[#b39355] bg-[#10263f] text-xs font-black tracking-[0.08em] text-[#f5e7c7] shadow-[0_5px_12px_rgba(16,38,63,0.18)]"
-                >
-                  {String(index + 1).padStart(2, "0")}
+      {isBusBooking ? (
+        <div className="border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10">
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              Step-by-Step Instructions
+            </p>
+            <h3 className="mt-1.5 text-xl font-extrabold sm:text-2xl">{guide.stepsHeading}</h3>
+          </div>
+          <div className="relative mt-8 px-6 lg:px-10">
+            <span aria-hidden="true" className="absolute bottom-0 left-2.5 top-0 w-px bg-[#0289ad]/55" />
+            {guide.steps.map((step, index) => (
+              <article key={step.title} className="relative mb-12 pl-10 last:mb-0">
+                <span className="absolute left-[-6px] top-2 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border-4 border-[#d7e9ed] bg-[#0C3D4C] text-[#0289ad] font-black">
+                  0{index + 1}
                 </span>
-              )}
-              {isTrainBooking && (
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-1 z-10 grid h-14 w-14 place-items-center rounded-full border-[5px] border-[#F1ECF8] bg-[#7657a6] text-sm font-black tracking-[0.08em] text-white shadow-[0_8px_20px_rgba(118,87,166,0.28)] md:left-1/2 md:top-0 md:-translate-x-1/2"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              )}
-              {isFlightBooking && (
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-0 z-10 grid h-12 w-12 place-items-center rounded-full border-[4px] border-[#EAF4FC] bg-[#10263f] text-xs font-black tracking-[0.08em] text-white shadow-[0_8px_20px_rgba(16,38,63,0.22)] lg:left-1/2 lg:-translate-x-1/2"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                  <span className="absolute -right-1 top-1 h-2.5 w-2.5 rounded-full bg-[#67add5]" />
-                </span>
-              )}
-              {isHotelBooking && (
-                <span
-                  aria-hidden="true"
-                  className="text-5xl font-serif font-semibold leading-none tracking-[-0.08em] text-[#668066]/45 sm:text-6xl lg:text-7xl"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              )}
-              <span
-                className={
-                  isBusBooking
-                    ? "sr-only"
-                    : isTrainBooking
-                    ? "sr-only"
-                    : isFlightBooking
-                    ? "sr-only"
-                    : isHotelBooking
-                    ? "sr-only"
-                    : "text-[11px] font-black tracking-[0.14em] text-[#91d05a]"
-                }
-              >
-                STEP 0{index + 1}
-              </span>
-              <div className={
-                isBusBooking
-                  ? "relative"
-                  : isTrainBooking
-                  ? "relative overflow-hidden rounded-2xl border border-[#d8cee7] bg-white/90 p-5 shadow-[0_12px_30px_rgba(74,49,110,0.09)] transition duration-300 hover:-translate-y-1 hover:border-[#7657a6]/45 hover:shadow-[0_18px_36px_rgba(74,49,110,0.14)]"
-                  : isFlightBooking
-                  ? "relative overflow-hidden rounded-[18px] border border-[#91bcd8] bg-white p-5 shadow-[0_12px_28px_rgba(16,38,63,0.10)] transition duration-300 before:absolute before:left-0 before:top-0 before:h-full before:w-1 before:bg-[#28678f] hover:-translate-y-1 hover:border-[#28678f]/60 hover:shadow-[0_18px_36px_rgba(16,38,63,0.16)]"
-                  : isHotelBooking
-                  ? "relative max-w-3xl"
-                  : undefined
-              }>
-                <h4 className={
-                  isBusBooking
-                    ? "border-b border-[#ded3bd] pb-3 text-sm font-extrabold leading-5 tracking-tight text-[#10263f]"
-                    : isTrainBooking
-                    ? "text-sm font-extrabold leading-5 text-[#35284f]"
-                    : isFlightBooking
-                    ? "border-b border-[#d6e6f1] pb-3 text-sm font-extrabold leading-5 tracking-tight text-[#10263f]"
-                    : isHotelBooking
-                    ? "text-lg font-extrabold leading-6 tracking-tight text-[#26372d]"
-                    : "mt-2 text-sm font-extrabold text-white"
-                }>
-                  {step.title}
-                </h4>
-                <p className={
-                  isBusBooking
-                    ? "mt-3 text-xs leading-5 text-[#5f6670]"
-                    : isTrainBooking
-                    ? "mt-2.5 text-xs leading-5 text-[#685d78]"
-                    : isFlightBooking
-                    ? "mt-3 text-xs leading-5 text-[#52697d]"
-                    : isHotelBooking
-                    ? "mt-2.5 max-w-2xl text-sm leading-7 text-[#59685d]"
-                    : "mt-1.5 text-xs leading-5 text-white/75"
-                }>
-                  {step.text}
-                </p>
-              </div>
-            </article>
-          ))}
+                <div className="rounded-3xl border border-[#cfe6eb] border-l-4 border-l-[#0289ad] bg-white/85 p-4 text-[#0C3D4C]">
+                  <h4 className="text-sm font-extrabold">{step.title}</h4>
+                  <p className="mt-1 text-xs leading-6 text-slate-600">{step.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : isTrainBooking ? (
+        <div className="border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10">
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              Step-by-Step Instructions
+            </p>
+            <h3 className="mt-1.5 text-xl font-extrabold sm:text-2xl">{guide.stepsHeading}</h3>
+          </div>
+          <div className="relative mt-8 px-4 sm:px-8 lg:px-10">
+            <span aria-hidden="true" className="absolute left-4 right-4 top-4 h-px bg-[#0289ad]/40 sm:left-8 sm:right-8 lg:left-10 lg:right-10" />
+            <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:gap-6 lg:gap-8">
+              {guide.steps.map((step, index) => (
+                <article key={step.title} className="relative flex-1">
+                  <div className="flex flex-col items-center">
+                    <span className="relative z-10 mb-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-4 border-[#d7e9ed] bg-[#0C3D4C] text-[#0289ad] font-black">
+                      {index + 1}
+                    </span>
+                    <h4 className="text-center text-xs font-extrabold leading-tight text-white">{step.title}</h4>
+                    <p className="mt-1 max-w-xs text-center text-[11px] leading-5 text-white/75">{step.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : isFlightBooking ? (
+        <div className="border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10">
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+              Step-by-Step Instructions
+            </p>
+            <h3 className="mt-1.5 text-xl font-extrabold sm:text-2xl">{guide.stepsHeading}</h3>
+          </div>
+          <div className="mt-6 grid gap-6 lg:grid-cols-[200px_1fr]">
+            <div className="relative flex flex-row flex-wrap gap-2 lg:flex-col">
+              <span aria-hidden="true" className="absolute bottom-0 left-0 top-0 hidden w-[2px] bg-[#0289ad]/55 lg:block" />
+              <div className="relative z-10 flex flex-row flex-wrap gap-2 lg:flex-col">
+                {guide.steps.map((step, index) => (
+                  <button
+                    key={step.title}
+                    type="button"
+                    onClick={() => setActiveFlightStep(index)}
+                    className={`rounded-full px-4 py-2 text-xs font-bold transition ${
+                      activeFlightStep === index
+                        ? "bg-white text-[#0C3D4C] shadow-md"
+                        : "bg-white/10 text-white/80 hover:bg-white/20"
+                    }`}
+                  >
+                    {index + 1}. {step.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="min-h-[160px] rounded-3xl border border-white/15 bg-white/10 p-6">
+              <p className="text-[11px] font-black tracking-[0.14em] text-[#91d05a]">
+                STEP 0{activeFlightStep + 1}
+              </p>
+              <h4 className="mt-2 text-base font-extrabold text-white">{guide.steps[activeFlightStep].title}</h4>
+              <p className="mt-2 text-sm leading-6 text-white/75">{guide.steps[activeFlightStep].text}</p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="border-t border-[#e5eff2] bg-[#0C3D4C] px-5 py-8 text-white sm:px-8 lg:px-10">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9de4ef]">
+            Step-by-Step Instructions
+          </p>
+          <h3 className="mt-1.5 text-xl font-extrabold sm:text-2xl">{guide.stepsHeading}</h3>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {guide.steps.map((step, index) => (
+              <article key={step.title} className="rounded-2xl border border-white/12 bg-white/7 p-4">
+                <p className="text-[11px] font-black tracking-[0.14em] text-[#91d05a]">STEP 0{index + 1}</p>
+                <h4 className="mt-2 text-sm font-extrabold text-white">{step.title}</h4>
+                <p className="mt-1.5 text-xs leading-5 text-white/75">{step.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Service-Specific Comparison */}
       {guide.comparison && (
-        <div
-          className={
-            isBusBooking
-                ? "border-t border-[#dce7ed] bg-[linear-gradient(135deg,#FAF8F2_0%,#EEF4F8_100%)] px-5 py-9 text-[#243746] sm:px-8 lg:px-10 lg:py-11"
-                : isFlightBooking
-                ? "border-t border-[#cbdfea] bg-[#EEF5FA] px-5 py-10 text-[#10263f] sm:px-8 lg:px-10 lg:py-12"
-              : "border-t border-[#e5eff2] bg-[#f7fbfc] px-5 py-8 sm:px-8 lg:px-10"
-          }
-        >
-          <div className={
-            isBusBooking
-                ? "mx-auto max-w-6xl"
-                : isFlightBooking
-                  ? "mx-auto max-w-6xl"
-                  : "overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_6px_18px_rgba(12,61,76,0.04)]"
-          }>
-            {isBusBooking ? (
-              <>
-                <div className="max-w-2xl">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#4f7185]">Coach comparison</p>
-                  <h3 className="mt-2 font-serif text-2xl font-bold tracking-tight text-[#243746] sm:text-3xl">{guide.comparison.heading}</h3>
-                  {guide.comparison.subheading && (
-                    <p className="mt-3 text-sm leading-6 text-[#5f6670]">{guide.comparison.subheading}</p>
-                  )}
-                </div>
-                <div className="mt-8 border-t border-[#d6e2e8]">
-                  {guide.comparison.rows.map((row) => (
-                    <div key={row.feature} className="grid gap-4 border-b border-[#d6e2e8] py-6 even:bg-[#eef4f8]/55 sm:grid-cols-[180px_1fr] lg:grid-cols-[220px_repeat(3,minmax(0,1fr))]">
-                      <h4 className="font-serif text-base font-bold text-[#243746]">{row.feature}</h4>
-                      {row.values.map((value, index) => (
-                        <div key={`${row.feature}-${index}`} className="border-l-0 sm:border-l sm:border-[#d6e2e8] sm:pl-4">
-                          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5f7f92]">{guide.comparison.columns[index]}</p>
-                          <p className="mt-1.5 text-sm leading-6 text-[#536570]">{value}</p>
-                        </div>
+        isBusBooking ? (
+          <div className="border-t border-[#e5eff2] bg-[#f7fbfc] px-5 py-8 sm:px-8 lg:px-10">
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">Compare coach types</p>
+              <h3 className="mt-1 text-xl font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h3>
+              <p className="mt-0.5 text-xs text-slate-600">{guide.comparison.subheading}</p>
+            </div>
+            <div className="mt-6 overflow-hidden rounded-3xl border border-[#cfe6eb] border-l-4 border-l-[#0289ad] bg-white shadow-[0_6px_18px_rgba(12,61,76,0.04)]">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[600px] text-left text-sm">
+                  <thead className="bg-[#0c3d4c] text-white">
+                    <tr>
+                      <th scope="col" className="px-5 py-3 font-semibold">Feature</th>
+                      {guide.comparison.columns.map((column) => (
+                        <th key={column} scope="col" className="px-5 py-3 font-semibold">{column}</th>
                       ))}
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : isFlightBooking ? (
-              <>
-                <div className="grid gap-5 border-b border-[#bfd5e4] pb-7 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-[#28678f]">Fare comparison</p>
-                    <h3 className="mt-2 font-serif text-2xl font-bold tracking-tight text-[#10263f] sm:text-3xl">{guide.comparison.heading}</h3>
-                  </div>
-                  {guide.comparison.subheading && (
-                    <p className="max-w-2xl text-sm leading-7 text-[#52697d] lg:justify-self-end">{guide.comparison.subheading}</p>
-                  )}
-                </div>
-                <div className="mt-7 grid gap-4 md:grid-cols-3">
-                  {guide.comparison.columns.map((column, columnIndex) => (
-                    <section key={column} className="relative overflow-hidden border border-[#bfd5e4] bg-white px-5 py-6 shadow-[0_10px_26px_rgba(16,38,63,0.08)]">
-                      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#28678f]" />
-                      <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#28678f]">Fare type</p>
-                      <h4 className="mt-2 font-serif text-xl font-bold text-[#10263f]">{column}</h4>
-                      <div className="mt-5 divide-y divide-[#dce9f1]">
-                        {guide.comparison.rows.map((row) => (
-                          <div key={row.feature} className="py-4 first:pt-0">
-                            <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#52697d]">{row.feature}</p>
-                            <p className="mt-1.5 text-sm leading-6 text-[#52697d]">{row.values[columnIndex]}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-5 py-3.5">
-                  <h3 className="text-lg font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h3>
-                  {guide.comparison.subheading && (
-                    <p className="mt-0.5 text-xs text-slate-600">{guide.comparison.subheading}</p>
-                  )}
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[600px] text-left text-sm">
-                    <thead className="bg-[#0c3d4c] text-white">
-                      <tr>
-                        <th scope="col" className="px-5 py-3 font-semibold">Feature</th>
-                        {guide.comparison.columns.map((col) => (
-                          <th key={col} scope="col" className="px-5 py-3 font-semibold">{col}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#e3f0f3]">
+                    {guide.comparison.rows.map((row) => (
+                      <tr key={row.feature} className="hover:bg-[#f7fbfc]">
+                        <th scope="row" className="px-5 py-3.5 font-bold text-[#0C3D4C]">{row.feature}</th>
+                        {row.values.map((value, index) => (
+                          <td key={`${row.feature}-${index}`} className="px-5 py-3.5 text-slate-600">{value}</td>
                         ))}
                       </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#e3f0f3]">
-                      {guide.comparison.rows.map((row) => (
-                        <tr key={row.feature} className="hover:bg-[#f7fbfc]">
-                          <th scope="row" className="px-5 py-3.5 font-bold text-[#0C3D4C]">{row.feature}</th>
-                          {row.values.map((v, i) => (
-                            <td key={`${row.feature}-${i}`} className="px-5 py-3.5 text-slate-600">{v}</td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </>
-            )}
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
-        </div>
+        ) : isFlightBooking ? (
+          <div className="border-t border-[#e5eff2] bg-[#f7fbfc] px-5 py-8 sm:px-8 lg:px-10">
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0289ad]">Compare fare types</p>
+              <h3 className="mt-1 text-xl font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h3>
+            </div>
+            <div className="mt-6 overflow-hidden rounded-3xl border border-[#d7e9ed] bg-white shadow-[0_6px_18px_rgba(12,61,76,0.04)]">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[600px] text-left text-sm">
+                  <thead className="bg-[#0c3d4c] text-white">
+                    <tr>
+                      <th scope="col" className="px-5 py-3 font-semibold">Feature</th>
+                      {guide.comparison.columns.map((column, index) => (
+                        <th
+                          key={column}
+                          scope="col"
+                          className={`px-5 py-3 font-semibold ${index === 1 ? "bg-[#026381] ring-2 ring-[#00a8e8]" : ""}`}
+                        >
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#e3f0f3]">
+                    {guide.comparison.rows.map((row) => (
+                      <tr key={row.feature} className="hover:bg-[#f7fbfc]">
+                        <th scope="row" className="px-5 py-3.5 font-bold text-[#0C3D4C]">{row.feature}</th>
+                        {row.values.map((value, index) => (
+                          <td
+                            key={`${row.feature}-${index}`}
+                            className={`px-5 py-3.5 text-slate-600 ${index === 1 ? "bg-[#eaf7f9] font-semibold text-[#0C3D4C]" : ""}`}
+                          >
+                            {value}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="border-t border-[#e5eff2] bg-[#f7fbfc] px-5 py-8 sm:px-8 lg:px-10">
+            <div className="overflow-hidden rounded-2xl border border-[#d7e9ed] bg-white shadow-[0_6px_18px_rgba(12,61,76,0.04)]">
+              <div className="border-b border-[#d7e9ed] bg-[#f3f9fb] px-5 py-3.5">
+                <h3 className="text-lg font-extrabold text-[#0C3D4C]">{guide.comparison.heading}</h3>
+                {guide.comparison.subheading && (
+                  <p className="mt-0.5 text-xs text-slate-600">{guide.comparison.subheading}</p>
+                )}
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[600px] text-left text-sm">
+                  <thead className="bg-[#0c3d4c] text-white">
+                    <tr>
+                      <th scope="col" className="px-5 py-3 font-semibold">Feature</th>
+                      {guide.comparison.columns.map((column) => (
+                        <th key={column} scope="col" className="px-5 py-3 font-semibold">{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#e3f0f3]">
+                    {guide.comparison.rows.map((row) => (
+                      <tr key={row.feature} className="hover:bg-[#f7fbfc]">
+                        <th scope="row" className="px-5 py-3.5 font-bold text-[#0C3D4C]">{row.feature}</th>
+                        {row.values.map((value, index) => (
+                          <td key={`${row.feature}-${index}`} className="px-5 py-3.5 text-slate-600">{value}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )
       )}
 
       {/* Service-Specific Travel Tips */}
