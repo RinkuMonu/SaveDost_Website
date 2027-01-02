@@ -482,7 +482,7 @@ export default function page() {
       { value: "24/7", label: "Support Available" },
     ],
     image: {
-      src: "/insurance/car-insurance-about.png",
+      src: "/image/car-insurance.jpg",
       alt: "Car Insurance",
     },
     floatingCard: {

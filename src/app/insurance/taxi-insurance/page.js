@@ -574,7 +574,7 @@ export default function page() {
       { value: "Through insurer support channels", label: "Support Available" },
     ],
     image: {
-      src: "/insurance/taxi-insurance-about.png",
+      src: "/image/taxi.png",
       alt: "Taxi Insurance",
     },
     floatingCard: {
